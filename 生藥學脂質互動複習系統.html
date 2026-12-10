@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生藥學：脂質 Lipids｜國考互動複習系統</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+
+    /* 3D 翻牌動畫核心 */
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* 客製化捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列 -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+        <!-- 品牌與課程標題 -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-700 to-cyan-600 flex items-center justify-center text-white shadow-sm shrink-0">
+            <i class="ph-bold ph-drop text-xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-bold text-slate-800 tracking-tight">生藥學｜脂質 Lipids</h1>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200">115-1 簡報全收錄</span>
+            </div>
+            <p class="text-xs text-slate-500">生合成・檢驗價數・固定油・脂肪・蠟類・前列腺素・歷屆國考真題</p>
+          </div>
+        </div>
+
+        <!-- 三大主功能頁籤 -->
+        <nav class="flex bg-slate-100 p-1 rounded-xl self-start md:self-auto w-full md:w-auto overflow-x-auto border border-slate-200/70">
+          <button onclick="switchTab('flashcards')" id="tab-flashcards"
+            class="tab-btn flex-1 md:flex-none flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold transition-all bg-white text-teal-800 shadow-sm">
+            <i class="ph-bold ph-cards"></i>
+            <span>學習字卡</span>
+          </button>
+          <button onclick="switchTab('matrix')" id="tab-matrix"
+            class="tab-btn flex-1 md:flex-none flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+            <i class="ph-bold ph-table"></i>
+            <span>分類對照總表</span>
+          </button>
+          <button onclick="switchTab('quiz')" id="tab-quiz"
+            class="tab-btn flex-1 md:flex-none flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+            <i class="ph-bold ph-exam"></i>
+            <span>國考實戰測驗</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================================= -->
+    <!-- 分頁一：學習字卡 (Flashcards)                             -->
+    <!-- ========================================================= -->
+    <section id="view-flashcards" class="animate-fade-in">
+      <!-- 熟記進度儀表板 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm mb-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-teal-50 text-teal-700">
+              <i class="ph-bold ph-check-circle"></i>
+            </span>
+            <span class="font-bold text-slate-700 text-sm sm:text-base">脂質章節熟記進度</span>
+            <span id="mastery-count-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800">0 / 25 已熟記</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-600 cursor-pointer select-none">
+              <input type="checkbox" id="hide-mastered-toggle" onchange="handleFilterChange()" class="rounded text-teal-600 focus:ring-teal-500">
+              <span>只看未熟記</span>
+            </label>
+            <button onclick="resetMastery()" class="text-xs text-slate-400 hover:text-rose-600 underline transition">
+              重設進度
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+          <div id="mastery-progress-bar" class="bg-gradient-to-r from-teal-600 to-cyan-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 分類篩選列 & 搜尋 & 檢視模式切換 -->
+      <div class="flex flex-col gap-3 mb-5">
+        <!-- 8大分類按鈕 -->
+        <div id="category-pills" class="flex flex-wrap gap-1.5 sm:gap-2">
+          <!-- JS 動態生成 -->
+        </div>
+
+        <!-- 搜尋框與模式切換 -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="relative flex-1 sm:max-w-md">
+            <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" id="search-input" oninput="handleFilterChange()" placeholder="搜尋中英文生藥名、拉丁學名、成分 (如 ricinoleic) 或用途..."
+              class="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 shadow-sm">
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-2">
+            <span id="filtered-count-label" class="text-xs text-slate-500 font-medium">共 25 張字卡</span>
+            <div class="flex bg-slate-200/70 p-1 rounded-xl">
+              <button onclick="setCardViewMode('single')" id="btn-mode-single"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-teal-800 shadow-sm flex items-center gap-1">
+                <i class="ph-bold ph-cardholder"></i> 單張抽考
+              </button>
+              <button onclick="setCardViewMode('grid')" id="btn-mode-grid"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900 flex items-center gap-1">
+                <i class="ph-bold ph-squares-four"></i> 全部展開
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 單張專注抽考容器 -->
+      <div id="single-card-container" class="max-w-3xl mx-auto">
+        <!-- JS 動態渲染 -->
+      </div>
+
+      <!-- 網格全部展開容器 -->
+      <div id="grid-cards-container" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- JS 動態渲染 -->
+      </div>
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- 分頁二：分類對照總表 (Comparison Matrices)                -->
+    <!-- ========================================================= -->
+    <section id="view-matrix" class="hidden animate-fade-in space-y-6">
+
+      <!-- 總表 1：四大檢驗數值定義與國考陷阱對照表 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 bg-slate-800 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-base sm:text-lg flex items-center gap-2">
+              <i class="ph-bold ph-scales text-amber-400"></i>
+              <span>一、脂質四大檢驗數值定義與國考單位陷阱對照表（Slide 5, 15, 67–71）</span>
+            </h2>
+            <p class="text-xs text-slate-300 mt-0.5">國考高頻陷阱：酸價/皂化價/酯價是以「1 g」檢品計算「mg KOH」；唯獨碘價是以「100 g」檢品計算「g I₂」！</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 self-start sm:self-auto">計算題必背</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs font-bold border-b border-slate-200">
+                <th class="py-3 px-4">檢驗名稱</th>
+                <th class="py-3 px-4">檢品基準量</th>
+                <th class="py-3 px-4">消耗試劑與單位</th>
+                <th class="py-3 px-4">測定目標與公式</th>
+                <th class="py-3 px-4">國考核心應用與陷阱</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-teal-800">Acid value / Acid number<br><span class="text-xs font-normal text-slate-500">酸價</span></td>
+                <td class="py-3 px-4 font-bold text-slate-800">1 g</td>
+                <td class="py-3 px-4 font-mono text-xs font-bold text-teal-700">mg of KOH</td>
+                <td class="py-3 px-4">中和 1 g 檢品中<strong>游離脂肪酸 (free fatty acids)</strong> 所需 KOH 毫克數</td>
+                <td class="py-3 px-4 text-xs text-slate-600">• 反映油脂水解酸敗程度<br>• <strong>Tournant oil</strong>（發酵腐敗橄欖油）酸價最高<br>• Oleic acid 酸價約 <strong>196 ~ 204</strong></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-indigo-800">Saponification value<br><span class="text-xs font-normal text-slate-500">皂化價</span></td>
+                <td class="py-3 px-4 font-bold text-slate-800">1 g</td>
+                <td class="py-3 px-4 font-mono text-xs font-bold text-indigo-700">mg of KOH</td>
+                <td class="py-3 px-4">中和游離脂肪酸 <strong>＋</strong> 皂化所有酯類 (esters) 所需 KOH 毫克數（以 KOH 進行殘餘滴定）</td>
+                <td class="py-3 px-4 text-xs text-slate-600">• 脂肪酸分子量愈小，皂化價愈高（如 <strong>Coconut oil 250–264</strong>）<br>• 可判斷是否摻入<strong>不可皂化物</strong>（如石蠟 paraffin）</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-sky-800">Ester number / Ester value<br><span class="text-xs font-normal text-slate-500">酯價</span></td>
+                <td class="py-3 px-4 font-bold text-slate-800">1 g</td>
+                <td class="py-3 px-4 font-mono text-xs font-bold text-sky-700">mg of KOH</td>
+                <td class="py-3 px-4"><strong>Ester number ＝ Saponification value － Acid value</strong>（僅皂化酯類所需 KOH mg 數）</td>
+                <td class="py-3 px-4 text-xs text-slate-600">• 與脂肪酸甘油酯含量成<strong>正比</strong><br>• 在分析<strong>黃蠟與白蠟</strong>品質特別有價值（可偵測是否摻有 paraffin）</td>
+              </tr>
+              <tr class="hover:bg-slate-50 bg-amber-50/40">
+                <td class="py-3 px-4 font-bold text-rose-800">Iodine number / Iodine value<br><span class="text-xs font-normal text-slate-500">碘價</span></td>
+                <td class="py-3 px-4 font-extrabold text-rose-700">100 g ⚠️</td>
+                <td class="py-3 px-4 font-mono text-xs font-extrabold text-rose-700">g of Iodine (I₂) ⚠️</td>
+                <td class="py-3 px-4">規定條件下，<strong>100 g</strong> 檢品所能吸收<strong>碘的克數 (g)</strong>（測定雙鍵不飽和度）</td>
+                <td class="py-3 px-4 text-xs text-slate-700">• <strong>乾性油 (Drying) &gt; 120</strong>（如 Linseed oil）<br>• <strong>半乾性油 (Semidrying) 100–120</strong>（如胡麻、棉子、玉米油）<br>• <strong>不乾性油 (Nondrying) &lt; 100</strong>（如橄欖、花生、蓖麻油）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 總表 2：重要高級脂肪酸碳數、雙鍵位置與 ω 分類表 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 bg-teal-900 text-white">
+          <h2 class="font-bold text-base sm:text-lg flex items-center gap-2">
+            <i class="ph-bold ph-atom text-teal-300"></i>
+            <span>二、重要高級脂肪酸結構與符號對照表（Slide 9, 11–12）</span>
+          </h2>
+          <p class="text-xs text-teal-200 mt-0.5">生合成路徑：<strong>Acetate-malonate pathway</strong>（每回合增加 2 個碳，前驅物為 Palmitic acid 16:0）；Δ 編號從羧基端起算，n 或 ω 編號從甲基端起算。</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs font-bold border-b border-slate-200">
+                <th class="py-3 px-4">俗名 (Trivial Name)</th>
+                <th class="py-3 px-4">系統命名 (Systematic Name)</th>
+                <th class="py-3 px-4">符號 (Symbol)</th>
+                <th class="py-3 px-4">飽和度 / ω 系列</th>
+                <th class="py-3 px-4">代表來源與生藥考點</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-bold">Lauric acid (月桂酸)</td>
+                <td class="py-2.5 px-4 font-mono text-xs">Dodecanoic acid</td>
+                <td class="py-2.5 px-4 font-mono font-bold">12:0</td>
+                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-semibold">飽和</span></td>
+                <td class="py-2.5 px-4 text-xs">Coconut oil (41–50%)、Palm kernel oil (46–52%)</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-bold">Myristic acid (肉豆蔻酸)</td>
+                <td class="py-2.5 px-4 font-mono text-xs">Tetradecanoic acid</td>
+                <td class="py-2.5 px-4 font-mono font-bold">14:0</td>
+                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-semibold">飽和</span></td>
+                <td class="py-2.5 px-4 text-xs">Coconut oil (13–23%)、Cod liver oil 主要飽和酸之一</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-bold">Palmitic acid (棕櫚酸)</td>
+                <td class="py-2.5 px-4 font-mono text-xs">Hexadecanoic acid</td>
+                <td class="py-2.5 px-4 font-mono font-bold">16:0</td>
+                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-semibold">飽和</span></td>
+                <td class="py-2.5 px-4 text-xs"><strong>長鏈脂肪酸延長/去飽和之共同前驅物</strong>；Palm oil (32–51%)</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-bold">Stearic acid (硬脂酸)</td>
+                <td class="py-2.5 px-4 font-mono text-xs">Octadecanoic acid</td>
+                <td class="py-2.5 px-4 font-mono font-bold">18:0</td>
+                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-semibold">飽和</span></td>
+                <td class="py-2.5 px-4 text-xs">Theobroma oil 可可油 (34%) 重要組成</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-bold text-teal-800">Oleic acid (油酸)</td>
+                <td class="py-2.5 px-4 font-mono text-xs">(Z)-9-Octadecenoic acid</td>
+                <td class="py-2.5 px-4 font-mono font-bold">18:1 (9Z)</td>
+                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-teal-50 text-teal-700 text-xs font-bold">單元不飽和 (n-9 / ω9)</span></td>
+                <td class="py-2.5 px-4 text-xs">Olive oil (53–86%)、Almond oil (77%)；酸價 196–204</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-bold text-sky-800">Linoleic acid (亞麻油酸)</td>
+                <td class="py-2.5 px-4 font-mono text-xs">(Z,Z)-9,12-Octadecadienoic acid</td>
+                <td class="py-2.5 px-4 font-mono font-bold">18:2 (9Z,12Z)</td>
+                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-xs font-bold">多元不飽和 (n-6 / ω6)</span></td>
+                <td class="py-2.5 px-4 text-xs">人體無法自行合成（必需脂肪酸）；可經延長去飽和轉為 Arachidonic acid</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-bold text-indigo-800">α-Linolenic acid (次亞麻油酸)</td>
+                <td class="py-2.5 px-4 font-mono text-xs">(Z,Z,Z)-9,12,15-Octadecatrienoic acid</td>
+                <td class="py-2.5 px-4 font-mono font-bold">18:3 (9Z,12Z,15Z)</td>
+                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-xs font-bold">多元不飽和 (n-3 / ω3)</span></td>
+                <td class="py-2.5 px-4 text-xs"><strong>Linseed oil 亞麻籽油 (52%)</strong> 含量最高（易氧化成膜，不可食用）</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-bold text-indigo-800">γ-Linolenic acid (GLA)</td>
+                <td class="py-2.5 px-4 font-mono text-xs">(Z,Z,Z)-6,9,12-Octadecatrienoic acid</td>
+                <td class="py-2.5 px-4 font-mono font-bold">18:3 (6Z,9Z,12Z)</td>
+                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-xs font-bold">多元不飽和 (n-6 / ω6)</span></td>
+                <td class="py-2.5 px-4 text-xs">雙鍵位置在 6, 9, 12（注意與 α-Linolenic acid 的 9, 12, 15 區分）</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-bold text-rose-800">Arachidonic acid (花生四烯酸)</td>
+                <td class="py-2.5 px-4 font-mono text-xs">(Z,Z,Z,Z)-5,8,11,14-Eicosatetraenoic acid</td>
+                <td class="py-2.5 px-4 font-mono font-bold">20:4 (5Z,8Z,11Z,14Z)</td>
+                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-xs font-bold">多元不飽和 (n-6 / ω6)</span></td>
+                <td class="py-2.5 px-4 text-xs"><strong>Prostaglandins、Thromboxanes、Leukotrienes (C₂₀ eicosanoids)</strong> 之生合成前驅物</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-bold text-amber-800">Erucic acid (芥酸)</td>
+                <td class="py-2.5 px-4 font-mono text-xs">(Z)-13-Docosenoic acid</td>
+                <td class="py-2.5 px-4 font-mono font-bold">22:1 (13Z)</td>
+                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-teal-50 text-teal-700 text-xs font-bold">單元不飽和 (n-9 / ω9)</span></td>
+                <td class="py-2.5 px-4 text-xs"><strong>Rapeseed oil 菜籽油</strong>特有；具抗營養性（心肌脂質堆積），育種降至 0.2–2%</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-bold text-emerald-800">Ricinoleic acid (蓖麻油酸)</td>
+                <td class="py-2.5 px-4 font-mono text-xs">[R-(Z)]-12-Hydroxy-9-octadecenoic acid</td>
+                <td class="py-2.5 px-4 font-mono font-bold">18:1 (9Z) + 12-OH</td>
+                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-xs font-bold">含羥基單元不飽和</span></td>
+                <td class="py-2.5 px-4 text-xs"><strong>Castor oil 蓖麻油</strong>（85% triricinoleoylglycerol），在<strong>十二指腸</strong>被胰脂酶水解產生刺激性瀉下作用</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 總表 3：重點固定油、脂肪與蠟類橫向對照矩陣 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50">
+          <div>
+            <h2 class="font-bold text-slate-800 text-base sm:text-lg flex items-center gap-2">
+              <i class="ph-bold ph-list-magnifying-glass text-teal-700"></i>
+              <span>三、生藥個論橫向對照總表（固定油・脂肪・蠟類）</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">可用右側篩選器快速鎖定「肌肉注射劑溶媒」、「毒性成分」、「植物蠟 vs 動物蠟」等跨章節考點</p>
+          </div>
+          <select id="matrix-special-filter" onchange="renderMatrixCrudetable()" class="text-xs sm:text-sm bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="all">顯示全部個論 (20筆)</option>
+            <option value="im_solvent">★ 肌肉注射劑油性溶媒 (IM Solvent)</option>
+            <option value="toxic">⚠️ 含特殊毒性/抗營養成分</option>
+            <option value="base">💊 栓劑與軟膏基劑</option>
+            <option value="wax">🕯️ 蠟類 (植物蠟 vs 動物蠟)</option>
+          </select>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs font-bold border-b border-slate-200">
+                <th class="py-3.5 px-4">生藥名稱 & 分類</th>
+                <th class="py-3.5 px-4">拉丁基原 / 科別 / 使用部位</th>
+                <th class="py-3.5 px-4">核心成分 (英文)</th>
+                <th class="py-3.5 px-4">藥用用途與國考必背考點</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-crude-body" class="divide-y divide-slate-200">
+              <!-- JS 動態渲染 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 總表 4：前列腺素臨床藥物對照表 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 bg-rose-900 text-white">
+          <h2 class="font-bold text-base sm:text-lg flex items-center gap-2">
+            <i class="ph-bold ph-heartbeat text-rose-300"></i>
+            <span>四、前列腺素（Prostaglandins, C₂₀）臨床藥物結構修飾與用途對照表（Slide 53–59）</span>
+          </h2>
+          <p class="text-xs text-rose-200 mt-0.5">基本骨架：Prostanoic acid（五元環＋兩條脂肪族側鏈）；天然 PGs 在肺臟 C-15 OH 極易被氧化代謝（半衰期 &lt; 10 分鐘），常藉 C-15 或 C-16 甲基化延長半衰期。</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs font-bold border-b border-slate-200">
+                <th class="py-3 px-4">藥物學名 / 類型</th>
+                <th class="py-3 px-4">化學結構修飾特徵</th>
+                <th class="py-3 px-4">給藥途徑 / 儲存條件</th>
+                <th class="py-3 px-4">藥理作用與臨床適應症</th>
+                <th class="py-3 px-4">代謝特性與副作用考點</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-rose-800">Carboprost<br><span class="text-xs font-normal text-slate-500">(15S)-Methyl-PGF₂α</span></td>
+                <td class="py-3 px-4 text-xs">F 型（五元環具 1,3-diols）；C-15 接甲基（tromethamine salt）</td>
+                <td class="py-3 px-4 text-xs"><strong>深部肌肉注射 (IM)</strong><br>（天然 PGF₂α 需羊膜腔慢速注射）</td>
+                <td class="py-3 px-4 text-xs">刺激妊娠子宮強烈收縮，用於<strong>終止妊娠中期（第二孕期）妊娠</strong></td>
+                <td class="py-3 px-4 text-xs text-slate-600">• 天然 PGF₂α 血清半衰期 <strong>&lt; 10 分鐘</strong><br>• 副作用：嘔吐、腹瀉、<strong>高血壓</strong></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-indigo-800">Dinoprostone<br><span class="text-xs font-normal text-slate-500">Prostaglandin E₂ (PGE₂)</span></td>
+                <td class="py-3 px-4 text-xs">E 型（五元環具 β-hydroxyketone）；支鏈具 2 個雙鍵</td>
+                <td class="py-3 px-4 text-xs">陰道栓劑 (vaginal suppository)<br><strong>須儲存於 &lt; -20°C</strong></td>
+                <td class="py-3 px-4 text-xs">1. 終止妊娠中期妊娠<br>2. 陰道凝膠劑型用於<strong>促進子宮頸成熟 (ripen the cervix) 與足月引產</strong></td>
+                <td class="py-3 px-4 text-xs text-slate-600">• 藥理類似 PGF₂α，但高劑量下<strong>不會引起血管收縮與高血壓</strong></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-teal-800">Alprostadil<br><span class="text-xs font-normal text-slate-500">Prostaglandin E₁ (PGE₁)</span></td>
+                <td class="py-3 px-4 text-xs">E 型（β-hydroxyketone）；支鏈僅 1 個雙鍵</td>
+                <td class="py-3 px-4 text-xs"><strong>持續靜脈輸注 (Continuous IV infusion)</strong></td>
+                <td class="py-3 px-4 text-xs"><strong>血管擴張 (vasodilation)</strong>、抑制血小板凝集、刺激腸道與子宮平滑肌</td>
+                <td class="py-3 px-4 text-xs text-slate-600">• 首次通過<strong>肺臟時高達 80% 被快速代謝</strong>（氧化 <strong>15-hydroxyl group</strong>）</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-amber-800">Misoprostol<br><span class="text-xs font-normal text-slate-500">(16R,S)-Methyl-16-hydroxy-PGE₁ methyl ester</span></td>
+                <td class="py-3 px-4 text-xs"><strong>C-16 接甲基與羥基</strong>（取代原本 C-15 OH），羧酸成甲酯</td>
+                <td class="py-3 px-4 text-xs"><strong>口服 (Oral)</strong></td>
+                <td class="py-3 px-4 text-xs">保護胃腸道黏膜，治療 <strong>NSAID 引起的胃潰瘍</strong></td>
+                <td class="py-3 px-4 text-xs text-slate-600">• <strong>16-methyl group</strong> 可防止快速代謝失活<br>• 禁忌：會引起子宮收縮導致<strong>流產（孕婦禁用）</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- 分頁三：國考實戰測驗 (Quiz Mode)                          -->
+    <!-- ========================================================= -->
+    <section id="view-quiz" class="hidden animate-fade-in max-w-3xl mx-auto">
+      <!-- 測驗開始設定 -->
+      <div id="quiz-start-screen" class="bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm text-center">
+        <div class="w-16 h-16 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mx-auto mb-4 border border-teal-100">
+          <i class="ph-bold ph-exam text-3xl"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-slate-800 mb-2">生藥學「脂質」國考實戰測驗</h2>
+        <p class="text-slate-500 text-sm sm:text-base mb-6 max-w-lg mx-auto leading-relaxed">
+          題庫完整收錄簡報 P.60–71 的<strong>107-1 至 115-2 藥師國考歷屆真題</strong>，以及課文核心生合成與結構修飾考點，附詳細解析。
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button onclick="startQuiz(5)" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <i class="ph-bold ph-lightning"></i> 快速抽考 5 題
+          </button>
+          <button onclick="startQuiz(10)" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <i class="ph-bold ph-fire"></i> 模擬測驗 10 題
+          </button>
+          <button onclick="startQuiz(999)" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <i class="ph-bold ph-books"></i> 歷屆真題全刷 (25題)
+          </button>
+        </div>
+      </div>
+
+      <!-- 測驗進行中 -->
+      <div id="quiz-active-screen" class="hidden bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
+          <span id="quiz-question-counter" class="text-xs sm:text-sm font-bold text-teal-800 bg-teal-50 px-3 py-1 rounded-lg border border-teal-200">第 1 / 10 題</span>
+          <span id="quiz-score-counter" class="text-xs sm:text-sm font-bold text-slate-600">目前得分：0</span>
+        </div>
+
+        <h3 id="quiz-question-text" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed mb-6">
+          題目載入中...
+        </h3>
+
+        <div id="quiz-options-container" class="space-y-3 mb-6">
+          <!-- 選項由 JS 動態生成 -->
+        </div>
+
+        <!-- 解析區 -->
+        <div id="quiz-explanation-box" class="hidden rounded-xl p-4 mb-6 border">
+          <div class="flex items-start gap-2.5">
+            <i id="quiz-feedback-icon" class="ph-fill text-xl mt-0.5 shrink-0"></i>
+            <div>
+              <h4 id="quiz-feedback-title" class="font-bold text-sm mb-1"></h4>
+              <p id="quiz-explanation-text" class="text-xs sm:text-sm leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition flex items-center gap-2">
+            <span>下一題</span>
+            <i class="ph-bold ph-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 測驗結果結算 -->
+      <div id="quiz-result-screen" class="hidden bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-sm text-center">
+        <div id="quiz-result-badge" class="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-extrabold">
+          100%
+        </div>
+        <h2 class="text-2xl font-bold text-slate-800 mb-2">測驗完成！</h2>
+        <p id="quiz-result-summary" class="text-slate-600 text-sm sm:text-base mb-6"></p>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="startQuiz(currentQuizQuestions.length)" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition flex items-center gap-1.5">
+            <i class="ph-bold ph-arrows-clockwise"></i> 再測一次
+          </button>
+          <button onclick="switchTab('flashcards')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition flex items-center gap-1.5">
+            <i class="ph-bold ph-cards"></i> 回到學習字卡
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 mt-10">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400">
+      生藥學「脂質 Lipids」互動複習系統 • 內容嚴格萃取自《115-1-生藥學-脂質_student.pdf》簡報（含 107–115 年國考真題）
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JavaScript 完整資料庫與互動邏輯                            -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. 完整 25 張脂質學習字卡資料庫（嚴格依據 115-1-生藥學-脂質_student.pdf）
+    const lipidsCards = [
+      // --- 通論與生合成 (3張) ---
+      {
+        id: "lipid-tests",
+        category: "通論與生合成",
+        name: "固定油與蠟之四大檢驗值",
+        englishName: "Acid, Saponification, Ester & Iodine Values",
+        tag: "Slide 5, 15, 67–71 ★★★ 必考計算與單位",
+        isCrudeDrug: false,
+        specialTags: [],
+        sourceInfo: "脂質定義：長鏈脂肪酸與醇類形成的酯類（Fixed oils 室溫液態、Fats 半固/固態、Waxes 高分子量直鏈醇酯類）。",
+        partMethod: "• <strong>Acid value (酸價)</strong>：中和 <strong>1 g</strong> 檢品中游離脂肪酸所需 <strong>mg KOH</strong><br>• <strong>Saponification value (皂化價)</strong>：中和游離脂肪酸＋皂化 <strong>1 g</strong> 檢品酯類所需 <strong>mg KOH</strong><br>• <strong>Ester number (酯價)</strong>：Saponification value － Acid value（<strong>1 g</strong> 檢品 / <strong>mg KOH</strong>）<br>• <strong>Iodine number (碘價)</strong>：<strong>100 g</strong> 檢品所能吸收<strong>碘的克數 (g I₂)</strong>",
+        components: "Free fatty acids, Triacylglycerols, Esters, Unsaturation (double bonds)",
+        examNotes: "⚠️ 單位陷阱：只有<strong>碘價是 100 g 檢品吸幾 g 碘</strong>，其餘皆為 1 g 檢品消耗 mg KOH！<br>• 固定油乾性分類（依空氣氧化交聯成膜能力）：<strong>Drying oils (&gt;120)</strong>、<strong>Semidrying (100–120)</strong>、<strong>Nondrying (&lt;100)</strong>。"
+      },
+      {
+        id: "fa-biosynthesis",
+        category: "通論與生合成",
+        name: "脂肪酸生合成與延長去飽和",
+        englishName: "Acetate-Malonate Pathway & Desaturation",
+        tag: "Slide 11–12 ★★★ 路徑考點",
+        isCrudeDrug: false,
+        specialTags: [],
+        sourceInfo: "生合成途徑：<strong>Acetate-malonate pathway</strong>（注意：萜類走 Mevalonate，脂肪酸走 Malonate！）。",
+        partMethod: "• Acetyl-CoA 經羧化（需 <strong>ATP, Biotin, Mn²⁺</strong>）形成 Malonyl-CoA，再轉為 Malonyl-ACP。<br>• 每回合縮合、還原 (NADPH)、脫水、再還原 (NADPH)，<strong>碳鏈增加 2 個碳</strong>，歷經 6 個循環生成 <strong>Palmitoyl-ACP → Palmitic acid (16:0)</strong>。",
+        components: "Palmitic acid (16:0), Malonyl-CoA, ACP (acyl-carrier protein), Linoleic acid (18:2), α-Linolenic acid (18:3), Arachidonic acid (20:4)",
+        examNotes: "• 哺乳動物無法在 C-9 與甲基端之間引入雙鍵，故 <strong>Linoleic acid (18:2, ω6)</strong> 與 <strong>α-Linolenic acid (18:3, ω3)</strong> 為必需脂肪酸。<br>• Linoleic acid 經延長與去飽和可轉變為 <strong>Arachidonic acid [20:4(5Z,8Z,11Z,14Z)]</strong>。"
+      },
+      {
+        id: "tg-biosynthesis",
+        category: "通論與生合成",
+        name: "三酸甘油酯與極性脂質",
+        englishName: "Triglycerides, Glycolipids & Phospholipids",
+        tag: "Slide 10, 13–14 • 生合成中間體",
+        isCrudeDrug: false,
+        specialTags: [],
+        sourceInfo: "三酸甘油酯生合成前驅物：<strong>Glycerol-3-phosphate</strong> 或 <strong>Dihydroxyacetone phosphate (DHAP)</strong> 加上 fatty acyl-CoA esters。",
+        partMethod: "• 經 acyl transferase 依序生成 <strong>Lysophosphatidic acid (LPA)</strong> → <strong>Phosphatidic acid</strong> → 去磷酸成 <strong>Diacylglycerol (DAG)</strong> → <strong>Triglyceride</strong>。<br>• 油脂氫化 (Hydrogenation)：以 <strong>Ni (鎳) 或 Pd (鈀)</strong> 催化（160–200°C），將液態油轉為半固態起酥油 (shortenings) 或人造奶油。",
+        components: "Triolein (trioleoylglycerol), 1,2-dipalmitoyl-3-stearoylglycerol, Phosphatidic acid, Diacylgalactoglycerol, Phospholipids (X = choline, ethanolamine, inositol, serine)",
+        examNotes: "• 未成熟、受損或發芽種子中，因脂解酶活性高，會出現較大量的 <strong>mono- 與 di-acylglycerols</strong>。<br>• 葉綠體代謝相關極性醣脂：diacylgalactoglycerol、diacylgalabiosylglycerol。"
+      },
+
+      // --- 飽和固定油 (2張) ---
+      {
+        id: "coconut-oil",
+        category: "飽和固定油",
+        name: "椰子油",
+        englishName: "Coconut oil",
+        tag: "飽和固定油 • 高皂化價 250–264",
+        isCrudeDrug: true,
+        specialTags: [],
+        sourceInfo: "基原：<em>Cocos nucifera</em> L.<br>科別：<strong>Arecaceae</strong>（棕櫚科）",
+        partMethod: "部位：種子（Seed）<br>製法：壓榨法 (expression) 或萃取法；80–85% 為飽和脂肪酸（28–30°C 液態、20°C 半固態、15°C 固態）。",
+        components: "<strong>Lauric acid (12:0, 41–50%)</strong>, <strong>Myristic acid (14:0, 13–23%)</strong>, Caprylic acid (8:0), Capric acid (10:0)",
+        examNotes: "• 因富含低分子量飽和酸（Lauric & Myristic acids），故<strong>皂化價極高（250–264）</strong>，碘價極低（7–11），適合製造優質肥皂與洗髮精。<br>• 中鏈三酸甘油酯（Caprylic 8:0 & Capric 10:0）用於<strong>腸道營養治療（enteral nutrition therapy）</strong>膳食補充。"
+      },
+      {
+        id: "palm-oil",
+        category: "飽和固定油",
+        name: "棕櫚油 & 棕櫚仁油",
+        englishName: "Palm oil & Palm kernel oil",
+        tag: "飽和固定油 • 中果皮 vs 果核 ★★",
+        isCrudeDrug: true,
+        specialTags: [],
+        sourceInfo: "基原：<em>Elaeis guineensis</em> Jacq.<br>科別：<strong>Arecaceae</strong>（棕櫚科）；原產西非",
+        partMethod: "• <strong>Palm oil (棕櫚油)</strong>：取自果實之<strong>肉質中果皮 (fleshy mesocarp)</strong>（111-1 國考題！）。<br>• <strong>Palm kernel oil (棕櫚仁油)</strong>：取自果實內部之<strong>果核 (palm kernels)</strong>。",
+        components: "• Palm oil：<strong>Palmitic acid (16:0, 32–51%)</strong> 與 <strong>Oleic acid (18:1, 38–52%)</strong> 比例幾乎各半（碘價 ~13.5，皂化價 248）<br>• Palm kernel oil：<strong>Lauric acid (12:0, 46–52%)</strong> 與 Myristic acid (15–17%) 為主",
+        examNotes: "• Palm oil 是全球消費量僅次於大豆油（Soybean oil）的食用油，用於起酥油、人造奶油、煎炸油與製皂。<br>• Palm kernel oil 溫帶室溫下為固態，用於烘焙、冰淇淋與美乃滋。"
+      },
+
+      // --- 單元不飽和固定油 (4張) ---
+      {
+        id: "castor-oil",
+        category: "單元不飽和固定油",
+        name: "蓖麻油",
+        englishName: "Castor oil",
+        tag: "單元不飽和 • 不乾性油 • 刺激性瀉劑 ★★★",
+        isCrudeDrug: true,
+        specialTags: ["toxic"],
+        sourceInfo: "基原：<em>Ricinus communis</em> L.<br>科別：<strong>Euphorbiaceae</strong>（大戟科）；原產東非",
+        partMethod: "部位：<strong>成熟種子 (ripe seed)</strong>（含 45–55% 固定油）<br>製法：冷壓法 (cold-pressed oil) 產率約 60%。",
+        components: "<strong>Triricinoleoylglycerol (85%)</strong> → 水解產生 <strong>Ricinoleic acid</strong> ([R-(Z)]-12-hydroxy-9-octadecenoic acid)；種子含毒性凝集素 <strong>Ricin</strong>（toxic lectin / hemagglutinin）與生物鹼 <strong>Ricinine</strong>",
+        examNotes: "⚠️ 國考超高頻考點：<br>1. 在<strong>十二指腸 (duodenum)</strong> 被胰脂酶 (pancreatic lipase) 水解產生 <strong>ricinoleic acid</strong>，具<strong>刺激性瀉下作用 (stimulant cathartic)</strong>（常用劑量 15–60 mL）。<br>2. 碘價 84（<strong>不乾性油 nondrying oil</strong>）；可作軟性棉膠塑形劑 (plasticizer in flexible collodion)、氫化後作硬化劑 (stiffening agent)。<br>3. 種子含劇毒 <strong>Ricin</strong>（具紅血球凝集作用，對牛有毒但對家禽無害），油品精製時已去除。"
+      },
+      {
+        id: "olive-oil",
+        category: "單元不飽和固定油",
+        name: "橄欖油",
+        englishName: "Olive oil (Sweet oil)",
+        tag: "單元不飽和 • 不乾性油 • 分級考點 ★★",
+        isCrudeDrug: true,
+        specialTags: [],
+        sourceInfo: "基原：<em>Olea europaea</em> L.<br>科別：<strong>Oleaceae</strong>（木犀科）；原產巴勒斯坦，廣植於地中海",
+        partMethod: "部位：<strong>成熟果實 (ripe fruit)</strong><br>理化特性：在 0°C 會形成白色顆粒狀團塊（2°C 析出 palmitin）；碘價 79–88（不乾性油）。",
+        components: "<strong>Oleic acid (53–86%)</strong>, Palmitic acid (8–20%), Linoleic acid (4–20%)",
+        examNotes: "• 用途：黏膜緩和劑 (demulcent)、軟化劑 (emollient)、通便劑、<strong>補牙黏著劑之凝固延緩劑 (setting retardant for dental cements)</strong>。<br>• 六種純度分級（111-2 國考題）：<br>  1. <strong>Virgin oil</strong>：去核果肉輕壓榨（最高級）<br>  2. First / Second grades：碎果肉低壓 / 高壓壓榨<br>  3. Technical oil：果肉加熱水再壓榨<br>  4. <strong>“Sulfur” olive oil</strong>：以二硫化碳 (CS₂) 萃取（劣質）<br>  5. <strong>Tournant oil</strong>：掉落腐敗發酵橄欖榨出，含大量游離脂肪酸，<strong>酸價 (acid value) 最高</strong>！"
+      },
+      {
+        id: "peanut-oil",
+        category: "單元不飽和固定油",
+        name: "花生油",
+        englishName: "Peanut oil (Arachis oil)",
+        tag: "單元不飽和 • 不乾性油 • IM 注射溶媒 ★★",
+        isCrudeDrug: true,
+        specialTags: ["im_solvent"],
+        sourceInfo: "基原：<em>Arachis hypogaea</em> L.<br>科別：<strong>Fabaceae</strong>（豆科）；原產巴西",
+        partMethod: "部位：<strong>種仁 (seed kernel)</strong>（含 45% 固定油、20% 蛋白質及高含量維生素 B₁ thiamine）",
+        components: "<strong>Oleic acid (33–71%)</strong>, Linoleic acid (12–47%), Palmitic acid (7–14%)",
+        examNotes: "★ 115-1 國考題：屬於 <strong>monounsaturated fixed oil</strong>（亦為不乾性油，碘價 86–106），藥劑學上常作為<strong>肌肉注射劑之油性溶媒 (solvent for intramuscular injections)</strong>、潤滑劑與製皂。"
+      },
+      {
+        id: "rapeseed-oil",
+        category: "單元不飽和固定油",
+        name: "菜籽油 / 芥花油",
+        englishName: "Rapeseed oil (Canola oil)",
+        tag: "單元不飽和 • Erucic acid 芥酸考點 ★",
+        isCrudeDrug: true,
+        specialTags: ["toxic"],
+        sourceInfo: "基原：<em>Brassica campestris</em> L., <em>B. juncea</em>, <em>B. napus</em> L.<br>科別：<strong>Brassicaceae</strong>（十字花科）",
+        partMethod: "部位：種子 (seeds)",
+        components: "<strong>Oleic acid (55–63%)</strong>, Linoleic acid (20–31%), <strong>Erucic acid [22:1(13Z), 芥酸]</strong>",
+        examNotes: "• <strong>Erucic acid (22:1 芥酸)</strong> 具有<strong>抗營養性 (antinutritional properties)</strong>，高量攝取會造成心肌脂質堆積。<br>• 1970 年代傳統品種芥酸高達 50%；現代低芥酸育種品種（Canola oil）已將芥酸降至 <strong>0.2 ~ 2%</strong>（法典上限 2%）。"
+      },
+
+      // --- 多元不飽和固定油 (7張) ---
+      {
+        id: "soybean-oil",
+        category: "多元不飽和固定油",
+        name: "大豆油",
+        englishName: "Soybean oil",
+        tag: "多元不飽和 • Lecithin & Stigmasterol ★",
+        isCrudeDrug: true,
+        specialTags: [],
+        sourceInfo: "基原：<em>Glycine soja</em> Sieb. et Zacc.<br>科別：<strong>Fabaceae</strong>（豆科）",
+        partMethod: "部位：<strong>成熟種子 (ripe seed)</strong>（含 35% 碳水化合物、50% 蛋白質、20% 固定油及 <strong>urease 尿素酶</strong>）；壓榨出油率很少超過 10%。",
+        components: "<strong>Linoleic acid (25–56%)</strong>, Oleic acid (27–60%), Linolenic acid (~8%), <strong>Lecithin (卵磷脂)</strong>, <strong>Stigmasterol (豆固醇)</strong>",
+        examNotes: "• 氫化處理將 linolenic acid (18:3) 從 8% 降至 3% 以下可延長保存期限；部分氫化大豆油用於腸道營養補充。<br>• 重要副產物：<strong>Lecithin (卵磷脂)</strong> 可調節脂質與膽固醇代謝；<strong>Stigmasterol</strong> 為半合成類固醇荷爾蒙（如 progesterone）之前驅物。"
+      },
+      {
+        id: "cottonseed-oil",
+        category: "多元不飽和固定油",
+        name: "棉子油",
+        englishName: "Cottonseed oil",
+        tag: "多元不飽和 • 半乾性油 • Gossypol 棉酚 ★★",
+        isCrudeDrug: true,
+        specialTags: ["im_solvent", "toxic"],
+        sourceInfo: "基原：<em>Gossypium hirsutum</em> L.<br>科別：<strong>Malvaceae</strong>（錦葵科）",
+        partMethod: "部位：種子 (seed)<br>製法：種仁蒸煮後以 1500 lb 壓力壓榨（產率約 30%），經脫色、<strong>冬化 (winter chilling)</strong> 去除硬脂 (stearin)，並<strong>以 KOH 鹼洗去除有毒的 gossypol</strong>。",
+        components: "<strong>Linoleic acid (31–53%)</strong>, Palmitic acid (18–46%), Oleic acid (10–32%), <strong>Gossypol (棉酚，毒性酚醛類)</strong>",
+        examNotes: "• 碘價 109–116（<strong>半乾性油 semidrying oil</strong>）。<br>• 用途：<strong>注射劑溶媒 (solvent for injections)</strong>、<strong>男性避孕藥 (male contraceptive，來自 gossypol)</strong>、氫化作豬油替代品。"
+      },
+      {
+        id: "sesame-oil",
+        category: "多元不飽和固定油",
+        name: "胡麻油 / 芝麻油",
+        englishName: "Sesame oil (Teel oil, Benne oil)",
+        tag: "多元不飽和 • Sesamolin 除蟲菊增效劑 ★★★",
+        isCrudeDrug: true,
+        specialTags: ["im_solvent"],
+        sourceInfo: "基原：<em>Sesamum indicum</em> L.<br>科別：<strong>Pedaliaceae</strong>（胡麻科）；原產南亞",
+        partMethod: "部位：種子 (seed)（含 45–55% 固定油、22% aleurone 糊粉粒蛋白、4% 黏液質）。",
+        components: "<strong>Oleic acid (~43%)</strong>, <strong>Linoleic acid (~43%)</strong>, <strong>Sesamolin</strong>（木質素類 lignan，存在於不皂化物中）, <strong>Sesamol (胡麻酚)</strong>",
+        examNotes: "★★★ 國考必考（107-1 連出兩題）：<br>1. <strong>Sesamolin</strong>（木質素類）是<strong>除蟲菊殺蟲劑之增效劑 (synergist for pyrethrum insecticides)</strong>。<br>2. Sesamolin 水解產生酚類成分 <strong>Sesamol</strong>，賦予胡麻油極佳的抗氧化穩定性。<br>3. 半乾性油，常用作<strong>肌肉注射劑溶媒 (solvent for IM injections)</strong>、營養劑與緩和劑。"
+      },
+      {
+        id: "almond-oil",
+        category: "多元不飽和固定油",
+        name: "扁桃仁油 & 杏仁油",
+        englishName: "Almond oil & Persic oil",
+        tag: "富含油酸 (77%) • 薔薇科",
+        isCrudeDrug: true,
+        specialTags: [],
+        sourceInfo: "• <strong>Almond oil (扁桃仁油)</strong>：<em>Prunus amygdalus</em> Batsch（苦扁桃作矯味劑、甜扁桃食用）<br>• <strong>Persic oil (杏仁油)</strong>：<em>Prunus armeniaca</em> L.（apricot kernel）或 <em>P. persica</em>（peach kernel）<br>科別：皆為 <strong>Rosaceae</strong>（薔薇科）",
+        partMethod: "部位：種仁 (seed kernels)，含 45–50% 固定油，壓榨取得。",
+        components: "<strong>Oleic acid (77%)</strong>, Linoleic acid (17%), Palmitic acid (5%), Stearic acid (1%)",
+        examNotes: "• 碘價 99–103（介於不乾性與半乾性邊緣），油酸比例高達 77%，廣泛用於化妝品軟化劑與藥用油基劑。"
+      },
+      {
+        id: "corn-oil",
+        category: "多元不飽和固定油",
+        name: "玉米油",
+        englishName: "Corn oil",
+        tag: "多元不飽和 • 胚芽熱壓 • 注射溶媒 ★",
+        isCrudeDrug: true,
+        specialTags: ["im_solvent"],
+        sourceInfo: "基原：<em>Zea mays</em> L.<br>科別：<strong>Poaceae</strong>（禾本科）",
+        partMethod: "部位：<strong>胚芽 (embryo / germ)</strong><br>製法：<strong>熱壓法 (hot-pressed oil)</strong>",
+        components: "<strong>Linoleic acid (32–62%)</strong>, Oleic acid (19–50%), Palmitic acid (8–14%)",
+        examNotes: "• 半乾性油（碘價 100–120）。<br>• 藥用重點：作<strong>注射劑溶媒 (solvent for injections)</strong>、<strong>照射麥角固醇 (irradiated ergosterol, Vitamin D₂) 之溶媒</strong>，以及腸道營養治療膳食補充。"
+      },
+      {
+        id: "safflower-sunflower",
+        category: "多元不飽和固定油",
+        name: "紅花子油 & 葵花油",
+        englishName: "Safflower oil & Sunflower oil",
+        tag: "多元不飽和 • 菊科 • 高亞麻油酸 ★",
+        isCrudeDrug: true,
+        specialTags: [],
+        sourceInfo: "• <strong>Safflower oil (紅花子油)</strong>：<em>Carthamus tinctorius</em> L.<br>• <strong>Sunflower oil (葵花油)</strong>：<em>Helianthus annuus</em> L.<br>科別：皆為 <strong>Asteraceae</strong>（菊科）（110-2 國考愛考兩者基原配對！）",
+        partMethod: "部位：種子 (seeds)",
+        components: "• Safflower oil：<strong>Linoleic acid (55–81%，植物油中最高)</strong><br>• Sunflower oil：<strong>Linoleic acid (52–74%)</strong>",
+        examNotes: "• <strong>50% Safflower oil 乳劑 (Emulsion)</strong>：用於腸道營養治療 (enteral nutrition therapy) 之高熱量膳食補充；亦具乾性油性質可用於油漆亮光漆。"
+      },
+      {
+        id: "linseed-codliver",
+        category: "多元不飽和固定油",
+        name: "亞麻籽油 & 鱈魚肝油",
+        englishName: "Linseed oil (Flaxseed oil) & Cod liver oil",
+        tag: "高度不飽和 • 乾性油 (&gt;120) • ω-3 ★★★",
+        isCrudeDrug: true,
+        specialTags: [],
+        sourceInfo: "• <strong>Linseed oil (亞麻籽油)</strong>：<em>Linum usitatissimum</em> L.，<strong>Linaceae</strong>（亞麻科），乾燥成熟種子<br>• <strong>Cod liver oil (鱈魚肝油)</strong>：<em>Gadus morrhua</em> L.，<strong>Gadidae</strong>（鱈科），新鮮魚肝（冷卻至 -5°C 以下分離）",
+        partMethod: "兩者皆富含高度不飽和脂肪酸，碘價遠高於 120（Linseed oil 乾性油；Cod liver oil 碘價 155–180）。",
+        components: "• Linseed oil：<strong>Linolenic acid (18:3, 52%)</strong>（含量最高！）、Oleic (19%)、Linoleic (15%)<br>• Cod liver oil：<strong>Vitamin D (&gt; 85 units / &gt;255 mg/g)</strong>、Vitamin A、<strong>ω-3 多元不飽和酸（EPA 20:5 ω3、DHA 22:6 ω3）</strong>",
+        examNotes: "• <strong>Linseed oil</strong>：因 linolenic acid 高達 52%，暴露空氣極易氧化變稠成膜，<strong>不適合食用 (unsuitable for edible)</strong>，專供油漆與亮光漆工業。<br>• <strong>Cod liver oil</strong>：ω-3 (EPA/DHA) 減少血小板凝集降低心臟病風險；<strong>Sodium morrhuate injection (魚肝油酸鈉注射劑)</strong> 作為<strong>硬化劑 (sclerosing agent) 治療靜脈曲張 (varicose vein)</strong>。"
+      },
+
+      // --- 脂肪與相關物 (2張) ---
+      {
+        id: "theobroma-oil",
+        category: "脂肪與相關物",
+        name: "可可油 / 可可脂",
+        englishName: "Theobroma oil (Cocoa butter)",
+        tag: "脂肪 • 栓劑基劑 • 熔點 30–35°C ★★★",
+        isCrudeDrug: true,
+        specialTags: ["base"],
+        sourceInfo: "基原：<em>Theobroma cacao</em> L.（希臘文意為「神的食物 food of the gods」）<br>科別：<strong>Sterculiaceae</strong>（梧桐科）",
+        partMethod: "部位：<strong>烘烤種子 (roasted seeds)</strong>（烘烤溫度<strong>不可超過 140°C</strong> 以免焦化並發展香氣）。",
+        components: "<strong>1-palmitoyl-2-oleoyl-3-stearoylglycerol</strong> 與 <strong>1,3-distearoyl-2-oleoylglycerol</strong>（主要特殊三酸甘油酯）；含 <strong>Theobromine (可可鹼 1–4%)</strong>、Caffeine (0.07–0.36%)、<strong>Epicatechin</strong>",
+        examNotes: "★★★ 國考必背考點：<br>1. <strong>熔點 30 ~ 35°C</strong>（體溫融化、室溫固態），具易脆性 (brittleness) 與不油膩性，為經典<strong>栓劑基劑 (suppository base)</strong>。<br>2. 熟成 (curing) 過程中種子由白轉暗紅棕色，是因 <strong>polyphenoloxidase 作用於 epicatechin</strong> 所致（111-2 國考題）。"
+      },
+      {
+        id: "lanolin",
+        category: "脂肪與相關物",
+        name: "羊毛脂",
+        englishName: "Lanolin (Wool fat)",
+        tag: "脂肪相關物 • 吸水性軟膏基劑 ★★★",
+        isCrudeDrug: true,
+        specialTags: ["base", "toxic"],
+        sourceInfo: "基原：綿羊 <em>Ovis aries</em> L. 之羊毛純化物質<br>科別：<strong>Bovidae</strong>（牛科）",
+        partMethod: "• <strong>Hydrous wool fat (含水羊毛脂)</strong>：含 <strong>25 ~ 30%</strong> 水分<br>• <strong>Anhydrous lanolin (無水羊毛脂)</strong>：含水量<strong>不得超過 0.25%</strong>",
+        components: "複雜的酯類、固醇類（<strong>Cholesterol、Lanosterol、Hydrolanosterol</strong>）及脂肪醇（不含三酸甘油酯）",
+        examNotes: "★★★ 國考考點（108-1 真題）：<br>1. 為<strong>吸水性軟膏基劑 (water-absorbable ointment base)</strong>（注意：不是純親脂性基劑！）。<br>2. 對於高敏感體質使用者，<strong>可能會引起接觸性過敏 (allergenic contactant)</strong>。"
+      },
+
+      // --- 蠟類 (4張) ---
+      {
+        id: "spermaceti",
+        category: "蠟類",
+        name: "鯨蠟 & 合成鯨蠟",
+        englishName: "Spermaceti & Synthetic spermaceti",
+        tag: "動物蠟 • 保育類替代品 ★",
+        isCrudeDrug: true,
+        specialTags: ["wax"],
+        sourceInfo: "基原：抹香鯨 <em>Physeter macrocephalus</em> L.（瀕危保育動物）<br>科別：<strong>Physeteridae</strong>（抹香鯨科）；部位：鯨魚頭部腔室",
+        partMethod: "天然鯨蠟因保育禁用，臨床與化妝品改用 <strong>Synthetic spermaceti (cetyl esters wax)</strong> 或 <strong>氫化荷荷芭油 (hydrogenated jojoba oil)</strong> 替代。",
+        components: "Synthetic spermaceti：主要為 <strong>C₁₄ ~ C₁₈ 飽和脂肪醇</strong>與 <strong>C₁₄ ~ C₁₈ 飽和脂肪酸</strong>形成之酯類混合物（如 cetyl palmitate）",
+        examNotes: "• 用作冷霜 (cold creams) 與化妝品之優質軟化劑 (emollient)。"
+      },
+      {
+        id: "jojoba-oil",
+        category: "蠟類",
+        name: "荷荷芭油",
+        englishName: "Jojoba oil",
+        tag: "液態植物蠟 • 非三酸甘油酯 ★★",
+        isCrudeDrug: true,
+        specialTags: ["wax"],
+        sourceInfo: "基原：<em>Simmondsia chinensis</em> (Link) Schneider<br>科別：<strong>Buxaceae</strong>（黃楊科）",
+        partMethod: "部位：種子 (seeds) 壓榨（含 45–55% 酯類混合物）；<strong>室溫下呈液態，但化學結構為蠟酯而非三酸甘油酯</strong>。",
+        components: "長鏈單不飽和脂肪酸與長鏈醇之蠟酯：水解得 <strong>(Z)-11-eicosenoic acid [20:1(n-9)]</strong>、<strong>(Z)-13-docosenoic acid [22:1(n-9)]</strong> 及對應的 <strong>20:1 / 22:1 脂肪醇</strong>",
+        examNotes: "• <strong>氫化 (Hydrogenation)</strong> 後會變成結晶固態蠟，外觀與性質與天然鯨蠟 (spermaceti) 極為相似，可作鯨蠟替代品。"
+      },
+      {
+        id: "beeswax",
+        category: "蠟類",
+        name: "黃蜜蠟 & 白蠟",
+        englishName: "Yellow beeswax & White beeswax",
+        tag: "動物蠟 • Myricyl palmitate • 日光漂白 ★★★",
+        isCrudeDrug: true,
+        specialTags: ["wax", "base"],
+        sourceInfo: "基原：蜜蜂 <em>Apis mellifera</em> L.<br>科別：<strong>Apidae</strong>（蜜蜂科）；部位：蜂巢 (honeycomb)",
+        partMethod: "• <strong>White beeswax (白蠟)</strong>：將熔融黃蠟流過旋轉濕潤圓筒形成薄帶，再經<strong>陽光與空氣曝曬漂白 (bleached by sunlight and air)</strong> 而得（112-2 國考題）。",
+        components: "• 蠟酯類 (72%)：主要為 <strong>Myricyl palmitate [C₁₅H₃₁COOC₃₀H₆₁]</strong>（107-2 考題！）、myricyl cerotate、ceryl 2-hydroxypalmitate<br>• 游離蠟酸 (11%)：<strong>Cerotic acid (蟲蠟酸)</strong>；碳氫化合物 (15%)；微量花粉與蜂膠 (propolis)",
+        examNotes: "• 藥用：<strong>硬化劑 (stiffening agent)</strong>、黃軟膏 (yellow ointment)、蠟膏 (cerates) 與膏藥 (plasters) 基劑。<br>• 檢驗考點：<strong>酯價 (Ester value)</strong> 可用來判斷黃蠟/白蠟是否摻有石蠟 (paraffin)。"
+      },
+      {
+        id: "carnauba-wax",
+        category: "蠟類",
+        name: "巴西棕櫚蠟",
+        englishName: "Carnauba wax",
+        tag: "植物蠟 • 葉片滲出物 ★★",
+        isCrudeDrug: true,
+        specialTags: ["wax"],
+        sourceInfo: "基原：<em>Copernicia prunifera</em> [<em>C. cerifera</em>]<br>科別：<strong>Arecaceae</strong>（棕櫚科）",
+        partMethod: "部位：<strong>葉片 (leaves)</strong>（111-1 國考題：唯一考出的典型固態<strong>植物來源蠟</strong>）。",
+        components: "蠟酸烷基酯 (80%)：主要為 <strong>Myricyl cerotate</strong>；游離一元醇 (10%)、內酯與樹脂",
+        examNotes: "• 質地堅硬、光澤度高，用於蠟燭、蠟漆 (wax varnishes)、皮革與家具亮光劑，並可替代蜜蠟（如錠劑糖衣拋光）。"
+      },
+
+      // --- 前列腺素 (4張) ---
+      {
+        id: "pg-general-carboprost",
+        category: "前列腺素",
+        name: "前列腺素通論 & Carboprost",
+        englishName: "Prostaglandins & Carboprost [(15S)-Methyl-PGF₂α]",
+        tag: "C₂₀ Eicosanoids • 終止第二孕期妊娠 ★★★",
+        isCrudeDrug: false,
+        specialTags: [],
+        sourceInfo: "生合成（Slide 54）：細胞膜磷脂經 <strong>Phospholipase A₂</strong> 釋出 <strong>Arachidonic acid (20:4)</strong> → 經 <strong>Cyclooxygenase (COX)</strong> 生成 Prostaglandins、Prostacyclins、Thromboxanes（經 Lipoxygenase 生成 Leukotrienes）。",
+        partMethod: "• 基本骨架：<strong>Prostanoic acid (20C)</strong>（含一個五元環與兩條脂肪族側鏈）。<br>• 五元環氧化程度差異（109-2 考題）：<strong>PGA</strong>（α,β-不飽和酮基）、<strong>PGE</strong>（β-hydroxyketone）、<strong>PGF</strong>（1,3-diols）。",
+        components: "<strong>Carboprost</strong> = <strong>(15S)-methylprostaglandin F₂α</strong>（製成 <strong>tromethamine salt</strong>）",
+        examNotes: "• 天然 PGF₂α 血清半衰期 <strong>&lt; 10 分鐘</strong>（需羊膜腔慢速注射）；C-15 甲基化後的 Carboprost 可採<strong>深部肌肉注射 (deep IM injection)</strong>。<br>• 用途：刺激妊娠子宮收縮，用於<strong>終止妊娠中期（第二孕期）妊娠</strong>；副作用：嘔吐、腹瀉、高血壓。"
+      },
+      {
+        id: "dinoprostone",
+        category: "前列腺素",
+        name: "地諾前列酮",
+        englishName: "Dinoprostone (Prostaglandin E₂, PGE₂)",
+        tag: "PGE₂ • 陰道栓劑 &lt; -20°C • 引產 ★★",
+        isCrudeDrug: false,
+        specialTags: [],
+        sourceInfo: "化學分類：<strong>Prostaglandin E₂ (PGE₂)</strong>（E 型五元環具 β-hydroxyketone，支鏈有 2 個雙鍵）。",
+        partMethod: "劑型與儲存：<strong>陰道栓劑 (vaginal suppository)，必須儲存於 -20°C 以下 (&lt; -20°C)</strong>；亦製成陰道凝膠 (gel)。",
+        components: "Dinoprostone (PGE₂)",
+        examNotes: "1. 用於<strong>終止妊娠中期（第二孕期）妊娠</strong>。<br>2. 陰道凝膠用於在破水前<strong>促進子宮頸成熟 (ripen the cervix)</strong> 並誘導足月分娩 (induce labor at term)。<br>3. 藥理特性：與 PGF₂α 類似，但高劑量下<strong>不會引起血管收縮與高血壓</strong>。"
+      },
+      {
+        id: "alprostadil",
+        category: "前列腺素",
+        name: "前列地爾",
+        englishName: "Alprostadil (Prostaglandin E₁, PGE₁)",
+        tag: "PGE₁ • 肺臟首渡氧化 C-15 OH (80%) ★★",
+        isCrudeDrug: false,
+        specialTags: [],
+        sourceInfo: "化學分類：<strong>Prostaglandin E₁ (PGE₁)</strong>（支鏈僅 1 個雙鍵）。",
+        partMethod: "給藥方式：<strong>持續靜脈輸注 (continuous intravenous infusion)</strong>，使用能維持預期反應的最低劑量。",
+        components: "Alprostadil (PGE₁)",
+        examNotes: "• 藥理作用：<strong>血管擴張 (vasodilation)</strong>、抑制血小板凝集、刺激腸道與子宮平滑肌。<br>• <strong>代謝考點（109-2 真題）</strong>：首次通過<strong>肺臟時高達 80% 被代謝失活</strong>，其機轉為<strong>氧化 C-15 位之羥基 (oxidation of the 15-hydroxyl group)</strong>（注意：不是 C-9！）。"
+      },
+      {
+        id: "misoprostol",
+        category: "前列腺素",
+        name: "米索前列醇",
+        englishName: "Misoprostol",
+        tag: "PGE₁ 衍生物 • C-16 甲基化 • 口服治潰瘍 ★★★",
+        isCrudeDrug: false,
+        specialTags: [],
+        sourceInfo: "化學名稱：<strong>(16R,S)-methyl-16-hydroxy-PGE₁ methyl ester</strong>（將原本 C-15 的 OH 移至 C-16 並加上 16-methyl group）。",
+        partMethod: "給藥方式：<strong>口服 (Oral)</strong>",
+        components: "Misoprostol (PGE₁ analogue)",
+        examNotes: "• 結構修飾目的：<strong>16-methyl group</strong> 可阻擋肺臟 15-羥基去氫酶的快速代謝，使其可口服且半衰期延長。<br>• 臨床用途：保護胃腸道黏膜，治療<strong>服用 NSAID 期間引起的胃潰瘍</strong>。<br>• ⚠️ 重大禁忌：會強烈引起子宮收縮導致<strong>流產 (abortion)</strong>，懷孕婦女絕對禁用！"
+      }
+    ];
+
+    // 2. 25 題國考實戰測驗題庫（完整收錄 PDF P.60-71 歷屆真題 + 核心觀念題）
+    const lipidsQuizBank = [
+      {
+        question: "【107-1 藥師國考】下列何種植物的種子所含的木質素類（lignan）成分是一種除蟲菊殺蟲劑之增效劑（synergistic effect）？",
+        options: [
+          "Glycine soja",
+          "Olea europaea",
+          "Sesamum indicum",
+          "Zea mays"
+        ],
+        answer: 2,
+        explanation: "胡麻油（Sesame oil / Teel oil）基原為胡麻科 <em>Sesamum indicum</em> 的種子，其不皂化物中所含木質素類成分 <strong>Sesamolin</strong> 為除蟲菊殺蟲劑（pyrethrum insecticides）之有效增效劑。"
+      },
+      {
+        question: "【107-1 藥師國考】下列有關 Castor oil（蓖麻油）的敘述，何者正確？",
+        options: [
+          "抽提自 Ricinus communis L. 之根部",
+          "基原植物之科名為 Eucommiaceae",
+          "成分為 triacylglycerols 混合物",
+          "在胃被酵素水解成 ricinoleic acid，而具峻瀉作用"
+        ],
+        answer: 2,
+        explanation: "Castor oil 取自大戟科（Euphorbiaceae）<em>Ricinus communis</em> L. 的「成熟種子」，主要為 85% triricinoleoylglycerol 等 triacylglycerols 混合物；是在「十二指腸（duodenum）」被胰脂酶水解成 ricinoleic acid 才具刺激性瀉下作用（非胃部）。"
+      },
+      {
+        question: "【107-2 藥師國考】Prostaglandins（前列腺素）係幾個碳之脂質代謝物？",
+        options: [
+          "18 個碳",
+          "19 個碳",
+          "20 個碳",
+          "21 個碳"
+        ],
+        answer: 2,
+        explanation: "Prostaglandins 源自 20 個碳的 Arachidonic acid (20:4)，基本骨架為 20 個碳的 prostanoic acid，屬於類二十碳酸（eicosanoids）。"
+      },
+      {
+        question: "【107-2 藥師國考】下列何者係由 myricyl alcohol 與另一長鏈脂肪酸（如 palmitic acid）所形成之脂質？",
+        options: [
+          "Spermaceti",
+          "Jojoba oil",
+          "Beeswax",
+          "Lanolin"
+        ],
+        answer: 2,
+        explanation: "蜜蠟（Beeswax）約 72% 為烷基酯類，最主要成分為 myricyl palmitate [C₁₅H₃₁COOC₃₀H₆₁]（由 myricyl alcohol 與 palmitic acid 酯化而成）。"
+      },
+      {
+        question: "【107-2 藥師國考】下列何種脂肪酸具 18:3 (n-3 或 n-6; ω3 或 ω6) 化學標記？",
+        options: [
+          "Linoleic acid",
+          "Linolenic acid",
+          "Ricinoleic acid",
+          "Arachidonic acid"
+        ],
+        answer: 1,
+        explanation: "18:3 代表 18 個碳、3 個雙鍵：α-Linolenic acid 為 18:3(9Z,12Z,15Z) 屬 n-3 (ω3)；γ-Linolenic acid 為 18:3(6Z,9Z,12Z) 屬 n-6 (ω6)。Linoleic acid 為 18:2，Arachidonic acid 為 20:4。"
+      },
+      {
+        question: "【108-1 藥師國考】關於 Lanolin（羊毛脂）之敘述，下列何者正確？",
+        options: [
+          "含 35~40% 水份，常稱為 hydrous wool fat",
+          "Anhydrous lanolin 含水量不得超過 2.5%",
+          "可用作純親脂性軟膏基質",
+          "對於高敏感使用者，可能會引起過敏"
+        ],
+        answer: 3,
+        explanation: "Hydrous wool fat 含 25~30% 水分；Anhydrous lanolin 含水量不得超過 0.25%；Lanolin 屬於「吸水性軟膏基劑（water-absorbable ointment base）」；且對高敏感者可能引起接觸性過敏（allergenic contactant）。"
+      },
+      {
+        question: "【108-1 / 108-2 藥師國考】下列何者是「半乾性油（semidrying oil）」的碘價範圍？",
+        options: [
+          "100 ~ 120",
+          "80 ~ 100",
+          "120 ~ 140",
+          "140 ~ 160"
+        ],
+        answer: 0,
+        explanation: "固定油依碘價（Iodine number，測定雙鍵不飽和度）分為三類：乾性油（Drying oils）> 120、半乾性油（Semidrying oils）100 ~ 120、不乾性油（Nondrying oils）< 100。"
+      },
+      {
+        question: "【108-2 藥師國考】下列有關脂質檢驗值之敘述，何者「錯誤」？",
+        options: [
+          "碘價是指檢品 1 g，所能吸收碘之 mg 數",
+          "皂化價是指皂化及中和檢品 1 g 之酯及游離脂肪酸，所需氫氧化鉀之 mg 數",
+          "酯價是指皂化檢品 1 g 中所含之酯，所需氫氧化鉀之 mg 數",
+          "酸價是指中和檢品 1 g 之游離脂肪酸，所需氫氧化鉀之 mg 數"
+        ],
+        answer: 0,
+        explanation: "超級經典單位陷阱！碘價（Iodine number）是指「100 g」檢品所能吸收碘的「克數（g）」，而不是 1 g 吸收 mg 數！"
+      },
+      {
+        question: "【109-1 藥師國考】為什麼「酯價（Ester value）」在分析黃蠟和白蠟之品質特別具有價值？",
+        options: [
+          "可用來估算琥珀酸含量",
+          "可用來判斷是否摻有不可皂化添加物（如 paraffin 石蠟）",
+          "可估算熔點",
+          "判斷是否發生氧化酸敗"
+        ],
+        answer: 1,
+        explanation: "黃蠟與白蠟主要成分為蠟酯（約 72%），若不法摻入廉價的碳氫化合物石蠟（paraffin，不含酯鍵），會使酯價顯著下降，因此酯價是鑑定蜂蠟純度的關鍵指標。"
+      },
+      {
+        question: "【109-1 藥師國考】下列何種脂質（lipids）可應用於栓劑（suppository）之基劑？",
+        options: [
+          "Cocoa butter (Theobroma oil)",
+          "Coconut oil",
+          "Corn oil",
+          "Carnauba wax"
+        ],
+        answer: 0,
+        explanation: "可可油（Theobroma oil / Cocoa butter）熔點為 30~35°C，在室溫下為固體、進入體腔於體溫下融化，且具易脆不油膩特性，是標準栓劑基劑。"
+      },
+      {
+        question: "【109-2 藥師國考】關於前列腺素（Prostaglandins）之基本骨架（prostanoic acid）與代謝敘述，下列何者「錯誤」？",
+        options: [
+          "PGE₂ 在支鏈上具有 2 個雙鍵",
+          "在五元環烷結構上，PGE 與 PGF 的差異為其氧化程度（β-hydroxyketone vs 1,3-diols）",
+          "C-9 的 OH 最易受氧化作用而失去活性",
+          "其生合成前驅物（precursor）為花生四烯酸（20:4）"
+        ],
+        answer: 2,
+        explanation: "前列腺素在體內（特別是首次通過肺臟時）最易受氧化而失活的位置是「C-15 位的羥基（15-hydroxyl group）」，而非 C-9！這也是為什麼 Carboprost 要在 C-15 加甲基、Misoprostol 要把 OH 移到 C-16 並加甲基。"
+      },
+      {
+        question: "【110-1 藥師國考】下列植物油與其基原之配對，何者「錯誤」？",
+        options: [
+          "Sesame oil — Sesamum indicum (Pedaliaceae)",
+          "Safflower oil — Helianthus annuus (Asteraceae)",
+          "Cottonseed oil — Gossypium hirsutum (Malvaceae)",
+          "Almond oil — Prunus amygdalus (Rosaceae)"
+        ],
+        answer: 1,
+        explanation: "紅花子油（Safflower oil）的基原為 <em>Carthamus tinctorius</em> L.（Asteraceae）；<em>Helianthus annuus</em> L. 是葵花油（Sunflower oil）的基原！"
+      },
+      {
+        question: "【110-2 藥師國考】脂肪酸之生合成路徑為何？",
+        options: [
+          "Mevalonic acid pathway",
+          "Acetate-malonate pathway",
+          "Shikimic acid pathway",
+          "Amino acid pathway"
+        ],
+        answer: 1,
+        explanation: "脂肪酸生合成走 Acetate-malonate pathway（以 Malonyl-CoA 每次增加 2 個碳生成 Palmitic acid）；萜類與類固醇才走 Acetate-mevalonate pathway。"
+      },
+      {
+        question: "【110-2 藥師國考】於測定某橄欖油的碘價時，若每公克檢品可吸收 0.8 公克的碘，則下列有關此油之敘述何者正確？",
+        options: [
+          "碘價為 0.8，屬於乾性油",
+          "碘價為 0.8，屬於非乾性油",
+          "碘價為 80，屬於乾性油",
+          "碘價為 80，屬於非乾性油"
+        ],
+        answer: 3,
+        explanation: "碘價定義為「100 g」檢品吸收碘的克數：1 g 吸收 0.8 g，則 100 g 吸收 0.8 × 100 = 80 g，故碘價為 80；因小於 100，屬於非乾性油（Nondrying oil）。"
+      },
+      {
+        question: "【111-1 藥師國考】下列植物油何者取自果實之中果皮（mesocarp）？",
+        options: [
+          "Coconut oil",
+          "Castor oil",
+          "Palm oil",
+          "Cottonseed oil"
+        ],
+        answer: 2,
+        explanation: "棕櫚油（Palm oil）取自 <em>Elaeis guineensis</em> 果實之肉質中果皮（fleshy mesocarp）；而棕櫚仁油（Palm kernel oil）、椰子油、蓖麻油與棉子油皆取自種子或果核。"
+      },
+      {
+        question: "【111-1 藥師國考】下列何種蠟（waxes）來自植物？",
+        options: [
+          "Carnauba wax",
+          "Lac wax",
+          "White wax",
+          "Yellow wax"
+        ],
+        answer: 0,
+        explanation: "Carnauba wax（巴西棕櫚蠟）取自棕櫚科植物 <em>Copernicia prunifera</em> 的葉片，屬於植物蠟；White wax 與 Yellow wax 來自蜜蜂（動物蠟）。"
+      },
+      {
+        question: "【111-2 藥師國考】下列橄欖油（Olive oil）製品中，何者具有最高酸價（acid value）？",
+        options: [
+          "Technical oil",
+          "Tournant oil",
+          "Virgin olive oil",
+          "Sulfur olive oil"
+        ],
+        answer: 1,
+        explanation: "Tournant oil 是由掉落、腐敗並經過發酵的橄欖果實榨出，三酸甘油酯大量水解產生極多游離脂肪酸，因此具有最高酸價。"
+      },
+      {
+        question: "【111-2 藥師國考】<em>Theobroma cacao</em> 種子經熟成（curing process），由白色變成暗紅棕色，再經碾壓製成巧克力。下列何者為此暗紅棕色素的前驅物質？",
+        options: [
+          "Epicatechin",
+          "Theobromine",
+          "Caffeine",
+          "Sesamol"
+        ],
+        answer: 0,
+        explanation: "在可可豆熟成過程中，多酚氧化酶（polyphenoloxidase）作用於 <strong>epicatechin</strong>，使種子從白色轉變為暗紅棕色並形成風味前驅物。"
+      },
+      {
+        question: "【112-1 藥師國考】關於酸價（acid value）與皂化價（saponification value）之敘述，下列何者「錯誤」？",
+        options: [
+          "皂化價測定係以 KOH 溶液進行殘餘滴定",
+          "酸價係測定游離脂肪酸含量",
+          "兩者皆在室溫下測定",
+          "兩者在滴定過程中皆以酚酞為指示劑"
+        ],
+        answer: 2,
+        explanation: "酸價可在室溫下直接中和滴定，但「皂化價」需要加入過量乙醇製 KOH 溶液並「加熱迴流煮沸」使酯類完全皂化後，再進行殘餘滴定，並非在室溫下測定。"
+      },
+      {
+        question: "【112-2 藥師國考】下列何者為黃蠟（Yellow wax）精製成白蠟（White wax）所使用的方法之一？",
+        options: [
+          "氫化反應",
+          "高溫乾餾",
+          "陽光與空氣曝曬漂白",
+          "強鹼水解"
+        ],
+        answer: 2,
+        explanation: "將熔融黃蠟流過旋轉濕潤圓筒形成薄帶狀後，暴露在陽光與空氣中（exposed to sunlight and air）進行天然漂白即可製得白蠟。"
+      },
+      {
+        question: "【112-2 / 114-2 藥師國考】Cod liver oil（鱈魚肝油）所含 EPA 與 DHA 具有抗血小板凝集、降低心臟病風險之作用，兩者化學結構分別有幾個雙鍵？",
+        options: [
+          "1 個；2 個",
+          "2 個；3 個",
+          "4 個；5 個",
+          "5 個；6 個"
+        ],
+        answer: 3,
+        explanation: "EPA（Eicosapentaenoic acid）為 20:5 (ω3)，含 5 個雙鍵；DHA（Docosahexaenoic acid）為 22:6 (ω3)，含 6 個雙鍵。此外魚肝油製備的 Sodium morrhuate injection 可作靜脈曲張硬化劑。"
+      },
+      {
+        question: "【113-1 藥師國考】關於 Theobroma oil（可可油）之敘述，下列何者「錯誤」？",
+        options: [
+          "基原植物之科名為 Sterculiaceae",
+          "於 20 ~ 25°C 熔化",
+          "可作為栓劑基質（suppository base）",
+          "Theobroma 源自希臘文，意為「神的食物」"
+        ],
+        answer: 1,
+        explanation: "Theobroma oil 的熔點為 <strong>30 ~ 35°C</strong>（接近人體體溫），若在 20~25°C 就熔化則室溫下無法維持栓劑固態形狀。"
+      },
+      {
+        question: "【113-2 藥師國考】有關蓖麻油（Castor oil）之敘述，下列何者「錯誤」？",
+        options: [
+          "來自 Ricinus communis 之成熟種子",
+          "具有刺激性瀉下的作用",
+          "所含之 triacylglycerols 多為 triricinoleoylglycerol",
+          "所含的 ricin 不具血球凝集作用"
+        ],
+        answer: 3,
+        explanation: "蓖麻種子所含的蛋白質毒素 <strong>ricin</strong> 是一種毒性凝集素（toxic lectin / hemagglutinin），具有強烈的紅血球凝集作用。"
+      },
+      {
+        question: "【114-1 藥師國考】下列何者所含的 linolenic acid（18:3）比率最高？",
+        options: [
+          "Coconut oil",
+          "Palm oil",
+          "Olive oil",
+          "Flaxseed oil (Linseed oil)"
+        ],
+        answer: 3,
+        explanation: "亞麻籽油（Linseed oil / Flaxseed oil）含有高達 <strong>52% 的 linolenic acid (18:3)</strong>，使其成為極佳的乾性油（碘價 >120），但不適合食用。"
+      },
+      {
+        question: "【115-1 藥師國考】下列何者屬於 monounsaturated fixed oil（單元不飽和固定油），且可作為肌肉注射劑的油性溶劑？",
+        options: [
+          "Coconut oil",
+          "Peanut oil",
+          "Sesame oil",
+          "Corn oil"
+        ],
+        answer: 1,
+        explanation: "花生油（Peanut oil / Arachis oil）在簡報分類中屬於 Monounsaturated fixed oil（含 33–71% oleic acid），且藥劑學上常作為肌肉注射劑（IM injections）的油性溶媒。Sesame oil 與 Corn oil 雖亦可作注射溶媒，但分類上屬於 Polyunsaturated fixed oil。"
+      }
+    ];
+
+    // 3. 應用程式狀態
+    let selectedCategory = "全部";
+    let cardViewMode = "single"; // 'single' 或 'grid'
+    let currentSingleIndex = 0;
+    let isSingleCardFlipped = false;
+    let gridFlippedIds = new Set();
+    let masteredIds = JSON.parse(localStorage.getItem("pharm_lipids_mastered") || "[]");
+
+    // 測驗狀態
+    let currentQuizQuestions = [];
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    const categories = [
+      { name: "全部", icon: "ph-squares-four" },
+      { name: "通論與生合成", icon: "ph-flask" },
+      { name: "飽和固定油", icon: "ph-cube" },
+      { name: "單元不飽和固定油", icon: "ph-drop" },
+      { name: "多元不飽和固定油", icon: "ph-drop-half-bottom" },
+      { name: "脂肪與相關物", icon: "ph-pill" },
+      { name: "蠟類", icon: "ph-flame" },
+      { name: "前列腺素", icon: "ph-heartbeat" }
+    ];
+
+    function getCategoryBadgeStyle(cat) {
+      switch (cat) {
+        case "通論與生合成":
+          return "bg-slate-100 text-slate-700 border-slate-300";
+        case "飽和固定油":
+          return "bg-amber-50 text-amber-800 border-amber-200";
+        case "單元不飽和固定油":
+          return "bg-teal-50 text-teal-800 border-teal-200";
+        case "多元不飽和固定油":
+          return "bg-cyan-50 text-cyan-800 border-cyan-200";
+        case "脂肪與相關物":
+          return "bg-indigo-50 text-indigo-800 border-indigo-200";
+        case "蠟類":
+          return "bg-orange-50 text-orange-800 border-orange-200";
+        case "前列腺素":
+          return "bg-rose-50 text-rose-800 border-rose-200";
+        default:
+          return "bg-slate-100 text-slate-700 border-slate-200";
+      }
+    }
+
+    function getFilteredCards() {
+      const query = document.getElementById("search-input").value.trim().toLowerCase();
+      const hideMastered = document.getElementById("hide-mastered-toggle").checked;
+
+      return lipidsCards.filter(card => {
+        const matchCat = selectedCategory === "全部" || card.category === selectedCategory;
+        const matchMastered = !hideMastered || !masteredIds.includes(card.id);
+        const matchQuery = !query ||
+          card.name.toLowerCase().includes(query) ||
+          card.englishName.toLowerCase().includes(query) ||
+          card.tag.toLowerCase().includes(query) ||
+          card.sourceInfo.toLowerCase().includes(query) ||
+          card.partMethod.toLowerCase().includes(query) ||
+          card.components.toLowerCase().includes(query) ||
+          card.examNotes.toLowerCase().includes(query);
+        return matchCat && matchMastered && matchQuery;
+      });
+    }
+
+    // 切換三大主頁籤
+    function switchTab(tabName) {
+      ["flashcards", "matrix", "quiz"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add("hidden");
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.remove("bg-white", "text-teal-800", "shadow-sm");
+        btn.classList.add("text-slate-600", "hover:text-slate-900");
+      });
+
+      document.getElementById(`view-${tabName}`).classList.remove("hidden");
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.remove("text-slate-600", "hover:text-slate-900");
+      activeBtn.classList.add("bg-white", "text-teal-800", "shadow-sm");
+
+      if (tabName === "matrix") {
+        renderMatrixCrudetable();
+      }
+    }
+
+    // 渲染分類按鈕
+    function renderCategoryPills() {
+      const container = document.getElementById("category-pills");
+      container.innerHTML = categories.map(cat => {
+        const isActive = selectedCategory === cat.name;
+        const style = isActive
+          ? "bg-teal-700 text-white border-teal-700 shadow-sm"
+          : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50";
+        return `
+          <button onclick="selectCategory('${cat.name}')"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition ${style}">
+            <i class="ph-bold ${cat.icon}"></i>
+            <span>${cat.name}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(catName) {
+      selectedCategory = catName;
+      currentSingleIndex = 0;
+      isSingleCardFlipped = false;
+      renderCategoryPills();
+      renderCards();
+    }
+
+    function handleFilterChange() {
+      currentSingleIndex = 0;
+      isSingleCardFlipped = false;
+      renderCards();
+    }
+
+    function setCardViewMode(mode) {
+      cardViewMode = mode;
+      const btnSingle = document.getElementById("btn-mode-single");
+      const btnGrid = document.getElementById("btn-mode-grid");
+      const singleContainer = document.getElementById("single-card-container");
+      const gridContainer = document.getElementById("grid-cards-container");
+
+      if (mode === "single") {
+        btnSingle.classList.add("bg-white", "text-teal-800", "shadow-sm");
+        btnSingle.classList.remove("text-slate-600");
+        btnGrid.classList.remove("bg-white", "text-teal-800", "shadow-sm");
+        btnGrid.classList.add("text-slate-600");
+        singleContainer.classList.remove("hidden");
+        gridContainer.classList.add("hidden");
+      } else {
+        btnGrid.classList.add("bg-white", "text-teal-800", "shadow-sm");
+        btnGrid.classList.remove("text-slate-600");
+        btnSingle.classList.remove("bg-white", "text-teal-800", "shadow-sm");
+        btnSingle.classList.add("text-slate-600");
+        gridContainer.classList.remove("hidden");
+        singleContainer.classList.add("hidden");
+      }
+      renderCards();
+    }
+
+    function toggleMastery(event, id) {
+      if (event) event.stopPropagation();
+      if (masteredIds.includes(id)) {
+        masteredIds = masteredIds.filter(item => item !== id);
+      } else {
+        masteredIds.push(id);
+      }
+      localStorage.setItem("pharm_lipids_mastered", JSON.stringify(masteredIds));
+      updateMasteryProgress();
+      renderCards();
+    }
+
+    function resetMastery() {
+      masteredIds = [];
+      localStorage.setItem("pharm_lipids_mastered", JSON.stringify(masteredIds));
+      updateMasteryProgress();
+      renderCards();
+    }
+
+    function updateMasteryProgress() {
+      const total = lipidsCards.length;
+      const count = masteredIds.length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById("mastery-count-badge").textContent = `${count} / ${total} 已熟記`;
+      document.getElementById("mastery-progress-bar").style.width = `${pct}%`;
+    }
+
+    function renderCards() {
+      const filtered = getFilteredCards();
+      document.getElementById("filtered-count-label").textContent = `顯示 ${filtered.length} 張字卡`;
+
+      if (cardViewMode === "single") {
+        renderSingleCard(filtered);
+      } else {
+        renderGridCards(filtered);
+      }
+    }
+
+    // 渲染單張專注抽考大字卡
+    function renderSingleCard(filtered) {
+      const container = document.getElementById("single-card-container");
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-sm">
+            <i class="ph ph-check-circle text-4xl text-teal-500 mb-2"></i>
+            <p class="text-slate-700 font-bold">目前篩選條件下沒有待複習的字卡！</p>
+            <p class="text-xs text-slate-400 mt-1">請切換其他分類，或取消勾選「只看未熟記」。</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentSingleIndex >= filtered.length) currentSingleIndex = 0;
+      if (currentSingleIndex < 0) currentSingleIndex = filtered.length - 1;
+
+      const card = filtered[currentSingleIndex];
+      const isMastered = masteredIds.includes(card.id);
+      const badgeStyle = getCategoryBadgeStyle(card.category);
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-3 px-1">
+          <span class="font-bold text-slate-700">卡片 ${currentSingleIndex + 1} / ${filtered.length}</span>
+          <span class="hidden sm:inline-flex items-center gap-2">
+            <span>快捷鍵：<kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-[11px]">Space</kbd> 翻牌</span>
+            <span><kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-[11px]">←</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-[11px]">→</kbd> 切換</span>
+          </span>
+        </div>
+
+        <div class="perspective-1200 h-[440px] sm:h-[420px] cursor-pointer select-none" onclick="flipSingleCard()">
+          <div id="single-card-inner" class="relative w-full h-full transform-style-3d ${isSingleCardFlipped ? 'rotate-y-180' : ''}">
+            
+            <!-- 正面 -->
+            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl p-6 sm:p-8 border-2 ${isMastered ? 'border-teal-400' : 'border-slate-200'} shadow-md flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold px-3 py-1 rounded-lg border ${badgeStyle}">${card.category}</span>
+                <button onclick="toggleMastery(event, '${card.id}')"
+                  class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition ${isMastered ? 'bg-teal-100 text-teal-800' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}">
+                  <i class="${isMastered ? 'ph-fill ph-check-circle text-teal-600' : 'ph ph-circle'} text-base"></i>
+                  <span>${isMastered ? '已熟記' : '標記熟記'}</span>
+                </button>
+              </div>
+
+              <div class="text-center my-auto px-2">
+                <span class="inline-block text-xs font-bold text-teal-800 bg-teal-50 px-3 py-1 rounded-full mb-3 border border-teal-100">
+                  ${card.tag}
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-800 tracking-tight mb-2">${card.name}</h2>
+                <p class="text-base sm:text-xl font-medium text-slate-500 italic">${card.englishName}</p>
+              </div>
+
+              <div class="text-center pt-4 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-teal-700">
+                  <i class="ph-bold ph-hand-tap text-base"></i> 點擊卡片翻面檢視基原、成分與國考考點
+                </span>
+              </div>
+            </div>
+
+            <!-- 背面 -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-800 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between overflow-y-auto">
+              <div>
+                <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-4 gap-2">
+                  <h3 class="text-base sm:text-xl font-bold text-teal-300">
+                    ${card.name} <span class="text-xs sm:text-sm font-normal text-slate-300">(${card.englishName})</span>
+                  </h3>
+                  <button onclick="toggleMastery(event, '${card.id}')"
+                    class="shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition ${isMastered ? 'bg-teal-500/20 text-teal-300 border border-teal-500/40' : 'bg-white/10 text-slate-300 hover:bg-white/20'}">
+                    <i class="${isMastered ? 'ph-fill ph-check-circle' : 'ph ph-circle'}"></i>
+                    <span>${isMastered ? '已熟記' : '熟記'}</span>
+                  </button>
+                </div>
+
+                <div class="space-y-3 text-xs sm:text-sm">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div class="bg-white/5 rounded-xl p-3 border border-white/10">
+                      <span class="text-[11px] font-bold text-cyan-300 uppercase tracking-wider block mb-1">基原與科別 (Source & Family)</span>
+                      <p class="text-slate-100 leading-relaxed">${card.sourceInfo}</p>
+                    </div>
+                    <div class="bg-white/5 rounded-xl p-3 border border-white/10">
+                      <span class="text-[11px] font-bold text-sky-300 uppercase tracking-wider block mb-1">部位與製法 / 性質</span>
+                      <p class="text-slate-100 leading-relaxed">${card.partMethod}</p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider block mb-1">核心成分 (Components)</span>
+                    <p class="text-slate-100 leading-relaxed font-medium">${card.components}</p>
+                  </div>
+
+                  <div class="bg-teal-950/70 rounded-xl p-3 border border-teal-600/40">
+                    <span class="text-[11px] font-bold text-teal-300 uppercase tracking-wider flex items-center gap-1 mb-1">
+                      <i class="ph-fill ph-star"></i> 用途與國考必背考點
+                    </span>
+                    <p class="text-slate-100 leading-relaxed">${card.examNotes}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-right pt-3 text-xs text-slate-400">
+                點擊翻回正面 ↺
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 上下張控制按鈕 -->
+        <div class="flex items-center justify-between gap-3 mt-5">
+          <button onclick="prevSingleCard()" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <i class="ph-bold ph-arrow-left"></i> 上一張
+          </button>
+          <button onclick="flipSingleCard()" class="px-5 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 font-bold text-sm transition flex items-center justify-center gap-1.5">
+            <i class="ph-bold ph-arrows-clockwise"></i> 翻面
+          </button>
+          <button onclick="nextSingleCard()" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            下一張 <i class="ph-bold ph-arrow-right"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function flipSingleCard() {
+      isSingleCardFlipped = !isSingleCardFlipped;
+      const inner = document.getElementById("single-card-inner");
+      if (inner) inner.classList.toggle("rotate-y-180", isSingleCardFlipped);
+    }
+
+    function prevSingleCard() {
+      const filtered = getFilteredCards();
+      if (filtered.length === 0) return;
+      currentSingleIndex = (currentSingleIndex - 1 + filtered.length) % filtered.length;
+      isSingleCardFlipped = false;
+      renderSingleCard(filtered);
+    }
+
+    function nextSingleCard() {
+      const filtered = getFilteredCards();
+      if (filtered.length === 0) return;
+      currentSingleIndex = (currentSingleIndex + 1) % filtered.length;
+      isSingleCardFlipped = false;
+      renderSingleCard(filtered);
+    }
+
+    // 渲染全部展開網格模式
+    function renderGridCards(filtered) {
+      const container = document.getElementById("grid-cards-container");
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-slate-200">
+            <p class="text-slate-600 font-bold">找不到符合條件的卡片</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(card => {
+        const isMastered = masteredIds.includes(card.id);
+        const isFlipped = gridFlippedIds.has(card.id);
+        const badgeStyle = getCategoryBadgeStyle(card.category);
+
+        return `
+          <div class="perspective-1200 h-[380px] cursor-pointer group" onclick="toggleGridFlip('${card.id}')">
+            <div id="grid-inner-${card.id}" class="relative w-full h-full transform-style-3d ${isFlipped ? 'rotate-y-180' : ''}">
+              <!-- 正面 -->
+              <div class="absolute inset-0 backface-hidden bg-white rounded-2xl p-5 border ${isMastered ? 'border-teal-400' : 'border-slate-200'} shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${badgeStyle}">${card.category}</span>
+                    <button onclick="toggleMastery(event, '${card.id}')"
+                      class="flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-bold ${isMastered ? 'bg-teal-100 text-teal-800' : 'bg-slate-100 text-slate-500'}">
+                      <i class="${isMastered ? 'ph-fill ph-check-circle text-teal-600' : 'ph ph-circle'}"></i>
+                      <span>${isMastered ? '已熟記' : '熟記'}</span>
+                    </button>
+                  </div>
+                  <span class="inline-block text-[11px] font-bold text-teal-800 bg-teal-50 px-2 py-0.5 rounded mb-2">${card.tag}</span>
+                  <h3 class="text-xl font-bold text-slate-800 mb-0.5">${card.name}</h3>
+                  <p class="text-xs text-slate-500 italic mb-3">${card.englishName}</p>
+                  <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 text-xs text-slate-600 line-clamp-4 leading-relaxed">
+                    ${card.sourceInfo}
+                  </div>
+                </div>
+                <div class="text-xs text-teal-700 font-semibold pt-2 border-t border-slate-100 flex justify-between items-center">
+                  <span>點擊翻面看成分與考點</span>
+                  <i class="ph-bold ph-arrows-left-right"></i>
+                </div>
+              </div>
+
+              <!-- 背面 -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-800 text-white rounded-2xl p-5 shadow-lg flex flex-col justify-between overflow-y-auto text-xs space-y-2.5">
+                <div class="space-y-2.5">
+                  <div class="font-bold text-teal-300 text-sm border-b border-slate-700 pb-1.5">${card.name}</div>
+                  <div>
+                    <span class="text-[10px] font-bold text-sky-300 uppercase block">部位與製法</span>
+                    <p class="text-slate-100 leading-relaxed mt-0.5">${card.partMethod}</p>
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-bold text-amber-300 uppercase block">核心成分</span>
+                    <p class="text-slate-100 leading-relaxed mt-0.5">${card.components}</p>
+                  </div>
+                  <div class="bg-white/10 rounded-lg p-2.5">
+                    <span class="text-[10px] font-bold text-teal-300 uppercase block">用途與國考考點</span>
+                    <p class="text-slate-100 leading-relaxed mt-0.5">${card.examNotes}</p>
+                  </div>
+                </div>
+                <div class="text-right text-[11px] text-slate-400">點擊翻回 ↺</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleGridFlip(id) {
+      const inner = document.getElementById(`grid-inner-${id}`);
+      if (!inner) return;
+      if (gridFlippedIds.has(id)) {
+        gridFlippedIds.delete(id);
+        inner.classList.remove("rotate-y-180");
+      } else {
+        gridFlippedIds.add(id);
+        inner.classList.add("rotate-y-180");
+      }
+    }
+
+    // 鍵盤快捷鍵
+    document.addEventListener("keydown", function (e) {
+      const flashcardsView = document.getElementById("view-flashcards");
+      if (flashcardsView.classList.contains("hidden") || cardViewMode !== "single") return;
+      if (document.activeElement.tagName === "INPUT") return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        flipSingleCard();
+      } else if (e.code === "ArrowRight") {
+        nextSingleCard();
+      } else if (e.code === "ArrowLeft") {
+        prevSingleCard();
+      }
+    });
+
+    // =========================================================
+    // 分頁二邏輯：生藥個論橫向對照總表
+    // =========================================================
+    function renderMatrixCrudetable() {
+      const filterVal = document.getElementById("matrix-special-filter").value;
+      const crudeList = lipidsCards.filter(c => {
+        if (!c.isCrudeDrug) return false;
+        if (filterVal === "all") return true;
+        return c.specialTags && c.specialTags.includes(filterVal);
+      });
+
+      const tbody = document.getElementById("matrix-crude-body");
+      tbody.innerHTML = crudeList.map(item => {
+        const badgeStyle = getCategoryBadgeStyle(item.category);
+        return `
+          <tr class="hover:bg-slate-50/90 transition">
+            <td class="py-3.5 px-4 align-top min-w-[170px]">
+              <div class="font-bold text-slate-800">${item.name}</div>
+              <div class="text-xs text-slate-500 italic mb-1.5">${item.englishName}</div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded border ${badgeStyle}">${item.category}</span>
+            </td>
+            <td class="py-3.5 px-4 align-top text-xs leading-relaxed text-slate-700 min-w-[210px]">
+              ${item.sourceInfo}<br><span class="text-slate-500">${item.partMethod}</span>
+            </td>
+            <td class="py-3.5 px-4 align-top text-xs leading-relaxed text-slate-800 font-medium min-w-[210px]">
+              ${item.components}
+            </td>
+            <td class="py-3.5 px-4 align-top text-xs leading-relaxed text-slate-700 min-w-[250px]">
+              ${item.examNotes}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // =========================================================
+    // 分頁三邏輯：國考實戰測驗
+    // =========================================================
+    function startQuiz(num) {
+      const shuffled = [...lipidsQuizBank].sort(() => Math.random() - 0.5);
+      currentQuizQuestions = shuffled.slice(0, Math.min(num, shuffled.length));
+      currentQuizIndex = 0;
+      quizScore = 0;
+      quizAnswered = false;
+
+      document.getElementById("quiz-start-screen").classList.add("hidden");
+      document.getElementById("quiz-result-screen").classList.add("hidden");
+      document.getElementById("quiz-active-screen").classList.remove("hidden");
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = currentQuizQuestions[currentQuizIndex];
+      const total = currentQuizQuestions.length;
+
+      document.getElementById("quiz-question-counter").textContent = `第 ${currentQuizIndex + 1} / ${total} 題`;
+      document.getElementById("quiz-score-counter").textContent = `目前得分：${quizScore}`;
+      document.getElementById("quiz-question-text").innerHTML = q.question;
+
+      document.getElementById("quiz-explanation-box").classList.add("hidden");
+      document.getElementById("quiz-next-btn").classList.add("hidden");
+
+      const labels = ["A", "B", "C", "D"];
+      const container = document.getElementById("quiz-options-container");
+      container.innerHTML = q.options.map((opt, idx) => `
+        <button onclick="handleQuizAnswer(${idx})" id="q-opt-${idx}"
+          class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 transition flex items-center gap-3 group">
+          <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-teal-100 text-slate-700 group-hover:text-teal-800 font-bold text-sm flex items-center justify-center shrink-0 transition">
+            ${labels[idx]}
+          </span>
+          <span class="text-sm sm:text-base font-medium text-slate-700">${opt}</span>
+        </button>
+      `).join("");
+    }
+
+    function handleQuizAnswer(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const q = currentQuizQuestions[currentQuizIndex];
+      const isCorrect = selectedIdx === q.answer;
+      if (isCorrect) quizScore++;
+
+      document.getElementById("quiz-score-counter").textContent = `目前得分：${quizScore}`;
+
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`q-opt-${idx}`);
+        btn.disabled = true;
+        btn.classList.remove("hover:border-teal-500", "hover:bg-teal-50/40");
+
+        if (idx === q.answer) {
+          btn.classList.remove("border-slate-200");
+          btn.classList.add("border-emerald-500", "bg-emerald-50");
+          btn.querySelector("span:first-child").classList.replace("bg-slate-100", "bg-emerald-600");
+          btn.querySelector("span:first-child").classList.replace("text-slate-700", "text-white");
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.remove("border-slate-200");
+          btn.classList.add("border-rose-500", "bg-rose-50");
+          btn.querySelector("span:first-child").classList.replace("bg-slate-100", "bg-rose-600");
+          btn.querySelector("span:first-child").classList.replace("text-slate-700", "text-white");
+        } else {
+          btn.classList.add("opacity-55");
+        }
+      });
+
+      const expBox = document.getElementById("quiz-explanation-box");
+      const icon = document.getElementById("quiz-feedback-icon");
+      const title = document.getElementById("quiz-feedback-title");
+      const text = document.getElementById("quiz-explanation-text");
+
+      expBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "text-emerald-900", "bg-rose-50", "border-rose-200", "text-rose-900");
+      icon.classList.remove("ph-check-circle", "text-emerald-600", "ph-x-circle", "text-rose-600");
+
+      if (isCorrect) {
+        expBox.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-900");
+        icon.classList.add("ph-check-circle", "text-emerald-600");
+        title.textContent = "答對了！國考觀念非常紮實";
+      } else {
+        expBox.classList.add("bg-rose-50", "border-rose-200", "text-rose-900");
+        icon.classList.add("ph-x-circle", "text-rose-600");
+        title.textContent = "答錯囉！來核對簡報與歷屆國考解析：";
+      }
+
+      text.innerHTML = q.explanation;
+
+      const nextBtn = document.getElementById("quiz-next-btn");
+      nextBtn.classList.remove("hidden");
+      nextBtn.querySelector("span").textContent =
+        currentQuizIndex === currentQuizQuestions.length - 1 ? "查看測驗結果" : "下一題";
+    }
+
+    function nextQuestion() {
+      if (currentQuizIndex < currentQuizQuestions.length - 1) {
+        currentQuizIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      document.getElementById("quiz-active-screen").classList.add("hidden");
+      document.getElementById("quiz-result-screen").classList.remove("hidden");
+
+      const total = currentQuizQuestions.length;
+      const pct = Math.round((quizScore / total) * 100);
+      const badge = document.getElementById("quiz-result-badge");
+
+      badge.textContent = `${pct}%`;
+      badge.className = "w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-extrabold " +
+        (pct >= 80 ? "bg-emerald-100 text-emerald-800" : pct >= 60 ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800");
+
+      document.getElementById("quiz-result-summary").textContent =
+        `你在 ${total} 題國考測驗中答對了 ${quizScore} 題！${pct === 100 ? "完全制霸脂質章節，可以安心整理進筆記本了！" : "可切換至「分類對照總表」針對易混淆的檢驗值與基原再加強。"}`;
+    }
+
+    // 頁面初始化
+    window.onload = function () {
+      renderCategoryPills();
+      updateMasteryProgress();
+      renderCards();
+      renderMatrixCrudetable();
+    };
+  </script>
+</body>
+</html>
