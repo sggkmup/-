@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生藥學互動複習庫｜揮發油（Volatile Oils）</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #f7f6f2;
+      color: #1e293b;
+    }
+
+    /* 3D 翻牌動畫核心 */
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* 客製化捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #efede6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列與熟記進度條 -->
+  <header class="bg-gradient-to-r from-[#143d2b] via-[#1c523b] to-[#246348] text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- 課程標題 -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/35 flex items-center justify-center text-amber-300 shadow-sm shrink-0">
+            <i class="ph-bold ph-leaf text-2xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight">生藥學互動複習庫｜揮發油（Volatile Oils）</h1>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">高醫藥學系・張訓碩老師簡報 (P.1–54)</span>
+            </div>
+            <p class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">嚴格擷取簡報原文｜28 張翻牌記憶字卡、四大系統分類總表、35 題歷屆藥師國考真題</p>
+          </div>
+        </div>
+
+        <!-- 熟記進度膠囊 -->
+        <div class="flex items-center justify-between sm:justify-start gap-3 bg-white/10 border border-white/20 px-4 py-2 rounded-2xl self-start lg:self-auto">
+          <div class="text-xs sm:text-sm font-medium whitespace-nowrap">
+            字卡熟記：<strong id="mastered-count" class="text-amber-300 font-extrabold">0</strong> / <strong id="total-count">28</strong>
+          </div>
+          <div class="w-28 sm:w-32 h-2.5 bg-white/20 rounded-full overflow-hidden">
+            <div id="progress-fill" class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <button onclick="resetMastery()" title="重設所有熟記紀錄" class="text-xs text-emerald-200 hover:text-white underline ml-1">
+            重設
+          </button>
+        </div>
+      </div>
+
+      <!-- 三大頁籤切換 -->
+      <nav class="flex gap-2 mt-4 pt-3 border-t border-white/15 overflow-x-auto">
+        <button onclick="switchTab('cards', this)" id="tab-cards"
+          class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition bg-white text-[#143d2b] shadow-sm whitespace-nowrap">
+          <i class="ph-bold ph-cards text-base"></i>
+          <span>翻牌記憶字卡 (28張)</span>
+        </button>
+        <button onclick="switchTab('matrix', this)" id="tab-matrix"
+          class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition text-white/85 hover:bg-white/10 whitespace-nowrap">
+          <i class="ph-bold ph-table text-base"></i>
+          <span>系統分類對照總表</span>
+        </button>
+        <button onclick="switchTab('quiz', this)" id="tab-quiz"
+          class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition text-white/85 hover:bg-white/10 whitespace-nowrap">
+          <i class="ph-bold ph-exam text-base"></i>
+          <span>歷屆國考真題測驗 (35題)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================================= -->
+    <!-- 頁籤一：翻牌記憶字卡 (Flashcards)                         -->
+    <!-- ========================================================= -->
+    <section id="sec-cards" class="animate-fade-in">
+      <!-- 分類篩選與單卡聚焦檢視控制列 -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-stone-200 mb-6 space-y-3.5">
+        <!-- 分類篩選按鈕 -->
+        <div id="category-filters" class="flex flex-wrap gap-1.5 sm:gap-2">
+          <button class="chip active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-[#1c523b] bg-[#1c523b] text-white transition" data-cat="all">全部字卡 (28)</button>
+          <button class="chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-200 bg-stone-100 text-stone-700 hover:border-[#1c523b] transition" data-cat="general-tissue">通論與分泌組織</button>
+          <button class="chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-200 bg-stone-100 text-stone-700 hover:border-[#1c523b] transition" data-cat="prep-prop">製備與理化性質</button>
+          <button class="chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-200 bg-stone-100 text-stone-700 hover:border-[#1c523b] transition" data-cat="table-oils">代表精油 Table 1-1~1-4</button>
+          <button class="chip px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-200 bg-stone-100 text-stone-700 hover:border-[#1c523b] transition" data-cat="monographs">四大重點生藥專論</button>
+        </div>
+
+        <!-- 搜尋、模式切換與鍵盤提示 -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-stone-100">
+          <div class="relative flex-1 md:max-w-md">
+            <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400"></i>
+            <input type="text" id="search-box" placeholder="搜尋生藥名、拉丁學名、英文成分、分泌構造或口訣..."
+              class="w-full pl-9 pr-4 py-2 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#1c523b] bg-stone-50 focus:bg-white transition">
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="filtered-count-text" class="text-xs font-semibold text-stone-500 mr-1">顯示 28 張字卡</span>
+
+            <!-- 單卡聚焦模式 / 網格總覽切換 -->
+            <button id="view-mode-btn" onclick="toggleCardViewMode()"
+              class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 transition flex items-center gap-1.5">
+              <i class="ph-bold ph-slideshow"></i>
+              <span id="view-mode-label">切換單卡背誦模式</span>
+            </button>
+
+            <button id="hide-mastered-btn" onclick="toggleHideMastered()"
+              class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-stone-200 bg-stone-100 text-stone-700 hover:border-[#1c523b] transition flex items-center gap-1.5">
+              <i class="ph-bold ph-eye-slash"></i>
+              <span>只看需加強</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 模式 A：單卡背誦聚焦模式 (支援上一張/下一張/空白鍵翻面) -->
+      <div id="single-card-stage" class="hidden max-w-2xl mx-auto mb-6">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-stone-600 mb-3 px-1">
+          <span id="single-card-counter" class="bg-white px-3 py-1 rounded-lg border border-stone-200">第 1 / 28 張</span>
+          <span class="text-stone-400 hidden sm:inline">快捷鍵：<kbd class="px-1.5 py-0.5 bg-white border border-stone-300 rounded text-[11px]">←</kbd> 上一張 ・ <kbd class="px-1.5 py-0.5 bg-white border border-stone-300 rounded text-[11px]">空白鍵</kbd> 翻面 ・ <kbd class="px-1.5 py-0.5 bg-white border border-stone-300 rounded text-[11px]">→</kbd> 下一張</span>
+        </div>
+
+        <div id="single-card-slot"></div>
+
+        <div class="flex items-center justify-between gap-3 mt-4">
+          <button onclick="prevSingleCard()" class="flex-1 py-3 px-4 rounded-xl bg-white border border-stone-200 hover:border-[#1c523b] text-stone-700 font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <i class="ph-bold ph-arrow-left"></i> 上一張
+          </button>
+          <button onclick="flipSingleCard()" class="py-3 px-5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-1.5">
+            <i class="ph-bold ph-arrows-clockwise"></i> 翻面
+          </button>
+          <button onclick="nextSingleCard()" class="flex-1 py-3 px-4 rounded-xl bg-[#1c523b] hover:bg-[#143d2b] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            下一張 <i class="ph-bold ph-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 模式 B：網格卡片總覽 -->
+      <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 頁籤二：系統分類對照總表 (Master Tables)                   -->
+    <!-- ========================================================= -->
+    <section id="sec-matrix" class="hidden animate-fade-in space-y-6">
+
+      <!-- 總表頂部即時搜尋框 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-[#143d2b]">系統分類對照總表（四大核心考點矩陣）</h2>
+          <p class="text-xs text-stone-500 mt-0.5">輸入關鍵字可即時過濾下方所有表格列（支援中文生藥名、科名、英文成分、製備法與用途）</p>
+        </div>
+        <div class="relative w-full sm:w-80">
+          <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400"></i>
+          <input type="text" id="table-search-box" placeholder="過濾總表關鍵字（如 eugenol, vittae, 壓榨）..."
+            class="w-full pl-9 pr-4 py-2 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#1c523b] bg-stone-50 focus:bg-white transition">
+        </div>
+      </div>
+
+      <!-- 表 1：植物分泌組織 (Secretory Tissue) 與各科別對應 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6">
+        <h3 class="text-lg font-bold text-[#143d2b] flex items-center gap-2 mb-1">
+          <i class="ph-bold ph-plant text-emerald-700"></i>
+          <span>表 1：植物分泌組織（Secretory Tissue）總整理與科別對應（簡報 P.9–15）</span>
+        </h3>
+        <p class="text-xs sm:text-sm text-stone-500 mb-4">
+          植物特化分泌構造常為國考第一題必考送分題：<strong>Lamiaceae (唇形科) → glandular hairs (腺毛)</strong>；<strong>Piperaceae (胡椒科) → modified parenchymal cells (變異柔細胞)</strong>；<strong>Apiaceae (繖形科) → oil-tubes called vittae (油室/油管)</strong>；<strong>Pinaceae (松科) / Rutaceae (芸香科) → lysigenous or schizogenous passages (溶生或離生通道)</strong>。
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-stone-200">
+          <table class="searchable-table w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-emerald-50 text-[#143d2b] font-bold border-b border-stone-200">
+                <th class="py-3 px-3.5 whitespace-nowrap">大分類</th>
+                <th class="py-3 px-3.5 whitespace-nowrap">組織名稱（中／英文）</th>
+                <th class="py-3 px-3.5">構造特徵與形成方式</th>
+                <th class="py-3 px-3.5">代表植物／科別與儲存部位考點</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200">
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3.5 font-bold text-amber-800 whitespace-nowrap" rowspan="2">外部分泌組織<br>(External secretory)</td>
+                <td class="py-3 px-3.5 font-bold">腺毛 (Glandular hair)</td>
+                <td class="py-3 px-3.5">表皮毛的一種，由表皮細胞向外引伸生長而成，內含精油或黏液</td>
+                <td class="py-3 px-3.5"><strong>Lamiaceae (唇形科)</strong>：薄荷 (Mints) 僅存於莖與葉的腺毛中</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3.5 font-bold">蜜腺 (Nectary)</td>
+                <td class="py-3 px-3.5">蟲媒花常具蜜腺，外壁薄、不具角質層，分泌花蜜</td>
+                <td class="py-3 px-3.5">蟲媒花植物（吸引昆蟲授粉）</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3.5 font-bold text-emerald-800 whitespace-nowrap" rowspan="6">內部分泌組織<br>(Internal secretory)</td>
+                <td class="py-3 px-3.5 font-bold">分泌細胞 (Secretory cell)</td>
+                <td class="py-3 px-3.5">單個散生具有分泌能力的細胞，充滿分泌物後即成為死亡的儲存細胞</td>
+                <td class="py-3 px-3.5">
+                  a. <strong>油細胞 (Oil cell)</strong>：肉桂、薑、菖蒲；<strong>Piperaceae (胡椒科)</strong> 為變異柔細胞 (modified parenchymal cells)<br>
+                  b. <strong>黏液細胞 (Mucilage cell)</strong>：白及、半夏、知母
+                </td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3.5 font-bold">離生分泌腔<br>(Schizogenous secretory tissue)</td>
+                <td class="py-3 px-3.5">分泌細胞中層裂開，細胞間隙擴大形成腔隙，<strong>四周分泌細胞較完整</strong></td>
+                <td class="py-3 px-3.5"><strong>當歸</strong>、<strong>Pinaceae (松科)</strong>、<strong>Rutaceae (芸香科)</strong></td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3.5 font-bold">溶生分泌腔<br>(Lysigenous secretory tissue)</td>
+                <td class="py-3 px-3.5">分泌細胞本身溶解而形成腔室，<strong>腔室周圍細胞不完整</strong></td>
+                <td class="py-3 px-3.5"><strong>橘皮 (Orange peel)</strong>、<strong>Rutaceae (芸香科)</strong>、<strong>Pinaceae (松科)</strong></td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3.5 font-bold">樹脂道 & 黏液道<br>(Resin canal / Slime duct)</td>
+                <td class="py-3 px-3.5">上皮細胞產生的分泌物貯存在腔道中</td>
+                <td class="py-3 px-3.5"><strong>樹脂道 (Resin canal)</strong>：松樹樹幹（貯存油脂）；<strong>黏液道 (Slime canal)</strong>：美人蕉和椴樹</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3.5 font-bold">油管／油室 (Vittae / Oil-tubes)</td>
+                <td class="py-3 px-3.5">果皮內的長管狀分泌腔道，專門貯存揮發油</td>
+                <td class="py-3 px-3.5"><strong>Apiaceae (繖形科)</strong>果實（如小茴香 Fennel、大茴香 Anise，僅存於果皮 pericarp）</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3.5 font-bold">乳汁管 (Laticifer)</td>
+                <td class="py-3 px-3.5">分泌乳汁的管狀組織，為多核的活細胞</td>
+                <td class="py-3 px-3.5">
+                  a. <strong>無節乳管 (Non-articulated)</strong>：單細胞構成，壁薄多分枝（杜仲、吊鐘花、長春花）<br>
+                  b. <strong>有節乳管 (Articulated)</strong>：多細胞構成，連接處隔膜消失（蒲公英、罌粟 <em>Papaver somniferum</em>）
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 表 2：揮發油 vs 固定油鑑別 & 四大製備方法 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6 space-y-5">
+        <div>
+          <h3 class="text-lg font-bold text-[#143d2b] flex items-center gap-2 mb-1">
+            <i class="ph-bold ph-flask text-amber-600"></i>
+            <span>表 2：揮發油 vs. 固定油鑑別 ＆ 四大製備方法（簡報 P.4, 16–25）</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-stone-500">
+            生合成雙路徑：<strong>Terpenoid derivatives</strong> 走 <em>acetate-mevalonic acid pathway</em>；<strong>Aromatic compounds (C6-C3 phenylpropanoids)</strong> 走 <em>shikimic acid-phenylpropanoid route</em>。
+          </p>
+        </div>
+
+        <!-- 揮發油 vs 固定油對照 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-emerald-50/70 rounded-xl p-4 border-l-4 border-[#1c523b]">
+            <h4 class="font-bold text-[#143d2b] text-sm mb-2">揮發油 (Volatile / Ethereal / Essential Oils)</h4>
+            <ul class="text-xs sm:text-sm text-stone-700 space-y-1.5 leading-relaxed">
+              <li>• <strong>常溫可揮發</strong>，可直接從植物天然來源蒸餾取得</li>
+              <li>• <strong>非脂肪酸甘油酯</strong>，滴在紙上<strong>不會留下永久油漬</strong></li>
+              <li>• <strong>不能被鹼皂化</strong> (cannot be saponified with alkalies)</li>
+              <li>• <strong>不會酸敗 (rancid)</strong>，但照光或接觸空氣會<strong>氧化並樹脂化 (oxidize and resinify)</strong></li>
+              <li>• 具<strong>高折射率</strong>、多數具<strong>光學活性 (比旋光度)</strong>、不溶於水、可溶於乙醇與乙醚</li>
+            </ul>
+          </div>
+          <div class="bg-amber-50/70 rounded-xl p-4 border-l-4 border-amber-500">
+            <h4 class="font-bold text-amber-900 text-sm mb-2">固定油 (Fixed Oils，如芝麻油 Sesame oil)</h4>
+            <ul class="text-xs sm:text-sm text-stone-700 space-y-1.5 leading-relaxed">
+              <li>• 常溫不揮發，無法直接蒸餾取得</li>
+              <li>• 化學結構為<strong>脂肪酸甘油酯 (glyceryl esters of fatty acids)</strong></li>
+              <li>• 滴在紙上會留下<strong>永久性油漬 (permanent grease spot)</strong></li>
+              <li>• 可與鹼發生<strong>皂化反應</strong>生成肥皂</li>
+              <li>• 久放易氧化水解產生<strong>酸敗 (rancid)</strong>臭味</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 四大製備方法表格 -->
+        <div class="overflow-x-auto rounded-xl border border-stone-200">
+          <table class="searchable-table w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-amber-50 text-amber-950 font-bold border-b border-stone-200">
+                <th class="py-3 px-3.5 whitespace-nowrap">製備方法</th>
+                <th class="py-3 px-3.5">操作原理與特點</th>
+                <th class="py-3 px-3.5">適用生藥範例（簡報 P.21–25）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200">
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3.5 font-bold text-[#143d2b] whitespace-nowrap">1. 蒸餾法<br>(Steam distillation)</td>
+                <td class="py-3 px-3.5">通入水蒸氣帶出油滴並冷凝分離；成本最低，但高溫可能導致部分成分水解或分解</td>
+                <td class="py-3 px-3.5"><strong>Peppermint (薄荷)</strong>、<strong>Spearmint (綠薄荷)</strong>、<strong>Clove oil (丁香油)</strong>、<strong>Nutmeg oil (肉豆蔻油)</strong>、<strong>Wintergreen oil (冬青油)</strong></td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3.5 font-bold text-[#143d2b] whitespace-nowrap">2. 壓榨法<br>(Expression / Ecuelle method)</td>
+                <td class="py-3 px-3.5">不加熱機械壓榨果皮油囊（避免高溫破壞）；<strong>Ecuelle method (刺果盤法)</strong> 邊刺破油囊邊噴細水沖洗，再離心分離油水乳劑</td>
+                <td class="py-3 px-3.5"><strong>Lemon oil (檸檬油)</strong>、<strong>Orange oil (甜橙油)</strong>、<strong>Citrus oil (柑橘油)</strong></td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3.5 font-bold text-[#143d2b] whitespace-nowrap">3. 油脂吸附法<br>(Enfleurage)</td>
+                <td class="py-3 px-3.5">玻璃板塗無味脂肪，鋪上新鮮花瓣數小時吸附精油後重複更換新花瓣，最後以酒精抽提；適合精油含量極低的花瓣</td>
+                <td class="py-3 px-3.5"><strong>Rose oil (玫瑰油)</strong> 及嬌嫩花瓣香水製備</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3.5 font-bold text-[#143d2b] whitespace-nowrap">4. 溶劑抽提法<br>(Extraction)</td>
+                <td class="py-3 px-3.5">使用揮發性有機溶劑（如 petroleum ether 石油醚或 benzene 苯），<strong>恆溫約 50°C</strong>，香氣最接近天然（無高溫變質），但成本較高</td>
+                <td class="py-3 px-3.5">高階香水工業精油抽提、<strong>Pine oil (松油)</strong>（抽提分餾或蒸餾）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 表 3：Table 1-1 ~ 1-4 代表揮發油與香料完整對照表 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6">
+        <h3 class="text-lg font-bold text-[#143d2b] flex items-center gap-2 mb-1">
+          <i class="ph-bold ph-drop text-teal-600"></i>
+          <span>表 3：Table 1-1 ~ 1-4 十四種代表揮發油與香料完整總表（簡報 P.5–8）</span>
+        </h3>
+        <p class="text-xs sm:text-sm text-stone-500 mb-4">
+          完整收錄課本表格全部品項之中文名、使用部位、基原植物學名、科別、主要英文成分比例與藥用/商業用途。
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-stone-200">
+          <table class="searchable-table w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#e8f0ec] text-[#143d2b] font-bold border-b border-stone-200">
+                <th class="py-3 px-3 whitespace-nowrap">名稱（中／英）</th>
+                <th class="py-3 px-3">使用部位與製法</th>
+                <th class="py-3 px-3">基原學名與科別</th>
+                <th class="py-3 px-3">主要成分與比例（英文）</th>
+                <th class="py-3 px-3">用途（Use）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200">
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3 font-bold">大茴香（洋茴香）<br><span class="text-xs font-normal text-stone-500">Anise (aniseed)</span></td>
+                <td class="py-3 px-3">乾燥成熟果實<br><span class="text-xs text-stone-500">(The dried, ripe fruit)</span></td>
+                <td class="py-3 px-3">一年生草本 <em>Pimpinella anisum</em><br><span class="text-emerald-800 font-semibold">(Apiaceae 繖形科)</span></td>
+                <td class="py-3 px-3">1–3% 揮發油，含 <strong>80–90% (E)-anethole</strong>、10–15% chavicol</td>
+                <td class="py-3 px-3">矯味劑 (Flavor)</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3 font-bold">葛縷子（藏茴香）<br><span class="text-xs font-normal text-stone-500">Caraway</span></td>
+                <td class="py-3 px-3">乾燥成熟果實<br><span class="text-xs text-stone-500">(The dried, ripe fruit)</span></td>
+                <td class="py-3 px-3">二年生草本 <em>Carum carvi</em><br><span class="text-emerald-800 font-semibold">(Apiaceae 繖形科)</span></td>
+                <td class="py-3 px-3">3–6% 揮發油，含 <strong>50–85% (+)-carvone</strong>、40–50% (+)-limonene</td>
+                <td class="py-3 px-3">矯味劑 (Flavor)</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3 font-bold">香茅油<br><span class="text-xs font-normal text-stone-500">Citronella oil</span></td>
+                <td class="py-3 px-3">新鮮或半乾燥葉片水蒸氣蒸餾</td>
+                <td class="py-3 px-3">草本 <em>Cymbopogon winterianus</em><br><span class="text-emerald-800 font-semibold">(Poaceae 禾本科)</span></td>
+                <td class="py-3 px-3"><strong>(+)-citronellol</strong>、25–40% geraniol</td>
+                <td class="py-3 px-3">香水、驅蟲劑 (Perfume, insect repellant)</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3 font-bold">桉葉油（尤加利油）<br><span class="text-xs font-normal text-stone-500">Eucalyptus oil</span></td>
+                <td class="py-3 px-3">乾燥鐮刀形葉<br><span class="text-xs text-stone-500">(The dried, scythe-shaped leaf)</span></td>
+                <td class="py-3 px-3">喬木 <em>Eucalyptus globulus</em><br><span class="text-emerald-800 font-semibold">(Myrtaceae 桃金孃科)</span></td>
+                <td class="py-3 px-3"><strong>70–85% cineole</strong>、5–15% α-pinene</td>
+                <td class="py-3 px-3">防腐殺菌、輕度麻醉、刺激性祛痰劑</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3 font-bold">小茴香<br><span class="text-xs font-normal text-stone-500">Fennel</span></td>
+                <td class="py-3 px-3">乾燥成熟果實<br><span class="text-xs text-stone-500">(The dried, ripe fruit)</span></td>
+                <td class="py-3 px-3">多年生草本 <em>Foeniculum vulgare</em><br><span class="text-emerald-800 font-semibold">(Apiaceae 繖形科)</span></td>
+                <td class="py-3 px-3"><strong>65–70% (E)-anethole</strong>、10–15% limonene、6–7% fenchone、4% methyl chavicol</td>
+                <td class="py-3 px-3">矯味劑、驅風劑 (Flavor, carminative)</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3 font-bold">薰衣草油<br><span class="text-xs font-normal text-stone-500">Lavender oil</span></td>
+                <td class="py-3 px-3">新鮮花頂水蒸氣蒸餾<br><span class="text-xs text-stone-500">(fresh flowering tops)</span></td>
+                <td class="py-3 px-3">矮灌木 <em>Lavandula angustifolia</em><br><span class="text-emerald-800 font-semibold">(Lamiaceae 唇形科)</span></td>
+                <td class="py-3 px-3"><strong>30–60% (-)-linalyl acetate</strong>、(-)-linalool、cineole、terpinen-4-ol</td>
+                <td class="py-3 px-3">香水 (Perfume)</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3 font-bold">檸檬油<br><span class="text-xs font-normal text-stone-500">Lemon oil</span></td>
+                <td class="py-3 px-3">新鮮果皮冷壓榨法<br><span class="text-xs text-stone-500">(expression without heat)</span></td>
+                <td class="py-3 px-3">常綠小喬木 <em>Citrus limon</em><br><span class="text-emerald-800 font-semibold">(Rutaceae 芸香科)</span></td>
+                <td class="py-3 px-3"><strong>70–80% (+)-limonene</strong>、8–10% β-pinene、8–10% γ-terpinene、<strong>2–4% citral</strong></td>
+                <td class="py-3 px-3">矯味劑、香水 (Flavor, perfume)</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3 font-bold">甜橙油<br><span class="text-xs font-normal text-stone-500">Orange oil</span></td>
+                <td class="py-3 px-3">成熟新鮮果皮壓榨法<br><span class="text-xs text-stone-500">(expression from fresh peel)</span></td>
+                <td class="py-3 px-3">喬木 <em>Citrus sinensis</em><br><span class="text-emerald-800 font-semibold">(Rutaceae 芸香科)</span></td>
+                <td class="py-3 px-3"><strong>&gt; 90% limonene</strong>、1–2% decanal</td>
+                <td class="py-3 px-3">矯味劑 (Flavor)</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3 font-bold">松油<br><span class="text-xs font-normal text-stone-500">Pine oil</span></td>
+                <td class="py-3 px-3">木材抽提分餾或水蒸氣蒸餾</td>
+                <td class="py-3 px-3">喬木 <em>Pinus palustris</em><br><span class="text-emerald-800 font-semibold">(Pinaceae 松科)</span></td>
+                <td class="py-3 px-3"><strong>65% α-terpineol</strong>、10% methyl chavicol、9% borneol、8% fenchol、4% menthols</td>
+                <td class="py-3 px-3">消毒劑、除臭劑 (Disinfectant, deodorant)</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3 font-bold">玫瑰油<br><span class="text-xs font-normal text-stone-500">Rose oil (otto of rose)</span></td>
+                <td class="py-3 px-3">新鮮花頂/花瓣蒸餾或吸附法</td>
+                <td class="py-3 px-3"><em>Rosa gallica</em>, <em>R. damascena</em>, <em>R. alba</em>, <em>R. centifolia</em><br><span class="text-emerald-800 font-semibold">(Rosaceae 薔薇科)</span></td>
+                <td class="py-3 px-3"><strong>geraniol</strong>、(-)-citronellol、nerol、2-phenylethanol</td>
+                <td class="py-3 px-3">香水 (Perfume)</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3 font-bold">綠薄荷油<br><span class="text-xs font-normal text-stone-500">Spearmint oil</span></td>
+                <td class="py-3 px-3">新鮮開花地上部水蒸氣蒸餾</td>
+                <td class="py-3 px-3">多年生草本 <em>Mentha spicata</em> 或 <em>M. cardiaca</em><br><span class="text-emerald-800 font-semibold">(Lamiaceae 唇形科)</span></td>
+                <td class="py-3 px-3"><strong>45–60% (-)-carvone</strong>、(-)-limonene、cineole</td>
+                <td class="py-3 px-3">矯味劑、驅風劑 (Flavor, carminative)</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3 font-bold">百里香<br><span class="text-xs font-normal text-stone-500">Thyme</span></td>
+                <td class="py-3 px-3">乾燥葉片與花頂<br><span class="text-xs text-stone-500">(dried leaves &amp; flowering tops)</span></td>
+                <td class="py-3 px-3">常綠草本灌木 <em>Thymus vulgaris</em>, <em>T. zygis</em><br><span class="text-emerald-800 font-semibold">(Lamiaceae 唇形科)</span></td>
+                <td class="py-3 px-3"><strong>thymol</strong>、carvacrol、p-cymene、α-terpinene、γ-terpinene</td>
+                <td class="py-3 px-3">矯味劑 (Flavor)</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3 font-bold">松節油<br><span class="text-xs font-normal text-stone-500">Turpentine oil</span></td>
+                <td class="py-3 px-3">由油樹脂 (oleoresin) 蒸餾取得</td>
+                <td class="py-3 px-3">喬木 <em>Pinus palustris</em><br><span class="text-emerald-800 font-semibold">(Pinaceae 松科)</span></td>
+                <td class="py-3 px-3"><strong>65% α-pinene</strong>、30% β-pinene</td>
+                <td class="py-3 px-3">抗刺激劑 (Counterirritant)</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3 font-bold">冬青油（冬綠油）<br><span class="text-xs font-normal text-stone-500">Wintergreen oil / Betula oil</span></td>
+                <td class="py-3 px-3">乾燥植物材料水蒸氣蒸餾（葉或樹皮）</td>
+                <td class="py-3 px-3"><em>Gaultheria procumbens</em> 葉 <span class="text-emerald-800 font-semibold">(Ericaceae 石南科)</span> 或 <em>Betula lenta</em> 樹皮 <span class="text-emerald-800 font-semibold">(Betulaceae 樺木科)</span></td>
+                <td class="py-3 px-3"><strong>98% methyl salicylate</strong></td>
+                <td class="py-3 px-3">矯味劑、抗刺激劑、抗發炎 (Anti-inflammatory)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 表 4：四大重點生藥專論深度比較 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6">
+        <h3 class="text-lg font-bold text-[#143d2b] flex items-center gap-2 mb-1">
+          <i class="ph-bold ph-book-open-text text-amber-600"></i>
+          <span>表 4：四大重點生藥專論深度解析（簡報 P.30–45）</span>
+        </h3>
+        <p class="text-xs sm:text-sm text-stone-500 mb-4">
+          老師在簡報後半段針對 <strong>Cinnamon (肉桂)、Clove (丁香)、Nutmeg (肉豆蔻)、Peppermint (薄荷)</strong> 四大生藥進行詳細專論，並附上薄荷單萜生合成路徑圖。
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-stone-200">
+          <table class="searchable-table w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-amber-50 text-amber-950 font-bold border-b border-stone-200">
+                <th class="py-3 px-3.5 whitespace-nowrap">生藥專論</th>
+                <th class="py-3 px-3.5">基原與部位差異</th>
+                <th class="py-3 px-3.5">關鍵化學成分與純化／生合成考點</th>
+                <th class="py-3 px-3.5">臨床用途與特殊備註</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200">
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3.5 font-bold text-[#143d2b] whitespace-nowrap">1. 肉桂與桂皮油<br>Cinnamon &amp; Oil</td>
+                <td class="py-3 px-3.5 space-y-1">
+                  <div>• <strong>西貢肉桂 (Saigon)</strong>：<em>Cinnamomum loureirii</em> 乾燥樹皮（揮發油最高 <strong>2–6%</strong>）</div>
+                  <div>• <strong>錫蘭肉桂 (Ceylon)</strong>：<em>C. zeylanicum</em> 幼枝乾燥內皮（0.5–1%）</div>
+                  <div>• <strong>中國肉桂 (Cassia)</strong>：<em>C. cassia</em> 乾燥樹皮（0.5–1.5%）；<strong>Cinnamon oil (Cassia oil)</strong> 則由葉與嫩枝蒸餾（皆屬 <strong>Lauraceae 樟科</strong>）</div>
+                </td>
+                <td class="py-3 px-3.5 space-y-1">
+                  <div>• 樹皮含 <strong>mannitol</strong>（賦予甜味）與 <strong>tannin</strong>（Cassia 含量豐富）</div>
+                  <div>• 桂皮油主成分：<strong>cinnamic aldehyde (cinnamaldehyde) 80–95%</strong>，另有 limonene、p-cymene、(-)-linalool、β-caryophyllene、eugenol</div>
+                </td>
+                <td class="py-3 px-3.5">矯味劑、驅風劑 (carminative)、刺鼻芳香劑、防腐殺菌 (antiseptic)</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3.5 font-bold text-[#143d2b] whitespace-nowrap">2. 丁香與丁香油<br>Clove &amp; Clove oil</td>
+                <td class="py-3 px-3.5 space-y-1">
+                  <div>• 拉丁字源 <em>clavus</em> = 釘子 (nail)</div>
+                  <div>• 基原：<em>Eugenia caryophyllus</em> (= <em>Syzygium aromaticum</em>，<strong>Myrtaceae 桃金孃科</strong>)</div>
+                  <div>• 部位：花蕾由綠轉深紅 (crimson) 時採收之<strong>乾燥花蕾 (dried flower bud)</strong></div>
+                </td>
+                <td class="py-3 px-3.5 space-y-1">
+                  <div>• 總酚類 <strong>&ge; 85%</strong>，主成分 <strong>eugenol (4-allyl-2-methoxyphenol, 70–95%)</strong>、eugenol acetate、5–8% β-caryophyllene</div>
+                  <div>• <strong>新鮮果香味來源</strong>：微量成分 <strong>methyl-n-amyl ketone</strong></div>
+                  <div>• <strong>鹼溶酸沉純化</strong>：丁香油＋10% NaOH → sodium eugenolate → 乙醚洗去非酚雜質 → 硫酸酸化 → 水蒸氣蒸餾得純 eugenol</div>
+                </td>
+                <td class="py-3 px-3.5"><strong>牙科止痛劑 (dental analgesic)</strong>，常與氧化鋅 (ZnO) 混合做暫時補牙填充劑；亦為工業合成 <strong>vanillin (香蘭素)</strong> 的原料</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3.5 font-bold text-[#143d2b] whitespace-nowrap">3. 肉豆蔻與其精油<br>Nutmeg &amp; Oil</td>
+                <td class="py-3 px-3.5 space-y-1">
+                  <div>• 基原：<em>Myristica fragrans</em> (<strong>Myristicaceae 肉豆蔻科</strong>)</div>
+                  <div>• 部位：去除種皮 (seed coat) 與假種皮 (arillode) 之<strong>乾燥成熟種子</strong>；外層常塗薄石灰防蟲（檳城產者除外）</div>
+                  <div>• <strong>Nutmeg oil</strong> 由乾燥種仁 (kernels) 水蒸氣蒸餾</div>
+                </td>
+                <td class="py-3 px-3.5 space-y-1">
+                  <div>• 固定油 25–40% 常溫呈固態，稱 <strong>"nutmeg butter"</strong></div>
+                  <div>• 揮發油 8–15%，含苯基丙烷類 <strong>myristicin</strong> (5–12%) 與 <strong>safrole</strong> (1–2%)，以及 α-pinene、β-pinene、sabinene</div>
+                </td>
+                <td class="py-3 px-3.5">調味料與驅風劑；高劑量（達 <strong>15 g</strong>）具<strong>迷幻作用 (hallucinogenic)</strong>，伴隨皮膚潮紅、心搏過速 (tachycardia) 與無唾液分泌</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-3.5 font-bold text-[#143d2b] whitespace-nowrap">4. 薄荷與薄荷油<br>Peppermint &amp; Oil</td>
+                <td class="py-3 px-3.5 space-y-1">
+                  <div>• 歐薄荷：<em>Mentha piperita</em> 乾燥葉及花頂（American peppermint oil）</div>
+                  <div>• 日本薄荷：<em>M. arvensis</em> var. <em>piperascens</em>（<strong>Lamiaceae 唇形科</strong>）</div>
+                  <div>• 規格：總酯類 &ge; 5%（以 methyl acetate 計），總薄荷腦 (total menthol) &ge; 50%</div>
+                </td>
+                <td class="py-3 px-3.5 space-y-1">
+                  <div>• 主成分：游離 <strong>(-)-menthol (50–78%)</strong>、薄荷酯、(+)-menthone、(-)-menthone、cineole、(+)-menthofuran</div>
+                  <div>• <strong>生合成關鍵分歧 (P.43–44)</strong>：Geranyl PP → <em>4S-limonene synthase</em> → <strong>(-)-(4S)-limonene</strong>（第一個環狀單萜）：<br>
+                  ① <strong>C-3 羥基化</strong> → (-)-trans-isopiperitenol → (+)-pulegone → (-)-menthone → <strong>(-)-menthol (歐薄荷路徑)</strong><br>
+                  ② <strong>C-6 羥基化</strong> → (-)-trans-carveol → <strong>(-)-carvone (綠薄荷路徑)</strong></div>
+                </td>
+                <td class="py-3 px-3.5">
+                  • 矯味劑、驅風劑、抗刺激止癢（吸氣產生清涼感）<br>
+                  • <strong>日照影響 (P.45)</strong>：高緯度<strong>長日照</strong>產高 (-)-menthol；<strong>短日照</strong>產高 <strong>(+)-menthofuran</strong>（高達 30%，產生令人不悅的甜膩氣味）
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 頁籤三：歷屆國考真題測驗 (Quiz - 完整 35 題)              -->
+    <!-- ========================================================= -->
+    <section id="sec-quiz" class="hidden animate-fade-in max-w-3xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 sm:p-8">
+        <!-- 測驗頂部控制列 -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-stone-200">
+          <div>
+            <h2 class="text-lg font-bold text-[#143d2b]">藥師國考真題隨機測驗（101/2 – 115/7）</h2>
+            <p class="text-xs text-stone-500 mt-0.5">完整收錄簡報第 47–54 頁全部 35 題國考題，附結構辨識說明與詳細解析</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="startQuiz(10)" class="px-3.5 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-xs sm:text-sm font-bold text-stone-700 transition">隨機 10 題</button>
+            <button onclick="startQuiz(20)" class="px-3.5 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-xs sm:text-sm font-bold text-stone-700 transition">隨機 20 題</button>
+            <button onclick="startQuiz(35)" class="px-3.5 py-2 rounded-xl bg-[#1c523b] hover:bg-[#143d2b] text-xs sm:text-sm font-bold text-white transition shadow-sm">全部 35 題挑戰</button>
+          </div>
+        </div>
+
+        <!-- 測驗作答區 -->
+        <div id="quiz-content">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-stone-500 mb-3">
+            <span id="q-progress" class="bg-stone-100 px-3 py-1 rounded-lg text-stone-700">第 1 / 10 題</span>
+            <span id="q-score" class="text-[#1c523b] font-bold">目前得分：0</span>
+          </div>
+
+          <h3 id="q-text" class="text-base sm:text-lg font-bold text-stone-800 leading-relaxed mb-4">
+            載入題目中...
+          </h3>
+
+          <!-- 若該題含化學結構辨識，顯示專屬 SVG 結構圖卡 -->
+          <div id="q-svg-box" class="hidden mb-5 p-4 rounded-xl bg-stone-50 border border-stone-200">
+          </div>
+
+          <div id="options-list" class="space-y-2.5">
+            <!-- 選項動態生成 -->
+          </div>
+
+          <div id="q-explanation" class="hidden mt-5 p-4 rounded-xl bg-emerald-50/70 border-l-4 border-[#1c523b] text-xs sm:text-sm text-stone-800 leading-relaxed">
+          </div>
+
+          <div class="mt-6 flex items-center justify-between pt-4 border-t border-stone-100">
+            <span id="q-tag" class="text-xs font-bold px-3 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200">國考真題</span>
+            <button id="next-q-btn" onclick="nextQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-[#1c523b] hover:bg-[#143d2b] text-white font-bold text-sm transition">
+              下一題 →
+            </button>
+          </div>
+        </div>
+
+        <!-- 測驗結算與錯題回顧區 -->
+        <div id="quiz-summary" class="hidden space-y-5">
+          <div class="p-6 rounded-2xl bg-gradient-to-br from-[#143d2b] to-[#246348] text-white text-center">
+            <div class="text-xs uppercase tracking-wider text-amber-300 font-bold mb-1">測驗成績結算</div>
+            <div id="summary-score-big" class="text-3xl sm:text-4xl font-extrabold mb-1">8 / 10 題 (80%)</div>
+            <p id="summary-feedback" class="text-xs sm:text-sm text-emerald-100">表現優異！繼續複習錯題即可穩拿揮發油全部國考分數。</p>
+            <div class="mt-4 flex justify-center gap-2">
+              <button onclick="startQuiz(10)" class="px-4 py-2 rounded-xl bg-white text-[#143d2b] font-bold text-xs sm:text-sm hover:bg-stone-100 transition">再練 10 題</button>
+              <button onclick="startQuiz(35)" class="px-4 py-2 rounded-xl bg-amber-400 text-[#143d2b] font-bold text-xs sm:text-sm hover:bg-amber-300 transition">挑戰全 35 題</button>
+            </div>
+          </div>
+
+          <div id="wrong-review-container" class="space-y-3">
+            <!-- 錯題回顧動態生成 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-stone-200 py-4 mt-10">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-stone-400">
+      生藥學互動複習庫｜揮發油（Volatile Oils）• 嚴格依據張訓碩老師簡報 (P.1–54) 編製
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JavaScript 完整資料庫與互動邏輯                            -->
+  <!-- ========================================================= -->
+  <script>
+    // ===========================================================
+    // 1. 28 張翻牌記憶字卡資料庫 (嚴格對應簡報 P.1–45)
+    // ===========================================================
+    const cardsData = [
+      // --- 分類一：通論與分泌組織 (6張) ---
+      {
+        id: "c1",
+        cat: "general-tissue",
+        catLabel: "通論與生合成",
+        badgeStyle: "bg-emerald-50 text-emerald-800 border-emerald-200",
+        borderTopStyle: "border-t-emerald-700",
+        q: "揮發油（Volatile oils）的別稱是什麼？它和「香料（Spices）」在定義上有何不同？",
+        sub: "簡報 P.4｜Volatile oils vs. Spices",
+        ansTitle: "精油 / 醚油（Ethereal / Essential oils）",
+        details: [
+          { label: "揮發油定義", val: "代表植物的「精華 (essences)」或具氣味的成分，在常溫暴露於空氣中會揮發。" },
+          { label: "香料 (Spices) 定義", val: "含有揮發油的乾燥、芳香或辛辣植物部位，主要用於食物調味 (seasoning)，而非提供營養。" }
+        ],
+        tip: "常考名詞辨析：Volatile oils = Ethereal oils = Essential oils。"
+      },
+      {
+        id: "c2",
+        cat: "general-tissue",
+        catLabel: "通論與生合成",
+        badgeStyle: "bg-emerald-50 text-emerald-800 border-emerald-200",
+        borderTopStyle: "border-t-emerald-700",
+        q: "揮發油與香料的两大化學組成類別為何？各自經由哪一條生合成路徑產生？",
+        sub: "簡報 P.16, 27｜Biosynthetic Origin",
+        ansTitle: "單萜類（Mevalonic acid）vs. 芳香族類（Shikimic acid）",
+        details: [
+          { label: "Terpenoid derivatives（萜類衍生物）", val: "主要為 Monoterpenoids（無苯環/直鏈單萜），走 Acetate-mevalonic acid pathway（例：citronellol, menthol, limonene, cineole）。" },
+          { label: "Aromatic compounds（芳香族化合物）", val: "主要為 Phenylpropanoids（C6 苯環接 C3 丙烷側鏈），走 Shikimic acid-phenylpropanoid route（例：eugenol, anethole, cinnamaldehyde, methyl salicylate）。" }
+        ],
+        tip: "國考秒殺判斷法：有苯環的成分 → 選 Shikimic acid pathway；無苯環的萜類 → 選 Mevalonic acid pathway！"
+      },
+      {
+        id: "c3",
+        cat: "general-tissue",
+        catLabel: "分泌組織考點",
+        badgeStyle: "bg-emerald-50 text-emerald-800 border-emerald-200",
+        borderTopStyle: "border-t-emerald-700",
+        q: "請配對四大植物科別與其特有的揮發油「特化分泌構造」（國考高頻必考題）！",
+        sub: "簡報 P.14｜Specialized Secretory Structures",
+        ansTitle: "唇形腺毛、胡椒柔細胞、繖形油管、松芸溶離生道",
+        details: [
+          { label: "Lamiaceae（唇形科，舊稱 Labiatae）", val: "Glandular hairs（腺毛），例如薄荷 Mentha 屬。" },
+          { label: "Piperaceae（胡椒科）", val: "Modified parenchymal cells（變異柔細胞）。" },
+          { label: "Apiaceae（繖形科）", val: "Oil-tubes called vittae（稱為油室的油管），位於果皮 pericarp。" },
+          { label: "Pinaceae（松科）& Rutaceae（芸香科）", val: "Lysigenous passages（溶生通道）或 Schizogenous passages（離生通道）。" }
+        ],
+        tip: "陷阱提醒：茜草科 (Rubiaceae) 不是溶生/離生通道，只有松科 (Pinaceae) 與芸香科 (Rutaceae) 才是！"
+      },
+      {
+        id: "c4",
+        cat: "general-tissue",
+        catLabel: "分泌組織考點",
+        badgeStyle: "bg-emerald-50 text-emerald-800 border-emerald-200",
+        borderTopStyle: "border-t-emerald-700",
+        q: "內部分泌腔中，「離生分泌組織（Schizogenous）」與「溶生分泌組織（Lysigenous）」的構造差異與代表生藥為何？",
+        sub: "簡報 P.11｜Secretory Cavity",
+        ansTitle: "細胞中層裂開（完整）vs. 細胞本身溶解（不完整）",
+        details: [
+          { label: "離生分泌組織 (Schizogenous)", val: "分泌細胞中層裂開、細胞間隙擴大形成腔隙，四周分泌細胞較完整（例：當歸）。" },
+          { label: "溶生分泌組織 (Lysigenous)", val: "分泌細胞本身溶解而形成腔室，腔室周圍細胞不完整（例：橘皮）。" }
+        ],
+        tip: "「離」生是細胞分開（細胞完整）；「溶」生是細胞溶解破掉（周圍不完整）。"
+      },
+      {
+        id: "c5",
+        cat: "general-tissue",
+        catLabel: "分泌組織考點",
+        badgeStyle: "bg-emerald-50 text-emerald-800 border-emerald-200",
+        borderTopStyle: "border-t-emerald-700",
+        q: "植物各器官分佈考點：玫瑰（Rose）、薄荷（Mints）、繖形科果實、柳橙（Orange）的揮發油各存在於哪個部位？",
+        sub: "簡報 P.15｜Plant Organs Containing Volatile Oils",
+        ansTitle: "玫瑰在花瓣、薄荷在莖葉腺毛、繖形科在果皮",
+        details: [
+          { label: "Conifers（針葉樹）", val: "存在於所有組織 (all tissues)。" },
+          { label: "Rose（玫瑰）", val: "僅大量存在於花瓣 (petals)。" },
+          { label: "Cinnamon（肉桂）", val: "僅存在於樹皮與葉片 (bark and leaves)。" },
+          { label: "Apiaceous fruits & Mints & Orange", val: "繖形科果實僅在果皮 (pericarp)；薄荷僅在莖葉腺毛；柳橙花瓣與果皮 (rind) 各含不同種類精油。" }
+        ],
+        tip: "101/2 國考真題：玫瑰的揮發油含在「花瓣 (petals)」中！"
+      },
+      {
+        id: "c6",
+        cat: "general-tissue",
+        catLabel: "分泌組織考點",
+        badgeStyle: "bg-emerald-50 text-emerald-800 border-emerald-200",
+        borderTopStyle: "border-t-emerald-700",
+        q: "油細胞（Oil cell）、樹脂道（Resin canal）與乳汁管（Laticifer）分別出現於哪些代表植物？",
+        sub: "簡報 P.10, 12–13｜Internal Secretory Tissues",
+        ansTitle: "油細胞在肉桂/薑/菖蒲；樹脂道在松樹；乳汁管分無節與有節",
+        details: [
+          { label: "油細胞 (Oil cell)", val: "單個散生，充滿分泌物後即死亡，見於肉桂、薑、菖蒲（黏液細胞則見於白及、半夏、知母）。" },
+          { label: "樹脂道 (Resin canal)", val: "見於松樹樹幹（貯存油脂）；黏液道見於美人蕉和椴樹。" },
+          { label: "乳汁管 (Laticifer)", val: "多核活細胞。無節乳管 (Non-articulated)：單細胞構成（杜仲、長春花）；有節乳管 (Articulated)：多細胞隔膜消失（蒲公英、罌粟）。" }
+        ],
+        tip: "注意只有「乳汁管 (laticifer)」是多核的「活細胞」，一般油細胞充滿分泌物後即成為死亡儲存細胞。"
+      },
+
+      // --- 分類二：製備與理化性質 (5張) ---
+      {
+        id: "c7",
+        cat: "prep-prop",
+        catLabel: "理化性質鑑別",
+        badgeStyle: "bg-amber-50 text-amber-900 border-amber-200",
+        borderTopStyle: "border-t-amber-600",
+        q: "揮發油有哪些共通物理性質？如何與「固定油（Fixed oils）」區分？",
+        sub: "簡報 P.17–18｜Physical & Chemical Differentiation",
+        ansTitle: "高折射率、具光學活性、不留永久油漬、不可皂化、不會酸敗",
+        details: [
+          { label: "揮發油共通物理性", val: "具特殊氣味、高折射率 (high refractive indices)、多具光學活性（比旋光度為重要鑑別指標）、不溶於水、溶於乙醚與乙醇。" },
+          { label: "與固定油四大差異", val: "1. 可蒸餾取得；2. 非脂肪酸甘油酯，滴在紙上不留永久油漬；3. 不能被鹼皂化；4. 不會酸敗 (rancid)，但照光與空氣會氧化樹脂化 (oxidize and resinify)。" }
+        ],
+        tip: "注意：揮發油「不會酸敗 (do not become rancid)」，那是固定油的特性；揮發油照光空氣會「氧化並樹脂化」。"
+      },
+      {
+        id: "c8",
+        cat: "prep-prop",
+        catLabel: "製備方法考點",
+        badgeStyle: "bg-amber-50 text-amber-900 border-amber-200",
+        borderTopStyle: "border-t-amber-600",
+        q: "水蒸氣蒸餾法（Steam distillation）適用於哪些生藥？其最大缺點與理想蒸餾條件為何？",
+        sub: "簡報 P.21–22｜Direct Steam Distillation",
+        ansTitle: "薄荷、綠薄荷、丁香油、肉豆蔻油；高溫易水解或分解",
+        details: [
+          { label: "適用生藥", val: "新鮮植物草本（peppermint, spearmint）、丁香油 (clove oil)、肉豆蔻油 (nutmeg oil)、冬青油 (wintergreen oil)。" },
+          { label: "缺點與理想條件", val: "高溫可能使部分成分水解 (hydrolyze) 或分解 (decomposed)；理想蒸餾需提供最高蒸汽擴散速率並將水解與分解降至最低。" }
+        ],
+        tip: "101/2 國考考點：丁香油 (Clove oil) 是用「水蒸氣蒸餾法」取得，不是有機溶劑萃取！"
+      },
+      {
+        id: "c9",
+        cat: "prep-prop",
+        catLabel: "製備方法考點",
+        badgeStyle: "bg-amber-50 text-amber-900 border-amber-200",
+        borderTopStyle: "border-t-amber-600",
+        q: "壓榨法（Expression）與 Ecuelle method（刺果盤法）專門用於提取哪一類揮發油？原理為何？",
+        sub: "簡報 P.21, 23｜Expression & Ecuelle Method",
+        ansTitle: "柑橘類果皮精油（Lemon oil, Orange oil, Citrus oil）",
+        details: [
+          { label: "為何用壓榨法", val: "檸檬油、甜橙油等柑橘精油受熱蒸餾會分解變質，故採不加熱冷壓榨法 (expression without the aid of heat)。" },
+          { label: "Ecuelle method 原理", val: "滾壓刺破果皮油囊釋出精油，同時以細水噴霧沖洗果皮（中心管同時抽取果汁），最後將油水乳劑離心分離。" }
+        ],
+        tip: "看到 Ecuelle method 或 Expression（壓榨法），直接選柑橘油 (citrus oil) / 檸檬油 (lemon oil)！"
+      },
+      {
+        id: "c10",
+        cat: "prep-prop",
+        catLabel: "製備方法考點",
+        badgeStyle: "bg-amber-50 text-amber-900 border-amber-200",
+        borderTopStyle: "border-t-amber-600",
+        q: "何謂油脂吸附法（Enfleurage）？與溶劑抽提法（Extraction）各自有何優缺點與適用對象？",
+        sub: "簡報 P.21, 24–25｜Enfleurage & Extraction",
+        ansTitle: "Enfleurage 用無味脂肪吸附花瓣（Rose oil）；Extraction 恆溫 50°C 香氣最自然",
+        details: [
+          { label: "油脂吸附法 (Enfleurage)", val: "適用於精油含量極低的花瓣（如 Rose oil 玫瑰油）。玻璃板塗無味脂肪反覆吸附鮮花香氣後，再用酒精把精油抽提出來。" },
+          { label: "溶劑抽提法 (Extraction)", val: "以石油醚或苯在恆溫約 50°C 抽提。最大優點是無高溫破壞、香氣最自然 (natural odor)，但成本比蒸餾法高。" }
+        ],
+        tip: "109/7 國考題：製備揮發油之「油脂吸附法」英文名稱即為 Enfleurage。"
+      },
+      {
+        id: "c11",
+        cat: "prep-prop",
+        catLabel: "立體化學與嗅覺",
+        badgeStyle: "bg-amber-50 text-amber-900 border-amber-200",
+        borderTopStyle: "border-t-amber-600",
+        q: "為什麼 (+)-Carvone 與 (-)-Carvone 聞起來味道完全不同？這符合哪一個嗅覺理論？",
+        sub: "簡報 P.28–29｜Stereochemical Theory of Olfactory",
+        ansTitle: "(+)-Carvone 為葛縷子味；(-)-Carvone 為綠薄荷味（嗅覺立體化學理論）",
+        details: [
+          { label: "鏡像異構物氣味差異", val: "(+)-Carvone 具有葛縷子 (caraway) 的氣味與風味；(-)-Carvone 則產生綠薄荷 (spearmint) 的氣味與風味。" },
+          { label: "嗅覺立體化學理論", val: "鼻腔內有不同形狀大小的嗅覺受體位點，氣味分子的立體組態必須與受體互補契合，才能引發神經衝動傳至大腦。" }
+        ],
+        tip: "記憶口訣：右旋 (+)-Carvone 在 Caraway (葛縷子)；左旋 (-)-Carvone 在 Spearmint (綠薄荷)。"
+      },
+
+      // --- 分類三：代表精油 Table 1-1 ~ 1-4 (10張) ---
+      {
+        id: "c12",
+        cat: "table-oils",
+        catLabel: "Table 1-1 代表精油",
+        badgeStyle: "bg-teal-50 text-teal-800 border-teal-200",
+        borderTopStyle: "border-t-teal-600",
+        q: "大茴香（Anise）與小茴香（Fennel）的基原學名、科別、使用部位與主成分為何？",
+        sub: "簡報 P.5–6｜Anise & Fennel",
+        ansTitle: "皆屬 Apiaceae (繖形科) 乾燥成熟果實；主成分皆為 (E)-anethole",
+        details: [
+          { label: "大茴香 Anise (aniseed)", val: "Pimpinella anisum (Apiaceae) 乾燥成熟果實；揮發油 1–3%，含 80–90% (E)-anethole、10–15% chavicol（矯味劑）。" },
+          { label: "小茴香 Fennel", val: "Foeniculum vulgare (Apiaceae) 乾燥成熟果實；揮發油含 65–70% (E)-anethole、10–15% limonene、6–7% fenchone、4% methyl chavicol（矯味、驅風）。" }
+        ],
+        tip: "國考常考陷阱：大茴香主成分是 (E)-anethole，不是 carvone！"
+      },
+      {
+        id: "c13",
+        cat: "table-oils",
+        catLabel: "Table 1-1 代表精油",
+        badgeStyle: "bg-teal-50 text-teal-800 border-teal-200",
+        borderTopStyle: "border-t-teal-600",
+        q: "葛縷子（Caraway）的基原、科別、使用部位與主要成分比例為何？",
+        sub: "簡報 P.5｜Caraway",
+        ansTitle: "Carum carvi (Apiaceae 繖形科) 乾燥成熟果實；含 50–85% (+)-carvone",
+        details: [
+          { label: "基原與部位", val: "二年生草本 Carum carvi (Apiaceae 繖形科) 的乾燥成熟果實 (dried, ripe fruit)。" },
+          { label: "成分與用途", val: "含 3–6% 揮發油，內含 50–85% (+)-carvone 與 40–50% (+)-limonene；作矯味劑 (Flavor)。" }
+        ],
+        tip: "繖形科三大乾燥成熟果實：Anise、Caraway、Fennel（111/2 國考題曾與 Thyme 比較使用部位）。"
+      },
+      {
+        id: "c14",
+        cat: "table-oils",
+        catLabel: "Table 1-1 代表精油",
+        badgeStyle: "bg-teal-50 text-teal-800 border-teal-200",
+        borderTopStyle: "border-t-teal-600",
+        q: "香茅油（Citronella oil）的基原植物、科別、主要成分與用途為何？",
+        sub: "簡報 P.5｜Citronella oil",
+        ansTitle: "Cymbopogon winterianus (Poaceae 禾本科)；含 (+)-citronellol 與 geraniol",
+        details: [
+          { label: "基原與部位", val: "禾本科 Poaceae 草本 Cymbopogon winterianus 新鮮或半乾燥葉片經水蒸氣蒸餾。" },
+          { label: "成分與用途", val: "含 (+)-citronellol 與 25–40% geraniol；用於香水與驅蟲劑 (Perfume, insect repellant)。" }
+        ],
+        tip: "102/2 國考題：Citronellol 無苯環，其生合成屬於 mevalonic acid pathway。"
+      },
+      {
+        id: "c15",
+        cat: "table-oils",
+        catLabel: "Table 1-1 代表精油",
+        badgeStyle: "bg-teal-50 text-teal-800 border-teal-200",
+        borderTopStyle: "border-t-teal-600",
+        q: "桉葉油（Eucalyptus oil，尤加利油）的基原、科別、使用部位、主成分與用途為何？",
+        sub: "簡報 P.5｜Eucalyptus oil",
+        ansTitle: "Eucalyptus globulus (Myrtaceae 桃金孃科) 乾燥鐮刀形葉；含 70–85% cineole",
+        details: [
+          { label: "基原與特殊部位", val: "Eucalyptus globulus (Myrtaceae 桃金孃科) 的乾燥鐮刀形葉 (dried, scythe-shaped leaf)。" },
+          { label: "成分與用途", val: "含 70–85% cineole（桉葉油醇）與 5–15% α-pinene；具防腐殺菌、輕度麻醉、刺激性祛痰 (stimulating expectorant) 作用。" }
+        ],
+        tip: "Cineole 是單萜氧化物，無苯環，走 acetate-mevalonic acid pathway（114/7 國考題考點）。"
+      },
+      {
+        id: "c16",
+        cat: "table-oils",
+        catLabel: "Table 1-2 代表精油",
+        badgeStyle: "bg-teal-50 text-teal-800 border-teal-200",
+        borderTopStyle: "border-t-teal-600",
+        q: "薰衣草油（Lavender oil）的基原植物、科別、部位與主要酯類成分為何？",
+        sub: "簡報 P.6｜Lavender oil",
+        ansTitle: "Lavandula angustifolia (Lamiaceae 唇形科) 新鮮花頂；含 30–60% (-)-linalyl acetate",
+        details: [
+          { label: "基原與部位", val: "矮灌木 Lavandula angustifolia (Lamiaceae 唇形科) 新鮮花頂 (fresh flowering tops) 水蒸氣蒸餾。" },
+          { label: "成分與用途", val: "含 30–60% (-)-linalyl acetate、(-)-linalool、cineole、terpinen-4-ol；用於香水 (Perfume)。" }
+        ],
+        tip: "111/2 國考題：Lavandula angustifolia 屬於唇形科 (Lamiaceae)，不是繖形科！"
+      },
+      {
+        id: "c17",
+        cat: "table-oils",
+        catLabel: "Table 1-2 代表精油",
+        badgeStyle: "bg-teal-50 text-teal-800 border-teal-200",
+        borderTopStyle: "border-t-teal-600",
+        q: "檸檬油（Lemon oil）與甜橙油（Orange oil）的基原、製法與主成分比例有何異同？",
+        sub: "簡報 P.6｜Lemon oil & Orange oil",
+        ansTitle: "皆屬 Rutaceae (芸香科) 新鮮果皮冷壓榨法；主成分皆為 (+)-limonene",
+        details: [
+          { label: "檸檬油 Lemon oil", val: "Citrus limon (Rutaceae) 新鮮果皮不加熱壓榨；含 70–80% (+)-limonene、8–10% β-pinene、8–10% γ-terpinene、2–4% citral（香味來源）。" },
+          { label: "甜橙油 Orange oil", val: "Citrus sinensis (Rutaceae) 成熟新鮮果皮壓榨；含 > 90% limonene 與 1–2% decanal。" }
+        ],
+        tip: "105/2 國考題：檸檬油製備方法為「壓榨法」，含量最高的主成分為「limonene (70–80%)」（註：citral 雖是香氣來源但僅佔 2–4%）。"
+      },
+      {
+        id: "c18",
+        cat: "table-oils",
+        catLabel: "Table 1-3 代表精油",
+        badgeStyle: "bg-teal-50 text-teal-800 border-teal-200",
+        borderTopStyle: "border-t-teal-600",
+        q: "松油（Pine oil）與松節油（Turpentine oil）同為 Pinus palustris (松科)，兩者的製法、成分與用途有何不同？",
+        sub: "簡報 P.7–8｜Pine oil vs. Turpentine oil",
+        ansTitle: "松油取自木材（65% α-terpineol，消毒除臭）；松節油取自油樹脂（65% α-pinene，抗刺激）",
+        details: [
+          { label: "松油 Pine oil", val: "Pinus palustris (Pinaceae 松科) 木材抽提分餾或蒸餾；含 65% α-terpineol、10% methyl chavicol、9% borneol、8% fenchol；作消毒劑、除臭劑。" },
+          { label: "松節油 Turpentine oil", val: "由 Pinus palustris 的油樹脂 (oleoresin) 蒸餾取得；含 65% α-pinene、30% β-pinene；作抗刺激劑 (Counterirritant)。" }
+        ],
+        tip: "110/7 國考題：α-pinene 具有雙環結構（四員環＋六員環橋接），而 d-camphor 與 l-thujone 亦為雙環單萜考點。"
+      },
+      {
+        id: "c19",
+        cat: "table-oils",
+        catLabel: "Table 1-3 代表精油",
+        badgeStyle: "bg-teal-50 text-teal-800 border-teal-200",
+        borderTopStyle: "border-t-teal-600",
+        q: "玫瑰油（Rose oil / otto of rose）與綠薄荷油（Spearmint oil）的基原、科別與主成分為何？",
+        sub: "簡報 P.7｜Rose oil & Spearmint oil",
+        ansTitle: "玫瑰油屬薔薇科（含 geraniol）；綠薄荷油屬唇形科（含 45–60% (-)-carvone）",
+        details: [
+          { label: "玫瑰油 Rose oil", val: "Rosa gallica, R. damascena, R. alba, R. centifolia (Rosaceae 薔薇科) 新鮮花朵；含 geraniol、(-)-citronellol、nerol、2-phenylethanol；作香水。" },
+          { label: "綠薄荷油 Spearmint oil", val: "Mentha spicata 或 M. cardiaca (Lamiaceae 唇形科) 新鮮開花地上部蒸餾；含 45–60% (-)-carvone、(-)-limonene、cineole；作矯味、驅風。" }
+        ],
+        tip: "108/2 國考真題：Spearmint oil 主要含左旋的 l-carvone（即 (-)-carvone）。"
+      },
+      {
+        id: "c20",
+        cat: "table-oils",
+        catLabel: "Table 1-4 代表精油",
+        badgeStyle: "bg-teal-50 text-teal-800 border-teal-200",
+        borderTopStyle: "border-t-teal-600",
+        q: "百里香（Thyme）的基原、科別、使用部位與主要酚類/萜類成分為何？",
+        sub: "簡報 P.8｜Thyme",
+        ansTitle: "Thymus vulgaris / T. zygis (Lamiaceae 唇形科) 乾燥葉片與花頂；含 thymol 與 carvacrol",
+        details: [
+          { label: "基原與部位", val: "常綠草本灌木 Thymus vulgaris, T. zygis (Lamiaceae 唇形科) 的乾燥葉片與花頂 (dried leaves and flowering tops)。" },
+          { label: "成分與用途", val: "揮發油含 thymol、carvacrol、p-cymene、α-terpinene、γ-terpinene；作矯味劑 (Flavor)。" }
+        ],
+        tip: "111/2 國考考點：Thyme 使用部位是「葉片與花頂」，與 Anise、Caraway、Fennel 使用「果實」不同！"
+      },
+      {
+        id: "c21",
+        cat: "table-oils",
+        catLabel: "Table 1-4 代表精油",
+        badgeStyle: "bg-teal-50 text-teal-800 border-teal-200",
+        borderTopStyle: "border-t-teal-600",
+        q: "冬青油（Wintergreen oil / Betula oil）的兩大植物來源、主成分與藥理作用為何？",
+        sub: "簡報 P.8｜Wintergreen oil",
+        ansTitle: "石南科葉片或樺木科樹皮；含 98% methyl salicylate（抗刺激、抗發炎）",
+        details: [
+          { label: "兩大基原與部位", val: "1. Gaultheria procumbens (Ericaceae 石南科) 乾燥葉片；2. Betula lenta (Betulaceae 樺木科) 樹皮，經水蒸氣蒸餾。" },
+          { label: "主成分與用途", val: "含 98% methyl salicylate（水楊酸甲酯）；作矯味劑、抗刺激劑 (Counterirritant)、抗發炎 (Anti-inflammatory)。" }
+        ],
+        tip: "111/7 考 Betula lenta 樹皮主成分為 methyl salicylate；112/2 考 wintergreen oil 具抗發炎作用！"
+      },
+
+      // --- 分類四：四大重點生藥專論 (7張) ---
+      {
+        id: "c22",
+        cat: "monographs",
+        catLabel: "專論 1：肉桂",
+        badgeStyle: "bg-rose-50 text-rose-800 border-rose-200",
+        borderTopStyle: "border-t-rose-600",
+        q: "簡報介紹的三種肉桂（Saigon、Ceylon、Cassia）基原學名與精油含量高低為何？桂皮油從哪個部位蒸餾？",
+        sub: "簡報 P.30–32｜Cinnamon & Cinnamon oil",
+        ansTitle: "Saigon (2–6%) > Cassia (0.5–1.5%) > Ceylon (0.5–1%)；桂皮油取自葉與嫩枝",
+        details: [
+          { label: "三種肉桂樹皮", val: "皆屬 Lauraceae (樟科)：西貢肉桂 Cinnamomum loureirii (2–6% 最高)；中國肉桂 C. cassia (0.5–1.5%)；錫蘭肉桂 C. zeylanicum 幼枝內皮 (0.5–1%)。樹皮含 mannitol（甜味）與 tannin。" },
+          { label: "桂皮油 Cinnamon oil (Cassia oil)", val: "由 C. cassia 的葉與嫩枝 (leaves and twigs) 蒸餾取得，含 80–95% cinnamic aldehyde (cinnamaldehyde)。" }
+        ],
+        tip: "注意：桂皮藥材用「樹皮」，但商業桂皮油 (Cassia oil) 是從 C. cassia 的「葉與嫩枝」蒸餾！"
+      },
+      {
+        id: "c23",
+        cat: "monographs",
+        catLabel: "專論 2：丁香",
+        badgeStyle: "bg-rose-50 text-rose-800 border-rose-200",
+        borderTopStyle: "border-t-rose-600",
+        q: "丁香（Clove）的拉丁字源、科別、採收時機，以及丁香油中「新鮮果香味」的來源成分為何？",
+        sub: "簡報 P.33–34｜Clove & Clove oil",
+        ansTitle: "Clavus = 釘子；Myrtaceae 桃金孃科花蕾由綠轉深紅採收；果香味來自 methyl-n-amyl ketone",
+        details: [
+          { label: "字源、基原與部位", val: "Clove 源自拉丁文 clavus (nail 釘子)；基原 Eugenia caryophyllus (= Syzygium aromaticum)，屬 Myrtaceae (桃金孃科)，在花蕾由綠轉深紅 (crimson) 時採收乾燥。" },
+          { label: "關鍵成分", val: "含 14–20% 揮發油；丁香油總酚 >= 85%（free eugenol 70–95%），但新鮮果香味來自微量成分 methyl-n-amyl ketone。" }
+        ],
+        tip: "108/7 國考陷阱：丁香科別是 Myrtaceae (桃金孃科)，不是 Myricaceae (楊梅科)！"
+      },
+      {
+        id: "c24",
+        cat: "monographs",
+        catLabel: "專論 2：丁香",
+        badgeStyle: "bg-rose-50 text-rose-800 border-rose-200",
+        borderTopStyle: "border-t-rose-600",
+        q: "如何從丁香油中分離純化 Eugenol？Eugenol 在牙科與工業上有何重要用途？",
+        sub: "簡報 P.35–36｜Eugenol Extraction & Uses",
+        ansTitle: "10% NaOH 鹼溶 → 乙醚洗去雜質 → 硫酸酸化 → 蒸餾；牙科止痛與合成 Vanillin",
+        details: [
+          { label: "鹼溶酸沉純化步驟", val: "丁香油與 10% NaOH 振搖 → 生成水溶性 sodium eugenolate → 以乙醚洗去非酚類雜質 → 加硫酸分解還原 → 水蒸氣蒸餾得純 eugenol (4-allyl-2-methoxyphenol)。" },
+          { label: "臨床與工業用途", val: "1. 牙科止痛劑 (dental analgesic)，常與氧化鋅 (ZnO) 混合做暫時補牙填充劑；2. 工業商業化生產 vanillin (香蘭素) 的原料。" }
+        ],
+        tip: "結構辨識：Eugenol 苯環上有 1 個 OH、1 個 OCH3、1 個烯丙基 (-CH2-CH=CH2)；Vanillin 則是把烯丙基氧化成醛基 (-CHO)。"
+      },
+      {
+        id: "c25",
+        cat: "monographs",
+        catLabel: "專論 3：肉豆蔻",
+        badgeStyle: "bg-rose-50 text-rose-800 border-rose-200",
+        borderTopStyle: "border-t-rose-600",
+        q: "肉豆蔻（Nutmeg）的使用部位加工處理、Nutmeg butter 是什麼？過量服用有何毒性反應？",
+        sub: "簡報 P.37–39｜Nutmeg (Myristica)",
+        ansTitle: "去種皮與假種皮之乾燥成熟種子（塗石灰防蟲）；高劑量 (15g) 具迷幻作用",
+        details: [
+          { label: "基原與加工", val: "Myristica fragrans (Myristicaceae 肉豆蔻科) 去除種皮 (seed coat) 與假種皮 (arillode) 的乾燥成熟種子，外層常塗薄石灰防蟲（檳城產者除外）。" },
+          { label: "成分與毒性", val: "含 25–40% 常溫呈固態的固定油，稱 \"nutmeg butter\"；揮發油含 myristicin 與 safrole。大量服用（達 15 g）會產生迷幻作用 (hallucinogenic)，伴隨皮膚潮紅、心搏過速與無唾液分泌。" }
+        ],
+        tip: "Nutmeg oil（肉豆蔻油）是由乾燥種仁 (kernels) 經「水蒸氣蒸餾 (steam distillation)」取得（110/2 國考題）。"
+      },
+      {
+        id: "c26",
+        cat: "monographs",
+        catLabel: "專論 4：薄荷",
+        badgeStyle: "bg-rose-50 text-rose-800 border-rose-200",
+        borderTopStyle: "border-t-rose-600",
+        q: "歐薄荷油（American peppermint oil）與日本薄荷油的基原為何？藥典對薄荷油的成分含量規格要求為何？",
+        sub: "簡報 P.40–42｜Peppermint & Peppermint oil",
+        ansTitle: "歐薄荷 M. piperita；日本薄荷 M. arvensis；要求總酯類 >= 5% 且總薄荷腦 >= 50%",
+        details: [
+          { label: "基原植物", val: "歐薄荷：Mentha piperita (Lamiaceae 唇形科) 乾燥葉及花頂；日本薄荷油：Mentha arvensis var. piperascens。" },
+          { label: "成分規格與主成分", val: "規定總酯類 >= 5%（以 methyl acetate 計），總薄荷腦 (total menthol) >= 50%。美國薄荷油含 50–78% 游離 (-)-menthol 與 5–20% 酯化薄荷腦。" }
+        ],
+        tip: "薄荷的清涼感是因為薄荷腦作用於冷覺受體，吸氣時產生清涼感，外用可作抗刺激止癢劑 (counterirritant)。"
+      },
+      {
+        id: "c27",
+        cat: "monographs",
+        catLabel: "專論 4：薄荷生合成",
+        badgeStyle: "bg-rose-50 text-rose-800 border-rose-200",
+        borderTopStyle: "border-t-rose-600",
+        q: "在薄荷屬植物中，Geranyl PP 環化後產生的第一個環狀單萜為何？歐薄荷與綠薄荷分別在其哪個碳位進行羥基化？",
+        sub: "簡報 P.43–44｜Monoterpenoid Biosynthesis in Mentha",
+        ansTitle: "(-)-(4S)-Limonene；歐薄荷在 C-3 羥基化，綠薄荷在 C-6 羥基化",
+        details: [
+          { label: "第一個環狀中間物", val: "Geranyl pyrophosphate 經 4S-limonene synthase 環化生成 (-)-(4S)-limonene。" },
+          { label: "歐薄荷路徑 (C-3 羥基化)", val: "(-)-(4S)-limonene 在 C-3 羥基化 → (-)-trans-isopiperitenol → (+)-pulegone → (-)-menthone → (-)-menthol。" },
+          { label: "綠薄荷路徑 (C-6 羥基化)", val: "(-)-(4S)-limonene 在 C-6 羥基化 → (-)-trans-carveol → (-)-carvone。" }
+        ],
+        tip: "113/2 國考最新真題：薄荷物種 (peppermint-type) 是在 (-)-(4S)-limonene 的「C-3」位置進行羥基化！"
+      },
+      {
+        id: "c28",
+        cat: "monographs",
+        catLabel: "專論 4：薄荷栽培",
+        badgeStyle: "bg-rose-50 text-rose-800 border-rose-200",
+        borderTopStyle: "border-t-rose-600",
+        q: "日照時間長短（長日照 vs. 短日照）如何影響薄荷油中 (-)-Menthol 與 (+)-Menthofuran 的含量及品質？",
+        sub: "簡報 P.45｜Photoperiod Effect on Peppermint Oil",
+        ansTitle: "長日照產高 (-)-menthol（品質佳）；短日照產高 (+)-menthofuran（甜膩異味）",
+        details: [
+          { label: "高緯度長日照 (Long days)", val: "薄荷油含較少 menthone 與 menthofuran，而含有大量優質的 (-)-menthol。" },
+          { label: "短日照 (Short-day illumination)", val: "(-)-menthol 含量低，反而累積大量 (+)-menthofuran（有時高達 30%），會使產品產生令人不悅的甜膩氣味 (disagreeable cloying odor)。" }
+        ],
+        tip: "生合成分支記憶：(+)-Pulegone 正常還原變 (-)-menthone → (-)-menthol；若在短日照下氧化環化則變成 (+)-menthofuran！"
+      }
+    ];
+
+    // ===========================================================
+    // 2. 歷屆藥師國考真題完整 35 題庫 (嚴格擷取簡報 P.47–54)
+    // ===========================================================
+    const quizPool = [
+      {
+        id: 1, year: "101/2", cat: "專論・丁香",
+        q: "1. 下列有關 clove oil 之敘述，何者錯誤？",
+        opts: [
+          "主要萃取方式為有機溶劑萃取",
+          "萃取部位為花苞",
+          "主成分為 eugenol，為製造 vanillin 的原料",
+          "可用於治療牙痛"
+        ],
+        ans: 0,
+        exp: "Clove oil（丁香油）是由乾燥花蕾經「水蒸氣蒸餾法 (steam distillation)」取得，並非有機溶劑萃取。"
+      },
+      {
+        id: 2, year: "101/2", cat: "通論・儲存部位",
+        q: "2. 玫瑰的揮發油（Volatile oils）含在植物的何種部位中？",
+        opts: [
+          "花瓣（petals）",
+          "果實（fruit）",
+          "樹皮（bark）",
+          "種子（seed）"
+        ],
+        ans: 0,
+        exp: "簡報 P.15 明確指出：Rose 的揮發油僅大量存在於「花瓣 (petals)」中。"
+      },
+      {
+        id: 3, year: "102/2", cat: "通論・生合成",
+        q: "3. 下列何者之生合成屬於 mevalonic acid pathway？",
+        opts: [
+          "Methyl salicylate",
+          "Anethole",
+          "Eugenol",
+          "Citronellol"
+        ],
+        ans: 3,
+        exp: "Citronellol 為非環狀單萜醇（無苯環），走 acetate-mevalonic acid pathway；其餘三者皆含苯環，走 shikimic acid pathway。"
+      },
+      {
+        id: 4, year: "103/2", cat: "通論・製備法",
+        q: "4. 下列何種精油通常用 ecuelle method 方法萃取？",
+        opts: [
+          "松油（pine oil）",
+          "小茴香油（fennel）",
+          "柑橘油（citrus oil）",
+          "玫瑰油（rose oil）"
+        ],
+        ans: 2,
+        exp: "Ecuelle method（刺果盤冷壓榨法）專門用於提取受熱易分解的柑橘類果皮精油（citrus oil / lemon oil / orange oil）。"
+      },
+      {
+        id: 5, year: "103/2", cat: "通論・分泌組織",
+        q: "5. 薄荷之揮發油（volatile oils）存在於下列那一種分泌組織中？",
+        opts: [
+          "腺毛（glandular hairs）",
+          "變異的柔細胞（modified parenchymal cells）",
+          "油管（vittae）",
+          "離生道（lysigenous passage）"
+        ],
+        ans: 0,
+        exp: "薄荷屬於唇形科（Lamiaceae），揮發油存在於莖與葉的腺毛（glandular hairs）中。"
+      },
+      {
+        id: 6, year: "103/7", cat: "通論・化學組成",
+        q: "6. 揮發油及香料主要之組成有那類成分？ ① Phenylpropanoids ② Flavonoids ③ Monoterpenoids ④ Triterpenoids",
+        opts: [
+          "①②",
+          "①③",
+          "②③",
+          "③④"
+        ],
+        ans: 1,
+        exp: "簡報 P.27：揮發油及香料主要由 Monoterpenoids（單萜類）與 Phenylpropanoids（苯基丙烷類）組成。"
+      },
+      {
+        id: 7, year: "104/7", cat: "Table 1-2",
+        q: "7. Fennel 是下列何種植物之成熟果實？",
+        opts: [
+          "Eucalyptus globulus",
+          "Foeniculum vulgare",
+          "Citrus sinensis",
+          "Lavandula angustifolia"
+        ],
+        ans: 1,
+        exp: "Fennel（小茴香）基原為多年生草本 Foeniculum vulgare (Apiaceae 繖形科) 的乾燥成熟果實。"
+      },
+      {
+        id: 8, year: "105/2", cat: "Table 1-2",
+        q: "8. 檸檬油（lemon oil）之製備方法及主成分之配對為：",
+        opts: [
+          "壓榨法－limonene",
+          "壓榨法－citral",
+          "蒸餾法－citral",
+          "溶媒抽取法－limonene"
+        ],
+        ans: 0,
+        exp: "檸檬油採新鮮果皮不加熱「壓榨法 (expression)」取得，含量最高的主成分為 (+)-limonene（70–80%）；citral 僅佔 2–4%。"
+      },
+      {
+        id: 9, year: "105/2", cat: "通論・製備法",
+        q: "9. Enfleurage 常用於提取下列那一類成分？",
+        opts: [
+          "protein",
+          "lignin",
+          "volatile oil",
+          "alkaloids"
+        ],
+        ans: 2,
+        exp: "Enfleurage（油脂吸附法）用於提取花瓣（如玫瑰）中含量極微的揮發油（volatile oil）。"
+      },
+      {
+        id: 10, year: "105/2", cat: "通論・分泌組織",
+        q: "10. 下列那一科別之植物的精油主要藏於 glandular hair 中？",
+        opts: [
+          "Apiaceae",
+          "Lamiaceae",
+          "Leguminosae",
+          "Pinaceae"
+        ],
+        ans: 1,
+        exp: "Lamiaceae（唇形科）植物的精油主要儲存於表皮腺毛（glandular hair）中。"
+      },
+      {
+        id: 11, year: "105/7", cat: "Table 1-1~1-4",
+        q: "11. 下列關於精油與其主成分之配對，何者錯誤？",
+        opts: [
+          "桂皮油（cinnamon oil）－cinnamic aldehyde",
+          "丁香油（clove oil）－eugenol",
+          "大茴香油（anise oil）－carvone",
+          "薄荷油（peppermint oil）－menthol"
+        ],
+        ans: 2,
+        exp: "大茴香油（anise oil）的主成分是 (E)-anethole（80–90%）；carvone 是葛縷子（caraway）與綠薄荷（spearmint）的主成分。"
+      },
+      {
+        id: 12, year: "106/2", cat: "Table 1-2",
+        q: "12. Anethole 主含於下列何者？",
+        opts: [
+          "Pinus palustris",
+          "Cinnamomum cassia",
+          "Rosa gallica",
+          "Foeniculum vulgare"
+        ],
+        ans: 3,
+        exp: "Foeniculum vulgare（小茴香）含有 65–70% 的 (E)-anethole。"
+      },
+      {
+        id: 13, year: "107/2", cat: "通論・分泌組織",
+        q: "13. 下列植物科別與其精油（volatile oils）分泌結構之配對，何者錯誤？",
+        opts: [
+          "Labiatae－glandular hairs",
+          "Piperaceae－modified parenchymal cells",
+          "Rubiaceae－lysigenous or schizogenous passages",
+          "Apiaceae－oil tubes"
+        ],
+        ans: 2,
+        exp: "溶生或離生通道（lysigenous or schizogenous passages）見於松科（Pinaceae）與芸香科（Rutaceae），而非茜草科（Rubiaceae）。"
+      },
+      {
+        id: 14, year: "107/7", cat: "通論・分泌組織",
+        q: "14. 下列何種植物之揮發油主要存於腺毛（glandular hairs）？",
+        opts: [
+          "Pinus palustris",
+          "Pimpinella anisum",
+          "Citrus sinensis",
+          "Mentha spicata"
+        ],
+        ans: 3,
+        exp: "Mentha spicata（綠薄荷）屬於唇形科，揮發油存於腺毛；Pinus 屬松科、Pimpinella 屬繖形科、Citrus 屬芸香科。"
+      },
+      {
+        id: 15, year: "107/7", cat: "通論・理化鑑別",
+        q: "15. 下列何者不屬於精油（volatile oils）？",
+        opts: [
+          "eucalyptus oil",
+          "pine oil",
+          "fennel",
+          "sesame oil"
+        ],
+        ans: 3,
+        exp: "Sesame oil（芝麻油）為脂肪酸甘油酯組成的固定油（fixed oil），不屬於揮發油。"
+      },
+      {
+        id: 16, year: "107/7", cat: "Table 1-1",
+        q: "16. d-Carvone 可由下列何者提取？",
+        opts: [
+          "caraway",
+          "fennel",
+          "lavender oil",
+          "eucalyptus oil"
+        ],
+        ans: 0,
+        exp: "d-Carvone 即右旋 (+)-carvone，存在於葛縷子（caraway, Carum carvi）中（50–85%）。"
+      },
+      {
+        id: 17, year: "108/2", cat: "Table 1-3",
+        q: "17. Spearmint oil 中主要含下列何種成分？",
+        opts: [
+          "d-citronellol",
+          "l-citronellol",
+          "d-carvone",
+          "l-carvone"
+        ],
+        ans: 3,
+        exp: "Spearmint oil（綠薄荷油）主要含左旋的 l-carvone，即 (-)-carvone（45–60%）。"
+      },
+      {
+        id: 18, year: "108/7", cat: "專論・丁香",
+        q: "18. 有關丁香之敘述，下列何者錯誤？",
+        opts: [
+          "基原植物之科名為 Myricaceae",
+          "使用部位為乾燥花蕾",
+          "clove 來自拉丁文 clavus 釘子的字意",
+          "主成分為 eugenol，可作牙科鎮痛劑"
+        ],
+        ans: 0,
+        exp: "丁香基原植物 Eugenia caryophyllus 之科名為「Myrtaceae（桃金孃科）」，而非 Myricaceae（楊梅科）。"
+      },
+      {
+        id: 19, year: "109/7", cat: "通論・製備法",
+        q: "19. 下列何者為製備揮發油之油脂吸附法？",
+        opts: [
+          "direct steam distillation",
+          "expression",
+          "enfleurage",
+          "ecuelle"
+        ],
+        ans: 2,
+        exp: "Enfleurage 為油脂吸附法，常用於玫瑰花瓣等精油含量極低的植物部位。"
+      },
+      {
+        id: 20, year: "110/2", cat: "專論・肉豆蔻",
+        q: "20. 下列何者為 nutmeg oil 之製備方法？",
+        opts: [
+          "steam distillation",
+          "expression",
+          "enfleurage",
+          "ecuelle"
+        ],
+        ans: 0,
+        exp: "簡報 P.39：Nutmeg oil 是由成熟種子的乾燥種仁經「水蒸氣蒸餾（steam distillation）」取得。"
+      },
+      {
+        id: 21, year: "110/7", cat: "化學結構",
+        q: "21. 下列生藥成分，何者具有兩個五碳環結構（雙環橋接單萜結構）？",
+        opts: [
+          "d-camphor",
+          "α-pinene",
+          "l-thujone",
+          "l-menthol"
+        ],
+        ans: 0,
+        exp: "d-Camphor（樟腦）為雙環單萜酮（bornane 骨架，由兩個五碳環共用三碳橋接構成）；α-pinene 為六員環與四員環併合，l-thujone 為五員環與三員環併合，l-menthol 為單環。"
+      },
+      {
+        id: 22, year: "111/2", cat: "Table 1-1~1-4",
+        q: "22. 下列何者之使用部位與另三者不同？",
+        opts: [
+          "anise",
+          "caraway",
+          "fennel",
+          "thyme"
+        ],
+        ans: 3,
+        exp: "Anise、caraway、fennel 皆使用「乾燥成熟果實」；thyme（百里香）則使用「乾燥葉片與花頂」。"
+      },
+      {
+        id: 23, year: "111/2", cat: "Table 1-1~1-2",
+        q: "23. 下列生藥之基原植物，何者不屬於繖形科（Apiaceae）？",
+        opts: [
+          "Lavandula angustifolia",
+          "Carum carvi",
+          "Pimpinella anisum",
+          "Foeniculum vulgare"
+        ],
+        ans: 0,
+        exp: "Lavandula angustifolia（薰衣草）屬於唇形科（Lamiaceae）；其餘三者皆為繖形科。"
+      },
+      {
+        id: 24, year: "111/7", cat: "Table 1-4",
+        q: "24. 下列何者為 Betula lenta 樹皮之主成分？",
+        opts: [
+          "methyl salicylate",
+          "pinene",
+          "thymol",
+          "eugenol"
+        ],
+        ans: 0,
+        exp: "Betula lenta（甜樺木，Betulaceae 樺木科）樹皮蒸餾可得冬青油（sweet birch oil / wintergreen oil），含 98% methyl salicylate。"
+      },
+      {
+        id: 25, year: "111/7", cat: "基原與科別",
+        q: "25. 精油、基原植物與其所屬科別之配對，下列何者正確？",
+        opts: [
+          "Cinnamon oil－Cinnamomum cassia－Lauraceae",
+          "Fennel oil－Foeniculum vulgare－Araliaceae",
+          "Peppermint oil－Mentha piperita－Piperaceae",
+          "Turpentine oil－Pinus palustris－Taxaceae"
+        ],
+        ans: 0,
+        exp: "(A) 正確；(B) Fennel 屬 Apiaceae 繖形科（非五加科）；(C) Peppermint 屬 Lamiaceae 唇形科；(D) Pinus 屬 Pinaceae 松科（非紅豆杉科）。"
+      },
+      {
+        id: 26, year: "112/2", cat: "Table 1-4",
+        q: "26. 下列何種精油具抗發炎作用（Anti-inflammatory）？",
+        opts: [
+          "lavender oil",
+          "lemon oil",
+          "thyme",
+          "wintergreen oil"
+        ],
+        ans: 3,
+        exp: "Table 1-4（簡報 P.8）：Wintergreen oil 含 98% methyl salicylate，具矯味、抗刺激與「抗發炎（anti-inflammatory）」用途。"
+      },
+      {
+        id: 27, year: "113/2", cat: "Table 1-1~1-4",
+        q: "27. 下列揮發油與其主成分之配對，何者錯誤？",
+        opts: [
+          "clove oil－eugenol",
+          "nutmeg oil－terpinene",
+          "peppermint oil－menthol",
+          "cassia oil－cinnamic aldehyde"
+        ],
+        ans: 1,
+        exp: "Nutmeg oil（肉豆蔻油）主要成分為 α-pinene (10–30%)、sabinene (15–30%)、β-pinene (10–20%) 與 myristicin (5–12%)，γ-terpinene 僅佔 3–6% 並非主成分。"
+      },
+      {
+        id: 28, year: "113/2", cat: "專論・薄荷生合成",
+        q: "28. 薄荷物種（peppermint-type species）的主要成分，由中間產物 (-)-(4S)-limonene 的哪一個碳原子上進行羥基化反應（hydroxylation）後衍生而來？",
+        opts: [
+          "C-2",
+          "C-3",
+          "C-4",
+          "C-5"
+        ],
+        ans: 1,
+        exp: "簡報 P.43：(-)-(4S)-limonene 在「C-3」羥基化產生 (-)-trans-isopiperitenol（歐薄荷路徑）；在 C-6 羥基化則產生 (-)-trans-carveol（綠薄荷路徑）。",
+        svgType: "limonene"
+      },
+      {
+        id: 29, year: "113/7", cat: "化學結構辨識",
+        q: "29. 下列何者為 clove oil 主要成分 eugenol 之結構？",
+        opts: [
+          "結構 (A)：苯環接鄰位 -COOCH₃ 與 -OH（水楊酸甲酯 Methyl salicylate）",
+          "結構 (B)：苯環接 -OH、對位異丙基與間位甲基（百里酚 Thymol）",
+          "結構 (C)：苯環接 -CHO、對位 -OH 與間位 -OCH₃（香蘭素 Vanillin）",
+          "結構 (D)：苯環接 -OH、鄰位 -OCH₃ 與對位烯丙基 -CH₂-CH=CH₂（丁香酚 Eugenol）"
+        ],
+        ans: 3,
+        exp: "Eugenol 化學名為 4-allyl-2-methoxyphenol：苯環 C1 接 -OH，C2 接 -OCH₃，C4 接烯丙基 (-CH₂-CH=CH₂)。",
+        svgType: "eugenol_q29"
+      },
+      {
+        id: 30, year: "114/2", cat: "通論・製備法",
+        q: "30. 下列何種揮發油主要由壓榨法（expression method）取得？",
+        opts: [
+          "香茅油（citronella oil）",
+          "薰衣草油（lavender oil）",
+          "檸檬油（lemon oil）",
+          "薄荷油（spearmint oil）"
+        ],
+        ans: 2,
+        exp: "檸檬油（lemon oil）由新鮮檸檬果皮不加熱壓榨法取得；其餘三者皆為水蒸氣蒸餾法。"
+      },
+      {
+        id: 31, year: "114/7", cat: "通論・理化鑑別",
+        q: "31. 下列有關揮發油（volatile oil）之敘述，何者錯誤？",
+        opts: [
+          "具高折射率",
+          "一般利用高效液相層析法（HPLC）分析",
+          "可溶於乙醇",
+          "不易酸敗"
+        ],
+        ans: 1,
+        exp: "揮發油具有高揮發性與熱穩定性（低沸點），一般主要利用「氣相層析法（GC / GC-MS）」分析，而非 HPLC。"
+      },
+      {
+        id: 32, year: "114/7", cat: "專論・丁香",
+        q: "32. 下列何者為丁香基原植物之科別？",
+        opts: [
+          "Oleaceae",
+          "Myrtaceae",
+          "Labiatae",
+          "Lauraceae"
+        ],
+        ans: 1,
+        exp: "丁香（Eugenia caryophyllus / Syzygium aromaticum）屬於桃金孃科（Myrtaceae）。"
+      },
+      {
+        id: 33, year: "114/7", cat: "化學結構辨識",
+        q: "33. 下列何者為 cinnamon oil 之主要成分（Cinnamaldehyde）結構？",
+        opts: [
+          "結構 (A)：苯環對位接 -OCH₃ 與丙烯基 -CH=CH-CH₃（茴香腦 Anethole）",
+          "結構 (B)：單取代苯環接丙烯醛基 -CH=CH-CHO（肉桂醛 Cinnamaldehyde）",
+          "結構 (C)：苯環接 -OH、鄰位 -OCH₃ 與對位烯丙基 -CH₂-CH=CH₂（丁香酚 Eugenol）",
+          "結構 (D)：苯環接 -CHO、對位 -OH 與間位 -OCH₃（香蘭素 Vanillin）"
+        ],
+        ans: 1,
+        exp: "Cinnamon oil 主成分為 Cinnamaldehyde（肉桂醛，80–95%），結構為苯環接 α,β-不飽和醛側鏈 (-CH=CH-CHO)。",
+        svgType: "cinnamaldehyde_q33"
+      },
+      {
+        id: 34, year: "114/7", cat: "通論・生合成",
+        q: "34. 下列有關揮發油－成分－生合成途徑的配對，何者正確？",
+        opts: [
+          "冬青油（wintergreen oil）－methyl salicylate－shikimic acid-phenylpropanoid pathway",
+          "檸檬油（lemon oil）－α-pinene－acetate-mevalonic acid pathway",
+          "松節油（turpentine oil）－thymol－acetate-mevalonic acid pathway",
+          "桉葉油（eucalyptus oil）－cineole－shikimic acid-phenylpropanoid pathway"
+        ],
+        ans: 0,
+        exp: "(A) 冬青油主成分 methyl salicylate 含苯環，走 shikimic acid-phenylpropanoid pathway，完全正確！檸檬油主成分為 limonene，松節油為 pinene，桉葉油 cineole 走 mevalonic acid pathway。"
+      },
+      {
+        id: 35, year: "115/7", cat: "專論・丁香",
+        q: "35. Clove oil 之主要活性成分及功用為？",
+        opts: [
+          "eugenol；止痛",
+          "β-caryophyllene；降血壓",
+          "myristicin；抗發炎",
+          "anethole；安神"
+        ],
+        ans: 0,
+        exp: "Clove oil（丁香油）主要活性成分為 eugenol（70–95%），臨床主要用於牙科局部止痛（dental analgesic）。"
+      }
+    ];
+
+    // 輔助繪製結構圖卡 (SVG)
+    function getStructureSvg(type) {
+      if (type === 'limonene') {
+        return `
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <svg width="150" height="150" viewBox="0 0 160 160" class="shrink-0 bg-white rounded-lg border border-stone-200 p-1">
+              <text x="80" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#143d2b">CH₃ (C-7)</text>
+              <line x1="80" y1="22" x2="80" y2="38" stroke="#1e293b" stroke-width="2"/>
+              <polygon points="80,38 112,56 112,92 80,110 48,92 48,56" fill="none" stroke="#1e293b" stroke-width="2"/>
+              <line x1="82" y1="45" x2="106" y2="59" stroke="#1e293b" stroke-width="2"/>
+              <text x="120" y="58" font-size="11" font-weight="bold" fill="#b45309">2</text>
+              <text x="120" y="96" font-size="11" font-weight="bold" fill="#b45309">3</text>
+              <text x="34" y="96" font-size="11" font-weight="bold" fill="#b45309">5</text>
+              <text x="34" y="58" font-size="11" font-weight="bold" fill="#b45309">6</text>
+              <polygon points="80,110 76,128 84,128" fill="#1e293b"/>
+              <text x="80" y="144" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">H₃C—C=CH₂</text>
+            </svg>
+            <div class="text-xs text-stone-600 space-y-1">
+              <div class="font-bold text-[#143d2b]">(-)-(4S)-Limonene 環碳編號提示：</div>
+              <div>• C-1 接甲基，C-1=C-2 為雙鍵</div>
+              <div>• C-4 接異丙烯基 (-C(CH₃)=CH₂)</div>
+              <div>• 歐薄荷 vs. 綠薄荷的生合成差異就在於 C-3 或 C-6 羥基化。</div>
+            </div>
+          </div>
+        `;
+      }
+      if (type === 'eugenol_q29') {
+        return `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px]">
+            <div class="bg-white p-2 rounded-lg border border-stone-200">
+              <div class="font-bold text-stone-700 mb-1">(A) Methyl salicylate</div>
+              <div class="text-stone-500">苯環 + 鄰位 COOCH₃, OH</div>
+            </div>
+            <div class="bg-white p-2 rounded-lg border border-stone-200">
+              <div class="font-bold text-stone-700 mb-1">(B) Thymol</div>
+              <div class="text-stone-500">苯環 + OH + 異丙基 + 甲基</div>
+            </div>
+            <div class="bg-white p-2 rounded-lg border border-stone-200">
+              <div class="font-bold text-stone-700 mb-1">(C) Vanillin</div>
+              <div class="text-stone-500">苯環 + CHO + OH + OCH₃</div>
+            </div>
+            <div class="bg-white p-2 rounded-lg border border-stone-200">
+              <div class="font-bold text-stone-700 mb-1">(D) Eugenol</div>
+              <div class="text-stone-500">苯環 + OH + OCH₃ + 烯丙基</div>
+            </div>
+          </div>
+        `;
+      }
+      if (type === 'cinnamaldehyde_q33') {
+        return `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px]">
+            <div class="bg-white p-2 rounded-lg border border-stone-200">
+              <div class="font-bold text-stone-700 mb-1">(A) Anethole</div>
+              <div class="text-stone-500">對位 OCH₃ + 丙烯基</div>
+            </div>
+            <div class="bg-white p-2 rounded-lg border border-stone-200">
+              <div class="font-bold text-stone-700 mb-1">(B) Cinnamaldehyde</div>
+              <div class="text-stone-500">苯環 + -CH=CH-CHO</div>
+            </div>
+            <div class="bg-white p-2 rounded-lg border border-stone-200">
+              <div class="font-bold text-stone-700 mb-1">(C) Eugenol</div>
+              <div class="text-stone-500">OH + OCH₃ + 烯丙基</div>
+            </div>
+            <div class="bg-white p-2 rounded-lg border border-stone-200">
+              <div class="font-bold text-stone-700 mb-1">(D) Vanillin</div>
+              <div class="text-stone-500">CHO + OH + OCH₃</div>
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    // ===========================================================
+    // 3. 狀態管理與字卡互動邏輯
+    // ===========================================================
+    let masteredSet = new Set(JSON.parse(localStorage.getItem('kmu_pk_volatile_oils_mastered') || '[]'));
+    let currentCat = 'all';
+    let hideMastered = false;
+    let isSingleMode = false;
+    let singleIndex = 0;
+
+    function saveMastered() {
+      localStorage.setItem('kmu_pk_volatile_oils_mastered', JSON.stringify([...masteredSet]));
+      updateProgress();
+    }
+
+    function resetMastery() {
+      masteredSet.clear();
+      saveMastered();
+      renderCards();
+    }
+
+    function updateProgress() {
+      document.getElementById('mastered-count').textContent = masteredSet.size;
+      document.getElementById('total-count').textContent = cardsData.length;
+      const pct = Math.round((masteredSet.size / cardsData.length) * 100);
+      document.getElementById('progress-fill').style.width = pct + '%';
+    }
+
+    function getFilteredCards() {
+      const keyword = document.getElementById('search-box').value.trim().toLowerCase();
+      return cardsData.filter(item => {
+        if (currentCat !== 'all' && item.cat !== currentCat) return false;
+        if (hideMastered && masteredSet.has(item.id)) return false;
+        if (keyword) {
+          const hay = (
+            item.q + item.sub + item.ansTitle + item.tip +
+            item.details.map(d => d.label + d.val).join('')
+          ).toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
+      });
+    }
+
+    function buildCardElement(item, isLargeSingle = false) {
+      const isMastered = masteredSet.has(item.id);
+      const wrap = document.createElement('div');
+      wrap.className = `perspective-1200 ${isLargeSingle ? 'h-[400px] sm:h-[370px]' : 'h-[375px]'} cursor-pointer select-none group`;
+      wrap.onclick = (e) => {
+        if (e.target.closest('.master-btn')) return;
+        const inner = wrap.querySelector('.card-inner');
+        inner.classList.toggle('rotate-y-180');
+      };
+
+      const detailsHtml = item.details
+        .map(d => `<li class="leading-relaxed"><span class="font-bold text-stone-800">${d.label}：</span><span class="text-stone-600">${d.val}</span></li>`)
+        .join('');
+
+      wrap.innerHTML = `
+        <div class="card-inner relative w-full h-full transform-style-3d">
+          <!-- 正面 -->
+          <div class="absolute inset-0 backface-hidden bg-white rounded-2xl p-5 sm:p-6 border ${isMastered ? 'border-emerald-500 ring-1 ring-emerald-200' : 'border-stone-200'} border-t-4 ${item.borderTopStyle} shadow-sm group-hover:shadow-md transition flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${item.badgeStyle}">${item.catLabel}</span>
+              <button type="button" onclick="toggleMaster('${item.id}', event)"
+                class="master-btn flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border transition ${isMastered ? 'bg-emerald-50 text-emerald-800 border-emerald-300' : 'bg-white text-stone-500 border-stone-200 hover:bg-stone-50'}">
+                <i class="${isMastered ? 'ph-fill ph-check-circle text-emerald-600' : 'ph ph-circle'}"></i>
+                <span>${isMastered ? '已熟記' : '需加強'}</span>
+              </button>
+            </div>
+
+            <div class="text-center my-auto px-2">
+              <div class="text-[11px] font-semibold text-amber-700 mb-2">${item.sub}</div>
+              <h3 class="${isLargeSingle ? 'text-lg sm:text-xl' : 'text-base sm:text-lg'} font-extrabold text-stone-800 leading-snug">${item.q}</h3>
+            </div>
+
+            <div class="text-center text-[11px] text-stone-400 pt-2 border-t border-stone-100 flex items-center justify-center gap-1">
+              <i class="ph-bold ph-hand-tap"></i> 點擊卡片翻面看解析與口訣
+            </div>
+          </div>
+
+          <!-- 背面 -->
+          <div class="absolute inset-0 backface-hidden rotate-y-180 bg-stone-50 rounded-2xl p-5 sm:p-6 border border-stone-200 border-t-4 border-t-[#143d2b] shadow-lg flex flex-col justify-between overflow-y-auto">
+            <div>
+              <div class="flex items-center justify-between border-b border-stone-200 pb-2 mb-2.5">
+                <span class="text-xs sm:text-sm font-extrabold text-[#143d2b]">${item.ansTitle}</span>
+                <span class="text-[11px] text-stone-400 shrink-0 ml-2">翻回 ↺</span>
+              </div>
+              <ul class="space-y-1.5 text-xs">
+                ${detailsHtml}
+              </ul>
+            </div>
+            <div class="mt-3 bg-amber-50 border-l-4 border-amber-500 p-2.5 rounded-r-lg text-xs text-amber-950 leading-relaxed">
+              <strong>國考秒殺口訣：</strong>${item.tip}
+            </div>
+          </div>
+        </div>
+      `;
+      return wrap;
+    }
+
+    function renderCards() {
+      const container = document.getElementById('cards-container');
+      const singleStage = document.getElementById('single-card-stage');
+      const singleSlot = document.getElementById('single-card-slot');
+      const filtered = getFilteredCards();
+
+      document.getElementById('filtered-count-text').textContent = `顯示 ${filtered.length} 張字卡`;
+
+      if (isSingleMode) {
+        container.classList.add('hidden');
+        singleStage.classList.remove('hidden');
+        singleSlot.innerHTML = '';
+
+        if (filtered.length === 0) {
+          document.getElementById('single-card-counter').textContent = '0 / 0 張';
+          singleSlot.innerHTML = `
+            <div class="bg-white rounded-2xl p-10 text-center border border-stone-200 shadow-sm">
+              <i class="ph ph-check-circle text-4xl text-emerald-600 mb-2"></i>
+              <p class="text-stone-700 font-bold">目前篩選條件下沒有字卡</p>
+            </div>`;
+          return;
+        }
+
+        if (singleIndex >= filtered.length) singleIndex = 0;
+        if (singleIndex < 0) singleIndex = filtered.length - 1;
+
+        document.getElementById('single-card-counter').textContent = `第 ${singleIndex + 1} / ${filtered.length} 張`;
+        singleSlot.appendChild(buildCardElement(filtered[singleIndex], true));
+      } else {
+        singleStage.classList.add('hidden');
+        container.classList.remove('hidden');
+        container.innerHTML = '';
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-stone-200 shadow-sm">
+              <i class="ph ph-check-circle text-4xl text-emerald-600 mb-2"></i>
+              <p class="text-stone-700 font-bold">沒有符合篩選條件的字卡</p>
+              <p class="text-xs text-stone-400 mt-1">請嘗試切換其他分類或取消「只看需加強」</p>
+            </div>`;
+          return;
+        }
+
+        filtered.forEach(item => {
+          container.appendChild(buildCardElement(item, false));
+        });
+      }
+    }
+
+    function toggleCardViewMode() {
+      isSingleMode = !isSingleMode;
+      singleIndex = 0;
+      document.getElementById('view-mode-label').textContent = isSingleMode ? '切換全部網格總覽' : '切換單卡背誦模式';
+      renderCards();
+    }
+
+    function prevSingleCard() {
+      const filtered = getFilteredCards();
+      if (!filtered.length) return;
+      singleIndex = (singleIndex - 1 + filtered.length) % filtered.length;
+      renderCards();
+    }
+
+    function nextSingleCard() {
+      const filtered = getFilteredCards();
+      if (!filtered.length) return;
+      singleIndex = (singleIndex + 1) % filtered.length;
+      renderCards();
+    }
+
+    function flipSingleCard() {
+      const inner = document.querySelector('#single-card-slot .card-inner');
+      if (inner) inner.classList.toggle('rotate-y-180');
+    }
+
+    // 鍵盤操作支援（單卡模式）
+    document.addEventListener('keydown', (e) => {
+      if (!isSingleMode) return;
+      if (document.activeElement.tagName === 'INPUT') return;
+      if (document.getElementById('sec-cards').classList.contains('hidden')) return;
+
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSingleCard();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextSingleCard();
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        flipSingleCard();
+      }
+    });
+
+    function toggleMaster(id, event) {
+      event.stopPropagation();
+      if (masteredSet.has(id)) {
+        masteredSet.delete(id);
+      } else {
+        masteredSet.add(id);
+      }
+      saveMastered();
+      renderCards();
+    }
+
+    function toggleHideMastered() {
+      hideMastered = !hideMastered;
+      const btn = document.getElementById('hide-mastered-btn');
+      if (hideMastered) {
+        btn.classList.remove('bg-stone-100', 'text-stone-700', 'border-stone-200');
+        btn.classList.add('bg-[#1c523b]', 'text-white', 'border-[#1c523b]');
+      } else {
+        btn.classList.add('bg-stone-100', 'text-stone-700', 'border-stone-200');
+        btn.classList.remove('bg-[#1c523b]', 'text-white', 'border-[#1c523b]');
+      }
+      singleIndex = 0;
+      renderCards();
+    }
+
+    document.querySelectorAll('#category-filters .chip').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#category-filters .chip').forEach(b => {
+          b.classList.remove('bg-[#1c523b]', 'text-white', 'border-[#1c523b]');
+          b.classList.add('bg-stone-100', 'text-stone-700', 'border-stone-200');
+        });
+        btn.classList.remove('bg-stone-100', 'text-stone-700', 'border-stone-200');
+        btn.classList.add('bg-[#1c523b]', 'text-white', 'border-[#1c523b]');
+        currentCat = btn.dataset.cat;
+        singleIndex = 0;
+        renderCards();
+      };
+    });
+
+    document.getElementById('search-box').addEventListener('input', () => {
+      singleIndex = 0;
+      renderCards();
+    });
+
+    // 總表即時搜尋過濾
+    document.getElementById('table-search-box').addEventListener('input', (e) => {
+      const kw = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.searchable-table tbody tr').forEach(tr => {
+        const text = tr.textContent.toLowerCase();
+        tr.style.display = text.includes(kw) ? '' : 'none';
+      });
+    });
+
+    // 頁籤切換
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('bg-white', 'text-[#143d2b]', 'shadow-sm');
+        b.classList.add('text-white/85', 'hover:bg-white/10');
+      });
+      btnEl.classList.remove('text-white/85', 'hover:bg-white/10');
+      btnEl.classList.add('bg-white', 'text-[#143d2b]', 'shadow-sm');
+
+      ['cards', 'matrix', 'quiz'].forEach(sec => {
+        document.getElementById('sec-' + sec).classList.add('hidden');
+      });
+      document.getElementById('sec-' + tabName).classList.remove('hidden');
+    }
+
+    // ===========================================================
+    // 4. 歷屆國考真題測驗邏輯 (35題)
+    // ===========================================================
+    let activeQuestions = [];
+    let qIdx = 0;
+    let score = 0;
+    let answered = false;
+    let wrongRecords = [];
+
+    function startQuiz(count) {
+      const shuffled = [...quizPool].sort(() => Math.random() - 0.5);
+      activeQuestions = shuffled.slice(0, Math.min(count, shuffled.length));
+      qIdx = 0;
+      score = 0;
+      wrongRecords = [];
+
+      document.getElementById('quiz-summary').classList.add('hidden');
+      document.getElementById('quiz-content').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const qObj = activeQuestions[qIdx];
+      document.getElementById('q-progress').textContent = `第 ${qIdx + 1} / ${activeQuestions.length} 題`;
+      document.getElementById('q-score').textContent = `目前得分：${score}`;
+      document.getElementById('q-text').innerHTML = `<span class="inline-block text-xs font-bold px-2 py-0.5 rounded bg-stone-200 text-stone-700 mr-2 align-middle">${qObj.year} 國考</span>${qObj.q}`;
+      document.getElementById('q-tag').textContent = qObj.cat;
+
+      const svgBox = document.getElementById('q-svg-box');
+      if (qObj.svgType) {
+        svgBox.innerHTML = getStructureSvg(qObj.svgType);
+        svgBox.classList.remove('hidden');
+      } else {
+        svgBox.classList.add('hidden');
+        svgBox.innerHTML = '';
+      }
+
+      const expEl = document.getElementById('q-explanation');
+      expEl.classList.add('hidden');
+      document.getElementById('next-q-btn').classList.add('hidden');
+
+      const optList = document.getElementById('options-list');
+      optList.innerHTML = '';
+      const labels = ['A', 'B', 'C', 'D'];
+
+      qObj.opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn w-full text-left p-3.5 rounded-xl border border-stone-200 hover:border-[#1c523b] hover:bg-emerald-50/40 text-sm sm:text-base font-medium text-stone-700 transition flex items-center gap-3';
+        btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-stone-100 text-stone-700 font-bold text-xs flex items-center justify-center shrink-0">${labels[idx]}</span><span>${opt}</span>`;
+        btn.onclick = () => selectAnswer(idx, btn);
+        optList.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(idx, btnEl) {
+      if (answered) return;
+      answered = true;
+      const qObj = activeQuestions[qIdx];
+      const allBtns = document.querySelectorAll('.opt-btn');
+      allBtns.forEach(b => {
+        b.disabled = true;
+        b.classList.remove('hover:border-[#1c523b]', 'hover:bg-emerald-50/40');
+      });
+
+      if (idx === qObj.ans) {
+        btnEl.classList.remove('border-stone-200');
+        btnEl.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-950', 'font-bold');
+        btnEl.querySelector('span:first-child').classList.replace('bg-stone-100', 'bg-emerald-600');
+        btnEl.querySelector('span:first-child').classList.replace('text-stone-700', 'text-white');
+        score++;
+        document.getElementById('q-score').textContent = `目前得分：${score}`;
+      } else {
+        btnEl.classList.remove('border-stone-200');
+        btnEl.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-950');
+        btnEl.querySelector('span:first-child').classList.replace('bg-stone-100', 'bg-rose-600');
+        btnEl.querySelector('span:first-child').classList.replace('text-stone-700', 'text-white');
+
+        const correctBtn = allBtns[qObj.ans];
+        correctBtn.classList.remove('border-stone-200');
+        correctBtn.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-950', 'font-bold');
+        correctBtn.querySelector('span:first-child').classList.replace('bg-stone-100', 'bg-emerald-600');
+        correctBtn.querySelector('span:first-child').classList.replace('text-stone-700', 'text-white');
+
+        wrongRecords.push({
+          qObj,
+          userPick: qObj.opts[idx],
+          correctPick: qObj.opts[qObj.ans]
+        });
+      }
+
+      const expEl = document.getElementById('q-explanation');
+      expEl.innerHTML = `<strong>國考解析：</strong>${qObj.exp}`;
+      expEl.classList.remove('hidden');
+
+      const nextBtn = document.getElementById('next-q-btn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = (qIdx < activeQuestions.length - 1) ? '下一題 →' : '查看測驗總結';
+    }
+
+    function nextQuestion() {
+      if (qIdx < activeQuestions.length - 1) {
+        qIdx++;
+        renderQuestion();
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    function showQuizSummary() {
+      document.getElementById('quiz-content').classList.add('hidden');
+      const summaryEl = document.getElementById('quiz-summary');
+      summaryEl.classList.remove('hidden');
+
+      const pct = Math.round((score / activeQuestions.length) * 100);
+      document.getElementById('summary-score-big').textContent = `${score} / ${activeQuestions.length} 題 (${pct}%)`;
+      document.getElementById('summary-feedback').textContent =
+        pct >= 85 ? '太強了！揮發油章節的國考重點已經完全掌握！' :
+        pct >= 60 ? '不錯喔！把下方錯題再看一遍，就能穩拿高分！' :
+        '建議先回到「系統分類對照總表」與「翻牌字卡」複習科別、分泌組織與主成分！';
+
+      const wrongBox = document.getElementById('wrong-review-container');
+      if (wrongRecords.length === 0) {
+        wrongBox.innerHTML = `
+          <div class="p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-center text-sm font-bold text-emerald-900">
+            🎉 全部答對，沒有錯題！
+          </div>`;
+      } else {
+        wrongBox.innerHTML = `<h4 class="font-bold text-stone-800 text-sm mb-2">錯題重點回顧（共 ${wrongRecords.length} 題）：</h4>` +
+          wrongRecords.map(w => `
+            <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm space-y-1.5">
+              <div class="font-bold text-stone-800">[${w.qObj.year}] ${w.qObj.q}</div>
+              <div class="text-rose-700">你的選項：${w.userPick}</div>
+              <div class="text-emerald-800 font-bold">正確答案：${w.correctPick}</div>
+              <div class="text-stone-600 pt-1 border-t border-stone-200">解析：${w.qObj.exp}</div>
+            </div>
+          `).join('');
+      }
+    }
+
+    window.onload = function () {
+      updateProgress();
+      renderCards();
+      startQuiz(10);
+    };
+  </script>
+</body>
+</html>
