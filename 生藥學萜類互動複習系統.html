@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生藥學：萜類 Terpenoids｜講義互動複習系統</title>
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入 Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- 引入 Phosphor Icons 圖示 -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #faf9f5; /* 溫潤紙張米白色 */
+      color: #1e293b;
+    }
+
+    /* 3D 翻牌動畫核心 */
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列 -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-stone-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+        <!-- 標題區 -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-700 to-teal-600 flex items-center justify-center text-white shadow-sm shrink-0">
+            <i class="ph-bold ph-leaf text-xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold text-slate-800 tracking-tight">生藥學｜壹、萜類 Terpenoids</h1>
+              <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">講義 P.1–P.6 精準萃取</span>
+            </div>
+            <p class="text-xs text-slate-500">生合成路徑・碳數口訣・環碳骨架・基原與考點總整理</p>
+          </div>
+        </div>
+
+        <!-- 三大功能頁籤 -->
+        <nav class="flex bg-stone-100 p-1 rounded-xl self-start md:self-auto w-full md:w-auto overflow-x-auto border border-stone-200/60">
+          <button onclick="switchTab('flashcards')" id="tab-flashcards"
+            class="tab-btn flex-1 md:flex-none flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-emerald-800 shadow-sm">
+            <i class="ph-bold ph-cards"></i>
+            <span>學習字卡</span>
+          </button>
+          <button onclick="switchTab('matrix')" id="tab-matrix"
+            class="tab-btn flex-1 md:flex-none flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+            <i class="ph-bold ph-table"></i>
+            <span>講義矩陣總覽</span>
+          </button>
+          <button onclick="switchTab('quiz')" id="tab-quiz"
+            class="tab-btn flex-1 md:flex-none flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+            <i class="ph-bold ph-exam"></i>
+            <span>講義隨機測驗</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區塊 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================== -->
+    <!-- 模式 1: 學習字卡 (Flashcards)               -->
+    <!-- ========================================== -->
+    <section id="view-flashcards" class="animate-fade-in">
+      <!-- 熟記進度條 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200 shadow-sm mb-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700">
+              <i class="ph-bold ph-check-square-offset"></i>
+            </span>
+            <span class="font-bold text-slate-700 text-sm sm:text-base">萜類考點熟練度</span>
+            <span id="mastery-count-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">0 / 18 已熟記</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-600 cursor-pointer select-none">
+              <input type="checkbox" id="hide-mastered-toggle" onchange="handleFilterChange()" class="rounded text-emerald-600 focus:ring-emerald-500">
+              <span>隱藏已熟記</span>
+            </label>
+            <button onclick="resetMastery()" class="text-xs text-slate-400 hover:text-rose-600 underline transition">
+              重設進度
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-stone-100 rounded-full h-2.5 overflow-hidden">
+          <div id="mastery-progress-bar" class="bg-gradient-to-r from-emerald-600 to-teal-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 分類篩選與檢視模式切換 -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
+        <!-- 分類 Pills -->
+        <div id="category-pills" class="flex flex-wrap gap-2">
+          <!-- JS 動態生成 -->
+        </div>
+
+        <!-- 搜尋與單卡/網格切換 -->
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1 sm:w-64">
+            <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" id="search-input" oninput="handleFilterChange()" placeholder="搜尋生藥、基原、科別或成分..."
+              class="w-full pl-9 pr-3 py-2 bg-white border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm">
+          </div>
+          <div class="flex bg-stone-200/70 p-1 rounded-xl shrink-0">
+            <button onclick="setCardViewMode('single')" id="btn-mode-single" title="單張專注翻牌模式"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-emerald-800 shadow-sm flex items-center gap-1">
+              <i class="ph-bold ph-cardholder"></i> 單張抽考
+            </button>
+            <button onclick="setCardViewMode('grid')" id="btn-mode-grid" title="全部卡片展開總覽"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900 flex items-center gap-1">
+              <i class="ph-bold ph-squares-four"></i> 網格總覽
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 單張專注抽考模式 (Single Card Focus Mode) -->
+      <div id="single-card-container" class="max-w-3xl mx-auto">
+        <!-- 由 JS 動態渲染單張大字卡與左右切換鍵 -->
+      </div>
+
+      <!-- 網格總覽模式 (Grid View Mode) -->
+      <div id="grid-cards-container" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 由 JS 動態渲染多張卡片 -->
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- 模式 2: 講義矩陣總覽 (Summary Matrix)       -->
+    <!-- ========================================== -->
+    <section id="view-matrix" class="hidden animate-fade-in space-y-6">
+
+      <!-- 表格 1：萜類碳數與 Isoprene 換算總表 -->
+      <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 bg-emerald-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-base sm:text-lg flex items-center gap-2">
+              <i class="ph-bold ph-calculator text-emerald-300"></i>
+              <span>一、萜類碳數與 Isoprene (C₅H₈) 組成換算總表</span>
+            </h2>
+            <p class="text-xs text-emerald-200 mt-0.5">講義口訣：萜類數目 × 2 ＝ Isoprene 數目 ＝ DMAPP ＋ IPP（生合成途徑：Acetate-Mevalonate pathway）</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/15 text-emerald-100 self-start sm:self-auto">講義 P.1–P.2 核心</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-stone-100 text-slate-700 text-xs font-bold border-b border-stone-200">
+                <th class="py-3 px-4">萜類分類</th>
+                <th class="py-3 px-4">碳數 / 分子式</th>
+                <th class="py-3 px-4">Isoprene 數</th>
+                <th class="py-3 px-4">DMAPP + IPP 組合</th>
+                <th class="py-3 px-4">講義代表生藥</th>
+                <th class="py-3 px-4">核心結構與理化特性</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200">
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-4 font-bold text-emerald-800">單萜類 Monoterpenoids</td>
+                <td class="py-3 px-4 font-mono text-xs">10C (C₁₀H₁₆)</td>
+                <td class="py-3 px-4 font-bold">2</td>
+                <td class="py-3 px-4 text-xs">1 DMAPP + 1 IPP (GPP)</td>
+                <td class="py-3 px-4 text-xs">Camphor, Cineole, Menthol, Terpinol, Thymol</td>
+                <td class="py-3 px-4 text-xs text-slate-600">具揮發性、強烈氣味，賦予植物香氣與味道的主要成分</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-4 font-bold text-teal-800">倍半萜類 Sesquiterpenoids</td>
+                <td class="py-3 px-4 font-mono text-xs">15C (C₁₅H₂₄)</td>
+                <td class="py-3 px-4 font-bold">3</td>
+                <td class="py-3 px-4 text-xs">1 DMAPP + 2 IPP (FPP)</td>
+                <td class="py-3 px-4 text-xs">Artemisinin, Chamomile, Feverfew, Valerian</td>
+                <td class="py-3 px-4 text-xs text-slate-600"><strong>萜類中最大的一類</strong>；多含 α-methylene-γ-lactone 內酯環</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-4 font-bold text-sky-800">雙萜類 Diterpenoids</td>
+                <td class="py-3 px-4 font-mono text-xs">20C (C₂₀H₃₂)</td>
+                <td class="py-3 px-4 font-bold">4</td>
+                <td class="py-3 px-4 text-xs">1 DMAPP + 3 IPP (GGPP)</td>
+                <td class="py-3 px-4 text-xs">Forskolin, Ginkgo, Taxol</td>
+                <td class="py-3 px-4 text-xs text-slate-600">較少與醣類結合成配醣體（<strong>唯一例外：甜菊苷 stevioside</strong>）</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-4 font-bold text-amber-800">三萜類 Triterpenoids</td>
+                <td class="py-3 px-4 font-mono text-xs">30C (C₃₀H₄₈)</td>
+                <td class="py-3 px-4 font-bold">6</td>
+                <td class="py-3 px-4 text-xs">2 FPP 頭接頭 (2 DMAPP + 4 IPP)</td>
+                <td class="py-3 px-4 text-xs">Squalene, Saponins (如人參 Ginsenoside)</td>
+                <td class="py-3 px-4 text-xs text-slate-600">先生成非環化 <strong>Squalene</strong> 再環化；多為醇類，可與醣形成皂苷</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-3 px-4 font-bold text-orange-800">四萜類 / 類胡蘿蔔素</td>
+                <td class="py-3 px-4 font-mono text-xs">40C (C₄₀H₆₀)</td>
+                <td class="py-3 px-4 font-bold">8</td>
+                <td class="py-3 px-4 text-xs">2 GGPP 頭接頭 (2 DMAPP + 6 IPP)</td>
+                <td class="py-3 px-4 text-xs">Vitamin A, Tretinoin, Isotretinoin, β-carotene</td>
+                <td class="py-3 px-4 text-xs text-slate-600">具<strong>光敏感性</strong>；單雙鍵相間形成色素體 (chromophore)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 雙欄並排：單萜環數分類 & 倍半萜三大骨架 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 表格 2：單萜類依環數分類 -->
+        <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+          <div class="p-4 bg-teal-800 text-white">
+            <h3 class="font-bold text-base flex items-center gap-2">
+              <i class="ph-bold ph-circles-three text-teal-300"></i>
+              <span>二、單萜類「環的數量」分類對照（講義 P.2）</span>
+            </h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-stone-100 text-slate-700 text-xs font-bold border-b border-stone-200">
+                  <th class="py-3 px-4 w-32">環數分類</th>
+                  <th class="py-3 px-4">講義重點代表成分</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200 text-xs sm:text-sm">
+                <tr>
+                  <td class="py-3 px-4 font-bold text-slate-700">非環類 (Acyclic)</td>
+                  <td class="py-3 px-4">芳樟醇 Linalool、香茅醇 Citronellol</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-teal-700">單環類 (Monocyclic)</td>
+                  <td class="py-3 px-4"><strong>麝香草酚 Thymol★★</strong>、<strong>薄荷醇 Menthol★★</strong>（註：桂皮醛、茴香腦屬芳香類揮發油）</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-emerald-700">雙環類 (Bicyclic)</td>
+                  <td class="py-3 px-4"><strong>龍腦 Borneol★★</strong>、<strong>樟腦 Camphor★</strong>、Pinene（口訣：雙龍張）</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-slate-700">三環類 (Tricyclic)</td>
+                  <td class="py-3 px-4">Abietic acid（松香酸）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 表格 3：倍半萜三大內酯碳骨架 -->
+        <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+          <div class="p-4 bg-amber-800 text-white">
+            <h3 class="font-bold text-base flex items-center gap-2">
+              <i class="ph-bold ph-polygon text-amber-300"></i>
+              <span>三、倍半萜「內酯環碳骨架」三大分類（講義 P.4★★★）</span>
+            </h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-stone-100 text-slate-700 text-xs font-bold border-b border-stone-200">
+                  <th class="py-3 px-4">骨架名稱</th>
+                  <th class="py-3 px-4">環碳結構特色</th>
+                  <th class="py-3 px-4">代表生藥</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200 text-xs sm:text-sm">
+                <tr>
+                  <td class="py-3 px-4 font-bold text-amber-900">Germacranolides</td>
+                  <td class="py-3 px-4"><strong>十元環</strong></td>
+                  <td class="py-3 px-4 font-bold text-slate-800">Feverfew (小白菊)</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-amber-900">Eudesmanolides</td>
+                  <td class="py-3 px-4"><strong>兩個相連的六元環</strong></td>
+                  <td class="py-3 px-4 font-bold text-slate-800">Valerian (纈草)</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-amber-900">Guaianolides</td>
+                  <td class="py-3 px-4"><strong>相連的五元環和七元環</strong></td>
+                  <td class="py-3 px-4 font-bold text-slate-800">Artemisinin (青蒿)、Chamomile (洋甘菊)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 表格 4：生藥個論完整橫向速查表 -->
+      <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-stone-50">
+          <div>
+            <h3 class="font-bold text-slate-800 text-base sm:text-lg flex items-center gap-2">
+              <i class="ph-bold ph-list-checks text-emerald-700"></i>
+              <span>四、萜類生藥個論總表（紙本筆記核對專用）</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">完整收錄講義 P.3–P.6 所有個論之基原、科別、部位、成分與用途</p>
+          </div>
+          <select id="matrix-cat-filter" onchange="renderMatrixTable()" class="text-xs sm:text-sm bg-white border border-stone-300 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">顯示全部萜類生藥</option>
+            <option value="單萜類 10C">單萜類 (10C)</option>
+            <option value="倍半萜類 15C">倍半萜類 (15C)</option>
+            <option value="雙萜類 20C">雙萜類 (20C)</option>
+            <option value="三萜與四萜類 30C/40C">三萜與四萜類 (30C/40C)</option>
+          </select>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-stone-100 text-slate-700 text-xs font-bold border-b border-stone-200">
+                <th class="py-3.5 px-4">生藥名稱</th>
+                <th class="py-3.5 px-4">基原 / 科別 / 部位</th>
+                <th class="py-3.5 px-4">核心成分與結構特徵</th>
+                <th class="py-3.5 px-4">藥理用途與考點備註</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-crude-drugs-body" class="divide-y divide-stone-200">
+              <!-- JS 動態生成 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- 模式 3: 講義隨機測驗 (Quiz Mode)            -->
+    <!-- ========================================== -->
+    <section id="view-quiz" class="hidden animate-fade-in max-w-3xl mx-auto">
+      <!-- 測驗開始畫面 -->
+      <div id="quiz-start-screen" class="bg-white rounded-2xl p-6 sm:p-10 border border-stone-200 shadow-sm text-center">
+        <div class="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto mb-4 border border-emerald-100">
+          <i class="ph-bold ph-exam text-3xl"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-slate-800 mb-2">萜類生藥學｜講義考點隨機抽考</h2>
+        <p class="text-slate-500 text-sm sm:text-base mb-6 max-w-lg mx-auto leading-relaxed">
+          題目 100% 出自《生藥一期末範圍.pdf》第 1–6 頁標星號（★）重點，包含生合成途徑陷阱、旋光度、內酯碳骨架分類與藥理機轉。
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button onclick="startQuiz(5)" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <i class="ph-bold ph-lightning"></i> 快速抽考 5 題
+          </button>
+          <button onclick="startQuiz(10)" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <i class="ph-bold ph-fire"></i> 完整模擬 10 題
+          </button>
+        </div>
+      </div>
+
+      <!-- 測驗進行中 -->
+      <div id="quiz-active-screen" class="hidden bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-sm">
+        <div class="flex items-center justify-between pb-4 mb-6 border-b border-stone-100">
+          <span id="quiz-question-counter" class="text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">第 1 / 5 題</span>
+          <span id="quiz-score-counter" class="text-xs sm:text-sm font-bold text-slate-600">目前得分：0</span>
+        </div>
+
+        <h3 id="quiz-question-text" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed mb-6">
+          題目載入中...
+        </h3>
+
+        <div id="quiz-options-container" class="space-y-3 mb-6">
+          <!-- 選項由 JS 動態生成 -->
+        </div>
+
+        <!-- 解析框 -->
+        <div id="quiz-explanation-box" class="hidden rounded-xl p-4 mb-6 border">
+          <div class="flex items-start gap-2.5">
+            <i id="quiz-feedback-icon" class="ph-fill text-xl mt-0.5 shrink-0"></i>
+            <div>
+              <h4 id="quiz-feedback-title" class="font-bold text-sm mb-1"></h4>
+              <p id="quiz-explanation-text" class="text-xs sm:text-sm leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition flex items-center gap-2">
+            <span>下一題</span>
+            <i class="ph-bold ph-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 測驗結算畫面 -->
+      <div id="quiz-result-screen" class="hidden bg-white rounded-2xl p-6 sm:p-10 border border-stone-200 shadow-sm text-center">
+        <div id="quiz-result-badge" class="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-extrabold">
+          100%
+        </div>
+        <h2 class="text-2xl font-bold text-slate-800 mb-2">測驗完成！</h2>
+        <p id="quiz-result-summary" class="text-slate-600 text-sm sm:text-base mb-6"></p>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="startQuiz(currentQuizQuestions.length)" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition flex items-center gap-1.5">
+            <i class="ph-bold ph-arrows-clockwise"></i> 重新測驗
+          </button>
+          <button onclick="switchTab('flashcards')" class="px-5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 font-bold text-sm transition flex items-center gap-1.5">
+            <i class="ph-bold ph-cards"></i> 回到學習字卡
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-stone-200 py-4 mt-10">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400">
+      生藥學「壹、萜類 Terpenoids」互動複習系統 • 內容嚴格萃取自《生藥一期末範圍.pdf》P.1–P.6
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- JavaScript 講義資料庫與互動邏輯             -->
+  <!-- ========================================== -->
+  <script>
+    // 1. 完整 18 張講義字卡資料庫（嚴格依據生藥一期末範圍.pdf P.1-P.6）
+    const terpenoidsCards = [
+      {
+        id: "biosynthesis",
+        category: "生合成與通論",
+        name: "萜類生合成路徑",
+        englishName: "Acetate-Mevalonate Pathway",
+        tag: "講義 P.1 ★★★ 必考路徑",
+        isCrudeDrug: false,
+        sourceInfo: "前驅物：Acetate（3 個 Acetyl-CoA 結合形成 HMG-CoA）<br>關鍵酵素：HMG-CoA reductase（經 NADPH 還原成 Mevalonic acid）",
+        chemistry: "1. Mevalonic acid 兩次磷酸化 → Mevalonate 5-pyrophosphate → 脫 CO₂ 形成 <strong>IPP (5C)</strong><br>2. IPP 異構化形成 <strong>DMAPP (5C)</strong>（化學式不變，互為異構物）<br>3. IPP + DMAPP → <strong>GPP (10C)</strong>（單萜共同中間體；C2 雙鍵原為 trans，需經 Monoterpenoid synthases 轉為 cis 才可環化）<br>4. GPP + IPP → <strong>FPP (15C)</strong>；2 個 FPP 頭接頭 → <strong>Squalene (30C，非環化)</strong><br>5. FPP + IPP → <strong>GGPP (20C)</strong>；2 個 GGPP 頭尾相接 → Prephytoene PP → Phytoene (40C)",
+        usesAndNotes: "⚠️ 講義特別警告：生合成途徑為 <strong>Acetate-Mevalonate pathway</strong>，千萬不要誤選成 Malonate！<br>（對照：芳香類揮發油走 Shikimic acid pathway）。"
+      },
+      {
+        id: "isoprene-rule",
+        category: "生合成與通論",
+        name: "碳數與 Isoprene 換算口訣",
+        englishName: "Isoprene Rule & Meroterpenoids",
+        tag: "講義 P.1–P.2 ★★ 計算通則",
+        isCrudeDrug: false,
+        sourceInfo: "基本單位：Isoprene 異戊二烯（C₅H₈），以 Head-to-tail（頭接尾）方式連接<br><strong>核心公式：萜類數目 × 2 ＝ Isoprene 數目 ＝ DMAPP ＋ IPP</strong>",
+        chemistry: "• 單萜 (10C)：2 Isoprene ＝ 1 DMAPP + 1 IPP (C₁₀H₁₆)<br>• 倍半萜 (15C)：3 Isoprene ＝ 1 DMAPP + 2 IPP (C₁₅H₂₄)<br>• 雙萜 (20C)：4 Isoprene ＝ 1 DMAPP + 3 IPP (C₂₀H₃₂)<br>• 三萜 (30C)：6 Isoprene ＝ 2 DMAPP + 4 IPP (C₃₀H₄₈)<br>• 四萜 (40C)：8 Isoprene ＝ 2 DMAPP + 6 IPP (C₄₀H₆₀)",
+        usesAndNotes: "<strong>混萜類 (Meroterpenoids)</strong>：由 Isoprene 和 Nonisoprene 混合而成，講義列舉包含：麥角生物鹼、大麻、奎寧、Phylloquinones (Vit. K)、Tocopherols (Vit. E)。"
+      },
+      {
+        id: "monoterpene-general",
+        category: "單萜類 10C",
+        name: "單萜類通論與環數分類",
+        englishName: "Monoterpenoids Classification",
+        tag: "講義 P.2 ★★★ 環數分類",
+        isCrudeDrug: false,
+        sourceInfo: "分子式：C₁₀H₁₆（由 2 個 Isoprene 組成）<br>理化特性：具<strong>揮發性 (volatility)</strong> 與<strong>強烈氣味 (pungent odors)</strong>，是使植物具有香氣與味道的主要成分。",
+        chemistry: "依照「環的數量」分為四大類（口訣：雙龍張）：<br>• <strong>非環類 (Acyclic)</strong>：(+) 芳樟醇 Linalool、香茅醇 Citronellol<br>• <strong>單環類 (Monocyclic)</strong>：麝香草酚 Thymol★★、薄荷醇 Menthol★★<br>• <strong>雙環類 (Bicyclic)</strong>：龍腦 Borneol★★、樟腦 Camphor★、Pinene<br>• <strong>三環類 (Tricyclic)</strong>：Abietic acid（松香酸）",
+        usesAndNotes: "注意區分：桂皮醛 (Cinnamaldehyde) 與茴香腦 (Anethole) 雖常與單萜一起出現，但結構含苯環，生合成屬於 Shikimic acid pathway（芳香類揮發油）。"
+      },
+      {
+        id: "camphor",
+        category: "單萜類 10C",
+        name: "樟腦",
+        englishName: "Camphor",
+        tag: "單萜 10C • 雙環酮類 ★★★",
+        isCrudeDrug: true,
+        sourceInfo: "基原：<em>Cinnamomum camphora</em><br>科別：Lauraceae 樟科<br>部位：樟樹樹幹",
+        chemistry: "• <strong>天然品：右旋 (+)</strong>（旋光度 +41° ~ +43°）<br>• <strong>合成品：消旋 (±)</strong>（以 Pinene★ 為原料，從龍腦 Borneol 氧化反應生成）<br>• 結構分類：<strong>雙環酮類</strong>（Bornane class；Borneol 也是雙環類）",
+        usesAndNotes: "1. 局部止癢劑（0.1~3% 低濃度）<br>2. 抗刺激劑（11% 高濃度），用於纖維組織炎和神經痛<br>3. 減緩咳嗽<br>⚠️ 與 Cineole、Menthol 並用時，口服小劑量可祛風舒緩支氣管炎/鼻塞；大劑量具心臟抑制作用（嬰幼兒須特別注意）。"
+      },
+      {
+        id: "cineole",
+        category: "單萜類 10C",
+        name: "桉油酚 / 白千層油",
+        englishName: "Cineole / Eucalyptol / Cajuputol",
+        tag: "單萜 10C • 醚類（氧化物）",
+        isCrudeDrug: true,
+        sourceInfo: "基原：<em>Eucalyptus globulus</em>（藍膠尤加利）<br>科別：Myrtaceae 桃金孃科<br>部位：新鮮（鐮刀形）樹葉，經蒸氣蒸餾而得",
+        chemistry: "• 為 Eucalyptus oil 之主成分★（佔 <strong>70~85%</strong>）<br>• 結構分類：<strong>醚類</strong>（環狀醚 / 氧化物，講義 P.2 歸於雙環類）",
+        usesAndNotes: "1. <strong>吸入祛痰劑★</strong>（緩解鼻血、鼻竇炎、支氣管炎）<br>2. 抗菌劑（噴霧劑）、吸入性局部麻醉劑<br>3. 調味劑"
+      },
+      {
+        id: "menthol",
+        category: "單萜類 10C",
+        name: "薄荷醇 & 水合萜二醇",
+        englishName: "Menthol (Menthan-3-ol) & Terpinol hydrate",
+        tag: "單萜 10C • 單環醇類 ★★★",
+        isCrudeDrug: true,
+        sourceInfo: "基原：<em>Mentha arvensis</em>（日本薄荷）<br>科別：Labiatae (Lamiaceae) 唇形科<br>部位：花頂",
+        chemistry: "• <strong>天然薄荷醇：左旋 (-)</strong> menthan-3-ol（無色固體）<br>• <strong>合成薄荷醇：消旋 (±)</strong>（由 Pinene 或 Thymol 氫化★生成）<br>• 結構分類：<strong>單環醇類★★★</strong><br>• 水合萜二醇 (Terpinol hydrate)：由松節油 (Turpentine oil) 在醇中經硝酸作用製得，結構為 cis-p-menthane-1,8-diol hydrate",
+        usesAndNotes: "• 薄荷醇用途：止癢劑與血管擴張劑（0.1~1%）、抗刺激劑（1~16%）、大劑量具心臟抑制作用。<br>• 水合萜二醇用途：祛痰劑（常製成酊劑，可刺激呼吸道黏膜）。"
+      },
+      {
+        id: "thymol",
+        category: "單萜類 10C",
+        name: "麝香草酚",
+        englishName: "Thymol",
+        tag: "單萜 10C • 單環酚類 ★★",
+        isCrudeDrug: true,
+        sourceInfo: "基原：<em>Thymus vulgaris</em><br>科別：Labiatae (Lamiaceae) 唇形科<br>部位：葉、花穗",
+        chemistry: "• 天然來源：麝香草油 (Thyme oil)<br>• 合成來源：由 <strong>m-cresol</strong> 和 <strong>p-cymene</strong> 合成<br>• 結構分類：<strong>單環酚類★★</strong>",
+        usesAndNotes: "1. 抗真菌劑、抗菌劑<br>2. <strong>漱口水成分</strong>（注意考點：可殺菌，但<strong>無法殺死芽孢</strong>）<br>3. 潔牙和局部麻醉劑"
+      },
+      {
+        id: "sesquiterpene-general",
+        category: "倍半萜類 15C",
+        name: "倍半萜通論與三大內酯骨架",
+        englishName: "Sesquiterpenoid Lactone Skeletons",
+        tag: "講義 P.4 ★★★ 超高頻比較",
+        isCrudeDrug: false,
+        sourceInfo: "分子式：C₁₅H₂₄（3 個 Isoprene），為<strong>萜類中最大的一類</strong>。<br>共同結構特色：皆含有 <strong>α-methylene-γ-lactone</strong> 內酯環，且大部分含有 α,β-unsaturated carbonyls 或 epoxide 官能基。",
+        chemistry: "依照「環碳骨架 (Carbocyclic skeleton)」分為三大類★★★：<br>1. <strong>Germacranolides</strong>：<strong>十元環</strong> → 代表生藥：<strong>Feverfew (小白菊)</strong><br>2. <strong>Eudesmanolides</strong>：<strong>兩個相連的六元環</strong> → 代表生藥：<strong>Valerian (纈草)</strong><br>3. <strong>Guaianolides</strong>：<strong>相連的五元環和七元環</strong> → 代表生藥：<strong>Artemisinin (青蒿)、Chamomile (洋甘菊)</strong>",
+        usesAndNotes: "其他倍半萜成分補充：蒲公英之 Mongolicumin、Abscisic acid、Cadinene、Caryophyllene、Eudesmane；以及驅蟲劑山道年 Santonica (<em>Artemisia cina</em> 菊科，含 Santonin，因毒性大已停用)。"
+      },
+      {
+        id: "artemisinin",
+        category: "倍半萜類 15C",
+        name: "青蒿素 / 黃花蒿",
+        englishName: "Artemisinin (Qinghaosu)",
+        tag: "倍半萜 15C • Guaianolide 骨架 ★",
+        isCrudeDrug: true,
+        sourceInfo: "基原：<em>Artemisia annua</em><br>科別：Asteraceae 菊科<br>部位：葉和花頂",
+        chemistry: "• 骨架分類：<strong>Guaianolides</strong>（相連五元環與七元環）<br>• 關鍵活性基團：具有特殊的 <strong>endoperoxide ring（內過氧化物環 / internal peroxide linkage）</strong>，可產生自由基消滅瘧原蟲。",
+        usesAndNotes: "1. <strong>抗瘧疾★</strong>（尤其對抗藥性瘧疾有效，脂溶性高）<br>2. 單獨使用易復發，臨床上需併用其他抗瘧藥物（ACT 療法）。"
+      },
+      {
+        id: "chamomile",
+        category: "倍半萜類 15C",
+        name: "洋甘菊（歐洲人參）",
+        englishName: "Chamomile",
+        tag: "倍半萜 15C • Guaianolide 骨架 ★",
+        isCrudeDrug: true,
+        sourceInfo: "基原：<em>Matricaria recutita</em>（德國洋甘菊）、<em>Chamaemelum nobile</em>（羅馬洋甘菊）<br>科別：Asteraceae 菊科<br>部位：乾燥花頭（頭狀花）",
+        chemistry: "• 揮發油成分：(-)-α-bisabolol、(-)-α-bisaboloxide A & B、<strong>matricin（屬於 Guaianolide lactone）</strong><br>• 非揮發油成分：黃酮類 (Flavonoids)、香豆素 (Coumarins)",
+        usesAndNotes: "1. <strong>抗發炎劑</strong>（主要由揮發油成分負責）<br>2. <strong>解痙劑</strong>（主要由非揮發油如黃酮類、香豆素負責）<br>3. 別稱：歐洲人參 (Ginseng of Europe)。"
+      },
+      {
+        id: "feverfew",
+        category: "倍半萜類 15C",
+        name: "小白菊 / 黃葉菊 / 玲瓏菊",
+        englishName: "Feverfew",
+        tag: "倍半萜 15C • Germacranolide ★★",
+        isCrudeDrug: true,
+        sourceInfo: "基原：<em>Tanacetum parthenium</em><br>科別：Asteraceae 菊科<br>部位：葉子",
+        chemistry: "• 骨架分類：<strong>Germacranolides（十元環）</strong><br>• 主成分：<strong>Parthenolide★★</strong>（單環倍半萜內酯，結構在 <strong>C4 與 C5 有 epoxide (4α,5β)</strong>，<strong>C13 有雙鍵</strong>）",
+        usesAndNotes: "1. <strong>預防偏頭痛</strong>（每日口嚼葉片可緩和偏頭痛；機制為血清素拮抗劑，抑制 serotonin 釋放）<br>2. 退熱劑、解熱劑<br>3. 規格考點：建議最低 Parthenolide 濃度為 <strong>0.2%</strong>，乾燥優質葉片常用劑量 <strong>125 mg/day</strong>。"
+      },
+      {
+        id: "valerian",
+        category: "倍半萜類 15C",
+        name: "纈草 / 吉草",
+        englishName: "Valerian",
+        tag: "倍半萜 15C • Eudesmanolide ★",
+        isCrudeDrug: true,
+        sourceInfo: "基原：<em>Valeriana officinalis</em><br>科別：Valerianaceae 敗醬科<br>部位：<strong>乾燥根莖或根★</strong>",
+        chemistry: "• 骨架分類：<strong>Eudesmanolides（兩個相連的六元環）</strong><br>• 成分：具特殊臭味之揮發油（Bornyl acetate、<strong>valerenic acid</strong> 等倍半萜）＋ 親脂性環烯醚萜類（Lipophilic iridoid: <strong>valepotriates</strong>）",
+        usesAndNotes: "1. <strong>抗焦慮劑、助眠劑★</strong><br>2. 考點注意：其雙環單萜類/環烯醚萜成分（valepotriates）對熱不穩定，<strong>僅存在於 40°C 以下</strong>。"
+      },
+      {
+        id: "forskolin",
+        category: "雙萜類 20C",
+        name: "錦紫蘇根（毛喉鞘蕊花）",
+        englishName: "Forskolin / Colforsin",
+        tag: "雙萜 20C • 活化 cAMP ★",
+        isCrudeDrug: true,
+        sourceInfo: "基原：<em>Coleus forskohlii</em><br>科別：Lamiaceae 唇形科<br>部位：根部<br>（雙萜通論：較少與醣類結合，唯一配醣體例外為甜菊苷 stevioside）",
+        chemistry: "• 結構特徵：<strong>Labdane 雙環</strong>雙萜結構，在 <strong>C8 與 C13 具有 epoxide</strong>，<strong>C14 具有雙鍵</strong>（不飽和鍵）。",
+        usesAndNotes: "1. 機轉：直接活化細胞內 <strong>cAMP-generating system</strong>（促進 adenylate cyclase 活性）<br>2. 臨床用途：治療充血性心衰竭 (CHF)、氣喘、青光眼和高血壓。"
+      },
+      {
+        id: "ginkgo",
+        category: "雙萜類 20C",
+        name: "銀杏 / 公孫樹",
+        englishName: "Ginkgo",
+        tag: "雙萜 20C • 抑制 PAF ★★",
+        isCrudeDrug: true,
+        sourceInfo: "基原：<em>Ginkgo biloba</em><br>科別：Ginkgoaceae 銀杏科<br>部位：樹葉（<strong>以濃縮丙酮水溶液 acetone-water 萃取</strong>）",
+        chemistry: "• <strong>Flavone glycosides（24%）</strong>：Rutin type 黃酮配醣體<br>• <strong>Diterpenoids（7%）</strong>：<strong>Ginkgolides A、B、C、M</strong>（結構含有 <strong>3 個 lactone 內酯環</strong>）",
+        usesAndNotes: "1. Flavone glycosides：抗氧化、預防缺血性腦損傷<br>2. Ginkgolides：<strong>抑制血小板活化因子 (PAF)</strong>，促進周邊血液循環，治療腦循環障礙與周邊血管疾病<br>⚠️ 講義強調考點：<strong>無延緩記憶力衰退之功用</strong>！"
+      },
+      {
+        id: "taxol",
+        category: "雙萜類 20C",
+        name: "紫杉醇",
+        englishName: "Taxol / Paclitaxel",
+        tag: "雙萜 20C • 抗癌機轉 ★★★",
+        isCrudeDrug: true,
+        sourceInfo: "基原：<em>Taxus brevifolia</em>（太平洋紫杉，取<strong>樹皮</strong>）；或由 <em>Taxus baccata</em>（歐洲紫杉）之<strong>針狀葉</strong>萃取出前驅物 <strong>10-desacetylbaccatin III</strong> 進行半合成<br>科別：Taxaceae 紅豆杉科",
+        chemistry: "• 骨架特徵：具有 <strong>taxane</strong> 骨架與特殊的 <strong>4-membered oxetane ring（四元氧雜環丁烷）</strong><br>• 構效關係 (SAR)：Benzamide 側鏈連在 C13；<strong>C13 的酯鍵具細胞毒性★</strong>，酯鍵連接的 2 號碳上的 OH 基可使活性增加。",
+        usesAndNotes: "1. 抗癌機轉：<strong>增加微管 (Tubulin) 聚合作用</strong>（破壞微管解聚平衡），阻斷細胞週期於 <strong>G2 後期與 M 期</strong>，抑制細胞複製<br>2. 用途：治療轉移性乳癌（第二線）、卵巢癌<br>3. 劑型考點：為脂溶性藥物，注射前需先溶於 <strong>polyoxyethylated castor oil (Cremophor EL)</strong>。"
+      },
+      {
+        id: "triterpenoids",
+        category: "三萜與四萜類 30C/40C",
+        name: "三萜類通論與皂素",
+        englishName: "Triterpenoids & Saponins",
+        tag: "三萜 30C • Squalene 環化",
+        isCrudeDrug: false,
+        sourceInfo: "分子式：C₃₀H₄₈（由 6 個 Isoprene 組成）<br>生合成關鍵：2 個 Farnesyl pyrophosphate (15C) 頭接頭先生成<strong>非環化的角鯊烯 Squalene★</strong>，再環化生成四環或五環三萜。",
+        chemistry: "• 環數分類：分為<strong>四環 (tetracyclic)</strong> 與<strong>五環 (pentacyclic)</strong> 化合物<br>• 大部分為醇類，可與醣類結合形成配醣體（如 <strong>Saponins 皂苷</strong>；例如人參所含的 Ginsenoside 即屬於 Triterpenoid saponins）<br>• 少於 30C 之衍生物：生合成後期移除片段形成，如<strong>四降三萜類 Tetranortriterpenoids (26C)</strong>（如檸檬苦素 Limonoids，可對抗冷血動物）與 C₂₇ 類固醇。",
+        usesAndNotes: "Free triterpenoid（游離三萜，OH 基未接其他官能基）常見於植物的樹脂 (resin)、膠體 (latex) 與表皮 (cuticle) 中；具生物活性者還包含雪膽甲素 (cucurbitacins)、苦木苦味素 (quassinoid)。"
+      },
+      {
+        id: "vitamin-a",
+        category: "三萜與四萜類 30C/40C",
+        name: "維生素 A 與維生素 A 酸類",
+        englishName: "Retinol, Tretinoin & Isotretinoin",
+        tag: "四萜 40C 衍生物 • 青春痘治療",
+        isCrudeDrug: true,
+        sourceInfo: "來源：源自魚肝油，或由植物性前驅物 β-carotene（雙環 C₄₀ 類胡蘿蔔素）在人體內經 β-carotene-15,15'-dioxygenase 裂解產生。<br><strong>生物活性必需結構：β-ionone 環</strong>。",
+        chemistry: "• <strong>Retinol (Vitamin A)</strong>：All-trans retinol（維生素 A 主要天然型；80~90% 腸道吸收，1/3 儲存於肝臟）<br>• <strong>Tretinoin</strong>：All-trans retinoic acid（全反式維生素 A 酸）<br>• <strong>Isotretinoin</strong>：13-cis retinoic acid（13-順式維生素 A 酸）",
+        usesAndNotes: "• <strong>Tretinoin</strong>：局部外用治療青春痘（增加表皮細胞有絲分裂和替換）。<br>• <strong>Isotretinoin</strong>：口服治療嚴重囊腫性青春痘、皮膚不正常角質化；<strong>具有嚴重致畸胎性，孕婦絕對禁用</strong>，使用需嚴謹監控。"
+      },
+      {
+        id: "carotenoids",
+        category: "三萜與四萜類 30C/40C",
+        name: "類胡蘿蔔素、茄紅素與葉黃素",
+        englishName: "Carotenoids, Lycopene & Xanthophylls",
+        tag: "四萜 40C • 光敏感性色素體",
+        isCrudeDrug: true,
+        sourceInfo: "分子式：C₄₀H₆₀（8 個 Isoprene，由 2 個 GGPP 頭尾相接形成 Prephytoene PP → Phytoene 再環化而成）。<br>理化特性：具<strong>光敏感性</strong>。",
+        chemistry: "• <strong>類胡蘿蔔素 (Carotenoids)</strong>：分子中單雙鍵相間形成共軛系統使分子帶有顏色，又稱<strong>色素體 (chromophore)</strong><br>• <strong>β-carotene</strong>：雙環 C₄₀ 結構，為維生素 A 前驅物<br>• <strong>Lycopene (茄紅素)</strong>：非環狀 C₄₀；<strong>Xanthophylls (葉黃素)</strong> 為其氧化延伸物<br>• 碳數變異：<strong>Homocarotenoids (C₄₅、C₅₀)</strong> 加上 isopentenyl groups；<strong>Apocarotenoids (< C₄₀)</strong> 經氧化斷裂形成。",
+        usesAndNotes: "• 植物與微生物：光保護物質、光合作用輔助色素、穩定細胞膜。<br>• 動物與藥用：維生素 A 主要來源、抗氧化劑、預防癌症；<strong>β-carotene 可減少血球合成性原紫質症 (EPP) 的光敏感性</strong>（過量使用會造成胡蘿蔔素血症 carotenemia，皮膚泛黃但無害）。"
+      }
+    ];
+
+    // 2. 講義專屬隨機測驗題庫（15題高頻考題，100% 源自 PDF P.1-P.6）
+    const terpenoidsQuizBank = [
+      {
+        question: "根據講義，萜類（Terpenoids）在植物體內的生合成途徑為何？",
+        options: [
+          "Acetate-Malonate pathway",
+          "Acetate-Mevalonate pathway",
+          "Shikimic acid pathway",
+          "L-Ornithine pathway"
+        ],
+        answer: 1,
+        explanation: "講義第 1 頁特別標註三顆星提醒：萜類生合成途徑為 Acetate-Mevalonate pathway（小心不要選成 Malonate！）。"
+      },
+      {
+        question: "單萜類（10C）生合成時，Geranyl pyrophosphate (GPP) 必須先經過下列哪一個步驟才能被環化酶環化？",
+        options: [
+          "C2 的雙鍵經 Monoterpenoid synthases 由 trans 異構化變成 cis",
+          "先頭接頭縮合形成 Squalene",
+          "經 HMG-CoA reductase 還原去除焦磷酸基",
+          "在 40°C 以上進行熱裂解"
+        ],
+        answer: 0,
+        explanation: "講義第 1 頁第 (7) 點：Geranyl pyrophosphate 上 C2 的雙鍵為 trans 不易環化，需經由 Monoterpenoid synthases 變成 cis（如 Linalyl pyrophosphate）後才可被環化酶環化。"
+      },
+      {
+        question: "依照「萜類數目 × 2 ＝ Isoprene 數目 ＝ DMAPP ＋ IPP」的講義公式，一個「倍半萜（15C）」是由幾個 DMAPP 與幾個 IPP 組成？",
+        options: [
+          "1 個 DMAPP + 1 個 IPP",
+          "1 個 DMAPP + 2 個 IPP",
+          "2 個 DMAPP + 1 個 IPP",
+          "2 個 DMAPP + 4 個 IPP"
+        ],
+        answer: 1,
+        explanation: "倍半萜為 1.5 個單萜（1.5 × 2 = 3 個 Isoprene），由 1 個 DMAPP (5C) 加上 2 個 IPP (5C) 組成，總計 15 個碳。"
+      },
+      {
+        question: "下列哪一個單萜類成分，在講義「依環的數量分類」中屬於「雙環類（Bicyclic）」？",
+        options: [
+          "薄荷醇 Menthol",
+          "麝香草酚 Thymol",
+          "龍腦 Borneol",
+          "芳樟醇 Linalool"
+        ],
+        answer: 2,
+        explanation: "講義第 2 頁分類：非環類為 Linalool/Citronellol；單環類為 Thymol、Menthol；雙環類為 Borneol、Camphor、Pinene（口訣：雙龍張）。"
+      },
+      {
+        question: "關於天然樟腦（Camphor）與天然薄荷醇（Menthol）的旋光性比較，下列何者正確？",
+        options: [
+          "天然樟腦為左旋 (-)，天然薄荷醇為右旋 (+)",
+          "天然樟腦為右旋 (+)，天然薄荷醇為左旋 (-)",
+          "兩者天然品皆為右旋 (+)",
+          "兩者天然品皆為消旋 (±)"
+        ],
+        answer: 1,
+        explanation: "講義第 3 頁：天然樟腦為右旋 (+)（+41°~+43°），合成為消旋；天然薄荷醇為左旋 (-) menthan-3-ol，合成為消旋。"
+      },
+      {
+        question: "桉油酚（Cineole / Eucalyptol）主要萃取自桃金孃科（Myrtaceae）植物 <em>Eucalyptus globulus</em> 的哪一個部位，且佔尤加利油的多少比例？",
+        options: [
+          "樹幹；佔 20~30%",
+          "乾燥根莖；佔 40~50%",
+          "新鮮（鐮刀形）樹葉；佔 70~85%",
+          "成熟果實；佔 90% 以上"
+        ],
+        answer: 2,
+        explanation: "講義第 3 頁：Cineole 萃取自 Eucalyptus globulus 的新鮮鐮刀形樹葉（蒸氣蒸餾），為 Eucalyptus oil 主成分（佔 70~85%），屬於醚類，作吸入祛痰劑。"
+      },
+      {
+        question: "倍半萜內酯依環碳骨架分為三大類，其中含有「相連的五元環和七元環（Guaianolides）」骨架的代表生藥為下列何者？",
+        options: [
+          "Feverfew (小白菊)",
+          "Valerian (纈草)",
+          "Artemisinin (青蒿) 與 Chamomile (洋甘菊)",
+          "Ginkgo (銀杏)"
+        ],
+        answer: 2,
+        explanation: "講義第 4 頁★★★：Germacranolides（十元環）為 Feverfew；Eudesmanolides（兩個相連六元環）為 Valerian；Guaianolides（相連五元環與七元環）為 Artemisinin 與 Chamomile。"
+      },
+      {
+        question: "小白菊（Feverfew）用於預防偏頭痛的主要活性成分 Parthenolide，其結構特徵與作用機制為何？",
+        options: [
+          "十元環內酯（Germacranolide），為血清素拮抗劑可抑制 serotonin 釋放",
+          "含 endoperoxide 內過氧化物環，產生自由基",
+          "含 3 個 lactone 環，可抑制血小板活化因子 (PAF)",
+          "含 β-ionone 環，可增加表皮細胞有絲分裂"
+        ],
+        answer: 0,
+        explanation: "講義第 4 頁：Feverfew 含 Parthenolide（Germacranolide 十元環，C4-C5 有 epoxide，C13 有雙鍵），作為血清素拮抗劑抑制 serotonin 釋放，用於預防偏頭痛（建議最低濃度 0.2%）。"
+      },
+      {
+        question: "敗醬科植物纈草（Valerian, <em>Valeriana officinalis</em>）具有抗焦慮與助眠作用，關於其成分特性下列何者正確？",
+        options: [
+          "使用部位為乾燥花頭",
+          "其親脂性環烯醚萜類成分（valepotriates）僅存在於 40°C 以下",
+          "內酯碳骨架屬於十元環的 Germacranolides",
+          "主成分為右旋樟腦"
+        ],
+        answer: 1,
+        explanation: "講義第 4 頁：Valerian 使用部位為乾燥根莖或根，骨架為 Eudesmanolides（兩個相連六元環），其雙環單萜/環烯醚萜成分（valepotriates）對熱敏感，僅存在於 40°C 以下。"
+      },
+      {
+        question: "雙萜類（Diterpenoids）通常較少與醣類結合成配醣體，講義中特別指出「唯一的例外」是下列哪一個成分？",
+        options: [
+          "Ginsenoside（人參皂苷）",
+          "Stevioside（甜菊苷）",
+          "Squalene（角鯊烯）",
+          "Matricin（母菊素）"
+        ],
+        answer: 1,
+        explanation: "講義第 2 頁特性第 3 點：雙萜類較少與醣類結合成配醣體，唯一的例外是甜菊苷（stevioside）。"
+      },
+      {
+        question: "關於銀杏（<em>Ginkgo biloba</em>）的成分與藥理作用，下列敘述何者「錯誤」？",
+        options: [
+          "樹葉以濃縮丙酮水溶液（acetone-water）萃取",
+          "所含 Diterpenoids（Ginkgolides A, B, C, M）可抑制血小板活化因子（PAF）",
+          "所含 Flavone glycosides（24%）可預防缺血性腦損傷",
+          "臨床上已證實具有明確延緩記憶力衰退之功用"
+        ],
+        answer: 3,
+        explanation: "講義第 5 頁特別標註：銀杏可促進周邊血液循環、治療腦循環障礙，但「無延緩記憶力衰退之功用」！這是生藥國考非常愛考的陷阱。"
+      },
+      {
+        question: "紫杉醇（Taxol / Paclitaxel）可由歐洲紫杉（<em>Taxus baccata</em>）的針狀葉萃取出哪一個前驅物進行半合成？",
+        options: [
+          "10-desacetylbaccatin III",
+          "Prephytoene pyrophosphate",
+          "3,3-dimethylallyl pyrophosphate",
+          "β-sitosterol"
+        ],
+        answer: 0,
+        explanation: "講義第 5 頁：太平洋紫杉（<em>Taxus brevifolia</em>）取樹皮；歐洲紫杉（<em>Taxus baccata</em>）取針狀葉萃出 10-desacetylbaccatin III 作為 Taxol 半合成前驅物。"
+      },
+      {
+        question: "下列關於抗癌藥物紫杉醇（Taxol）的作用機轉與製劑特性，何者正確？",
+        options: [
+          "抑制 Tubulin 聚合，使細胞停滯在 G1 期",
+          "增加 Tubulin 聚合作用，阻斷細胞週期於 G2 後期與 M 期",
+          "水溶性極佳，可直接以生理食鹽水靜脈注射",
+          "C13 側鏈移除後細胞毒性會大幅增強"
+        ],
+        answer: 1,
+        explanation: "講義第 5 頁：Taxol 增加 Tubulin 聚合作用（破壞微管平衡），阻斷細胞週期 G2 後期與 M 期；具 taxane 與四元 oxetane ring，C13 酯鍵具細胞毒性；為脂溶性，注射前需溶於 polyoxyethylated castor oil。"
+      },
+      {
+        question: "三萜類（30C）生合成時，兩個 Farnesyl pyrophosphate (15C) 頭接頭縮合後，會先生成下列哪一個「非環化」中間產物，再進一步環化形成各種三萜或類固醇？",
+        options: [
+          "Phytoene",
+          "Squalene（角鯊烯）",
+          "Abietic acid",
+          "Geranylgeranyl pyrophosphate"
+        ],
+        answer: 1,
+        explanation: "講義第 1 頁第 (9) 點：Farnesyl pyrophosphate (15C) 會先生成角鯊烯 Squalene（非環化）★，再生成其他三萜或類固醇。"
+      },
+      {
+        question: "關於四萜類（40C）衍生物維生素 A 及其酸類的敘述，下列何者正確？",
+        options: [
+          "Isotretinoin 為 All-trans retinoic acid，孕婦可安全口服治療青春痘",
+          "Tretinoin 為 13-cis retinoic acid，主要用於治療瘧疾",
+          "β-carotene 為雙環 C₄₀ 結構，可減少血球合成性原紫質症（EPP）的光敏感性",
+          "Retinol 缺乏 β-ionone 環仍具有完整維生素 A 生物活性"
+        ],
+        answer: 2,
+        explanation: "講義第 6 頁：β-ionone 環為生物活性必需結構；Tretinoin 為 All-trans retinoic acid（外用治青春痘）；Isotretinoin 為 13-cis retinoic acid（治囊腫性青春痘，孕婦禁用會致畸胎）；β-carotene 可減少血球合成性原紫質症的光敏感性。"
+      }
+    ];
+
+    // 3. 應用程式狀態 (State)
+    let selectedCategory = "全部";
+    let cardViewMode = "single"; // 'single' 或 'grid'
+    let currentSingleIndex = 0;
+    let isSingleCardFlipped = false;
+    let gridFlippedIds = new Set();
+    let masteredIds = JSON.parse(localStorage.getItem("pharm_terpenoids_mastered") || "[]");
+
+    // 測驗狀態
+    let currentQuizQuestions = [];
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    const categories = [
+      { name: "全部", icon: "ph-squares-four" },
+      { name: "生合成與通論", icon: "ph-flow-arrow" },
+      { name: "單萜類 10C", icon: "ph-drop" },
+      { name: "倍半萜類 15C", icon: "ph-flower-lotus" },
+      { name: "雙萜類 20C", icon: "ph-tree" },
+      { name: "三萜與四萜類 30C/40C", icon: "ph-sun" }
+    ];
+
+    // 分類標籤顏色
+    function getCategoryBadgeClass(cat) {
+      switch (cat) {
+        case "生合成與通論":
+          return "bg-emerald-50 text-emerald-800 border-emerald-200";
+        case "單萜類 10C":
+          return "bg-teal-50 text-teal-800 border-teal-200";
+        case "倍半萜類 15C":
+          return "bg-amber-50 text-amber-800 border-amber-200";
+        case "雙萜類 20C":
+          return "bg-sky-50 text-sky-800 border-sky-200";
+        case "三萜與四萜類 30C/40C":
+          return "bg-orange-50 text-orange-800 border-orange-200";
+        default:
+          return "bg-stone-100 text-slate-700 border-stone-200";
+      }
+    }
+
+    // 取得目前篩選後的字卡陣列
+    function getFilteredCards() {
+      const query = document.getElementById("search-input").value.trim().toLowerCase();
+      const hideMastered = document.getElementById("hide-mastered-toggle").checked;
+
+      return terpenoidsCards.filter(card => {
+        const matchCat = selectedCategory === "全部" || card.category === selectedCategory;
+        const matchMastered = !hideMastered || !masteredIds.includes(card.id);
+        const matchQuery = !query ||
+          card.name.toLowerCase().includes(query) ||
+          card.englishName.toLowerCase().includes(query) ||
+          card.tag.toLowerCase().includes(query) ||
+          card.sourceInfo.toLowerCase().includes(query) ||
+          card.chemistry.toLowerCase().includes(query) ||
+          card.usesAndNotes.toLowerCase().includes(query);
+        return matchCat && matchMastered && matchQuery;
+      });
+    }
+
+    // 頂部頁籤切換
+    function switchTab(tabName) {
+      ["flashcards", "matrix", "quiz"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add("hidden");
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.remove("bg-white", "text-emerald-800", "shadow-sm");
+        btn.classList.add("text-slate-600", "hover:text-slate-900");
+      });
+
+      document.getElementById(`view-${tabName}`).classList.remove("hidden");
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.remove("text-slate-600", "hover:text-slate-900");
+      activeBtn.classList.add("bg-white", "text-emerald-800", "shadow-sm");
+
+      if (tabName === "matrix") {
+        renderMatrixTable();
+      }
+    }
+
+    // 渲染分類按鈕
+    function renderCategoryPills() {
+      const container = document.getElementById("category-pills");
+      container.innerHTML = categories.map(cat => {
+        const isActive = selectedCategory === cat.name;
+        const style = isActive
+          ? "bg-emerald-700 text-white border-emerald-700 shadow-sm"
+          : "bg-white text-slate-600 border-stone-200 hover:bg-stone-50";
+        return `
+          <button onclick="selectCategory('${cat.name}')"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition ${style}">
+            <i class="ph-bold ${cat.icon}"></i>
+            <span>${cat.name}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(catName) {
+      selectedCategory = catName;
+      currentSingleIndex = 0;
+      isSingleCardFlipped = false;
+      renderCategoryPills();
+      renderCards();
+    }
+
+    function handleFilterChange() {
+      currentSingleIndex = 0;
+      isSingleCardFlipped = false;
+      renderCards();
+    }
+
+    // 切換「單張抽考」與「網格總覽」
+    function setCardViewMode(mode) {
+      cardViewMode = mode;
+      const btnSingle = document.getElementById("btn-mode-single");
+      const btnGrid = document.getElementById("btn-mode-grid");
+      const singleContainer = document.getElementById("single-card-container");
+      const gridContainer = document.getElementById("grid-cards-container");
+
+      if (mode === "single") {
+        btnSingle.classList.add("bg-white", "text-emerald-800", "shadow-sm");
+        btnSingle.classList.remove("text-slate-600");
+        btnGrid.classList.remove("bg-white", "text-emerald-800", "shadow-sm");
+        btnGrid.classList.add("text-slate-600");
+        singleContainer.classList.remove("hidden");
+        gridContainer.classList.add("hidden");
+      } else {
+        btnGrid.classList.add("bg-white", "text-emerald-800", "shadow-sm");
+        btnGrid.classList.remove("text-slate-600");
+        btnSingle.classList.remove("bg-white", "text-emerald-800", "shadow-sm");
+        btnSingle.classList.add("text-slate-600");
+        gridContainer.classList.remove("hidden");
+        singleContainer.classList.add("hidden");
+      }
+      renderCards();
+    }
+
+    // 熟記狀態控制
+    function toggleMastery(event, id) {
+      if (event) event.stopPropagation();
+      if (masteredIds.includes(id)) {
+        masteredIds = masteredIds.filter(item => item !== id);
+      } else {
+        masteredIds.push(id);
+      }
+      localStorage.setItem("pharm_terpenoids_mastered", JSON.stringify(masteredIds));
+      updateMasteryProgress();
+      renderCards();
+    }
+
+    function resetMastery() {
+      masteredIds = [];
+      localStorage.setItem("pharm_terpenoids_mastered", JSON.stringify(masteredIds));
+      updateMasteryProgress();
+      renderCards();
+    }
+
+    function updateMasteryProgress() {
+      const total = terpenoidsCards.length;
+      const count = masteredIds.length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById("mastery-count-badge").textContent = `${count} / ${total} 已熟記`;
+      document.getElementById("mastery-progress-bar").style.width = `${pct}%`;
+    }
+
+    // 渲染字卡主函式
+    function renderCards() {
+      const filtered = getFilteredCards();
+      if (cardViewMode === "single") {
+        renderSingleCard(filtered);
+      } else {
+        renderGridCards(filtered);
+      }
+    }
+
+    // 渲染單張專注字卡
+    function renderSingleCard(filtered) {
+      const container = document.getElementById("single-card-container");
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center border border-stone-200 shadow-sm">
+            <i class="ph ph-check-circle text-4xl text-emerald-500 mb-2"></i>
+            <p class="text-slate-700 font-bold">目前篩選條件下沒有待複習的字卡！</p>
+            <p class="text-xs text-slate-400 mt-1">你可以切換其他分類，或取消勾選「隱藏已熟記」重新複習。</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentSingleIndex >= filtered.length) currentSingleIndex = 0;
+      if (currentSingleIndex < 0) currentSingleIndex = filtered.length - 1;
+
+      const card = filtered[currentSingleIndex];
+      const isMastered = masteredIds.includes(card.id);
+      const badgeClass = getCategoryBadgeClass(card.category);
+
+      container.innerHTML = `
+        <!-- 頂部計數與鍵盤提示 -->
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-3 px-1">
+          <span class="font-bold text-slate-700">卡片 ${currentSingleIndex + 1} / ${filtered.length}</span>
+          <span class="hidden sm:inline-flex items-center gap-2">
+            <span>快捷鍵：<kbd class="px-1.5 py-0.5 bg-white border border-stone-300 rounded text-[11px]">空白鍵</kbd> 翻面</span>
+            <span><kbd class="px-1.5 py-0.5 bg-white border border-stone-300 rounded text-[11px]">←</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-stone-300 rounded text-[11px]">→</kbd> 切換</span>
+          </span>
+        </div>
+
+        <!-- 3D 大字卡 -->
+        <div class="perspective-1200 h-[430px] sm:h-[410px] cursor-pointer select-none" onclick="flipSingleCard()">
+          <div id="single-card-inner" class="relative w-full h-full transform-style-3d ${isSingleCardFlipped ? 'rotate-y-180' : ''}">
+            
+            <!-- 正面 -->
+            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl p-6 sm:p-8 border-2 ${isMastered ? 'border-emerald-400' : 'border-stone-200'} shadow-md flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold px-3 py-1 rounded-lg border ${badgeClass}">${card.category}</span>
+                <button onclick="toggleMastery(event, '${card.id}')"
+                  class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition ${isMastered ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-100 text-slate-500 hover:bg-stone-200'}">
+                  <i class="${isMastered ? 'ph-fill ph-check-circle text-emerald-600' : 'ph ph-circle'} text-base"></i>
+                  <span>${isMastered ? '已熟記' : '標記熟記'}</span>
+                </button>
+              </div>
+
+              <div class="text-center my-auto px-2">
+                <span class="inline-block text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full mb-3 border border-emerald-100">
+                  ${card.tag}
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-800 tracking-tight mb-2">${card.name}</h2>
+                <p class="text-base sm:text-xl font-medium text-slate-500 italic">${card.englishName}</p>
+              </div>
+
+              <div class="text-center pt-4 border-t border-stone-100">
+                <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-700">
+                  <i class="ph-bold ph-hand-tap text-base"></i> 點擊翻面查看講義基原、成分與考點
+                </span>
+              </div>
+            </div>
+
+            <!-- 背面 -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-800 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between overflow-y-auto">
+              <div>
+                <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-4">
+                  <div>
+                    <h3 class="text-lg sm:text-xl font-bold text-emerald-300">${card.name} <span class="text-sm font-normal text-slate-300">(${card.englishName})</span></h3>
+                  </div>
+                  <button onclick="toggleMastery(event, '${card.id}')"
+                    class="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition ${isMastered ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-white/10 text-slate-300 hover:bg-white/20'}">
+                    <i class="${isMastered ? 'ph-fill ph-check-circle' : 'ph ph-circle'}"></i>
+                    <span>${isMastered ? '已熟記' : '熟記'}</span>
+                  </button>
+                </div>
+
+                <div class="space-y-3.5 text-xs sm:text-sm">
+                  <div class="bg-white/5 rounded-xl p-3 border border-white/10">
+                    <span class="text-[11px] font-bold text-teal-300 uppercase tracking-wider block mb-1">
+                      ${card.isCrudeDrug ? '基原、科別與使用部位' : '生合成與基本定義'}
+                    </span>
+                    <p class="text-slate-100 leading-relaxed">${card.sourceInfo}</p>
+                  </div>
+
+                  <div>
+                    <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider block mb-1">化學成分與結構特徵</span>
+                    <p class="text-slate-100 leading-relaxed">${card.chemistry}</p>
+                  </div>
+
+                  <div class="bg-emerald-950/60 rounded-xl p-3 border border-emerald-700/40">
+                    <span class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider flex items-center gap-1 mb-1">
+                      <i class="ph-fill ph-star"></i> 藥理用途與講義考點
+                    </span>
+                    <p class="text-slate-100 leading-relaxed">${card.usesAndNotes}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-right pt-3 text-xs text-slate-400">
+                點擊卡片翻回正面 ↺
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 底部上下張控制按鈕 -->
+        <div class="flex items-center justify-between gap-3 mt-5">
+          <button onclick="prevSingleCard()" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-slate-700 font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <i class="ph-bold ph-arrow-left"></i> 上一張
+          </button>
+          <button onclick="flipSingleCard()" class="px-5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-bold text-sm transition flex items-center justify-center gap-1.5">
+            <i class="ph-bold ph-arrows-clockwise"></i> 翻面
+          </button>
+          <button onclick="nextSingleCard()" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            下一張 <i class="ph-bold ph-arrow-right"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function flipSingleCard() {
+      isSingleCardFlipped = !isSingleCardFlipped;
+      const inner = document.getElementById("single-card-inner");
+      if (inner) {
+        inner.classList.toggle("rotate-y-180", isSingleCardFlipped);
+      }
+    }
+
+    function prevSingleCard() {
+      const filtered = getFilteredCards();
+      if (filtered.length === 0) return;
+      currentSingleIndex = (currentSingleIndex - 1 + filtered.length) % filtered.length;
+      isSingleCardFlipped = false;
+      renderSingleCard(filtered);
+    }
+
+    function nextSingleCard() {
+      const filtered = getFilteredCards();
+      if (filtered.length === 0) return;
+      currentSingleIndex = (currentSingleIndex + 1) % filtered.length;
+      isSingleCardFlipped = false;
+      renderSingleCard(filtered);
+    }
+
+    // 渲染網格總覽模式
+    function renderGridCards(filtered) {
+      const container = document.getElementById("grid-cards-container");
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-stone-200">
+            <p class="text-slate-600 font-bold">找不到符合條件的卡片</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(card => {
+        const isMastered = masteredIds.includes(card.id);
+        const isFlipped = gridFlippedIds.has(card.id);
+        const badgeClass = getCategoryBadgeClass(card.category);
+
+        return `
+          <div class="perspective-1200 h-[360px] cursor-pointer group" onclick="toggleGridFlip('${card.id}')">
+            <div id="grid-inner-${card.id}" class="relative w-full h-full transform-style-3d ${isFlipped ? 'rotate-y-180' : ''}">
+              <!-- 正面 -->
+              <div class="absolute inset-0 backface-hidden bg-white rounded-2xl p-5 border ${isMastered ? 'border-emerald-400' : 'border-stone-200'} shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${badgeClass}">${card.category}</span>
+                    <button onclick="toggleMastery(event, '${card.id}')"
+                      class="flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-bold ${isMastered ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-100 text-slate-500'}">
+                      <i class="${isMastered ? 'ph-fill ph-check-circle text-emerald-600' : 'ph ph-circle'}"></i>
+                      <span>${isMastered ? '已熟記' : '熟記'}</span>
+                    </button>
+                  </div>
+                  <span class="inline-block text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded mb-2">${card.tag}</span>
+                  <h3 class="text-xl font-bold text-slate-800 mb-1">${card.name}</h3>
+                  <p class="text-xs text-slate-500 italic mb-3">${card.englishName}</p>
+                  <div class="bg-stone-50 rounded-xl p-3 border border-stone-100 text-xs text-slate-600 line-clamp-4 leading-relaxed">
+                    ${card.sourceInfo}
+                  </div>
+                </div>
+                <div class="text-xs text-emerald-700 font-semibold pt-2 border-t border-stone-100 flex justify-between items-center">
+                  <span>點擊翻面看成分與考點</span>
+                  <i class="ph-bold ph-arrows-left-right"></i>
+                </div>
+              </div>
+
+              <!-- 背面 -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-800 text-white rounded-2xl p-5 shadow-lg flex flex-col justify-between overflow-y-auto text-xs space-y-2.5">
+                <div class="space-y-2.5">
+                  <div class="font-bold text-emerald-300 text-sm border-b border-slate-700 pb-1.5">${card.name}</div>
+                  <div>
+                    <span class="text-[10px] font-bold text-amber-300 uppercase block">化學成分與結構</span>
+                    <p class="text-slate-100 leading-relaxed mt-0.5">${card.chemistry}</p>
+                  </div>
+                  <div class="bg-white/10 rounded-lg p-2.5">
+                    <span class="text-[10px] font-bold text-emerald-300 uppercase block">藥理用途與考點</span>
+                    <p class="text-slate-100 leading-relaxed mt-0.5">${card.usesAndNotes}</p>
+                  </div>
+                </div>
+                <div class="text-right text-[11px] text-slate-400">點擊翻回 ↺</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleGridFlip(id) {
+      const inner = document.getElementById(`grid-inner-${id}`);
+      if (!inner) return;
+      if (gridFlippedIds.has(id)) {
+        gridFlippedIds.delete(id);
+        inner.classList.remove("rotate-y-180");
+      } else {
+        gridFlippedIds.add(id);
+        inner.classList.add("rotate-y-180");
+      }
+    }
+
+    // 鍵盤快捷鍵支援
+    document.addEventListener("keydown", function (e) {
+      const flashcardsView = document.getElementById("view-flashcards");
+      if (flashcardsView.classList.contains("hidden") || cardViewMode !== "single") return;
+      if (document.activeElement.tagName === "INPUT") return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        flipSingleCard();
+      } else if (e.code === "ArrowRight") {
+        nextSingleCard();
+      } else if (e.code === "ArrowLeft") {
+        prevSingleCard();
+      }
+    });
+
+    // ==========================================
+    // 模式 2 邏輯：講義矩陣總覽
+    // ==========================================
+    function renderMatrixTable() {
+      const catFilter = document.getElementById("matrix-cat-filter").value;
+      const crudeDrugs = terpenoidsCards.filter(c => {
+        const matchCat = catFilter === "all" || c.category === catFilter;
+        return c.isCrudeDrug && matchCat;
+      });
+
+      const tbody = document.getElementById("matrix-crude-drugs-body");
+      tbody.innerHTML = crudeDrugs.map(item => {
+        const badgeClass = getCategoryBadgeClass(item.category);
+        return `
+          <tr class="hover:bg-stone-50/90 transition">
+            <td class="py-3.5 px-4 align-top min-w-[160px]">
+              <div class="font-bold text-slate-800">${item.name}</div>
+              <div class="text-xs text-slate-500 italic mb-1.5">${item.englishName}</div>
+              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded border ${badgeClass}">${item.category}</span>
+            </td>
+            <td class="py-3.5 px-4 align-top text-xs leading-relaxed text-slate-700 min-w-[200px]">
+              ${item.sourceInfo}
+            </td>
+            <td class="py-3.5 px-4 align-top text-xs leading-relaxed text-slate-700 min-w-[240px]">
+              ${item.chemistry}
+            </td>
+            <td class="py-3.5 px-4 align-top text-xs leading-relaxed text-slate-700 min-w-[240px]">
+              ${item.usesAndNotes}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // ==========================================
+    // 模式 3 邏輯：講義隨機測驗
+    // ==========================================
+    function startQuiz(num) {
+      const shuffled = [...terpenoidsQuizBank].sort(() => Math.random() - 0.5);
+      currentQuizQuestions = shuffled.slice(0, Math.min(num, shuffled.length));
+      currentQuizIndex = 0;
+      quizScore = 0;
+      quizAnswered = false;
+
+      document.getElementById("quiz-start-screen").classList.add("hidden");
+      document.getElementById("quiz-result-screen").classList.add("hidden");
+      document.getElementById("quiz-active-screen").classList.remove("hidden");
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = currentQuizQuestions[currentQuizIndex];
+      const total = currentQuizQuestions.length;
+
+      document.getElementById("quiz-question-counter").textContent = `第 ${currentQuizIndex + 1} / ${total} 題`;
+      document.getElementById("quiz-score-counter").textContent = `目前得分：${quizScore}`;
+      document.getElementById("quiz-question-text").innerHTML = q.question;
+
+      document.getElementById("quiz-explanation-box").classList.add("hidden");
+      document.getElementById("quiz-next-btn").classList.add("hidden");
+
+      const labels = ["A", "B", "C", "D"];
+      const container = document.getElementById("quiz-options-container");
+      container.innerHTML = q.options.map((opt, idx) => `
+        <button onclick="handleQuizAnswer(${idx})" id="q-opt-${idx}"
+          class="w-full text-left p-4 rounded-xl border border-stone-200 hover:border-emerald-500 hover:bg-emerald-50/40 transition flex items-center gap-3 group">
+          <span class="w-8 h-8 rounded-lg bg-stone-100 group-hover:bg-emerald-100 text-slate-700 group-hover:text-emerald-800 font-bold text-sm flex items-center justify-center shrink-0 transition">
+            ${labels[idx]}
+          </span>
+          <span class="text-sm sm:text-base font-medium text-slate-700">${opt}</span>
+        </button>
+      `).join("");
+    }
+
+    function handleQuizAnswer(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const q = currentQuizQuestions[currentQuizIndex];
+      const isCorrect = selectedIdx === q.answer;
+      if (isCorrect) quizScore++;
+
+      document.getElementById("quiz-score-counter").textContent = `目前得分：${quizScore}`;
+
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`q-opt-${idx}`);
+        btn.disabled = true;
+        btn.classList.remove("hover:border-emerald-500", "hover:bg-emerald-50/40");
+
+        if (idx === q.answer) {
+          btn.classList.remove("border-stone-200");
+          btn.classList.add("border-emerald-500", "bg-emerald-50");
+          btn.querySelector("span:first-child").classList.replace("bg-stone-100", "bg-emerald-600");
+          btn.querySelector("span:first-child").classList.replace("text-slate-700", "text-white");
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.remove("border-stone-200");
+          btn.classList.add("border-rose-500", "bg-rose-50");
+          btn.querySelector("span:first-child").classList.replace("bg-stone-100", "bg-rose-600");
+          btn.querySelector("span:first-child").classList.replace("text-slate-700", "text-white");
+        } else {
+          btn.classList.add("opacity-55");
+        }
+      });
+
+      const expBox = document.getElementById("quiz-explanation-box");
+      const icon = document.getElementById("quiz-feedback-icon");
+      const title = document.getElementById("quiz-feedback-title");
+      const text = document.getElementById("quiz-explanation-text");
+
+      expBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "text-emerald-900", "bg-rose-50", "border-rose-200", "text-rose-900");
+      icon.classList.remove("ph-check-circle", "text-emerald-600", "ph-x-circle", "text-rose-600");
+
+      if (isCorrect) {
+        expBox.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-900");
+        icon.classList.add("ph-check-circle", "text-emerald-600");
+        title.textContent = "答對了！講義考點記得很牢";
+      } else {
+        expBox.classList.add("bg-rose-50", "border-rose-200", "text-rose-900");
+        icon.classList.add("ph-x-circle", "text-rose-600");
+        title.textContent = "答錯囉！來核對講義原意：";
+      }
+
+      text.innerHTML = q.explanation;
+
+      const nextBtn = document.getElementById("quiz-next-btn");
+      nextBtn.classList.remove("hidden");
+      nextBtn.querySelector("span").textContent =
+        currentQuizIndex === currentQuizQuestions.length - 1 ? "查看測驗結果" : "下一題";
+    }
+
+    function nextQuestion() {
+      if (currentQuizIndex < currentQuizQuestions.length - 1) {
+        currentQuizIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      document.getElementById("quiz-active-screen").classList.add("hidden");
+      document.getElementById("quiz-result-screen").classList.remove("hidden");
+
+      const total = currentQuizQuestions.length;
+      const pct = Math.round((quizScore / total) * 100);
+      const badge = document.getElementById("quiz-result-badge");
+
+      badge.textContent = `${pct}%`;
+      badge.className = "w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-extrabold " +
+        (pct >= 80 ? "bg-emerald-100 text-emerald-800" : pct >= 60 ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800");
+
+      document.getElementById("quiz-result-summary").textContent =
+        `你在 ${total} 題講義抽考中答對了 ${quizScore} 題！${pct === 100 ? "太厲害了，可以放心把萜類整理進無印良品筆記本囉！" : "建議回到「講義矩陣總覽」核對不熟的結構與基原。"}`;
+    }
+
+    // 初始化
+    window.onload = function () {
+      renderCategoryPills();
+      updateMasteryProgress();
+      renderCards();
+      renderMatrixTable();
+    };
+  </script>
+</body>
+</html>
