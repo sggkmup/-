@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KMU 藥學系｜解剖學：神經系統互動複習平台</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            deepsea: {
+              50: '#f0f5f9',
+              100: '#dce7f2',
+              200: '#bdd3e7',
+              500: '#356696',
+              700: '#1e4268',
+              800: '#15314f',
+              900: '#0d2137',
+            },
+            sage: {
+              50: '#f3f7f4',
+              100: '#e1ede4',
+              200: '#c3dbca',
+              500: '#4a7c59',
+              600: '#3b6447',
+              700: '#2e4f38',
+            },
+            amberwarm: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar & 3D Flashcard Styles */
+    body {
+      background-color: #f4f6f8;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .card-inner {
+      transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    /* Hide scrollbar for clean horizontal pill scrolling on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes pulseSubtle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.85; }
+    }
+    .badge-114 {
+      animation: pulseSubtle 3s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-deepsea-200 selection:text-deepsea-900">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-deepsea-900 text-white shadow-md border-b border-deepsea-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Brand Title -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sage-500 to-deepsea-500 flex items-center justify-center shadow-inner shrink-0">
+              <i data-lucide="brain-circuit" class="w-6 h-6 text-white"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold tracking-wider uppercase px-2 py-0.5 rounded-md bg-deepsea-700 text-deepsea-100">KMU 藥學系</span>
+                <span class="text-xs font-medium text-amberwarm-200 flex items-center gap-1">
+                  <i data-lucide="flame" class="w-3.5 h-3.5 text-amberwarm-500"></i> 含 114 期末考古 50 題
+                </span>
+              </div>
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white mt-0.5">解剖學：神經系統互動複習</h1>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode Switcher Tabs -->
+        <nav class="flex bg-deepsea-800/90 p-1 rounded-xl border border-deepsea-700/70 overflow-x-auto no-scrollbar">
+          <button onclick="switchModule('tables')" id="tab-tables" class="module-tab flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-deepsea-900 shadow-sm whitespace-nowrap">
+            <i data-lucide="table-2" class="w-4 h-4"></i>
+            <span>系統化對照表</span>
+          </button>
+          <button onclick="switchModule('flashcards')" id="tab-flashcards" class="module-tab flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-deepsea-100 hover:text-white whitespace-nowrap">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span>翻牌記憶字卡</span>
+            <span id="fc-badge-count" class="text-xs px-1.5 py-0.2 rounded-full bg-sage-600 text-white">60</span>
+          </button>
+          <button onclick="switchModule('quiz')" id="tab-quiz" class="module-tab flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-deepsea-100 hover:text-white whitespace-nowrap">
+            <i data-lucide="file-check-2" class="w-4 h-4"></i>
+            <span>114 考古實戰</span>
+            <span class="text-xs px-1.5 py-0.2 rounded-full bg-amberwarm-600 text-white">50題</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Sub-bar: Topic Filter Pills -->
+    <div class="bg-deepsea-800/70 border-t border-deepsea-700/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <span class="text-xs font-medium text-deepsea-200 shrink-0 mr-1 flex items-center gap-1">
+          <i data-lucide="filter" class="w-3.5 h-3.5"></i> 主題篩選：
+        </span>
+        <button onclick="setTopicFilter('all')" data-topic="all" class="topic-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-sage-500 text-white shadow-sm shrink-0">
+          全部單元
+        </button>
+        <button onclick="setTopicFilter('tissue')" data-topic="tissue" class="topic-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-deepsea-700/80 text-deepsea-100 hover:bg-deepsea-700 shrink-0">
+          1. 神經組織
+        </button>
+        <button onclick="setTopicFilter('cns')" data-topic="cns" class="topic-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-deepsea-700/80 text-deepsea-100 hover:bg-deepsea-700 shrink-0">
+          2. 中樞神經 (CNS)
+        </button>
+        <button onclick="setTopicFilter('pns')" data-topic="pns" class="topic-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-deepsea-700/80 text-deepsea-100 hover:bg-deepsea-700 shrink-0">
+          3. 周邊神經 (PNS)
+        </button>
+        <button onclick="setTopicFilter('ans')" data-topic="ans" class="topic-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-deepsea-700/80 text-deepsea-100 hover:bg-deepsea-700 shrink-0">
+          4. 自主神經 (ANS)
+        </button>
+        <button onclick="setTopicFilter('senses')" data-topic="senses" class="topic-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-deepsea-700/80 text-deepsea-100 hover:bg-deepsea-700 shrink-0">
+          5. 特殊感覺 (Special Senses)
+        </button>
+        <div class="h-4 w-px bg-deepsea-600 mx-1 shrink-0"></div>
+        <button onclick="toggleExamOnly()" id="btn-exam-only" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amberwarm-500/20 text-amberwarm-200 border border-amberwarm-500/40 hover:bg-amberwarm-500/30 flex items-center gap-1.5 shrink-0">
+          <span>🔥 僅看 114 考古必考</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: SYSTEMATIC COMPARISON TABLES                    -->
+    <!-- ========================================================= -->
+    <section id="module-tables" class="space-y-6">
+      <!-- Search & Helper Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="table-search" oninput="renderTables()" placeholder="搜尋中英文專有名詞、神經、孔洞、功能或題號 (如：Q14、動眼神經、許旺細胞)..." class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-deepsea-500 focus:bg-white transition-all" />
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-500 shrink-0">
+          <span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sage-50 text-sage-700 font-medium border border-sage-200">
+            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i> 點擊任一列可展開「記憶口訣與解析」
+          </span>
+          <button onclick="toggleExpandAllRows()" id="btn-expand-all" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors">
+            全部展開
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Tables Container -->
+      <div id="tables-container" class="space-y-8"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: INTERACTIVE FLASHCARDS                          -->
+    <!-- ========================================================= -->
+    <section id="module-flashcards" class="hidden space-y-6">
+      <!-- Flashcard Controls & Stats -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="text-sm font-semibold text-deepsea-900">
+            進度：<span id="fc-current-idx" class="text-deepsea-600">1</span> / <span id="fc-total-count">60</span>
+          </div>
+          <span class="text-slate-300">|</span>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-sage-100 text-sage-700 font-semibold">已熟記：<span id="fc-mastered-count">0</span></span>
+            <span class="px-2.5 py-1 rounded-full bg-amberwarm-100 text-amberwarm-700 font-semibold">需加強：<span id="fc-review-count">0</span></span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <select id="fc-status-filter" onchange="filterFlashcards()" class="text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-deepsea-500">
+            <option value="all">顯示全部字卡</option>
+            <option value="unmastered">僅看未熟記 / 需加強</option>
+            <option value="mastered">僅看已熟記</option>
+          </select>
+          <button onclick="shuffleFlashcards()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-deepsea-50 text-deepsea-700 hover:bg-deepsea-100 border border-deepsea-200 transition-colors">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> 隨機洗牌
+          </button>
+          <button onclick="resetFlashcardProgress()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-colors" title="重設熟記紀錄">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Flashcard Stage -->
+      <div id="fc-empty-state" class="hidden bg-white rounded-2xl p-12 text-center border border-slate-200">
+        <p class="text-slate-500 font-medium">目前篩選條件下沒有符合的字卡，請切換主題或狀態篩選。</p>
+      </div>
+
+      <div id="fc-stage" class="max-w-3xl mx-auto">
+        <div class="perspective-1000 w-full">
+          <div id="flashcard-inner" onclick="flipFlashcard()" class="card-inner relative w-full min-h-[340px] sm:min-h-[380px] cursor-pointer transform-style-3d">
+            
+            <!-- Card Front -->
+            <div class="backface-hidden absolute inset-0 bg-white rounded-3xl shadow-md border-2 border-slate-200/90 p-6 sm:p-10 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fc-front-topic" class="px-3 py-1 rounded-full text-xs font-semibold bg-deepsea-50 text-deepsea-700 border border-deepsea-200">神經組織</span>
+                <div class="flex items-center gap-2">
+                  <span id="fc-front-exam-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-amberwarm-100 text-amberwarm-700 border border-amberwarm-300">🔥 114考古必考</span>
+                  <span id="fc-front-status" class="text-xs font-medium text-slate-400">尚未標記</span>
+                </div>
+              </div>
+
+              <div class="my-auto text-center py-6">
+                <p class="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-3">QUESTION / TERM</p>
+                <h2 id="fc-front-text" class="text-xl sm:text-2xl font-bold text-deepsea-900 leading-relaxed">題目載入中...</h2>
+              </div>
+
+              <div class="flex items-center justify-center text-xs text-slate-400 gap-1.5">
+                <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+                <span>點擊卡片翻面查看解答與口訣（空白鍵翻面 / 左右鍵切換）</span>
+              </div>
+            </div>
+
+            <!-- Card Back -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-deepsea-900 to-deepsea-800 text-white rounded-3xl shadow-lg border-2 border-deepsea-700 p-6 sm:p-10 flex flex-col justify-between overflow-y-auto">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-deepsea-100">解答與考點解析</span>
+                <span id="fc-back-exam-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-amberwarm-500 text-deepsea-900">🔥 114考古必考</span>
+              </div>
+
+              <div class="my-auto py-4 space-y-4">
+                <div>
+                  <p class="text-xs text-sage-200 font-semibold mb-1">標準答案與英文原文：</p>
+                  <h3 id="fc-back-answer" class="text-lg sm:text-xl font-bold text-white leading-snug">答案</h3>
+                </div>
+
+                <div class="bg-white/10 rounded-2xl p-4 border border-white/10 space-y-2">
+                  <div class="flex items-center gap-1.5 text-amberwarm-300 text-xs font-bold">
+                    <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                    <span>記憶口訣 / 核心觀念</span>
+                  </div>
+                  <p id="fc-back-mnemonic" class="text-sm text-deepsea-50 leading-relaxed">口訣說明</p>
+                </div>
+
+                <div id="fc-back-exam-note-box" class="hidden bg-amberwarm-500/15 rounded-2xl p-3.5 border border-amberwarm-400/30">
+                  <p id="fc-back-exam-note" class="text-xs text-amberwarm-200 leading-relaxed"></p>
+                </div>
+              </div>
+
+              <div class="text-center text-xs text-deepsea-200">
+                點擊卡片可翻回正面
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Navigation & Mastery Buttons -->
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+            <button onclick="prevFlashcard()" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm shadow-sm transition-all">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> 上一張
+            </button>
+            <button onclick="nextFlashcard()" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm shadow-sm transition-all">
+              下一張 <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2.5 w-full sm:w-auto justify-center">
+            <button onclick="markFlashcard('review')" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-amberwarm-100 hover:bg-amberwarm-200 text-amberwarm-800 border border-amberwarm-300 font-semibold text-sm transition-all">
+              <i data-lucide="bookmark" class="w-4 h-4"></i> 需加強
+            </button>
+            <button onclick="markFlashcard('mastered')" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition-all">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i> 已熟記
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: 114 EXAM PRACTICE & QUIZ MODE                   -->
+    <!-- ========================================================= -->
+    <section id="module-quiz" class="hidden space-y-6">
+      
+      <!-- Quiz Setup / Dashboard Panel -->
+      <div id="quiz-setup" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/90 max-w-4xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amberwarm-100 text-amberwarm-800 text-xs font-bold mb-2">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i> 高雄醫學大學 114 學年度期末考原題庫
+            </div>
+            <h2 class="text-2xl font-bold text-deepsea-900">解剖學（神經系統）考古題實戰測驗</h2>
+            <p class="text-sm text-slate-500 mt-1">完整收錄 50 題單選題，作答後即時顯示中文解析、英文對照與簡報出處。</p>
+          </div>
+          <div id="wrong-pool-badge" class="hidden bg-rose-50 border border-rose-200 rounded-2xl px-4 py-3 text-right shrink-0">
+            <p class="text-xs text-rose-600 font-semibold">目前累積錯題</p>
+            <p class="text-xl font-bold text-rose-700"><span id="wrong-count-num">0</span> 題</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <button onclick="startQuiz('all50')" class="p-5 rounded-2xl border-2 border-deepsea-200 bg-deepsea-50/50 hover:bg-deepsea-50 hover:border-deepsea-500 text-left transition-all group">
+            <div class="w-10 h-10 rounded-xl bg-deepsea-700 text-white flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+              <i data-lucide="list-ordered" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-deepsea-900">完整 50 題模擬</h3>
+            <p class="text-xs text-slate-500 mt-1">依 114 期末考原卷題號 Q1–Q50 完整練習</p>
+          </button>
+
+          <button onclick="startQuiz('random10')" class="p-5 rounded-2xl border-2 border-slate-200 hover:border-sage-500 hover:bg-sage-50/40 text-left transition-all group">
+            <div class="w-10 h-10 rounded-xl bg-sage-600 text-white flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-deepsea-900">快速抽考 10 題</h3>
+            <p class="text-xs text-slate-500 mt-1">依目前上方選擇的主題隨機抽取 10 題</p>
+          </button>
+
+          <button onclick="startQuiz('random20')" class="p-5 rounded-2xl border-2 border-slate-200 hover:border-sage-500 hover:bg-sage-50/40 text-left transition-all group">
+            <div class="w-10 h-10 rounded-xl bg-deepsea-500 text-white flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+              <i data-lucide="shuffle" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-deepsea-900">隨機測驗 20 題</h3>
+            <p class="text-xs text-slate-500 mt-1">依目前篩選範圍隨機抽選 20 題測驗</p>
+          </button>
+
+          <button onclick="startQuiz('wrong')" id="btn-start-wrong" class="p-5 rounded-2xl border-2 border-rose-200 bg-rose-50/40 hover:bg-rose-50 hover:border-rose-400 text-left transition-all group">
+            <div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+              <i data-lucide="rotate-cw" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-rose-900">錯題專攻模式</h3>
+            <p class="text-xs text-rose-600/80 mt-1">針對曾答錯的題目反覆加強練習</p>
+          </button>
+        </div>
+
+        <!-- Topic Breakdown Preview -->
+        <div class="mt-8 pt-6 border-t border-slate-100">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">114 考古題五大單元配分統計</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="text-xs text-slate-500">1. 神經組織</div>
+              <div class="text-lg font-bold text-deepsea-800 mt-0.5">8 題</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="text-xs text-slate-500">2. 中樞神經 CNS</div>
+              <div class="text-lg font-bold text-deepsea-800 mt-0.5">14 題</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="text-xs text-slate-500">3. 周邊神經 PNS</div>
+              <div class="text-lg font-bold text-deepsea-800 mt-0.5">12 題</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="text-xs text-slate-500">4. 自主神經 ANS</div>
+              <div class="text-lg font-bold text-deepsea-800 mt-0.5">7 題</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 col-span-2 sm:col-span-1">
+              <div class="text-xs text-slate-500">5. 特殊感覺</div>
+              <div class="text-lg font-bold text-deepsea-800 mt-0.5">9 題</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Quiz Runner -->
+      <div id="quiz-active" class="hidden max-w-3xl mx-auto space-y-5">
+        <!-- Top Progress Header -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center justify-between gap-4">
+          <button onclick="exitQuiz()" class="text-xs font-semibold text-slate-500 hover:text-deepsea-700 flex items-center gap-1">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> 返回選單
+          </button>
+          <div class="flex-1 max-w-xs">
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+              <span>題號 <span id="q-progress-current">1</span> / <span id="q-progress-total">50</span></span>
+              <span class="text-sage-600">答對：<span id="q-score-live">0</span></span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div id="q-progress-bar" class="bg-sage-500 h-2 rounded-full transition-all duration-300" style="width: 2%"></div>
+            </div>
+          </div>
+          <span id="q-topic-tag" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-deepsea-50 text-deepsea-700">CNS</span>
+        </div>
+
+        <!-- Question Card -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span id="q-orig-num" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amberwarm-100 text-amberwarm-800">114 期末考 Q1</span>
+            </div>
+            <h3 id="q-question-text" class="text-lg sm:text-xl font-bold text-deepsea-900 leading-relaxed">題目載入中...</h3>
+          </div>
+
+          <!-- Options List -->
+          <div id="q-options-list" class="space-y-3"></div>
+
+          <!-- Instant Explanation Box -->
+          <div id="q-explanation-box" class="hidden rounded-2xl p-5 bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span id="q-result-badge" class="text-sm font-bold flex items-center gap-1.5"></span>
+              <span id="q-source-tag" class="text-xs font-medium text-slate-500 bg-white px-2.5 py-1 rounded-md border border-slate-200">出處</span>
+            </div>
+            <p id="q-explanation-text" class="text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <!-- Next Button -->
+          <div class="flex justify-end pt-2">
+            <button id="q-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-3 rounded-xl bg-deepsea-800 hover:bg-deepsea-900 text-white font-semibold text-sm shadow-sm flex items-center gap-2 transition-all">
+              <span>下一題</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Result Summary -->
+      <div id="quiz-summary" class="hidden max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+        <div class="text-center space-y-2">
+          <div class="w-16 h-16 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="trophy" class="w-8 h-8"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-deepsea-900">測驗完成！</h2>
+          <p class="text-slate-500 text-sm">以下為本次各單元的得分率分析，錯題已自動收錄至錯題庫。</p>
+          <div class="inline-block mt-2 px-6 py-3 rounded-2xl bg-deepsea-50 border border-deepsea-200">
+            <span class="text-sm text-deepsea-700 font-medium">總得分：</span>
+            <span id="summary-score-text" class="text-3xl font-extrabold text-deepsea-900">0 / 0</span>
+            <span id="summary-percent-text" class="ml-2 text-sm font-bold text-sage-600">(0%)</span>
+          </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div id="summary-breakdown" class="space-y-3 pt-4 border-t border-slate-100"></div>
+
+        <div class="flex flex-wrap justify-center gap-3 pt-4">
+          <button onclick="exitQuiz()" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors">
+            返回測驗大廳
+          </button>
+          <button onclick="startQuiz('wrong')" class="px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-sm transition-colors">
+            立即複習錯題
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Toast Notification (Replaces alert()) -->
+  <div id="toast-msg" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-deepsea-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 pointer-events-none">
+    <i data-lucide="info" class="w-4 h-4 text-amberwarm-400"></i>
+    <span id="toast-text">提示訊息</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>高雄醫學大學藥學系｜《解剖學：神經系統》互動式數位複習筆記</p>
+      <p>涵蓋：神經組織、CNS、PNS、ANS、特殊感覺 & 114 學年度期末考完整題庫</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- DATA & APPLICATION LOGIC                                  -->
+  <!-- ========================================================= -->
+  <script>
+    // Topic Labels Map
+    const TOPIC_NAMES = {
+      tissue: '1. 神經組織',
+      cns: '2. 中樞神經 (CNS)',
+      pns: '3. 周邊神經 (PNS)',
+      ans: '4. 自主神經 (ANS)',
+      senses: '5. 特殊感覺 (Special Senses)'
+    };
+
+    // =========================================================
+    // 1. COMPARISON TABLES DATASET (五大單元系統化分類對照表)
+    // =========================================================
+    const COMPARISON_TABLES = [
+      // --- UNIT 1: 神經組織 ---
+      {
+        id: 't1-neurons',
+        topic: 'tissue',
+        title: '1-1 神經元構造與結構分類 (Neuron Structure & Classification)',
+        subtitle: '依突起數量分類之解剖位置與功能對照',
+        headers: ['分類名稱 (中/英)', '突起特徵', '主要分布位置', '功能與考點'],
+        rows: [
+          {
+            cols: [
+              '多極神經元<br><span class="text-xs text-slate-500">Multipolar neuron</span>',
+              '1 條軸突 + 2 條以上樹突（最常見，占 >99%）',
+              '大腦皮質錐體細胞、小腦柏金氏細胞、脊髓腹角運動神經元',
+              '聯絡神經元與運動神經元之主力'
+            ],
+            exam: 'Q1, Q2',
+            mnemonic: '口訣：「多動（多極＝運動/聯絡）」；尼氏小體 (Nissl body) 為粗面內質網 (rER) 負責合成蛋白質，僅存於細胞本體與樹突，軸突丘 (Axon hillock) 與軸突內「無」尼氏小體！(114 Q1 考點)'
+          },
+          {
+            cols: [
+              '雙極神經元<br><span class="text-xs text-slate-500">Bipolar neuron</span>',
+              '1 條軸突 + 1 條樹突（分居細胞體兩端）',
+              '視網膜雙極細胞、嗅上皮嗅覺受器細胞、內耳前庭與耳蝸神經節',
+              '專司「特殊感覺」傳遞（視、嗅、聽、平衡）'
+            ],
+            exam: 'Q2, Q43',
+            mnemonic: '口訣：「眼耳鼻雙極（視網膜、內耳、嗅覺）」！注意味覺不是雙極神經元。'
+          },
+          {
+            cols: [
+              '偽單極神經元<br><span class="text-xs text-slate-500">Pseudounipolar neuron</span>',
+              '單一突起分叉為周圍突與中樞突（T型）',
+              '背根神經節 (DRG)、腦神經感覺神經節（如三叉神經節）',
+              '傳遞一般體感覺（痛、溫、觸、壓、本體覺）'
+            ],
+            exam: 'Q2, Q19',
+            mnemonic: '背根神經節 (Dorsal root ganglion) 內含偽單極神經元本體，無突觸發生。'
+          }
+        ]
+      },
+      {
+        id: 't1-glia',
+        topic: 'tissue',
+        title: '1-2 神經膠質細胞總比較 (Neuroglia: CNS 4種 vs PNS 2種)',
+        subtitle: '中樞與周邊支援細胞之胚胎來源與核心功能',
+        headers: ['分區', '細胞名稱 (中/英)', '胚胎來源', '核心功能與必考特徵'],
+        rows: [
+          {
+            cols: [
+              'CNS',
+              '星狀膠細胞<br><span class="text-xs text-slate-500">Astrocyte</span>',
+              '神經外胚層 (神經管)',
+              '數量最多、最大；血管周足參與形成血腦障壁 (BBB)、調節離子與神經傳導物質、形成膠質瘢痕'
+            ],
+            exam: 'Q3, Q12',
+            mnemonic: '星狀膠細胞是 CNS 管家，負責維持微環境與 BBB 誘導。'
+          },
+          {
+            cols: [
+              'CNS',
+              '寡樹突膠細胞<br><span class="text-xs text-slate-500">Oligodendrocyte</span>',
+              '神經外胚層 (神經管)',
+              '在 CNS 形成髓鞘 (Myelin sheath)，單一細胞可包覆多條軸突（無神經膜 neurilemma，CNS 難再生）'
+            ],
+            exam: 'Q3, Q4',
+            mnemonic: 'CNS 髓鞘＝寡樹突；PNS 髓鞘＝許旺細胞。CNS 軸突受損後難再生主因之一為缺乏許旺細胞引導管與存在抑制因子。'
+          },
+          {
+            cols: [
+              'CNS',
+              '微膠細胞<br><span class="text-xs text-slate-500">Microglia</span>',
+              '中胚層 (單核球/巨噬細胞系)',
+              'CNS 最小膠細胞；具吞噬功能，清除病原與細胞碎片（中樞免疫防線）'
+            ],
+            exam: 'Q3',
+            mnemonic: '唯一源自「中胚層 (Mesoderm)」的神經膠細胞！其餘 5 種皆源自神經外胚層。'
+          },
+          {
+            cols: [
+              'CNS',
+              '室管膜細胞<br><span class="text-xs text-slate-500">Ependymal cell</span>',
+              '神經外胚層 (神經管)',
+              '襯於腦室與脊髓中央管內壁，具纖毛推動腦脊髓液 (CSF)，並參與組成脈絡叢 (Choroid plexus)'
+            ],
+            exam: 'Q4, Q11',
+            mnemonic: '腦室「室」管膜細胞，頂端纖毛擺動促進 CSF 循環。'
+          },
+          {
+            cols: [
+              'PNS',
+              '許旺細胞 (神經膜細胞)<br><span class="text-xs text-slate-500">Schwann cell / Neurolemmocyte</span>',
+              '神經嵴 (Neural crest)',
+              '在 PNS 形成髓鞘（1個細胞僅包 1 條軸突節段），外層具神經膜 (Neurilemma)，協助 PNS 軸突再生'
+            ],
+            exam: 'Q4, Q5',
+            mnemonic: '無髓鞘神經纖維在 PNS 仍被許旺細胞胞質凹槽包埋，只是沒有多層同心圓髓鞘纏繞。'
+          },
+          {
+            cols: [
+              'PNS',
+              '衛星細胞<br><span class="text-xs text-slate-500">Satellite cell</span>',
+              '神經嵴 (Neural crest)',
+              '包圍 PNS 神經節（如 DRG、自主神經節）內的神經元本體，調節微環境（類似 CNS 星狀膠細胞）'
+            ],
+            exam: 'Q5',
+            mnemonic: '衛星圍繞行星（神經元本體），僅存在於周邊神經節。'
+          }
+        ]
+      },
+      {
+        id: 't1-misc',
+        topic: 'tissue',
+        title: '1-3 灰白質、神經被膜、反射弧與胚胎發育 (Gray/White Matter, Coverings, Reflex & Embryology)',
+        subtitle: '組織架構與發育來源考點',
+        headers: ['比較主題', '結構 A', '結構 B', '關鍵差異與考點'],
+        rows: [
+          {
+            cols: [
+              '灰質 vs 白質<br><span class="text-xs text-slate-500">Gray vs White matter</span>',
+              '灰質：神經元本體、樹突、無髓鞘軸突、神經膠細胞',
+              '白質：有髓鞘軸突束（脂質呈白色）',
+              '大腦與小腦：外灰內白（皮質在外、髓質在內）；脊髓與腦幹：外白內灰（蝴蝶狀灰質在內）'
+            ],
+            exam: 'Q6',
+            mnemonic: 'CNS 軸突束稱 Tract（徑）；PNS 軸突束稱 Nerve（神經）。CNS 本體聚集稱 Nucleus（核）；PNS 本體聚集稱 Ganglion（神經節）。'
+          },
+          {
+            cols: [
+              '周邊神經結締組織被膜<br><span class="text-xs text-slate-500">CT Coverings</span>',
+              '神經外膜 (Epineurium)：包整條神經<br>神經束膜 (Perineurium)：包神經束 (Fascicle)',
+              '神經內膜 (Endoneurium)：包單一條軸突（含髓鞘與許旺細胞）',
+              '神經束膜具有緊密連接，構成「血-神經障壁 (Blood-nerve barrier)」'
+            ],
+            exam: 'Q7',
+            mnemonic: '由外到內：外 (Epi) → 束 (Peri) → 內 (Endo)，與骨骼肌肌外/束/內膜完全對應！'
+          },
+          {
+            cols: [
+              '單突觸 vs 多突觸反射<br><span class="text-xs text-slate-500">Monosynaptic vs Polysynaptic</span>',
+              '單突觸反射：僅 1 個突觸（感覺直接接運動），無聯絡神經元',
+              '多突觸反射：≥2 個突觸，有聯絡神經元 (Interneuron) 介入',
+              '膝跳反射 (Stretch reflex) 為典型單突觸；縮回反射 (Withdrawal reflex) 為多突觸'
+            ],
+            exam: 'Q8',
+            mnemonic: '反射弧五要素：受器 → 感覺神經元 → 整合中樞 → 運動神經元 → 動器。'
+          },
+          {
+            cols: [
+              '神經管與胚胎板<br><span class="text-xs text-slate-500">Neural tube & Plates</span>',
+              '神經管 (Neural tube) → CNS<br>神經嵴 (Neural crest) → PNS、腎上腺髓質、黑色素細胞',
+              '翼板 (Alar plate, 背側) → 感覺神經元<br>基板 (Basal plate, 腹側) → 運動神經元',
+              '界溝 (Sulcus limitans) 分隔背側翼板與腹側基板'
+            ],
+            exam: 'Q8, Q9',
+            mnemonic: '口訣：「背感腹動（翼板在背側＝感覺，基板在腹側＝運動）」！'
+          }
+        ]
+      },
+
+      // --- UNIT 2: 中樞神經 CNS ---
+      {
+        id: 't2-vesicles',
+        topic: 'cns',
+        title: '2-1 胚胎腦泡發育對照表 (Embryonic Brain Vesicles)',
+        subtitle: '三級腦泡 → 五級腦泡 → 成人腦部構造與對應腦室',
+        headers: ['初級腦泡 (3)', '次級腦泡 (5)', '成人腦部衍生物', '對應腦室 / 管道'],
+        rows: [
+          {
+            cols: [
+              '前腦<br><span class="text-xs text-slate-500">Prosencephalon</span>',
+              '端腦 (Telencephalon)',
+              '大腦半球 (Cerebral hemispheres：大腦皮質、基底核、海馬迴、杏仁核)',
+              '側腦室 (Lateral ventricles)'
+            ],
+            exam: 'Q9, Q10',
+            mnemonic: '端腦＝大腦，內部空腔為左右側腦室，經室間孔 (Foramen of Monro) 通第三腦室。'
+          },
+          {
+            cols: [
+              '前腦<br><span class="text-xs text-slate-500">Prosencephalon</span>',
+              '間腦 (Diencephalon)',
+              '視丘 (Thalamus)、下視丘 (Hypothalamus)、上視丘 (Epithalamus/松果體)、視網膜',
+              '第三腦室 (Third ventricle)'
+            ],
+            exam: 'Q10, Q14',
+            mnemonic: '視丘是所有感覺（嗅覺除外！）傳入大腦皮質前的中繼站；下視丘為自主神經與內分泌最高中樞。'
+          },
+          {
+            cols: [
+              '中腦<br><span class="text-xs text-slate-500">Mesencephalon</span>',
+              '中腦 (Mesencephalon)',
+              '大腦腳 (Cerebral peduncles)、四疊體 (Corpora quadrigemina：上丘視覺反射、下丘聽覺反射)、黑質、紅核',
+              '大腦導水管 (Cerebral aqueduct)'
+            ],
+            exam: 'Q10, Q16',
+            mnemonic: '中腦從初級到次級名稱不變！上丘管視覺反射（追視），下丘管聽覺反射（驚嚇轉頭）。'
+          },
+          {
+            cols: [
+              '菱腦<br><span class="text-xs text-slate-500">Rhombencephalon</span>',
+              '後腦 (Metencephalon)',
+              '橋腦 (Pons) 與 小腦 (Cerebellum)',
+              '第四腦室上部 (Fourth ventricle)'
+            ],
+            exam: 'Q10, Q17',
+            mnemonic: '後腦 (Metencephalon) 長出「橋腦 + 小腦」，小腦負責協調運動與維持平衡。'
+          },
+          {
+            cols: [
+              '菱腦<br><span class="text-xs text-slate-500">Rhombencephalon</span>',
+              '髓腦 (Myelencephalon)',
+              '延腦 (Medulla oblongata)（含錐體交叉、心血管與呼吸生命中樞）',
+              '第四腦室下部 & 中央管'
+            ],
+            exam: 'Q10, Q18',
+            mnemonic: '髓腦 (Myelencephalon) → 延腦 (Medulla)，字首皆為 M！'
+          }
+        ]
+      },
+      {
+        id: 't2-meninges-csf',
+        topic: 'cns',
+        title: '2-2 腦膜隔板、CSF 循環與血腦障壁 (Meninges, CSF & BBB)',
+        subtitle: '硬腦膜褶皺、靜脈竇引流、腦脊髓液路徑與 BBB 構造',
+        headers: ['結構名稱 (中/英)', '解剖位置與組成', '生理功能', '臨床與考古考點'],
+        rows: [
+          {
+            cols: [
+              '硬腦膜隔板 (Dural septa)<br>大腦鐮 / 小腦鐮 / 小腦天幕',
+              '硬腦膜內層 (Meningeal layer) 向內凹陷形成：<br>• 大腦鐮 (Falx cerebri)：縱裂內<br>• 小腦天幕 (Tentorium cerebelli)：枕葉與小腦間',
+              '固定腦部位置，減少晃動撞擊',
+              '硬腦膜骨膜層與腦膜層分離處形成「硬腦膜靜脈竇 (Dural venous sinuses)」，如上矢狀竇'
+            ],
+            exam: 'Q11',
+            mnemonic: '脊髓硬膜只有單層，無骨膜層，故脊髓具有真正的「硬膜外腔 (Epidural space)」（含脂肪與靜脈叢，常用於硬膜外麻醉）。'
+          },
+          {
+            cols: [
+              '腦脊髓液 (CSF) 循環<br><span class="text-xs text-slate-500">CSF Circulation</span>',
+              '側腦室脈絡叢 → 室間孔 → 第三腦室 → 大腦導水管 → 第四腦室 → 正中孔(Magendie)與外側孔(Luschka) → 蛛網膜下腔 → 蛛網膜顆粒 (Arachnoid villi) → 上矢狀竇',
+              '緩衝避震、浮力減輕腦重、清除代謝廢物',
+              '大腦導水管最狹窄，阻塞易導致非交通性水腦症 (Hydrocephalus)'
+            ],
+            exam: 'Q11, Q12',
+            mnemonic: '脈絡叢 (Choroid plexus) 製造 CSF；蛛網膜顆粒 (Arachnoid granulations) 將 CSF 回收至硬腦膜靜脈竇。'
+          },
+          {
+            cols: [
+              '血腦障壁 (BBB)<br><span class="text-xs text-slate-500">Blood-Brain Barrier</span>',
+              '1. 連續型微血管內皮細胞間的緊密連接 (Tight junctions)<br>2. 基底膜<br>3. 星狀膠細胞血管周足 (Perivascular feet)',
+              '選擇性通透：脂溶性物質（O2、CO2、酒精、尼古丁、麻醉藥）易通過；大分子與水溶性物質受阻',
+              '室周器 (CVOs，如嘔吐中樞極後區 Area postrema、下視丘部分區域) 缺乏完整 BBB 以便偵測血液化學變化'
+            ],
+            exam: 'Q12',
+            mnemonic: 'BBB 最核心的物理屏障是「微血管內皮細胞間的緊密連接 (Tight junctions)」，星狀膠細胞負責誘導維持！'
+          }
+        ]
+      },
+      {
+        id: 't2-cortex-spinal',
+        topic: 'cns',
+        title: '2-3 大腦皮質功能區、小腦腳與脊髓構造 (Cortical Areas, Cerebellar Peduncles & Spinal Cord)',
+        subtitle: '精準定位皮質中樞與脊髓節段考點',
+        headers: ['解剖構造 (中/英)', '所在腦葉 / 位置', '核心功能', '受損表現與考點'],
+        rows: [
+          {
+            cols: [
+              '初級運動皮質<br><span class="text-xs text-slate-500">Primary motor cortex (Precentral gyrus)</span>',
+              '額葉 (Frontal lobe) 中央前回',
+              '控制對側骨骼肌隨意運動（運動小人 homunculus：臉與手占最大面積）',
+              '受損導致對側肢體痙攣性癱瘓'
+            ],
+            exam: 'Q13',
+            mnemonic: '前動後感：中央溝「前」回＝運動；中央溝「後」回＝體感覺。'
+          },
+          {
+            cols: [
+              '布羅卡區 (運動性語言區)<br><span class="text-xs text-slate-500">Broca area</span>',
+              '額葉 (Frontal lobe)（多位於左半球）',
+              '控制說話所需的發音肌肉運動規劃',
+              '受損：表達性失語症 (Expressive aphasia)，聽得懂但說不出來'
+            ],
+            exam: 'Q13',
+            mnemonic: 'Broca 在額葉管「說」；Wernicke 在顳葉管「聽懂理解」。'
+          },
+          {
+            cols: [
+              '初級體感覺皮質<br><span class="text-xs text-slate-500">Primary somatosensory cortex (Postcentral gyrus)</span>',
+              '頂葉 (Parietal lobe) 中央後回',
+              '接收對側皮膚觸覺、痛溫覺與本體感覺',
+              '受損導致對側體感覺喪失'
+            ],
+            exam: 'Q13',
+            mnemonic: '頂葉負責體感覺整合與空間認知。'
+          },
+          {
+            cols: [
+              '初級視覺皮質<br><span class="text-xs text-slate-500">Primary visual cortex</span>',
+              '枕葉 (Occipital lobe) 禽距溝 (Calcarine sulcus) 兩側',
+              '接收來自外側膝狀體 (LGN) 的視覺訊號',
+              '禽距溝 (Calcarine sulcus) 是枕葉必考解剖地標！'
+            ],
+            exam: 'Q13, Q45',
+            mnemonic: '看到「禽距溝 (Calcarine sulcus)」直接選「枕葉 / 視覺皮質」！'
+          },
+          {
+            cols: [
+              '初級聽覺皮質 & 韋尼克區<br><span class="text-xs text-slate-500">Auditory cortex & Wernicke area</span>',
+              '顳葉 (Temporal lobe)',
+              '聽覺皮質處理聲音；Wernicke 區理解口語與書寫語言',
+              'Wernicke 區受損：接受性失語症，說話流利但語無倫次（聽不懂）'
+            ],
+            exam: 'Q13',
+            mnemonic: '顳葉在耳朵旁邊，管「聽覺」與「語言理解 (Wernicke)」，深部還有海馬迴管記憶。'
+          },
+          {
+            cols: [
+              '島葉 (Insula)<br><span class="text-xs text-slate-500">Insular lobe</span>',
+              '深埋於外側溝 (Lateral sulcus) 底部',
+              '味覺皮質 (Gustatory cortex)、內臟感覺、情緒與痛覺處理',
+              '被額、頂、顳葉蓋部覆蓋，需撥開外側溝才看得到'
+            ],
+            exam: 'Q14, Q42',
+            mnemonic: '味覺中樞位於「島葉 (Insula)」與中央後回底部！'
+          },
+          {
+            cols: [
+              '小腦腳 (上/中/下)<br><span class="text-xs text-slate-500">Cerebellar peduncles</span>',
+              '連接小腦與腦幹的三對纖維束',
+              '• 上小腦腳：連中腦（主要為小腦輸出至大腦皮質之纖維）<br>• 中小腦腳：連橋腦（最大，傳入皮質橋腦小腦徑）<br>• 下小腦腳：連延腦（傳入脊髓小腦徑與前庭訊號）',
+              '考點：哪對小腦腳主要負責小腦「輸出」？答案：上小腦腳 (Superior)'
+            ],
+            exam: 'Q17',
+            mnemonic: '口訣：「上中下＝中橋延」；「中進最大，上出為主」。'
+          },
+          {
+            cols: [
+              '脊髓終止與馬尾構造<br><span class="text-xs text-slate-500">Conus medullaris, Filum terminale, Cauda equina</span>',
+              '成人脊髓止於 L1–L2 椎間盤高度',
+              '• 脊髓圓錐 (Conus medullaris)：脊髓錐狀末端 (L1/L2)<br>• 終絲 (Filum terminale)：軟腦膜延伸固定於尾骨<br>• 馬尾 (Cauda equina)：L2 以下成束斜行的腰薦尾神經根',
+              '腰椎穿刺 (Lumbar puncture) 安全位置在 L3–L4 或 L4–L5，避免傷及脊髓本體'
+            ],
+            exam: 'Q19, Q20',
+            mnemonic: '新生兒脊髓到 L3，成人脊髓圓錐止於 L1–L2！軟腦膜側向延伸為齒狀韌帶 (Denticulate ligaments) 固定脊髓。'
+          }
+        ]
+      },
+
+      // --- UNIT 3: 周邊神經 PNS ---
+      {
+        id: 't3-receptors',
+        topic: 'pns',
+        title: '3-1 一般感覺受器結構與功能對照 (General Sensory Receptors)',
+        subtitle: '無被囊 vs 有被囊機械受器與本體受器',
+        headers: ['分類', '受器名稱 (中/英)', '位置與適應性', '偵測刺激與功能'],
+        rows: [
+          {
+            cols: [
+              '無被囊<br>Unencapsulated',
+              '游離神經末梢<br><span class="text-xs text-slate-500">Free nerve endings</span>',
+              '表皮、真皮、角膜、關節囊（最廣泛）',
+              '痛覺 (Nociceptors)、溫度覺（冷/熱）、搔癢感'
+            ],
+            exam: 'Q21',
+            mnemonic: '痛覺與溫覺受器皆為「游離神經末梢」，構造最簡單但分布最廣。'
+          },
+          {
+            cols: [
+              '無被囊<br>Unencapsulated',
+              '梅克爾盤 (觸覺盤)<br><span class="text-xs text-slate-500">Merkel disc (Tactile disc)</span>',
+              '表皮基底層 (Stratum basale)，慢適應',
+              '持續性輕觸覺、質地與形狀辨識'
+            ],
+            exam: 'Q21',
+            mnemonic: '表皮內只有兩種無被囊受器：游離末梢 & 梅克爾盤！'
+          },
+          {
+            cols: [
+              '無被囊<br>Unencapsulated',
+              '毛囊受器 (毛根叢)<br><span class="text-xs text-slate-500">Hair follicle receptor</span>',
+              '纏繞真皮毛囊周圍，快適應',
+              '偵測毛髮彎曲（如昆蟲爬過皮膚）'
+            ],
+            exam: 'Q21',
+            mnemonic: '毛髮一動就放電，迅速適應（穿衣服久了沒感覺）。'
+          },
+          {
+            cols: [
+              '有被囊<br>Encapsulated',
+              '邁斯納小體 (觸覺小體)<br><span class="text-xs text-slate-500">Meissner corpuscle</span>',
+              '真皮乳頭層 (Dermal papillae)，無毛皮膚（指尖、嘴唇）最多，快適應',
+              '精細辨別性輕觸覺、低頻振動'
+            ],
+            exam: 'Q21, Q22',
+            mnemonic: '口訣：「邁斯納在真皮乳頭摸指尖（精細輕觸）」！'
+          },
+          {
+            cols: [
+              '有被囊<br>Encapsulated',
+              '帕西尼氏小體 (環層小體)<br><span class="text-xs text-slate-500">Pacinian (Lamellar) corpuscle</span>',
+              '真皮深層與皮下組織（呈洋蔥狀同心圓層板），極快適應',
+              '深層壓覺 (Deep pressure) 與高頻振動覺'
+            ],
+            exam: 'Q22',
+            mnemonic: '洋蔥切面狀＝帕西尼氏小體，位於最深層（皮下），偵測深壓與高頻震動。'
+          },
+          {
+            cols: [
+              '有被囊<br>Encapsulated',
+              '魯佛尼氏末梢 (球狀小體)<br><span class="text-xs text-slate-500">Ruffini endings</span>',
+              '真皮網狀層、皮下組織與關節囊，慢適應',
+              '偵測皮膚持續性牽拉 (Stretch) 與關節角度變化'
+            ],
+            exam: 'Q22',
+            mnemonic: 'Ruffini 管皮膚伸展 (Stretch) 與深部持續壓力。'
+          },
+          {
+            cols: [
+              '本體受器<br>Proprioceptors',
+              '肌梭 vs 高爾基腱器官<br><span class="text-xs text-slate-500">Muscle spindle vs Golgi tendon organ</span>',
+              '肌梭：骨骼肌肌腹內（梭內肌纖維）<br>高爾基腱器官：肌腱與肌肉交界處',
+              '肌梭偵測「肌肉長度與伸展速率」（引發牽張反射）；高爾基腱器官偵測「肌腱張力」（防肌肉撕裂）'
+            ],
+            exam: 'Q23',
+            mnemonic: '口訣：「肌梭測長度（防拉傷），腱器測張力（防斷裂）」！'
+          }
+        ]
+      },
+      {
+        id: 't3-cranial',
+        topic: 'pns',
+        title: '3-2 十二對腦神經總表 (12 Pairs of Cranial Nerves)',
+        subtitle: '編號、中英文、性質、穿過顱骨孔洞與核心功能（極高頻考區）',
+        headers: ['編號 & 名稱 (中/英)', '性質', '穿過顱底孔洞', '主要功能與特殊考點'],
+        rows: [
+          {
+            cols: ['CN I 嗅神經<br><span class="text-xs text-slate-500">Olfactory nerve</span>', '純感覺 (S)', '篩骨篩孔<br>(Cribriform foramina)', '嗅覺（唯一不經視丘直接投射大腦皮質之感覺）'],
+            exam: 'Q24, Q43',
+            mnemonic: '篩骨篩板 (Cribriform plate) 骨折易導致嗅覺喪失 (Anosmia) 與 CSF 鼻漏。'
+          },
+          {
+            cols: ['CN II 視神經<br><span class="text-xs text-slate-500">Optic nerve</span>', '純感覺 (S)', '蝶骨視神經管<br>(Optic canal)', '視覺（實際為間腦延伸的中樞白質束，由寡樹突膠細胞包髓鞘）'],
+            exam: 'Q24, Q45',
+            mnemonic: '視神經是 CNS 的一部分，被三層腦膜包覆！'
+          },
+          {
+            cols: ['CN III 動眼神經<br><span class="text-xs text-slate-500">Oculomotor nerve</span>', '運動為主 (M+副交感)', '眶上裂<br>(Superior orbital fissure)', '支配 4 條眼外肌（上直、下直、內直、下斜）+ 提上眼瞼肌；副交感支配瞳孔括約肌（縮瞳）與睫狀肌（看近調視）'],
+            exam: 'Q24, Q25, Q34',
+            mnemonic: '眼外肌口訣：「LR6 SO4 其餘 3」！CN III 受損會眼瞼下垂 (Ptosis)、眼球朝外下斜視、瞳孔散大。'
+          },
+          {
+            cols: ['CN IV 滑車神經<br><span class="text-xs text-slate-500">Trochlear nerve</span>', '純運動 (M)', '眶上裂<br>(Superior orbital fissure)', '支配「上斜肌 (Superior oblique)」，使眼球向下外轉（唯一從腦幹「背側」穿出的腦神經）'],
+            exam: 'Q25',
+            mnemonic: 'SO4＝Superior Oblique 由 CN IV 支配，最細且唯一背側出腦幹！'
+          },
+          {
+            cols: ['CN V 三叉神經<br><span class="text-xs text-slate-500">Trigeminal nerve</span>', '混合 (B)', 'V1 眼神經：眶上裂<br>V2 上頜神經：圓孔 (Foramen rotundum)<br>V3 下頜神經：卵圓孔 (Foramen ovale)', '臉部與舌前 2/3 一般感覺（痛溫觸）；V3 獨具運動纖維支配「咀嚼肌」（咬肌、顳肌、翼內/外肌）與鼓膜張肌'],
+            exam: 'Q25, Q26, Q42',
+            mnemonic: '孔洞口訣：「眶上裂、圓孔、卵圓孔（V1-V2-V3）」；舌前 2/3「一般感覺」是 V3（舌神經），「味覺」是 CN VII！'
+          },
+          {
+            cols: ['CN VI 外展神經<br><span class="text-xs text-slate-500">Abducens nerve</span>', '純運動 (M)', '眶上裂<br>(Superior orbital fissure)', '支配「外直肌 (Lateral rectus)」，使眼球向外側轉動（外展）'],
+            exam: 'Q25',
+            mnemonic: 'LR6＝Lateral Rectus 由 CN VI 支配，受損會內斜視（鬥雞眼）。'
+          },
+          {
+            cols: ['CN VII 顏面神經<br><span class="text-xs text-slate-500">Facial nerve</span>', '混合 (B+副交感)', '內耳道 → 莖乳孔<br>(Internal acoustic meatus → Stylomastoid foramen)', '表情肌運動、鐙骨肌；舌前 2/3 味覺（鼓索神經）；副交感支配淚腺、下頜下腺、舌下腺'],
+            exam: 'Q26, Q34, Q42',
+            mnemonic: '顏面神經管表情、眼淚、口水（腮腺除外！）與舌前 2/3 味覺。貝爾氏麻痺 (Bell palsy) 造成同側全臉癱瘓。'
+          },
+          {
+            cols: ['CN VIII 前庭耳蝸神經<br><span class="text-xs text-slate-500">Vestibulocochlear nerve</span>', '純感覺 (S)', '內耳道<br>(Internal acoustic meatus)', '前庭支：平衡覺（半規管、橢圓囊、球囊）；耳蝸支：聽覺（螺旋器）'],
+            exam: 'Q27, Q48',
+            mnemonic: '與 CN VII 一同進入內耳道，但 CN VIII 不穿出莖乳孔。'
+          },
+          {
+            cols: ['CN IX 舌咽神經<br><span class="text-xs text-slate-500">Glossopharyngeal nerve</span>', '混合 (B+副交感)', '頸靜脈孔<br>(Jugular foramen)', '舌後 1/3 味覺與一般感覺、咽部感覺、頸動脈竇/體壓力與化學受器；副交感支配「腮腺 (Parotid gland)」；莖突咽肌運動'],
+            exam: 'Q27, Q34, Q42',
+            mnemonic: '頸靜脈孔三兄弟：CN IX, X, XI！腮腺分泌由 CN IX（經耳神經節）負責。'
+          },
+          {
+            cols: ['CN X 迷走神經<br><span class="text-xs text-slate-500">Vagus nerve</span>', '混合 (B+副交感)', '頸靜脈孔<br>(Jugular foramen)', '唯一延伸至胸腹腔之腦神經！提供胸腹內臟（至橫結腸左曲）副交感支配、咽喉肌肉運動（發聲吞嚥）、會厭味覺'],
+            exam: 'Q27, Q34, Q35',
+            mnemonic: '迷走神經占全身副交感纖維 75% 以上！喉返神經受損會聲音沙啞。'
+          },
+          {
+            cols: ['CN XI 副神經<br><span class="text-xs text-slate-500">Accessory nerve</span>', '純運動 (M)', '枕骨大孔進 → 頸靜脈孔出', '支配「胸鎖乳突肌 (Sternocleidomastoid)」與「斜方肌 (Trapezius)」（轉頭與聳肩）'],
+            exam: 'Q28',
+            mnemonic: '脊髓根由 C1–C5 經枕骨大孔入顱，再與 IX, X 一起由頸靜脈孔出顱。'
+          },
+          {
+            cols: ['CN XII 舌下神經<br><span class="text-xs text-slate-500">Hypoglossal nerve</span>', '純運動 (M)', '舌下神經管<br>(Hypoglossal canal)', '支配舌內肌與舌外肌（顎舌肌除外，由 CN X 支配）'],
+            exam: 'Q28',
+            mnemonic: '伸舌時舌尖會「偏向患側 (Lick your wounds)」！'
+          }
+        ]
+      },
+      {
+        id: 't3-plexuses',
+        topic: 'pns',
+        title: '3-3 脊神經與四大神經叢 (Spinal Nerves & Nerve Plexuses)',
+        subtitle: '31 對脊神經分布、四大神經叢主要分支、受損手型/足型與法則',
+        headers: ['神經叢 / 概念', '脊髓節段來源', '最重要分支神經', '支配與臨床受損特徵'],
+        rows: [
+          {
+            cols: [
+              '31 對脊神經分布<br><span class="text-xs text-slate-500">Spinal nerves</span>',
+              '頸 8 (C1–C8)、胸 12 (T1–T12)、腰 5 (L1–L5)、薦 5 (S1–S5)、尾 1 (Co1)',
+              '前支 (Ventral ramus) 形成神經叢（T2–T12 除外，形成肋間神經）；後支 (Dorsal ramus) 支配背部深肌與皮膚',
+              'C1–C7 從對應頸椎「上方」穿出；C8 從 C7 椎骨「下方」穿出；T1 以下皆從對應椎骨「下方」穿出'
+            ],
+            exam: 'Q20, Q29',
+            mnemonic: '頸椎只有 7 節但頸神經有 8 對！多出來的 C8 在 C7 與 T1 之間穿出。'
+          },
+          {
+            cols: [
+              '頸神經叢<br><span class="text-xs text-slate-500">Cervical plexus</span>',
+              'C1–C4',
+              '膈神經 (Phrenic nerve)：C3, C4, C5',
+              '膈神經支配「橫膈膜 (Diaphragm)」運動（呼吸最重要肌肉）'
+            ],
+            exam: 'Q29',
+            mnemonic: '英文口訣："C3, 4, 5 keep the diaphragm alive!"'
+          },
+          {
+            cols: [
+              '臂神經叢<br><span class="text-xs text-slate-500">Brachial plexus</span>',
+              'C5–T1<br>(根 Roots → 幹 Trunks → 股 Divisions → 束 Cords → 終末支)',
+              '1. 肌皮神經 (Musculocutaneous)<br>2. 腋神經 (Axillary)<br>3. 橈神經 (Radial)<br>4. 正中神經 (Median)<br>5. 尺神經 (Ulnar)',
+              '• 橈神經受損：垂腕症 (Wrist drop)（伸肌癱瘓）<br>• 正中神經受損：猿手 (Ape hand) / 腕隧道症候群（大魚際肌萎縮）<br>• 尺神經受損：爪形手 (Claw hand)（骨間肌與內側蚓狀肌癱瘓）'
+            ],
+            exam: 'Q30, Q31',
+            mnemonic: '手型口訣：「橈垂腕、正中猿、尺爪手」！上幹 (C5-C6) 受損稱 Erb-Duchenne 麻痺（服務生小費手型）。'
+          },
+          {
+            cols: [
+              '腰神經叢<br><span class="text-xs text-slate-500">Lumbar plexus</span>',
+              'L1–L4',
+              '1. 股神經 (Femoral nerve)<br>2. 閉孔神經 (Obturator nerve)',
+              '• 股神經：支配股四頭肌（伸膝）與大腿前側感覺<br>• 閉孔神經：支配大腿內收肌群（內收大腿）'
+            ],
+            exam: 'Q32',
+            mnemonic: '腰神經叢前有「股神經（伸膝）」，內有「閉孔神經（夾腿內收）」。'
+          },
+          {
+            cols: [
+              '薦神經叢<br><span class="text-xs text-slate-500">Sacral plexus</span>',
+              'L4–S4',
+              '1. 坐骨神經 (Sciatic nerve)：全身最粗大神經（含脛神經 Tibial + 腓總神經 Common fibular）<br>2. 陰部神經 (Pudendal nerve, S2–S4)',
+              '• 腓總神經 (Common fibular/peroneal) 繞腓骨頸易受損 → 垂足症 (Foot drop)（無法背屈與外翻）<br>• 陰部神經：支配會陰肌、外尿道括約肌與外肛門括約肌（隨意控制）'
+            ],
+            exam: 'Q32, Q33',
+            mnemonic: '腓總神經受損＝垂足症 (Foot drop)；陰部神經來自 S2–S4（"S2, 3, 4 keep the pee and poo off the floor"）。'
+          },
+          {
+            cols: [
+              '皮節與希爾頓法則<br><span class="text-xs text-slate-500">Dermatomes & Hilton law</span>',
+              '單一脊神經背根所支配之皮膚區域稱皮節 (Dermatome)',
+              '重要皮節地標：T4 乳頭、T10 肚臍、L1 腹股溝',
+              '希爾頓法則 (Hilton\'s law)：支配某關節的運動神經，其分支亦同時支配該關節囊與覆蓋其上的皮膚'
+            ],
+            exam: 'Q33',
+            mnemonic: '口訣：「T4 乳頭、T10 肚臍」；帶狀皰疹 (Shingles) 沿單側皮節分布。'
+          }
+        ]
+      },
+
+      // --- UNIT 4: 自主神經 ANS ---
+      {
+        id: 't4-ans-compare',
+        topic: 'ans',
+        title: '4-1 體運動 vs 自主神經 & 交感 vs 副交感結構對照',
+        subtitle: '中樞起源、神經節位置、神經傳導物質與例外特例',
+        headers: ['比較項目', '交感神經系統 (Sympathetic)', '副交感神經系統 (Parasympathetic)', '體運動神經系統 (Somatic)'],
+        rows: [
+          {
+            cols: [
+              '別稱與中樞起源<br><span class="text-xs text-slate-500">Origin</span>',
+              '胸腰部 (Thoracolumbar)：脊髓 T1–L2 側角 (Lateral horn)',
+              '顱薦部 (Craniosacral)：腦幹 (CN III, VII, IX, X) + 脊髓 S2–S4 灰質',
+              '大腦皮質運動區、腦幹運動核、脊髓前角 (Anterior horn)'
+            ],
+            exam: 'Q34, Q35',
+            mnemonic: '交感 T1–L2（胸腰）；副交感 CN 3, 7, 9, 10 + S2–S4（顱薦）。'
+          },
+          {
+            cols: [
+              '神經元數量與神經節位置',
+              '雙神經元鏈：<br>• 節前纖維「短」<br>• 節後纖維「長」<br>• 神經節靠近脊髓（椎旁交感幹鏈、椎前腹腔/腸繫膜神經節）',
+              '雙神經元鏈：<br>• 節前纖維「長」<br>• 節後纖維「短」<br>• 神經節位於目標器官旁或壁內（睫狀、翼腭、下頜下、耳、壁內神經節）',
+              '單一運動神經元（無神經節），軸突直達骨骼肌'
+            ],
+            exam: 'Q35, Q36',
+            mnemonic: '交感「短前長後」（戰逃反應需廣泛同步擴散）；副交感「長前短後」（精準局部休息消化）。'
+          },
+          {
+            cols: [
+              '交通枝 (Rami communicantes)',
+              '• 白交通枝 (White ramus)：有髓鞘節前纖維，僅限 T1–L2<br>• 灰交通枝 (Gray ramus)：無髓鞘節後纖維，所有脊神經 (C1–Co1) 皆有',
+              '無白/灰交通枝（副交感不走脊神經體壁皮膚路徑）',
+              '無'
+            ],
+            exam: 'Q36',
+            mnemonic: '白交通枝只有 T1–L2 有（因為只有 T1–L2 有側角發出節前纖維）；灰交通枝 31 對脊神經全都有！'
+          },
+          {
+            cols: [
+              '神經傳導物質與受器<br><span class="text-xs text-slate-500">Neurotransmitters</span>',
+              '• 節前釋放：ACh（作用於 N2 受器）<br>• 節後釋放：正腎上腺素 (NE)（作用於 α, β 受器）<br>• 【例外】汗腺、豎毛肌、部分骨骼肌血管：節後釋放 ACh（作用於 M 受器）！',
+              '• 節前釋放：ACh（作用於 N2 受器）<br>• 節後釋放：ACh（作用於毒蕈鹼受器 Muscarinic, M）',
+              '釋放 ACh（作用於骨骼肌神經肌肉接合處 N1 受器）'
+            ],
+            exam: 'Q37, Q38',
+            mnemonic: '所有自主神經節前纖維都釋放 ACh！交感節後幾乎都釋放 NE，唯一重要例外是「汗腺 (Sweat glands)」釋放 ACh！'
+          },
+          {
+            cols: [
+              '腎上腺髓質特例<br><span class="text-xs text-slate-500">Adrenal medulla</span>',
+              '交感節前纖維直接穿過腹腔神經節，支配腎上腺髓質嗜鉻細胞（特化的交感節後神經元），釋放 Epinephrine (80%) 與 NE (20%) 入血',
+              '無副交感支配',
+              '無'
+            ],
+            exam: 'Q38',
+            mnemonic: '腎上腺髓質源自神經嵴，相當於「沒有軸突的變形交感節後神經元」！'
+          }
+        ]
+      },
+      {
+        id: 't4-organs',
+        topic: 'ans',
+        title: '4-2 交感 vs 副交感器官效應與「無雙重支配」例外清單',
+        subtitle: '藥理與解剖必考之雙重支配與單一交感支配器官',
+        headers: ['目標器官 / 系統', '交感神經效應 (Fight or Flight)', '副交感神經效應 (Rest & Digest)', '考點與特殊備註'],
+        rows: [
+          {
+            cols: ['瞳孔 (Pupil)', '放射狀肌 (Dilator pupillae) 收縮 → 瞳孔放大 (Mydriasis)', '瞳孔括約肌 (Sphincter pupillae) 收縮 → 瞳孔縮小 (Miosis)（CN III）', '光反射縮瞳為副交感 CN III 支配'],
+            exam: 'Q39',
+            mnemonic: '緊張瞳孔放大看遠處（交感）；強光或放鬆瞳孔縮小（副交感）。'
+          },
+          {
+            cols: ['水晶體 / 睫狀肌', '睫狀肌放鬆 → 看遠物', '睫狀肌收縮 → 水晶體變凸看近物（CN III）', '近距離閱讀依靠副交感睫狀肌收縮'],
+            exam: 'Q39',
+            mnemonic: '副交感使睫狀肌「收縮」、懸韌帶「放鬆」、水晶體「變圓凸」看近物。'
+          },
+          {
+            cols: ['心臟 & 支氣管', '心跳加速、收縮力增強；支氣管平滑肌舒張（擴張氣道）', '心跳減慢（CN X）；支氣管平滑肌收縮（氣道變窄）', '氣喘急救用 β2 致效劑模擬交感擴張支氣管'],
+            exam: 'Q39',
+            mnemonic: '跑步逃命需要心搏加速與支氣管擴張吸氣（交感）。'
+          },
+          {
+            cols: ['消化道 & 泌尿道', '蠕動與分泌減少、括約肌收縮（抑制消化與排尿）', '蠕動與分泌增加、括約肌舒張（促進消化與排尿）', '交感「關門留尿」、副交感「開門排尿」'],
+            exam: 'Q39',
+            mnemonic: '膀胱逼尿肌收縮排尿由薦部副交感 S2–S4 控制。'
+          },
+          {
+            cols: ['【無副交感支配之器官】<br>僅受交感神經單一支配', '1. 汗腺 (Sweat glands)<br>2. 豎毛肌 (Arrector pili)<br>3. 腎上腺髓質 (Adrenal medulla)<br>4. 腎臟 (Kidneys / 腎素分泌)<br>5. 大多數全身血管平滑肌（血管張力由交感放電頻率調節）', '無副交感神經支配！', '114 考古必考：「下列何者不受副交感神經支配？」→ 血管平滑肌、汗腺、豎毛肌、腎上腺髓質！'],
+            exam: 'Q40, Q41',
+            mnemonic: '口訣：「汗、毛、腎上腺、血管」只有交感，沒有副交感！'
+          }
+        ]
+      },
+
+      // --- UNIT 5: 特殊感覺 Special Senses ---
+      {
+        id: 't5-taste-smell',
+        topic: 'senses',
+        title: '5-1 味覺與嗅覺神經支配對照 (Gustation & Olfaction)',
+        subtitle: '舌頭三區神經支配與嗅覺特殊傳導路徑',
+        headers: ['特殊感覺', '受器細胞特徵', '傳入腦神經路徑', '中樞投射與必考細節'],
+        rows: [
+          {
+            cols: [
+              '舌前 2/3 感覺<br><span class="text-xs text-slate-500">Anterior 2/3 of tongue</span>',
+              '蕈狀乳頭 (Fungiform) 含味蕾；絲狀乳頭 (Filiform) 數量最多但「無」味蕾（僅觸覺）',
+              '• 味覺：CN VII 顏面神經（鼓索神經 Chorda tympani）<br>• 一般感覺（痛溫觸）：CN V3 三叉神經下頜支（舌神經）',
+              '味覺纖維進入延腦「孤束核 (Solitary nucleus)」→ 視丘 VPM → 大腦「島葉 (Insula)」'
+            ],
+            exam: 'Q42',
+            mnemonic: '必考陷阱：絲狀乳頭 (Filiform papillae) 沒有味蕾！輪廓乳頭 (Circumvallate) 位於界溝前呈 V 字排，味蕾最多。'
+          },
+          {
+            cols: [
+              '舌後 1/3 & 會厭味覺<br><span class="text-xs text-slate-500">Posterior 1/3 & Epiglottis</span>',
+              '輪廓乳頭 (Circumvallate) 與葉狀乳頭 (Foliate) 含味蕾',
+              '• 舌後 1/3（味覺 + 一般感覺）：CN IX 舌咽神經<br>• 會厭與咽部味覺：CN X 迷走神經',
+              '所有味覺（VII, IX, X）皆匯入延腦「孤束核 (Nucleus solitarius)」'
+            ],
+            exam: 'Q42',
+            mnemonic: '舌頭神經口訣：「前二七味五三觸，後一九全包，會厭十來湊」！'
+          },
+          {
+            cols: [
+              '嗅覺系統<br><span class="text-xs text-slate-500">Olfactory system</span>',
+              '嗅覺受器細胞為「雙極神經元 (Bipolar neurons)」，具不動纖毛（嗅毛）與基底幹細胞（可終生再生！）',
+              '無髓鞘嗅神經絲穿過篩骨篩孔 (Cribriform foramina) → 嗅球 (Olfactory bulb) 與僧帽細胞 (Mitral cells) 形成突觸 → 嗅徑',
+              '不經過視丘！直接投射至顳葉「初級嗅覺皮質（梨狀皮質 Piriform cortex）」、杏仁核與海馬迴（嗅覺易喚起情緒記憶）'
+            ],
+            exam: 'Q43',
+            mnemonic: '嗅覺兩大唯一：① 唯一直接連大腦不先經視丘的感覺；② 成人少數能持續由基底細胞分裂再生的神經元！'
+          }
+        ]
+      },
+      {
+        id: 't5-eye',
+        topic: 'senses',
+        title: '5-2 眼球三層構造、房水循環與視覺路徑 (Eye & Visual Pathway)',
+        subtitle: '纖維層/血管層/神經層、視網膜感光細胞與視交叉病變',
+        headers: ['構造 / 路徑', '組成與解剖特徵', '生理功能', '臨床與考古考點'],
+        rows: [
+          {
+            cols: [
+              '眼球壁三層構造<br><span class="text-xs text-slate-500">3 Tunics of Eyeball</span>',
+              '1. 纖維層 (Fibrous)：鞏膜 (Sclera) + 角膜 (Cornea，無血管、屈光主力)<br>2. 血管層 (Vascular/Uvea)：脈絡膜 (Choroid) + 睫狀體 (Ciliary body) + 虹膜 (Iris)<br>3. 神經層 (Neural)：視網膜 (Retina)',
+              '角膜提供主要固定屈光力；水晶體負責調節焦距；脈絡膜提供視網膜外層養分與吸收雜光',
+              '睫狀體的「睫狀突 (Ciliary processes)」分泌房水 (Aqueous humor)'
+            ],
+            exam: 'Q44',
+            mnemonic: '房水路徑：睫狀突分泌 → 後房 → 瞳孔 → 前房 → 鞏膜靜脈竇 (Schlemm 管) 回收。阻塞會造成青光眼 (Glaucoma) 眼壓升高！'
+          },
+          {
+            cols: [
+              '視網膜感光細胞<br><span class="text-xs text-slate-500">Rods vs Cones</span>',
+              '• 視桿細胞 (Rods)：周邊最多，含視紫質 (Rhodopsin)，對微光極敏感，黑白視覺<br>• 視錐細胞 (Cones)：集中於黃斑部「中央凹 (Fovea centralis)」，分紅綠藍三種，高解析彩色視覺',
+              '中央凹 (Fovea centralis) 僅含視錐細胞且上覆神經節細胞推向兩側，為視覺最敏銳處',
+              '視神經盤 (Optic disc) 為視神經離開處，無任何感光細胞，稱為「生理盲點 (Blind spot)」'
+            ],
+            exam: 'Q44, Q45',
+            mnemonic: '中央凹 (Fovea centralis) 只有錐狀細胞（看最清楚）；視神經盤 (Optic disc) 沒有感光細胞（盲點）。'
+          },
+          {
+            cols: [
+              '視覺傳導路徑<br><span class="text-xs text-slate-500">Visual pathway</span>',
+              '視網膜雙極細胞 → 神經節細胞 (Ganglion cells，唯一產生動作電位) → 視神經 (CN II) → 視交叉 (Optic chiasm，鼻側視網膜纖維交叉) → 視徑 → 視丘「外側膝狀體 (LGN)」 → 視輻射 → 枕葉禽距溝皮質',
+              '雙眼立體視覺整合',
+              '• 視交叉正中央受壓（如腦下垂體瘤）：雙顳側偏盲 (Bitemporal hemianopia)<br>• 右側視徑受損：左側同側偏盲'
+            ],
+            exam: 'Q45, Q46',
+            mnemonic: '視覺中繼站＝外側膝狀體 (LGN)；聽覺中繼站＝內側膝狀體 (MGN)！（口訣：看外聽內 L-sight, M-music）'
+          }
+        ]
+      },
+      {
+        id: 't5-ear',
+        topic: 'senses',
+        title: '5-3 耳部構造、內耳迷路與聽覺平衡路徑 (Ear, Labyrinth, Hearing & Equilibrium)',
+        subtitle: '外中內耳、骨性vs膜性迷路、耳石斑與半規管壺腹嵴',
+        headers: ['分區 / 構造', '解剖細節與液體成分', '受器與刺激類型', '傳導路徑與必考考點'],
+        rows: [
+          {
+            cols: [
+              '外耳 & 中耳<br><span class="text-xs text-slate-500">External & Middle Ear</span>',
+              '外耳道 → 鼓膜 (Tympanic membrane) → 中耳三聽小骨：鎚骨 (Malleus) → 砧骨 (Incus) → 鐙骨 (Stapes，抵住卵圓窗 Oval window)',
+              '中耳藉由槓桿與面積縮小（鼓膜比卵圓窗大約 20 倍）放大聲波壓力',
+              '耳咽管 (Pharyngotympanic / Eustachian tube) 連接中耳與鼻咽部，平衡鼓膜兩側氣壓；圓窗 (Round window) 負責釋放內耳液體壓力波'
+            ],
+            exam: 'Q47',
+            mnemonic: '聽小骨順序由外而內：「鎚、砧、鐙 (MIS)」，鐙骨足板推卵圓窗，圓窗負責減壓緩衝。'
+          },
+          {
+            cols: [
+              '內耳迷路與淋巴液<br><span class="text-xs text-slate-500">Bony vs Membranous Labyrinth</span>',
+              '• 骨性迷路 (Bony labyrinth)：內含「外淋巴 (Perilymph)」（成分似 CSF，高 Na+ 低 K+）<br>• 膜性迷路 (Membranous labyrinth)：內含「內淋巴 (Endolymph)」（成分似胞內液，極高 K+ 低 Na+）',
+              '耳蝸分為三管：前庭階（外淋巴）、鼓室階（外淋巴）、中階/耳蝸管（內淋巴）',
+              '前庭階與鼓室階在耳蝸頂端經「蝸孔 (Helicotrema)」相通！'
+            ],
+            exam: 'Q47, Q48',
+            mnemonic: '口訣：「骨外膜內，內高鉀 (Endolymph high K+)」！毛細胞泡在內淋巴中，機械通道打開時 K+ 內流造成去極化！'
+          },
+          {
+            cols: [
+              '聽覺螺旋器與路徑<br><span class="text-xs text-slate-500">Spiral organ (Organ of Corti)</span>',
+              '位於耳蝸管「基底膜 (Basilar membrane)」上，上方覆蓋蓋膜 (Tectorial membrane)',
+              '基底膜靠近卵圓窗基部（窄而硬）偵測「高頻率」聲音；靠近蝸孔頂部（寬而軟）偵測「低頻率」聲音',
+              '螺旋神經節 → CN VIII 耳蝸支 → 延腦耳蝸核 → 上橄欖核 → 中腦「下丘 (Inferior colliculus)」 → 視丘「內側膝狀體 (MGN)」 → 顳葉聽覺皮質'
+            ],
+            exam: 'Q48, Q49',
+            mnemonic: '高音在蝸底（靠近卵圓窗），低音在蝸頂（靠近蝸孔）！'
+          },
+          {
+            cols: [
+              '平衡覺：前庭與半規管<br><span class="text-xs text-slate-500">Maculae & Crista ampullaris</span>',
+              '1. 橢圓囊 (Utricle) 與球囊 (Saccule)：內有「耳石斑 (Macula)」，覆蓋耳石膜與碳酸鈣「耳石 (Otoliths)」<br>2. 三半規管（前、後、外，互成直角）：壺腹內有「壺腹嵴 (Crista ampullaris)」，覆蓋膠質「頂帽 (Cupula)」（無耳石！）',
+              '• 橢圓囊：水平線性加速度（如汽車前進）<br>• 球囊：垂直線性加速度（如搭電梯上下）<br>• 半規管壺腹嵴：頭部旋轉「角加速度」',
+              '毛細胞頂端有一根最長的「動纖毛 (Kinocilium)」與多根静纖毛 (Stereocilia)：静纖毛倒向動纖毛＝去極化（興奮）；背離動纖毛＝過極化（抑制）'
+            ],
+            exam: 'Q49, Q50',
+            mnemonic: '口訣：「橢圓水平（床是平的）、球囊垂直（球上下跳）、半規管旋轉（壺腹嵴無耳石）」！'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 2. FLASHCARDS DATASET (60 High-Yield Interactive Cards)
+    // =========================================================
+    const FLASHCARDS_DATA = [
+      // Tissue (12 cards)
+      { id: 1, topic: 'tissue', exam: 'Q1', front: '尼氏小體 (Nissl body) 的細胞器本質是什麼？神經元哪兩個部位完全「沒有」尼氏小體？', answer: '粗面內質網 (rER) 與游離核糖體；軸突丘 (Axon hillock) 與軸突 (Axon) 內無尼氏小體。', mnemonic: '尼氏小體負責合成蛋白質，僅位於細胞本體與樹突，因此軸突無法自行合成蛋白質，需靠軸突運輸。', examNote: '114 Q1 考點：判斷神經元胞器分布，軸突丘無尼氏小體是高頻考點。' },
+      { id: 2, topic: 'tissue', exam: 'Q2', front: '視網膜、嗅上皮與內耳前庭神經節中的感覺神經元屬於哪一種結構分類？', answer: '雙極神經元 (Bipolar neuron)', mnemonic: '口訣：「眼、耳、鼻皆雙極」。一般體感覺（背根神經節 DRG）則為「偽單極神經元 (Pseudounipolar)」。', examNote: '114 Q2 考點：區分多極、雙極與偽單極神經元的分布位置。' },
+      { id: 3, topic: 'tissue', exam: 'Q3', front: '六種神經膠質細胞中，唯一源自「中胚層 (Mesoderm)」且具有吞噬功能的是哪一種？', answer: '微膠細胞 (Microglia)', mnemonic: '微膠細胞是 CNS 的巨噬細胞，來自骨髓單核球系統（中胚層）；其餘 5 種膠細胞皆來自神經外胚層。', examNote: '114 Q3 考點：神經膠質細胞起源與功能配對。' },
+      { id: 4, topic: 'tissue', exam: 'Q4', front: '在中樞神經系統 (CNS) 與周邊神經系統 (PNS) 中，分別由哪種細胞形成髓鞘 (Myelin sheath)？', answer: 'CNS：寡樹突膠細胞 (Oligodendrocyte)\nPNS：許旺細胞 (Schwann cell)', mnemonic: '寡樹突細胞 1 個可包多條 CNS 軸突（無神經膜）；許旺細胞 1 個僅包 1 條 PNS 軸突節段（具神經膜助再生）。', examNote: '114 Q4 考點：髓鞘形成細胞與 CNS 軸突難再生的解剖原因。' },
+      { id: 5, topic: 'tissue', exam: 'Q5', front: '包圍周邊神經節（如背根神經節）內神經元細胞本體的膠質細胞稱為什麼？', answer: '衛星細胞 (Satellite cell)', mnemonic: '衛星圍繞行星（神經元本體），功能類似 CNS 中的星狀膠細胞 (Astrocyte)。', examNote: '114 Q5 考點：PNS 兩種神經膠質細胞（許旺細胞 vs 衛星細胞）。' },
+      { id: 6, topic: 'tissue', exam: 'Q6', front: '大腦、小腦與脊髓的「灰質 (Gray matter)」與「白質 (White matter)」內外排列有何不同？', answer: '大腦與小腦：外灰內白（皮質在外）\n脊髓與腦幹：外白內灰（蝴蝶狀灰質在內）', mnemonic: '灰質是神經元本體與突觸所在；白質是有髓鞘軸突束。', examNote: '114 Q6 考點：灰白質組成與中樞分布。' },
+      { id: 7, topic: 'tissue', exam: 'Q7', front: '周邊神經的三層結締組織被膜由外而內依序為何？哪一層構成「血-神經障壁」？', answer: '神經外膜 (Epineurium) → 神經束膜 (Perineurium) → 神經內膜 (Endoneurium)。由「神經束膜」構成血-神經障壁。', mnemonic: '束膜包圍一束神經束 (Fascicle)，其內皮緊密連接保護軸突微環境。', examNote: '114 Q7 考點：周邊神經結締組織分層命名。' },
+      { id: 8, topic: 'tissue', exam: 'Q8', front: '胚胎神經管由界溝 (Sulcus limitans) 分為背側「翼板」與腹側「基板」，兩者分別發育為何種功能區？', answer: '翼板 (Alar plate, 背側) → 感覺神經元\n基板 (Basal plate, 腹側) → 運動神經元', mnemonic: '口訣：「背感腹動」，與成人脊髓背角管感覺、腹角管運動完全一致！', examNote: '114 Q8 考點：神經管背腹分化與反射弧結構。' },
+      { id: 9, topic: 'tissue', exam: 'Q9', front: '腎上腺髓質細胞、黑色素細胞、許旺細胞與背根神經節皆源自胚胎哪一構造？', answer: '神經嵴 (Neural crest)', mnemonic: '神經嵴被稱為「第四胚層」，遷移至全身形成 PNS 與多種特化細胞。', examNote: '114 Q9 考點：神經管 vs 神經嵴衍生物區分。' },
+      { id: 10, topic: 'tissue', exam: null, front: 'CNS 中軸突束稱為什麼？神經元本體聚集又稱為什麼？', answer: '軸突束：神經徑 (Tract)\n本體聚集：神經核 (Nucleus)', mnemonic: '對照 PNS：軸突束稱神經 (Nerve)，本體聚集稱神經節 (Ganglion)。', examNote: '' },
+      { id: 11, topic: 'tissue', exam: null, front: '牽張反射（如膝跳反射）屬於單突觸還是多突觸反射？有聯絡神經元介入嗎？', answer: '單突觸反射 (Monosynaptic reflex)，感覺神經元直接與運動神經元形成突觸，無聯絡神經元介入。', mnemonic: '縮回反射 (Withdrawal reflex) 才是多突觸反射。', examNote: '' },
+      { id: 12, topic: 'tissue', exam: null, front: '襯於腦室與脊髓中央管內壁，並參與組成脈絡叢的膠質細胞是？', answer: '室管膜細胞 (Ependymal cell)', mnemonic: '頂端具纖毛可推動腦脊髓液 (CSF) 流動。', examNote: '' },
+
+      // CNS (15 cards)
+      { id: 13, topic: 'cns', exam: 'Q10', front: '胚胎五級腦泡中，「端腦 (Telencephalon)」與「間腦 (Diencephalon)」分別發育為何種成人腦室？', answer: '端腦 → 側腦室 (Lateral ventricles)\n間腦 → 第三腦室 (Third ventricle)', mnemonic: '中腦 → 大腦導水管；後腦（橋腦+小腦）與髓腦（延腦） → 第四腦室。', examNote: '114 Q10 考點：五級腦泡衍生物與腦室對應。' },
+      { id: 14, topic: 'cns', exam: 'Q11', front: '腦脊髓液 (CSF) 經由第四腦室的哪些孔洞進入蛛網膜下腔？又透過何種構造回收進上矢狀竇？', answer: '經由正中孔 (Median aperture / Magendie) 與一對外側孔 (Lateral apertures / Luschka) 進入蛛網膜下腔；透過「蛛網膜顆粒 (Arachnoid villi / granulations)」回收。', mnemonic: '脈絡叢製造 CSF，蛛網膜顆粒單向瓣膜將 CSF 排入硬腦膜靜脈竇。', examNote: '114 Q11 考點：CSF 循環路徑完整順序。' },
+      { id: 15, topic: 'cns', exam: 'Q12', front: '構成血腦障壁 (BBB) 最關鍵的物理構造是什麼？哪種膠細胞包覆微血管協助維持 BBB？', answer: '連續型微血管內皮細胞之間的「緊密連接 (Tight junctions)」；星狀膠細胞 (Astrocyte) 的血管周足。', mnemonic: '室周器 (CVOs，如極後區嘔吐中樞) 缺乏完整 BBB。', examNote: '114 Q12 考點：BBB 結構組成與通透性。' },
+      { id: 16, topic: 'cns', exam: 'Q13', front: '大腦皮質中，中央前回 (Precentral gyrus) 與中央後回 (Postcentral gyrus) 分別位於哪個腦葉？功能為何？', answer: '中央前回：額葉 (Frontal lobe)，初級運動皮質\n中央後回：頂葉 (Parietal lobe)，初級體感覺皮質', mnemonic: '口訣：「前動後感，額動頂感」。', examNote: '114 Q13 考點：大腦皮質各腦葉功能定位。' },
+      { id: 17, topic: 'cns', exam: 'Q13', front: '布羅卡區 (Broca area) 與韋尼克區 (Wernicke area) 分別位於哪個腦葉？受損症狀有何差異？', answer: 'Broca 區：額葉（說話運動規劃，受損為表達性失語症）\nWernicke 區：顳葉（語言理解，受損為接受性失語症）', mnemonic: 'Broca 管「講出來」，Wernicke 管「聽得懂」。', examNote: '114 Q13 考點：語言中樞位置與功能。' },
+      { id: 18, topic: 'cns', exam: 'Q14', front: '大腦深埋於外側溝底部的「島葉 (Insula)」主要負責哪種特殊感覺？', answer: '味覺 (Gustatory cortex) 與內臟感覺', mnemonic: '撥開額葉、頂葉與顳葉才能看到島葉。', examNote: '114 Q14 考點：島葉功能。' },
+      { id: 19, topic: 'cns', exam: 'Q15', front: '哪一個間腦構造是除了「嗅覺」之外，所有感覺訊號傳入大腦皮質前的必經中繼站？', answer: '視丘 (Thalamus)', mnemonic: '視覺經視丘外側膝狀體 (LGN)，聽覺經內側膝狀體 (MGN)，體感覺經腹後外側核 (VPL)。', examNote: '114 Q15 考點：視丘的功能角色。' },
+      { id: 20, topic: 'cns', exam: 'Q16', front: '中腦背側的四疊體 (Corpora quadrigemina) 中，上丘 (Superior colliculi) 與下丘 (Inferior colliculi) 各負責什麼反射？', answer: '上丘：視覺反射（頭部與眼球追蹤移動物體）\n下丘：聽覺反射（聽到巨響轉頭驚嚇反射）', mnemonic: '眼睛在耳朵「上面」，所以「上」丘管視覺，「下」丘管聽覺！', examNote: '114 Q16 考點：中腦四疊體功能。' },
+      { id: 21, topic: 'cns', exam: 'Q17', front: '三對小腦腳 (Cerebellar peduncles) 分別連接腦幹何處？哪一對主要負責小腦「輸出」纖維？', answer: '上小腦腳：連中腦（主要為小腦輸出至大腦皮質之纖維）\n中小腦腳：連橋腦（最大，傳入纖維）\n下小腦腳：連延腦（傳入纖維）', mnemonic: '口訣：「上中下＝中橋延；上出中最大」。', examNote: '114 Q17 考點：小腦腳連接與傳導方向。' },
+      { id: 22, topic: 'cns', exam: 'Q18', front: '錐體交叉 (Decussation of pyramids) 位於腦幹何處？造成何種生理現象？', answer: '延腦 (Medulla oblongata) 腹側；使大腦皮質運動神經纖維約 85–90% 交叉至對側，形成「左腦控制右半身、右腦控制左半身」。', mnemonic: '錐體束 (Pyramidal tract) 即皮質脊髓徑 (Corticospinal tract)。', examNote: '114 Q18 考點：延腦構造與運動交叉。' },
+      { id: 23, topic: 'cns', exam: 'Q19', front: '成人脊髓末端「脊髓圓錐 (Conus medullaris)」止於哪一節脊椎高度？臨床腰椎穿刺安全部位為何？', answer: '成人脊髓止於 L1–L2 椎間盤高度；腰椎穿刺安全部位在 L3–L4 或 L4–L5。', mnemonic: 'L2 以下蛛網膜下腔內僅有漂浮的馬尾 (Cauda equina)，穿刺針不易刺傷神經根。', examNote: '114 Q19 考點：脊髓終止高度與腰椎穿刺解剖。' },
+      { id: 24, topic: 'cns', exam: 'Q20', front: '脊髓的軟腦膜 (Pia mater) 向下延伸成終絲固定尾骨，那側向延伸形成什麼構造以固定脊髓左右位置？', answer: '齒狀韌帶 (Denticulate ligaments)', mnemonic: '齒狀韌帶穿過蛛網膜附著於硬腦膜，防止脊髓左右晃動。', examNote: '114 Q20 考點：脊髓腦膜特化構造。' },
+      { id: 25, topic: 'cns', exam: null, front: '硬腦膜骨膜層與腦膜層分離所形成的靜脈通道稱為什麼？分隔左右大腦半球的硬膜隔板是？', answer: '硬腦膜靜脈竇 (Dural venous sinuses)；大腦鐮 (Falx cerebri)。', mnemonic: '小腦天幕 (Tentorium cerebelli) 分隔大腦枕葉與小腦。', examNote: '' },
+      { id: 26, topic: 'cns', exam: null, front: '脊髓灰質的背角 (Dorsal horn)、腹角 (Ventral horn) 與側角 (Lateral horn) 分別含有何種神經元本體？', answer: '背角：感覺聯絡神經元\n腹角：體運動神經元（支配骨骼肌）\n側角（僅限 T1–L2）：交感神經節前神經元', mnemonic: '脊髓背根 (Dorsal root) 僅含感覺纖維，腹根 (Ventral root) 僅含運動纖維。', examNote: '' },
+      { id: 27, topic: 'cns', exam: null, front: '基底核 (Basal nuclei) 的主要功能為何？中腦黑質 (Substantia nigra) 退化缺乏多巴胺會導致何種疾病？', answer: '協助啟動與停止隨意運動、抑制不必要動作；黑質退化導致巴金森氏症 (Parkinson disease)。', mnemonic: '基底核包含尾狀核、殼核、蒼白球。', examNote: '' },
+
+      // PNS (14 cards)
+      { id: 28, topic: 'pns', exam: 'Q21', front: '位於表皮基底層、慢適應、負責精細形狀與質地辨識的無被囊觸覺受器是？', answer: '梅克爾盤 (Merkel disc / Tactile disc)', mnemonic: '表皮內唯二的無被囊受器：游離神經末梢（痛溫）與梅克爾盤（輕觸）。', examNote: '114 Q21 考點：一般感覺受器結構分類。' },
+      { id: 29, topic: 'pns', exam: 'Q22', front: '位於真皮深層與皮下組織、切面呈洋蔥狀同心圓層板、偵測深層壓覺與高頻振動的有被囊受器是？', answer: '帕西尼氏小體 / 環層小體 (Pacinian / Lamellar corpuscle)', mnemonic: '邁斯納小體在真皮乳頭偵測精細輕觸；帕西尼氏小體在深層偵測重壓與高頻震動。', examNote: '114 Q22 考點：有被囊機械受器比較。' },
+      { id: 30, topic: 'pns', exam: 'Q23', front: '骨骼肌內的「肌梭 (Muscle spindle)」與肌腱內的「高爾基腱器官 (Golgi tendon organ)」分別偵測什麼刺激？', answer: '肌梭：肌肉長度變化與伸展速率\n高爾基腱器官：肌腱張力變化（防止過度用力撕裂肌肉）', mnemonic: '口訣：「肌梭測長度，腱器測張力」。', examNote: '114 Q23 考點：本體受器功能區分。' },
+      { id: 31, topic: 'pns', exam: 'Q24', front: '哪三對腦神經完全屬於「純感覺神經 (Special Sensory only)」？', answer: 'CN I 嗅神經、CN II 視神經、CN VIII 前庭耳蝸神經', mnemonic: '口訣：「1, 2, 8 純感覺」！', examNote: '114 Q24 考點：12 對腦神經性質分類。' },
+      { id: 32, topic: 'pns', exam: 'Q25', front: '眼球外肌的腦神經支配口訣「LR6 SO4 其餘 3」代表什麼意思？', answer: '外直肌 (Lateral rectus) 由 CN VI 外展神經支配；\n上斜肌 (Superior oblique) 由 CN IV 滑車神經支配；\n其餘 4 條眼外肌（上直、下直、內直、下斜）皆由 CN III 動眼神經支配。', mnemonic: 'CN III, IV, VI 皆經由蝶骨「眶上裂 (Superior orbital fissure)」進入眼眶。', examNote: '114 Q25 考點：眼外肌神經支配與眶上裂。' },
+      { id: 33, topic: 'pns', exam: 'Q26', front: '三叉神經 (CN V) 的三個分支 V1, V2, V3 分別穿過顱底哪三個孔洞？哪一支含有運動纖維支配咀嚼肌？', answer: 'V1 眼神經：眶上裂\nV2 上頜神經：圓孔 (Foramen rotundum)\nV3 下頜神經：卵圓孔 (Foramen ovale)，唯一含運動纖維支配咀嚼肌！', mnemonic: '咀嚼肌包含咬肌、顳肌、翼內肌、翼外肌（不含頰肌，頰肌是表情肌由 CN VII 支配！）。', examNote: '114 Q26 考點：三叉神經孔洞與咀嚼肌支配。' },
+      { id: 34, topic: 'pns', exam: 'Q27', front: '哪三對腦神經一起穿過顱底的「頸靜脈孔 (Jugular foramen)」？', answer: 'CN IX 舌咽神經、CN X 迷走神經、CN XI 副神經', mnemonic: '連同內頸靜脈 (Internal jugular vein) 一併穿過頸靜脈孔。', examNote: '114 Q27 考點：顱底孔洞與腦神經對應。' },
+      { id: 35, topic: 'pns', exam: 'Q28', front: '支配胸鎖乳突肌 (SCM) 與斜方肌 (Trapezius) 的腦神經是哪一對？', answer: 'CN XI 副神經 (Accessory nerve)', mnemonic: '受損會導致無力轉頭至對側與無法聳肩。', examNote: '114 Q28 考點：腦神經支配肌肉。' },
+      { id: 36, topic: 'pns', exam: 'Q29', front: '支配橫膈膜 (Diaphragm) 收縮的「膈神經 (Phrenic nerve)」源自哪個神經叢與脊髓節段？', answer: '頸神經叢 (Cervical plexus)，源自 C3, C4, C5', mnemonic: '英文口訣："C3, 4, 5 keep the diaphragm alive!"', examNote: '114 Q29 考點：頸神經叢與膈神經起源。' },
+      { id: 37, topic: 'pns', exam: 'Q30', front: '臂神經叢受損導致「垂腕症 (Wrist drop)」、「猿手 (Ape hand)」與「爪形手 (Claw hand)」分別是哪條神經受損？', answer: '垂腕症：橈神經 (Radial nerve)\n猿手：正中神經 (Median nerve)\n爪形手：尺神經 (Ulnar nerve)', mnemonic: '口訣：「橈垂腕、正中猿、尺爪手」。', examNote: '114 Q30, Q31 考點：臂神經叢五大分支受損臨床表現。' },
+      { id: 38, topic: 'pns', exam: 'Q31', front: '手腕「腕隧道症候群 (Carpal tunnel syndrome)」是壓迫到臂神經叢哪一條神經？', answer: '正中神經 (Median nerve)', mnemonic: '導致拇指、食指、中指掌側麻木與大魚際肌無力萎縮。', examNote: '114 Q31 考點：正中神經臨床路徑。' },
+      { id: 39, topic: 'pns', exam: 'Q32', front: '人體最粗大的神經是哪一條？若其分支「腓總神經 (Common fibular nerve)」在腓骨頸受損會出現什麼步態？', answer: '坐骨神經 (Sciatic nerve，源自薦神經叢 L4–S3)；腓總神經受損導致「垂足症 (Foot drop)」（跨閾步態）。', mnemonic: '坐骨神經分為脛神經 (Tibial) 與腓總神經 (Common fibular)。', examNote: '114 Q32 考點：薦神經叢分支與垂足症。' },
+      { id: 40, topic: 'pns', exam: 'Q33', front: '皮節 (Dermatome) 體表地標中，乳頭水平與肚臍水平分別對應哪一對胸神經？', answer: '乳頭水平：T4\n肚臍水平：T10', mnemonic: '口訣：「T4 乳頭、T10 肚臍、L1 腹股溝」。', examNote: '114 Q33 考點：皮節定位。' },
+      { id: 41, topic: 'pns', exam: null, front: '何謂「希爾頓法則 (Hilton\'s law)」？', answer: '支配某關節活動肌肉的運動神經，其分支亦同時供應控制該關節的關節囊以及覆蓋其上的皮膚感覺。', mnemonic: '臨床上關節發炎時，常會引起該關節周圍肌肉反射性痙攣與皮膚牽涉痛。', examNote: '' },
+
+      // ANS (9 cards)
+      { id: 42, topic: 'ans', exam: 'Q34', front: '副交感神經系統又稱「顱薦部 (Craniosacral)」，包含哪四對腦神經與哪幾節薦髓？', answer: '腦神經：CN III (動眼)、CN VII (顏面)、CN IX (舌咽)、CN X (迷走)\n薦髓：S2–S4', mnemonic: '口訣：「3, 7, 9, 10 + S2, 3, 4」。其中 CN X 迷走神經佔了 75% 以上副交感纖維。', examNote: '114 Q34 考點：副交感神經起源。' },
+      { id: 43, topic: 'ans', exam: 'Q35', front: '比較交感神經與副交感神經的「節前纖維」與「節後纖維」長短差異？', answer: '交感神經：節前短、節後長（神經節靠近脊髓）\n副交感神經：節前長、節後短（神經節位於目標器官旁或壁內）', mnemonic: '交感需一呼百應（戰逃），故節前短即在交感幹分叉擴散；副交感專一精準，節前直達器官旁才換元。', examNote: '114 Q35 考點：自主神經雙神經元鏈長度比較。' },
+      { id: 44, topic: 'ans', exam: 'Q36', front: '連接脊神經與交感幹的「白交通枝」與「灰交通枝」，哪一種僅限於 T1–L2 節段？原因為何？', answer: '白交通枝 (White ramus communicans) 僅限 T1–L2；因為只有 T1–L2 脊髓側角有有髓鞘的交感節前纖維發出進入交感幹。', mnemonic: '灰交通枝 (Gray ramus) 內含無髓鞘節後纖維，所有 31 對脊神經皆有！', examNote: '114 Q36 考點：白交通枝 vs 灰交通枝。' },
+      { id: 45, topic: 'ans', exam: 'Q37', front: '交感神經節後纖維大多釋放正腎上腺素 (NE)，但哪兩個周邊目標構造是釋放「乙醯膽鹼 (ACh)」的重要例外？', answer: '汗腺 (Sweat glands) 與 豎毛肌 (Arrector pili)（以及部分骨骼肌血管）', mnemonic: '緊張冒冷汗雖然是交感神經興奮，但神經末梢釋放的是 ACh 作用於毒蕈鹼 (M) 受器！', examNote: '114 Q37 考點：交感膽鹼性纖維例外。' },
+      { id: 46, topic: 'ans', exam: 'Q38', front: '腎上腺髓質 (Adrenal medulla) 接受交感節前還是節後纖維支配？分泌何種激素？', answer: '直接接受交感「節前」纖維支配（無節後神經元）；釋放腎上腺素 (Epinephrine, 80%) 與正腎上腺素 (NE, 20%) 進入血液。', mnemonic: '腎上腺髓質嗜鉻細胞本身即為變形的交感節後神經元。', examNote: '114 Q38 考點：腎上腺髓質自主神經支配特例。' },
+      { id: 47, topic: 'ans', exam: 'Q39', front: '強光照射眼睛時引發「瞳孔縮小 (Miosis)」與看近物時「睫狀肌收縮」，是由哪一系統與哪對腦神經控制？', answer: '副交感神經系統，經由 CN III 動眼神經（在睫狀神經節換元）控制。', mnemonic: '交感神經則使瞳孔放射狀肌收縮，造成瞳孔散大 (Mydriasis)。', examNote: '114 Q39 考點：眼睛自主神經拮抗調節。' },
+      { id: 48, topic: 'ans', exam: 'Q40', front: '請列舉四種「僅受交感神經單一支配，無副交感神經支配」的人體構造？', answer: '1. 汗腺 (Sweat glands)\n2. 豎毛肌 (Arrector pili)\n3. 腎上腺髓質 (Adrenal medulla)\n4. 腎臟與大多數全身血管平滑肌', mnemonic: '口訣：「汗、毛、腎上腺、血管」無副交感！血管收縮或舒張全靠交感神經放電頻率的增減（血管張力 Vasomotor tone）。', examNote: '114 Q40, Q41 考點：無雙重支配器官判斷。' },
+      { id: 49, topic: 'ans', exam: 'Q41', front: '負責刺激「腮腺 (Parotid gland)」分泌唾液的副交感神經路徑為何？', answer: 'CN IX 舌咽神經 → 耳神經節 (Otic ganglion) → 腮腺', mnemonic: '下頜下腺與舌下腺則由 CN VII 顏面神經（經下頜下神經節）支配！', examNote: '114 Q41 考點：三大唾液腺副交感神經節配對。' },
+      { id: 50, topic: 'ans', exam: null, front: '「雷諾氏症 (Raynaud disease)」因手指血管過度收縮導致發白發紫，是哪一自主神經系統過度亢進所致？', answer: '交感神經系統過度亢進（血管平滑肌僅受交感 α1 受器支配收縮）。', mnemonic: '交感過度血管收縮會造成肢端缺血。', examNote: '' },
+
+      // Special Senses (10 cards)
+      { id: 51, topic: 'senses', exam: 'Q42', front: '舌頭四種乳頭中，哪一種數量最多但「完全沒有味蕾」？舌前 2/3 與後 1/3 的味覺分別由哪對腦神經傳遞？', answer: '絲狀乳頭 (Filiform papillae) 無味蕾（僅提供摩擦力與觸覺）；\n舌前 2/3 味覺：CN VII 顏面神經（鼓索支）\n舌後 1/3 味覺：CN IX 舌咽神經', mnemonic: '所有味覺纖維（VII, IX, X）皆匯入延腦「孤束核 (Solitary nucleus)」。', examNote: '114 Q42 考點：舌乳頭味蕾分布與味覺神經支配。' },
+      { id: 52, topic: 'senses', exam: 'Q43', front: '特殊感覺中，唯一「不經過視丘」直接投射至大腦皮質的是哪一種？其皮質位於何處？', answer: '嗅覺 (Olfaction)；直接投射至顳葉內側的初級嗅覺皮質（梨狀皮質 Piriform cortex）與邊緣系統。', mnemonic: '嗅覺受器細胞為雙極神經元，軸突穿過篩骨篩孔進入嗅球。', examNote: '114 Q43 考點：嗅覺路徑獨特性。' },
+      { id: 53, topic: 'senses', exam: 'Q44', front: '眼球房水 (Aqueous humor) 由何處分泌？最後經由何處排入靜脈血液？', answer: '由睫狀體的「睫狀突 (Ciliary processes)」分泌 → 後房 → 瞳孔 → 前房 → 「鞏膜靜脈竇 (Scleral venous sinus / Schlemm 管)」回收。', mnemonic: '房水引流受阻會使眼內壓升高，壓迫視神經造成青光眼。', examNote: '114 Q44 考點：房水產生與引流構造。' },
+      { id: 54, topic: 'senses', exam: 'Q45', front: '視網膜上的「中央凹 (Fovea centralis)」與「視神經盤 (Optic disc)」在感光細胞分布上有何極端對比？', answer: '中央凹：僅含高密度「視錐細胞 (Cones)」，視覺最敏銳處\n視神經盤：無任何感光細胞，為視神經離開眼球處，稱「生理盲點 (Blind spot)」', mnemonic: '白天看細字靠中央凹視錐細胞；夜晚微光看物體靠周邊視桿細胞 (Rods)。', examNote: '114 Q45 考點：視網膜特殊區域比較。' },
+      { id: 55, topic: 'senses', exam: 'Q46', front: '腦下垂體腫瘤向上壓迫「視交叉 (Optic chiasm)」正中央時，會導致哪一種典型的視野缺損？', answer: '雙顳側偏盲 (Bitemporal hemianopia)（雙眼外側視野喪失）', mnemonic: '因為來自雙眼「鼻側視網膜」（接收外側顳側視野）的纖維會在視交叉處交叉！', examNote: '114 Q46 考點：視覺路徑交叉與視野缺損判讀。' },
+      { id: 56, topic: 'senses', exam: 'Q47', front: '中耳三塊聽小骨由外而內的排列順序為何？最後一塊抵住內耳的哪個窗？', answer: '鎚骨 (Malleus) → 砧骨 (Incus) → 鐙骨 (Stapes)；鐙骨足板抵住「卵圓窗 (Oval window)」。', mnemonic: '圓窗 (Round window) 則負責釋放鼓室階的外淋巴壓力波。', examNote: '114 Q47 考點：聽小骨順序與卵圓窗/圓窗功能。' },
+      { id: 57, topic: 'senses', exam: 'Q48', front: '內耳「骨性迷路」與「膜性迷路」內部分別充滿何種液體？兩者離子濃度有何特徵？', answer: '骨性迷路：外淋巴 (Perilymph)（成分似 CSF，高 Na+ 低 K+）\n膜性迷路：內淋巴 (Endolymph)（成分似胞內液，極高 K+ 低 Na+）', mnemonic: '口訣：「骨外膜內，內高鉀」。內淋巴高鉀讓毛細胞機械通道打開時 K+ 內流去極化！', examNote: '114 Q48 考點：內耳淋巴液位置與離子特性。' },
+      { id: 58, topic: 'senses', exam: 'Q49', front: '耳蝸基底膜 (Basilar membrane) 靠近卵圓窗基部與靠近蝸孔頂部，分別對高頻還是低頻聲音共振？', answer: '基部（靠近卵圓窗，窄而硬）：高頻率聲音\n頂部（靠近蝸孔，寬而軟）：低頻率聲音', mnemonic: '像吉他琴弦：短緊（基部）發高音，長鬆（頂部）發低音！', examNote: '114 Q49 考點：耳蝸音調定位 (Tonotopy)。' },
+      { id: 59, topic: 'senses', exam: 'Q50', front: '平衡覺受器中，「橢圓囊」、「球囊」與「半規管壺腹嵴」分別偵測哪種加速運動？', answer: '橢圓囊 (Utricle)：水平線性加速度\n球囊 (Saccule)：垂直線性加速度\n半規管壺腹嵴 (Crista ampullaris)：頭部旋轉「角加速度」（無耳石）', mnemonic: '口訣：「橢圓水平、球囊垂直、半規管旋轉」。', examNote: '114 Q50 考點：前庭與半規管平衡覺分工。' },
+      { id: 60, topic: 'senses', exam: null, front: '視覺與聽覺訊號在進入大腦皮質前，分別在視丘 (Thalamus) 的哪個核區進行中繼？', answer: '視覺 → 外側膝狀體 (Lateral geniculate nucleus, LGN)\n聽覺 → 內側膝狀體 (Medial geniculate nucleus, MGN)', mnemonic: '記憶法：Lateral (L) = Light (視覺)；Medial (M) = Music (聽覺)。', examNote: '' }
+    ];
+
+    // =========================================================
+    // 3. 114 EXAM 50 MULTIPLE CHOICE QUESTIONS (完整 50 題庫)
+    // =========================================================
+    const QUIZ_QUESTIONS = [
+      // --- 神經組織 Q1 - Q8 ---
+      {
+        qNum: 1, topic: 'tissue',
+        question: '關於神經元細胞構造與胞器分布的敘述，下列何者「錯誤」？',
+        options: [
+          '尼氏小體 (Nissl body) 為粗面內質網與核糖體，負責合成蛋白質',
+          '軸突丘 (Axon hillock) 與軸突內部皆含有豐富的尼氏小體以維持軸突再生',
+          '神經纖維絲 (Neurofilaments) 構成細胞骨架，維持軸突管徑',
+          '軸突末端 (Axon terminal) 含有突觸小泡與粒線體'
+        ],
+        answerIndex: 1,
+        explanation: '尼氏小體 (Nissl body) 僅存在於神經元細胞本體 (Soma) 與樹突 (Dendrites) 內；軸突丘 (Axon hillock) 與軸突內「完全沒有」尼氏小體，蛋白質必須在本體合成後經由軸突運輸送至末梢。',
+        source: '單元一：神經組織 (Neuron Structure)'
+      },
+      {
+        qNum: 2, topic: 'tissue',
+        question: '下列哪一構造中的神經元主要屬於「雙極神經元 (Bipolar neuron)」？',
+        options: [
+          '脊髓背根神經節 (Dorsal root ganglion)',
+          '脊髓腹角運動神經元 (Ventral horn motor neuron)',
+          '視網膜 (Retina) 與嗅上皮 (Olfactory epithelium)',
+          '交感神經幹神經節 (Sympathetic trunk ganglion)'
+        ],
+        answerIndex: 2,
+        explanation: '雙極神經元專司特殊感覺，分布於視網膜、嗅上皮與內耳前庭/耳蝸神經節。背根神經節為偽單極神經元；腹角與交感神經節為多極神經元。',
+        source: '單元一：神經組織 (Neuron Classification)'
+      },
+      {
+        qNum: 3, topic: 'tissue',
+        question: '中樞神經系統 (CNS) 的四種神經膠質細胞中，何者源自「中胚層 (Mesoderm)」且具有吞噬清除病原的功能？',
+        options: [
+          '星狀膠細胞 (Astrocyte)',
+          '寡樹突膠細胞 (Oligodendrocyte)',
+          '微膠細胞 (Microglia)',
+          '室管膜細胞 (Ependymal cell)'
+        ],
+        answerIndex: 2,
+        explanation: '微膠細胞 (Microglia) 源自骨髓單核球/巨噬細胞系（中胚層），是 CNS 的免疫防線；其餘膠質細胞皆源自神經外胚層。',
+        source: '單元一：神經組織 (Neuroglia)'
+      },
+      {
+        qNum: 4, topic: 'tissue',
+        question: '關於中樞與周邊神經系統髓鞘 (Myelin sheath) 形成的比較，下列何者正確？',
+        options: [
+          'CNS 由許旺細胞形成髓鞘，單一細胞可包覆多條軸突',
+          'PNS 由寡樹突膠細胞形成髓鞘，具有神經膜 (Neurilemma)',
+          'CNS 由寡樹突膠細胞形成髓鞘，缺乏神經膜且軸突受損後難再生',
+          'PNS 的無髓鞘神經纖維完全不會被任何膠質細胞包覆'
+        ],
+        answerIndex: 2,
+        explanation: 'CNS 由寡樹突膠細胞包覆多條軸突（無神經膜，難再生）；PNS 由許旺細胞包覆（1 個細胞僅包 1 條軸突節段，外層具神經膜助再生；無髓鞘纖維亦嵌入許旺細胞胞質凹槽中）。',
+        source: '單元一：神經組織 (Myelination)'
+      },
+      {
+        qNum: 5, topic: 'tissue',
+        question: '在周邊神經節（如三叉神經節或背根神經節）內，緊密包圍神經元細胞本體並調節其微環境的細胞是？',
+        options: [
+          '衛星細胞 (Satellite cell)',
+          '星狀膠細胞 (Astrocyte)',
+          '許旺細胞 (Schwann cell)',
+          '室管膜細胞 (Ependymal cell)'
+        ],
+        answerIndex: 0,
+        explanation: '衛星細胞 (Satellite cell) 位於 PNS 神經節內包圍神經元本體，功能類似 CNS 中的星狀膠細胞。',
+        source: '單元一：神經組織 (PNS Neuroglia)'
+      },
+      {
+        qNum: 6, topic: 'tissue',
+        question: '下列關於中樞神經系統「灰質 (Gray matter)」與「白質 (White matter)」的敘述，何者正確？',
+        options: [
+          '脊髓的灰質位於外圍，白質位於中央呈蝴蝶狀',
+          '大腦與小腦的灰質位於表層皮質，白質位於深部髓質',
+          '白質主要由神經元細胞本體與無髓鞘樹突聚集而成',
+          '灰質呈現白色是因為富含膽固醇與髓鞘脂質'
+        ],
+        answerIndex: 1,
+        explanation: '大腦與小腦為「外灰內白」；脊髓與腦幹為「外白內灰」。白質富含髓鞘脂質呈白色；灰質為神經元本體與無髓鞘突起聚集處。',
+        source: '單元一：神經組織 (Gray & White Matter)'
+      },
+      {
+        qNum: 7, topic: 'tissue',
+        question: '周邊神經的三層結締組織被膜中，哪一層直接包圍「單一條神經束 (Fascicle)」並構成血-神經障壁？',
+        options: [
+          '神經外膜 (Epineurium)',
+          '神經束膜 (Perineurium)',
+          '神經內膜 (Endoneurium)',
+          '硬腦膜 (Dura mater)'
+        ],
+        answerIndex: 1,
+        explanation: '神經外膜包整條神經；神經束膜 (Perineurium) 包神經束，具緊密連接構成血-神經障壁；神經內膜包單一條軸突。',
+        source: '單元一：神經組織 (Connective Tissue Coverings)'
+      },
+      {
+        qNum: 8, topic: 'tissue',
+        question: '胚胎發育期間，神經管 (Neural tube) 的背側「翼板 (Alar plate)」與腹側「基板 (Basal plate)」分別發育為何種功能區？',
+        options: [
+          '翼板發育為運動區；基板發育為感覺區',
+          '翼板發育為感覺區；基板發育為運動區',
+          '翼板發育為交感神經節；基板發育為副交感神經節',
+          '兩者皆發育為大腦皮質錐體細胞'
+        ],
+        answerIndex: 1,
+        explanation: '口訣「背感腹動」：背側翼板 (Alar plate) 發育為感覺神經元；腹側基板 (Basal plate) 發育為運動神經元。',
+        source: '單元一：神經組織 (Embryonic Development)'
+      },
+
+      // --- 中樞神經 CNS Q9 - Q22 ---
+      {
+        qNum: 9, topic: 'cns',
+        question: '下列哪一項構造「並非」源自胚胎神經嵴 (Neural crest)？',
+        options: [
+          '背根神經節 (Dorsal root ganglion)',
+          '許旺細胞 (Schwann cells)',
+          '腎上腺髓質 (Adrenal medulla)',
+          '小腦柏金氏細胞 (Purkinje cells)'
+        ],
+        answerIndex: 3,
+        explanation: '小腦屬於中樞神經系統 (CNS)，源自神經管（後腦 Metencephalon）；背根神經節、許旺細胞與腎上腺髓質皆源自神經嵴。',
+        source: '單元二：中樞神經 (Embryology)'
+      },
+      {
+        qNum: 10, topic: 'cns',
+        question: '胚胎五級腦泡中，「後腦 (Metencephalon)」發育為哪兩個成人腦部構造？',
+        options: [
+          '視丘與下視丘',
+          '橋腦與小腦',
+          '延腦與脊髓',
+          '大腦半球與基底核'
+        ],
+        answerIndex: 1,
+        explanation: '前腦分為端腦（大腦）與間腦（視丘/下視丘）；中腦不變；菱腦分為後腦（橋腦 Pons + 小腦 Cerebellum）與髓腦（延腦 Medulla）。',
+        source: '單元二：中樞神經 (Brain Vesicles)'
+      },
+      {
+        qNum: 11, topic: 'cns',
+        question: '腦脊髓液 (CSF) 離開第四腦室進入蛛網膜下腔後，主要經由下列何種構造吸收回到上矢狀竇？',
+        options: [
+          '脈絡叢 (Choroid plexus)',
+          '大腦導水管 (Cerebral aqueduct)',
+          '蛛網膜顆粒 (Arachnoid villi / granulations)',
+          '室間孔 (Interventricular foramen)'
+        ],
+        answerIndex: 2,
+        explanation: '脈絡叢負責「分泌」CSF；蛛網膜顆粒 (Arachnoid villi) 突入硬腦膜靜脈竇（特別是上矢狀竇），負責將 CSF 「回收」至靜脈血。',
+        source: '單元二：中樞神經 (CSF Circulation)'
+      },
+      {
+        qNum: 12, topic: 'cns',
+        question: '構成血腦障壁 (Blood-Brain Barrier, BBB) 最主要的組織學構造為何？',
+        options: [
+          '微膠細胞的吞噬突起',
+          '連續型微血管內皮細胞之間的緊密連接 (Tight junctions)',
+          '硬腦膜骨膜層與腦膜層的融合',
+          '室管膜細胞頂端的纖毛層'
+        ],
+        answerIndex: 1,
+        explanation: 'BBB 最核心的物理屏障為腦微血管內皮細胞間的緊密連接 (Tight junctions)，並由基底膜與星狀膠細胞血管周足共同維持。',
+        source: '單元二：中樞神經 (Blood-Brain Barrier)'
+      },
+      {
+        qNum: 13, topic: 'cns',
+        question: '大腦皮質中，負責語言理解的「韋尼克區 (Wernicke area)」與初級視覺皮質所在的「禽距溝 (Calcarine sulcus)」分別位於哪個腦葉？',
+        options: [
+          '額葉；頂葉',
+          '顳葉；枕葉',
+          '頂葉；顳葉',
+          '枕葉；額葉'
+        ],
+        answerIndex: 1,
+        explanation: 'Wernicke 區位於顳葉 (Temporal lobe)；初級視覺皮質位於枕葉 (Occipital lobe) 的禽距溝兩側。',
+        source: '單元二：中樞神經 (Cerebral Cortex)'
+      },
+      {
+        qNum: 14, topic: 'cns',
+        question: '深埋於大腦外側溝 (Lateral sulcus) 底部、主要處理「味覺」與內臟感覺的腦葉是？',
+        options: [
+          '島葉 (Insula)',
+          '額葉 (Frontal lobe)',
+          '枕葉 (Occipital lobe)',
+          '頂葉 (Parietal lobe)'
+        ],
+        answerIndex: 0,
+        explanation: '島葉 (Insula) 被額、頂、顳葉蓋部覆蓋於外側溝深處，為初級味覺皮質所在。',
+        source: '單元二：中樞神經 (Insular Lobe)'
+      },
+      {
+        qNum: 15, topic: 'cns',
+        question: '下列哪一個腦部構造是除了「嗅覺」以外，所有感覺訊號傳入大腦皮質前的必經中繼站？',
+        options: [
+          '下視丘 (Hypothalamus)',
+          '視丘 (Thalamus)',
+          '小腦 (Cerebellum)',
+          '橋腦 (Pons)'
+        ],
+        answerIndex: 1,
+        explanation: '視丘 (Thalamus) 是感覺情報進入大腦皮質的總閘門（嗅覺是唯一不先經視丘直接入皮質的特殊感覺）。',
+        source: '單元二：中樞神經 (Diencephalon)'
+      },
+      {
+        qNum: 16, topic: 'cns',
+        question: '中腦背側四疊體 (Corpora quadrigemina) 中的「下丘 (Inferior colliculi)」主要功能為何？',
+        options: [
+          '視覺追蹤反射中樞',
+          '聽覺反射中樞（如聽到巨響時轉頭）',
+          '分泌褪黑激素調節生理時鐘',
+          '控制呼吸節律與心搏速率'
+        ],
+        answerIndex: 1,
+        explanation: '中腦上丘管視覺反射，下丘管聽覺反射（也是聽覺路徑重要中繼站）。褪黑激素由上視丘的松果體分泌。',
+        source: '單元二：中樞神經 (Midbrain)'
+      },
+      {
+        qNum: 17, topic: 'cns',
+        question: '連接小腦與腦幹的三對小腦腳中，哪一對連接「中腦」且主要負責將小腦協調後的運動指令「輸出」至大腦？',
+        options: [
+          '上小腦腳 (Superior cerebellar peduncle)',
+          '中小腦腳 (Middle cerebellar peduncle)',
+          '下小腦腳 (Inferior cerebellar peduncle)',
+          '大腦腳 (Cerebral peduncle)'
+        ],
+        answerIndex: 0,
+        explanation: '上小腦腳連中腦（主要為小腦輸出纖維）；中小腦腳連橋腦（最大，傳入纖維）；下小腦腳連延腦（傳入纖維）。',
+        source: '單元二：中樞神經 (Cerebellum)'
+      },
+      {
+        qNum: 18, topic: 'cns',
+        question: '大腦皮質運動神經纖維（皮質脊髓徑）在腦幹何處發生「錐體交叉 (Decussation of pyramids)」，使大腦能控制對側肢體？',
+        options: [
+          '中腦 (Midbrain)',
+          '橋腦 (Pons)',
+          '延腦 (Medulla oblongata)',
+          '間腦 (Diencephalon)'
+        ],
+        answerIndex: 2,
+        explanation: '延腦腹側有一對錐體 (Pyramids)，約 85–90% 的皮質脊髓徑纖維在此交叉至對側。',
+        source: '單元二：中樞神經 (Medulla Oblongata)'
+      },
+      {
+        qNum: 19, topic: 'cns',
+        question: '正常成人的脊髓末端「脊髓圓錐 (Conus medullaris)」約終止於哪一節脊椎高度？',
+        options: [
+          'T10–T11 之間',
+          'L1–L2 椎間盤高度',
+          'L4–L5 椎間盤高度',
+          'S2 薦椎高度'
+        ],
+        answerIndex: 1,
+        explanation: '成人脊髓止於 L1–L2 高度，其下為馬尾 (Cauda equina)，因此腰椎穿刺常在 L3–L4 或 L4–L5 進行。',
+        source: '單元二：中樞神經 (Spinal Cord)'
+      },
+      {
+        qNum: 20, topic: 'cns',
+        question: '脊髓的軟腦膜 (Pia mater) 朝兩側延伸並穿過蛛網膜附著於硬腦膜，用以固定脊髓左右位置的構造稱為？',
+        options: [
+          '終絲 (Filum terminale)',
+          '齒狀韌帶 (Denticulate ligaments)',
+          '馬尾 (Cauda equina)',
+          '大腦鐮 (Falx cerebri)'
+        ],
+        answerIndex: 1,
+        explanation: '軟腦膜向下延伸為終絲固定尾骨；向兩側延伸為齒狀韌帶 (Denticulate ligaments) 固定脊髓側向位置。',
+        source: '單元二：中樞神經 (Spinal Meninges)'
+      },
+      {
+        qNum: 21, topic: 'pns',
+        question: '下列哪一種皮膚感覺受器位於表皮基底層、無結締組織被囊、慢適應且負責精細形狀與質地辨識？',
+        options: [
+          '梅克爾盤 (Merkel disc)',
+          '邁斯納小體 (Meissner corpuscle)',
+          '帕西尼氏小體 (Pacinian corpuscle)',
+          '魯佛尼氏末梢 (Ruffini endings)'
+        ],
+        answerIndex: 0,
+        explanation: '梅克爾盤 (Merkel disc) 為無被囊慢適應受器，位於表皮基底層；其餘三者皆為真皮/皮下之有被囊受器。',
+        source: '單元三：周邊神經 (Sensory Receptors)'
+      },
+      {
+        qNum: 22, topic: 'pns',
+        question: '切面呈洋蔥狀同心圓層板、位於真皮深層與皮下組織、專門偵測「深層壓覺與高頻振動」的受器是？',
+        options: [
+          '游離神經末梢 (Free nerve endings)',
+          '毛囊受器 (Hair follicle receptor)',
+          '帕西尼氏小體 (Pacinian corpuscle)',
+          '肌梭 (Muscle spindle)'
+        ],
+        answerIndex: 2,
+        explanation: '帕西尼氏小體 (Pacinian / Lamellar corpuscle) 具有多層洋蔥狀被囊，為極快適應的深壓與高頻振動受器。',
+        source: '單元三：周邊神經 (Sensory Receptors)'
+      },
+
+      // --- 周邊神經 PNS Q23 - Q33 ---
+      {
+        qNum: 23, topic: 'pns',
+        question: '關於骨骼肌本體受器的敘述，下列何者正確？',
+        options: [
+          '肌梭 (Muscle spindle) 位於肌腱內，偵測肌腱張力變化',
+          '高爾基腱器官 (Golgi tendon organ) 位於肌腹內，偵測肌肉伸展長度',
+          '肌梭偵測肌肉長度與伸展速率；高爾基腱器官偵測肌腱張力',
+          '兩者皆屬於無被囊的游離神經末梢'
+        ],
+        answerIndex: 2,
+        explanation: '肌梭包埋於骨骼肌肌腹中偵測長度變化；高爾基腱器官位於肌腱交界處偵測張力，防止肌肉過度收縮撕裂。',
+        source: '單元三：周邊神經 (Proprioceptors)'
+      },
+      {
+        qNum: 24, topic: 'pns',
+        question: '下列哪一對腦神經屬於「純感覺神經 (Purely sensory)」，不含有任何運動纖維？',
+        options: [
+          'CN III 動眼神經',
+          'CN VI 外展神經',
+          'CN VIII 前庭耳蝸神經',
+          'CN XII 舌下神經'
+        ],
+        answerIndex: 2,
+        explanation: '純感覺腦神經只有三對：CN I (嗅)、CN II (視)、CN VIII (前庭耳蝸)。CN III, VI, XII 皆為運動性腦神經。',
+        source: '單元三：周邊神經 (Cranial Nerves)'
+      },
+      {
+        qNum: 25, topic: 'pns',
+        question: '某病患右眼無法向外側轉動（內斜視），醫師診斷為單一腦神經麻痺，最可能是下列哪一條神經受損？',
+        options: [
+          'CN III 動眼神經',
+          'CN IV 滑車神經',
+          'CN VI 外展神經',
+          'CN II 視神經'
+        ],
+        answerIndex: 2,
+        explanation: '根據口訣「LR6 SO4 其餘 3」，外直肌 (Lateral rectus) 負責使眼球向外側轉動（外展），由 CN VI 外展神經支配。',
+        source: '單元三：周邊神經 (Cranial Nerves)'
+      },
+      {
+        qNum: 26, topic: 'pns',
+        question: '三叉神經 (CN V) 的第三分支「下頜神經 (Mandibular nerve, V3)」穿過顱底哪一個孔洞，並支配咀嚼肌？',
+        options: [
+          '眶上裂 (Superior orbital fissure)',
+          '圓孔 (Foramen rotundum)',
+          '卵圓孔 (Foramen ovale)',
+          '莖乳孔 (Stylomastoid foramen)'
+        ],
+        answerIndex: 2,
+        explanation: 'V1 過眶上裂；V2 過圓孔；V3 過卵圓孔 (Foramen ovale) 且為唯一攜帶運動纖維支配咀嚼肌的分支。',
+        source: '單元三：周邊神經 (Trigeminal Nerve)'
+      },
+      {
+        qNum: 27, topic: 'pns',
+        question: '下列哪一對腦神經「不會」穿過顱底的頸靜脈孔 (Jugular foramen)？',
+        options: [
+          'CN IX 舌咽神經',
+          'CN X 迷走神經',
+          'CN XI 副神經',
+          'CN XII 舌下神經'
+        ],
+        answerIndex: 3,
+        explanation: '頸靜脈孔通過 CN IX, X, XI；CN XII 舌下神經則穿過枕骨的「舌下神經管 (Hypoglossal canal)」。',
+        source: '單元三：周邊神經 (Cranial Foramina)'
+      },
+      {
+        qNum: 28, topic: 'pns',
+        question: '當病患轉頭抗阻力與聳肩無力時，最可能是哪一條腦神經受損導致胸鎖乳突肌與斜方肌癱瘓？',
+        options: [
+          'CN VII 顏面神經',
+          'CN IX 舌咽神經',
+          'CN XI 副神經',
+          'CN XII 舌下神經'
+        ],
+        answerIndex: 2,
+        explanation: 'CN XI 副神經 (Accessory nerve) 支配胸鎖乳突肌 (SCM) 與斜方肌 (Trapezius)。',
+        source: '單元三：周邊神經 (Accessory Nerve)'
+      },
+      {
+        qNum: 29, topic: 'pns',
+        question: '頸椎共有 7 節 (C1–C7)，但頸神經卻有 8 對 (C1–C8)。請問「第 8 頸神經 (C8)」從何處穿出椎管？',
+        options: [
+          '第 7 頸椎 (C7) 的上方',
+          '第 7 頸椎 (C7) 與第 1 胸椎 (T1) 之間',
+          '第 1 胸椎 (T1) 與第 2 胸椎 (T2) 之間',
+          '枕骨與第 1 頸椎 (C1) 之間'
+        ],
+        answerIndex: 1,
+        explanation: 'C1–C7 脊神經從對應頸椎上方穿出；C8 則從 C7 椎骨下方（C7 與 T1 之間）穿出；T1 以下皆從對應椎骨下方穿出。',
+        source: '單元三：周邊神經 (Spinal Nerves)'
+      },
+      {
+        qNum: 30, topic: 'pns',
+        question: '肱骨中段骨折（螺旋溝受損）最容易傷及臂神經叢的哪一條分支，導致伸肌癱瘓與「垂腕症 (Wrist drop)」？',
+        options: [
+          '肌皮神經 (Musculocutaneous nerve)',
+          '正中神經 (Median nerve)',
+          '尺神經 (Ulnar nerve)',
+          '橈神經 (Radial nerve)'
+        ],
+        answerIndex: 3,
+        explanation: '橈神經 (Radial nerve) 貼近肱骨背側螺旋溝下行，支配上肢所有伸肌，受損時無法伸腕導致垂腕症。',
+        source: '單元三：周邊神經 (Brachial Plexus)'
+      },
+      {
+        qNum: 31, topic: 'pns',
+        question: '手腕部位的「腕隧道症候群 (Carpal tunnel syndrome)」主要是壓迫到哪一條神經？',
+        options: [
+          '尺神經 (Ulnar nerve)',
+          '正中神經 (Median nerve)',
+          '橈神經 (Radial nerve)',
+          '腋神經 (Axillary nerve)'
+        ],
+        answerIndex: 1,
+        explanation: '正中神經 (Median nerve) 與屈肌肌腱一同通過腕隧道，受壓會導致拇指至無名指橈側半麻痛與大魚際肌萎縮（猿手）。',
+        source: '單元三：周邊神經 (Brachial Plexus)'
+      },
+      {
+        qNum: 32, topic: 'pns',
+        question: '小腿外側腓骨頸 (Neck of fibula) 骨折時，最常傷及坐骨神經的哪一條分支，造成無法背屈腳踝的「垂足症 (Foot drop)」？',
+        options: [
+          '脛神經 (Tibial nerve)',
+          '腓總神經 (Common fibular / peroneal nerve)',
+          '股神經 (Femoral nerve)',
+          '閉孔神經 (Obturator nerve)'
+        ],
+        answerIndex: 1,
+        explanation: '腓總神經淺表地繞過腓骨頸外側，受損會使小腿前側與外側肌群癱瘓，出現垂足症。',
+        source: '單元三：周邊神經 (Sacral Plexus)'
+      },
+      {
+        qNum: 33, topic: 'pns',
+        question: '臨床進行體表皮節 (Dermatome) 感覺評估時，「乳頭水平」與「肚臍水平」分別對應哪一對脊神經？',
+        options: [
+          'T2；T8',
+          'T4；T10',
+          'T6；T12',
+          'T10；L1'
+        ],
+        answerIndex: 1,
+        explanation: '必背皮節地標：T4 乳頭水平、T10 肚臍水平、L1 腹股溝韌帶。',
+        source: '單元三：周邊神經 (Dermatomes)'
+      },
+
+      // --- 自主神經 ANS Q34 - Q40 ---
+      {
+        qNum: 34, topic: 'ans',
+        question: '副交感神經系統起源於「顱薦部 (Craniosacral)」，下列哪一對腦神經「不含」副交感神經纖維？',
+        options: [
+          'CN III 動眼神經',
+          'CN V 三叉神經',
+          'CN VII 顏面神經',
+          'CN IX 舌咽神經'
+        ],
+        answerIndex: 1,
+        explanation: '顱部副交感僅包含 CN III, VII, IX, X 四對腦神經。CN V 三叉神經本身不含副交感節前纖維（僅借道傳遞）。',
+        source: '單元四：自主神經 (Parasympathetic Division)'
+      },
+      {
+        qNum: 35, topic: 'ans',
+        question: '比較交感神經與副交感神經的雙神經元構造，下列敘述何者正確？',
+        options: [
+          '交感神經節前纖維長、節後纖維短',
+          '副交感神經節前纖維短、節後纖維長',
+          '交感神經起源於脊髓 T1–L2 側角，神經節靠近脊髓',
+          '副交感神經的神經節全部位於椎旁交感幹上'
+        ],
+        answerIndex: 2,
+        explanation: '交感起源於 T1–L2，節前短、節後長，神經節在椎旁或椎前；副交感起源於 CN III, VII, IX, X 與 S2–S4，節前長、節後短，神經節在目標器官旁或壁內。',
+        source: '單元四：自主神經 (ANS Architecture)'
+      },
+      {
+        qNum: 36, topic: 'ans',
+        question: '連接脊神經與交感幹的交通枝中，「白交通枝 (White ramus communicans)」僅出現於哪些脊髓節段？',
+        options: [
+          'C1–C8',
+          'T1–L2',
+          'L3–S4',
+          '所有 31 對脊神經皆有'
+        ],
+        answerIndex: 1,
+        explanation: '白交通枝內含「有髓鞘的交感節前纖維」，僅限於有側角的 T1–L2 節段；灰交通枝（無髓鞘節後纖維）則 31 對脊神經全都有。',
+        source: '單元四：自主神經 (Rami Communicantes)'
+      },
+      {
+        qNum: 37, topic: 'ans',
+        question: '交感神經節後神經元大多釋放正腎上腺素 (NE)，但支配下列哪一構造的節後纖維例外釋放「乙醯膽鹼 (ACh)」？',
+        options: [
+          '心臟竇房結 (SA node)',
+          '支氣管平滑肌',
+          '小汗腺 (Eccrine sweat glands)',
+          '瞳孔放射狀肌'
+        ],
+        answerIndex: 2,
+        explanation: '汗腺 (Sweat glands) 與豎毛肌的交感節後纖維為膽鹼性纖維，釋放 ACh 作用於毒蕈鹼 (M) 受器。',
+        source: '單元四：自主神經 (ANS Neurotransmitters)'
+      },
+      {
+        qNum: 38, topic: 'ans',
+        question: '關於腎上腺髓質 (Adrenal medulla) 的神經支配與分泌特性，下列何者正確？',
+        options: [
+          '受副交感神經節後纖維支配，分泌皮質醇',
+          '直接受交感神經節前纖維支配，釋放腎上腺素與正腎上腺素入血',
+          '受體運動神經元支配，釋放乙醯膽鹼',
+          '同時受交感與副交感雙重拮抗支配'
+        ],
+        answerIndex: 1,
+        explanation: '腎上腺髓質嗜鉻細胞是由神經嵴發育而來的特化交感節後神經元，直接接受交感節前纖維 (ACh) 刺激，釋放約 80% Epinephrine 與 20% NE 入血。',
+        source: '單元四：自主神經 (Adrenal Medulla)'
+      },
+      {
+        qNum: 39, topic: 'ans',
+        question: '當人體處於「副交感神經系統」主導狀態（休息與消化）時，會產生下列何種生理反應？',
+        options: [
+          '瞳孔放大、支氣管擴張',
+          '心跳加速、肝醣分解增加',
+          '瞳孔縮小、睫狀肌收縮以看近物、消化道蠕動增加',
+          '膀胱逼尿肌舒張、內括約肌緊閉以抑制排尿'
+        ],
+        answerIndex: 2,
+        explanation: '副交感促進消化蠕動與排尿（逼尿肌收縮），並經由 CN III 使瞳孔縮小、睫狀肌收縮看近物。',
+        source: '單元四：自主神經 (Organ Effects)'
+      },
+      {
+        qNum: 40, topic: 'ans',
+        question: '下列哪一項身體構造「僅受交感神經單一支配」，完全沒有副交感神經纖維分布？',
+        options: [
+          '心臟心肌',
+          '胃腸道平滑肌',
+          '全身大多數小動脈血管平滑肌與豎毛肌',
+          '淚腺與下頜下腺'
+        ],
+        answerIndex: 2,
+        explanation: '汗腺、豎毛肌、腎上腺髓質、腎臟與大多數血管平滑肌僅受交感神經單一支配，無副交感支配。',
+        source: '單元四：自主神經 (Unique Sympathetic Innervation)'
+      },
+      {
+        qNum: 41, topic: 'ans',
+        question: '刺激「腮腺 (Parotid gland)」分泌水樣唾液的副交感神經節前纖維源自哪對腦神經，並在何處換元？',
+        options: [
+          'CN VII 顏面神經；下頜下神經節',
+          'CN IX 舌咽神經；耳神經節 (Otic ganglion)',
+          'CN III 動眼神經；睫狀神經節',
+          'CN X 迷走神經；壁內神經節'
+        ],
+        answerIndex: 1,
+        explanation: '腮腺由 CN IX 舌咽神經經耳神經節 (Otic ganglion) 支配；下頜下腺與舌下腺則由 CN VII 顏面神經經下頜下神經節支配。',
+        source: '單元四：自主神經 (Cranial Parasympathetic Ganglia)'
+      },
+
+      // --- 特殊感覺 Special Senses Q42 - Q50 ---
+      {
+        qNum: 42, topic: 'senses',
+        question: '關於舌頭乳頭與神經支配的敘述，下列何者「錯誤」？',
+        options: [
+          '絲狀乳頭 (Filiform papillae) 數量最多，但內部不含味蕾',
+          '舌前 2/3 的味覺由 CN VII 顏面神經（鼓索支）傳遞',
+          '舌前 2/3 的一般觸覺與痛覺由 CN V3 三叉神經（舌神經）傳遞',
+          '舌後 1/3 的味覺由 CN XII 舌下神經傳遞'
+        ],
+        answerIndex: 3,
+        explanation: '舌後 1/3 的味覺與一般感覺皆由 CN IX 舌咽神經傳遞；CN XII 舌下神經為純運動神經，負責舌頭運動。',
+        source: '單元五：特殊感覺 (Gustation)'
+      },
+      {
+        qNum: 43, topic: 'senses',
+        question: '關於人類嗅覺系統 (Olfactory system) 的解剖與生理特性，下列何者正確？',
+        options: [
+          '嗅覺受器細胞為偽單極神經元，終生無法再生',
+          '嗅神經纖維穿過蝶骨的視神經管進入顱腔',
+          '嗅覺是唯一不先經過視丘，直接投射至大腦皮質（梨狀皮質）的特殊感覺',
+          '嗅覺受器細胞位於舌背輪廓乳頭內'
+        ],
+        answerIndex: 2,
+        explanation: '嗅覺受器為雙極神經元（基底細胞可終生分裂再生），軸突穿過篩骨篩孔 (Cribriform foramina) 入嗅球，不經視丘直接投射至顳葉梨狀皮質。',
+        source: '單元五：特殊感覺 (Olfaction)'
+      },
+      {
+        qNum: 44, topic: 'senses',
+        question: '眼球前房與後房內的「房水 (Aqueous humor)」是由何處分泌，最後又經由何處排入靜脈系統？',
+        options: [
+          '脈絡膜分泌；經視神經盤排出',
+          '睫狀突 (Ciliary processes) 分泌；經鞏膜靜脈竇 (Schlemm 管) 排出',
+          '虹膜分泌；經鼻淚管排出',
+          '角膜內皮分泌；經玻璃體管排出'
+        ],
+        answerIndex: 1,
+        explanation: '房水由睫狀體的睫狀突分泌，流經後房→瞳孔→前房，最後由虹膜角膜角的鞏膜靜脈竇 (Scleral venous sinus / Canal of Schlemm) 回收。',
+        source: '單元五：特殊感覺 (Eye Anatomy)'
+      },
+      {
+        qNum: 45, topic: 'senses',
+        question: '視網膜上僅含有「視錐細胞 (Cones)」且為人類視覺解析度最敏銳的區域稱為什麼？',
+        options: [
+          '視神經盤 (Optic disc)',
+          '中央凹 (Fovea centralis)',
+          '鋸齒緣 (Ora serrata)',
+          '脈絡膜 (Choroid)'
+        ],
+        answerIndex: 1,
+        explanation: '黃斑部中央的「中央凹 (Fovea centralis)」僅含高密度視錐細胞，解析度最高；視神經盤無感光細胞，為盲點。',
+        source: '單元五：特殊感覺 (Retina)'
+      },
+      {
+        qNum: 46, topic: 'senses',
+        question: '若一位患者因腦下垂體腫瘤向上生長，壓迫到「視交叉 (Optic chiasm)」正中央的交叉神經纖維，會產生何種視野缺損？',
+        options: [
+          '右眼全盲',
+          '雙顳側偏盲 (Bitemporal hemianopia，雙眼外側視野喪失)',
+          '雙鼻側偏盲（雙眼內側視野喪失）',
+          '左側同側偏盲'
+        ],
+        answerIndex: 1,
+        explanation: '雙眼「鼻側視網膜」（負責接收外側/顳側視野）的纖維在視交叉正中央交叉，受壓時會導致雙眼外側視野喪失，即雙顳側偏盲。',
+        source: '單元五：特殊感覺 (Visual Pathway)'
+      },
+      {
+        qNum: 47, topic: 'senses',
+        question: '聲波震動鼓膜後，依序經由中耳哪三塊聽小骨傳遞至內耳的「卵圓窗 (Oval window)」？',
+        options: [
+          '鐙骨 → 砧骨 → 鎚骨',
+          '鎚骨 → 砧骨 → 鐙骨',
+          '砧骨 → 鎚骨 → 鐙骨',
+          '鎚骨 → 鐙骨 → 砧骨'
+        ],
+        answerIndex: 1,
+        explanation: '聽小骨由外而內順序為：鎚骨 (Malleus) → 砧骨 (Incus) → 鐙骨 (Stapes)，鐙骨足板推擠卵圓窗引起內耳淋巴液波動。',
+        source: '單元五：特殊感覺 (Middle Ear)'
+      },
+      {
+        qNum: 48, topic: 'senses',
+        question: '關於內耳迷路內部的淋巴液分布與離子特性，下列何者正確？',
+        options: [
+          '骨性迷路內充滿內淋巴 (Endolymph)，富含鈉離子',
+          '膜性迷路內充滿外淋巴 (Perilymph)，富含鉀離子',
+          '膜性迷路內充滿內淋巴 (Endolymph)，富含極高濃度的鉀離子 (K+)',
+          '前庭階與鼓室階內皆充滿內淋巴'
+        ],
+        answerIndex: 2,
+        explanation: '口訣「骨外膜內，內高鉀」：骨性迷路（含前庭階、鼓室階）為外淋巴（高 Na+）；膜性迷路（含耳蝸管、半規管、橢圓囊、球囊）為內淋巴（高 K+）。',
+        source: '單元五：特殊感覺 (Inner Ear Labyrinth)'
+      },
+      {
+        qNum: 49, topic: 'senses',
+        question: '耳蝸螺旋器 (Organ of Corti) 所在的基底膜 (Basilar membrane) 對不同頻率聲音的共振特性為何？',
+        options: [
+          '靠近卵圓窗的基部（窄而硬）對高頻率聲音產生最大共振',
+          '靠近卵圓窗的基部對低頻率聲音產生最大共振',
+          '靠近蝸孔的頂部（寬而軟）對高頻率聲音產生最大共振',
+          '整條基底膜對所有頻率皆均勻同時震動'
+        ],
+        answerIndex: 0,
+        explanation: '基底膜靠近卵圓窗的基部窄而硬，偵測「高頻率」聲音；靠近蝸孔的頂部寬而鬆軟，偵測「低頻率」聲音。',
+        source: '單元五：特殊感覺 (Cochlea & Hearing)'
+      },
+      {
+        qNum: 50, topic: 'senses',
+        question: '內耳前庭與半規管系統中，專門偵測「頭部旋轉角加速度」且覆蓋頂帽 (Cupula、不含耳石) 的平衡受器是？',
+        options: [
+          '橢圓囊耳石斑 (Macula of utricle)',
+          '球囊耳石斑 (Macula of saccule)',
+          '半規管壺腹嵴 (Crista ampullaris)',
+          '耳蝸螺旋器 (Spiral organ)'
+        ],
+        answerIndex: 2,
+        explanation: '橢圓囊偵測水平線性加速度，球囊偵測垂直線性加速度（兩者皆有耳石）；半規管壺腹嵴 (Crista ampullaris) 覆蓋膠質頂帽 (Cupula)，偵測頭部旋轉角加速度。',
+        source: '單元五：特殊感覺 (Equilibrium)'
+      }
+    ];
+
+    // =========================================================
+    // APPLICATION STATE
+    // =========================================================
+    let currentModule = 'tables'; // 'tables' | 'flashcards' | 'quiz'
+    let currentTopic = 'all'; // 'all' | 'tissue' | 'cns' | 'pns' | 'ans' | 'senses'
+    let examOnly = false;
+    let expandAllRows = false;
+
+    // Flashcard State
+    let filteredFlashcards = [...FLASHCARDS_DATA];
+    let fcIndex = 0;
+    let isCardFlipped = false;
+    let fcProgress = JSON.parse(localStorage.getItem('kmu_neuro_fc_progress') || '{}'); // { id: 'mastered' | 'review' }
+
+    // Quiz State
+    let wrongQuestionPool = JSON.parse(localStorage.getItem('kmu_neuro_wrong_pool') || '[]'); // array of qNum
+    let activeQuizList = [];
+    let currentQuizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let quizResults = []; // { qNum, topic, correct }
+
+    // =========================================================
+    // NAVIGATION & GLOBAL FILTERING
+    // =========================================================
+    function switchModule(mod) {
+      currentModule = mod;
+      ['tables', 'flashcards', 'quiz'].forEach(m => {
+        const el = document.getElementById(`module-${m}`);
+        const tab = document.getElementById(`tab-${m}`);
+        if (m === mod) {
+          el.classList.remove('hidden');
+          tab.classList.add('bg-white', 'text-deepsea-900', 'shadow-sm');
+          tab.classList.remove('text-deepsea-100', 'hover:text-white');
+        } else {
+          el.classList.add('hidden');
+          tab.classList.remove('bg-white', 'text-deepsea-900', 'shadow-sm');
+          tab.classList.add('text-deepsea-100', 'hover:text-white');
+        }
+      });
+
+      if (mod === 'tables') renderTables();
+      if (mod === 'flashcards') filterFlashcards();
+      if (mod === 'quiz') updateQuizDashboard();
+    }
+
+    function setTopicFilter(topic) {
+      currentTopic = topic;
+      document.querySelectorAll('.topic-pill').forEach(btn => {
+        if (btn.dataset.topic === topic) {
+          btn.classList.add('bg-sage-500', 'text-white', 'shadow-sm', 'font-semibold');
+          btn.classList.remove('bg-deepsea-700/80', 'text-deepsea-100', 'font-medium');
+        } else {
+          btn.classList.remove('bg-sage-500', 'text-white', 'shadow-sm', 'font-semibold');
+          btn.classList.add('bg-deepsea-700/80', 'text-deepsea-100', 'font-medium');
+        }
+      });
+
+      renderTables();
+      filterFlashcards();
+    }
+
+    function toggleExamOnly() {
+      examOnly = !examOnly;
+      const btn = document.getElementById('btn-exam-only');
+      if (examOnly) {
+        btn.classList.add('bg-amberwarm-500', 'text-deepsea-900', 'border-amberwarm-400', 'shadow-sm');
+        btn.classList.remove('bg-amberwarm-500/20', 'text-amberwarm-200');
+      } else {
+        btn.classList.remove('bg-amberwarm-500', 'text-deepsea-900', 'border-amberwarm-400', 'shadow-sm');
+        btn.classList.add('bg-amberwarm-500/20', 'text-amberwarm-200');
+      }
+      renderTables();
+      filterFlashcards();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-msg');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2400);
+    }
+
+    // =========================================================
+    // MODULE 1: RENDER COMPARISON TABLES
+    // =========================================================
+    function toggleExpandAllRows() {
+      expandAllRows = !expandAllRows;
+      document.getElementById('btn-expand-all').textContent = expandAllRows ? '全部收合' : '全部展開';
+      renderTables();
+    }
+
+    function toggleSingleRow(rowId) {
+      const detailRow = document.getElementById(`detail-${rowId}`);
+      const icon = document.getElementById(`icon-${rowId}`);
+      if (detailRow) {
+        detailRow.classList.toggle('hidden');
+        if (icon) icon.classList.toggle('rotate-180');
+      }
+    }
+
+    function renderTables() {
+      const container = document.getElementById('tables-container');
+      const keyword = (document.getElementById('table-search')?.value || '').trim().toLowerCase();
+      container.innerHTML = '';
+
+      let renderedCount = 0;
+
+      COMPARISON_TABLES.forEach(table => {
+        if (currentTopic !== 'all' && table.topic !== currentTopic) return;
+
+        // Filter rows based on examOnly & keyword
+        const matchedRows = table.rows.filter(row => {
+          if (examOnly && !row.exam) return false;
+          if (!keyword) return true;
+          const fullText = (row.cols.join(' ') + ' ' + (row.exam || '') + ' ' + row.mnemonic + ' ' + table.title).toLowerCase();
+          return fullText.includes(keyword);
+        });
+
+        if (matchedRows.length === 0) return;
+        renderedCount++;
+
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden';
+
+        // Table Header Banner
+        let html = `
+          <div class="bg-gradient-to-r from-deepsea-50 to-sage-50/60 px-5 py-4 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="inline-block text-xs font-bold text-sage-700 bg-sage-100 px-2.5 py-0.5 rounded-md mb-1">${TOPIC_NAMES[table.topic]}</span>
+              <h3 class="text-base sm:text-lg font-bold text-deepsea-900">${table.title}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">${table.subtitle}</p>
+            </div>
+            <span class="text-xs font-medium text-slate-400 shrink-0">共 ${matchedRows.length} 項重點</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50/90 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                  ${table.headers.map(h => `<th class="py-3 px-4">${h}</th>`).join('')}
+                  <th class="py-3 px-4 w-36 text-right">考古標記</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
+        `;
+
+        matchedRows.forEach((row, idx) => {
+          const rowUid = `${table.id}-${idx}`;
+          const isOpen = expandAllRows || keyword.length > 0;
+          html += `
+            <tr onclick="toggleSingleRow('${rowUid}')" class="hover:bg-deepsea-50/40 cursor-pointer transition-colors group">
+              ${row.cols.map((c, cIdx) => `
+                <td class="py-3.5 px-4 align-top ${cIdx === 0 ? 'font-semibold text-deepsea-900' : 'text-slate-700'} leading-relaxed">
+                  ${c}
+                </td>
+              `).join('')}
+              <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
+                <div class="inline-flex items-center justify-end gap-1.5">
+                  ${row.exam ? `<span class="badge-114 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amberwarm-100 text-amberwarm-800 border border-amberwarm-300">🔥 114 ${row.exam}</span>` : `<span class="text-xs text-slate-400">核心觀念</span>`}
+                  <i id="icon-${rowUid}" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-hover:text-deepsea-600 transition-transform ${isOpen ? 'rotate-180' : ''}"></i>
+                </div>
+              </td>
+            </tr>
+            <tr id="detail-${rowUid}" class="${isOpen ? '' : 'hidden'} bg-amberwarm-50/40 border-b border-amberwarm-100">
+              <td colspan="${table.headers.length + 1}" class="px-5 py-3.5">
+                <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <span class="px-2 py-0.5 rounded bg-sage-600 text-white font-bold text-xs shrink-0 mt-0.5">口訣與解析</span>
+                  <p>${row.mnemonic}</p>
+                </div>
+              </td>
+            </tr>
+          `;
+        });
+
+        html += `</tbody></table></div>`;
+        card.innerHTML = html;
+        container.appendChild(card);
+      });
+
+      if (renderedCount === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-12 text-center border border-slate-200">
+            <p class="text-slate-500 font-medium">找不到符合條件的對照表項目，請嘗試清除搜尋關鍵字或調整篩選器。</p>
+          </div>
+        `;
+      }
+
+      lucide.createIcons();
+    }
+
+    // =========================================================
+    // MODULE 2: INTERACTIVE FLASHCARDS
+    // =========================================================
+    function updateFlashcardCounts() {
+      const mastered = Object.values(fcProgress).filter(v => v === 'mastered').length;
+      const review = Object.values(fcProgress).filter(v => v === 'review').length;
+      document.getElementById('fc-mastered-count').textContent = mastered;
+      document.getElementById('fc-review-count').textContent = review;
+    }
+
+    function filterFlashcards() {
+      const statusFilter = document.getElementById('fc-status-filter').value;
+      filteredFlashcards = FLASHCARDS_DATA.filter(card => {
+        if (currentTopic !== 'all' && card.topic !== currentTopic) return false;
+        if (examOnly && !card.exam) return false;
+        const st = fcProgress[card.id];
+        if (statusFilter === 'mastered' && st !== 'mastered') return false;
+        if (statusFilter === 'unmastered' && st === 'mastered') return false;
+        return true;
+      });
+
+      fcIndex = 0;
+      isCardFlipped = false;
+      document.getElementById('fc-badge-count').textContent = filteredFlashcards.length;
+      updateFlashcardCounts();
+      renderCurrentFlashcard();
+    }
+
+    function renderCurrentFlashcard() {
+      const stage = document.getElementById('fc-stage');
+      const empty = document.getElementById('fc-empty-state');
+
+      if (filteredFlashcards.length === 0) {
+        stage.classList.add('hidden');
+        empty.classList.remove('hidden');
+        document.getElementById('fc-current-idx').textContent = '0';
+        document.getElementById('fc-total-count').textContent = '0';
+        return;
+      }
+
+      stage.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      const card = filteredFlashcards[fcIndex];
+      const inner = document.getElementById('flashcard-inner');
+      inner.classList.remove('rotate-y-180');
+      isCardFlipped = false;
+
+      document.getElementById('fc-current-idx').textContent = fcIndex + 1;
+      document.getElementById('fc-total-count').textContent = filteredFlashcards.length;
+      document.getElementById('fc-front-topic').textContent = TOPIC_NAMES[card.topic];
+      document.getElementById('fc-front-text').textContent = card.front;
+      document.getElementById('fc-back-answer').innerText = card.answer;
+      document.getElementById('fc-back-mnemonic').textContent = card.mnemonic;
+
+      // Exam Badges
+      const frontBadge = document.getElementById('fc-front-exam-badge');
+      const backBadge = document.getElementById('fc-back-exam-badge');
+      const noteBox = document.getElementById('fc-back-exam-note-box');
+      if (card.exam) {
+        frontBadge.classList.remove('hidden');
+        frontBadge.textContent = `🔥 114考古必考 (${card.exam})`;
+        backBadge.classList.remove('hidden');
+        backBadge.textContent = `🔥 114 ${card.exam}`;
+        noteBox.classList.remove('hidden');
+        document.getElementById('fc-back-exam-note').textContent = card.examNote;
+      } else {
+        frontBadge.classList.add('hidden');
+        backBadge.classList.add('hidden');
+        noteBox.classList.add('hidden');
+      }
+
+      // Status Text
+      const statusEl = document.getElementById('fc-front-status');
+      const st = fcProgress[card.id];
+      if (st === 'mastered') {
+        statusEl.textContent = '✓ 已熟記';
+        statusEl.className = 'text-xs font-bold text-sage-600';
+      } else if (st === 'review') {
+        statusEl.textContent = '★ 需加強';
+        statusEl.className = 'text-xs font-bold text-amberwarm-600';
+      } else {
+        statusEl.textContent = '尚未標記';
+        statusEl.className = 'text-xs font-medium text-slate-400';
+      }
+    }
+
+    function flipFlashcard() {
+      isCardFlipped = !isCardFlipped;
+      const inner = document.getElementById('flashcard-inner');
+      if (isCardFlipped) {
+        inner.classList.add('rotate-y-180');
+      } else {
+        inner.classList.remove('rotate-y-180');
+      }
+    }
+
+    function nextFlashcard() {
+      if (filteredFlashcards.length === 0) return;
+      fcIndex = (fcIndex + 1) % filteredFlashcards.length;
+      renderCurrentFlashcard();
+    }
+
+    function prevFlashcard() {
+      if (filteredFlashcards.length === 0) return;
+      fcIndex = (fcIndex - 1 + filteredFlashcards.length) % filteredFlashcards.length;
+      renderCurrentFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = filteredFlashcards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredFlashcards[i], filteredFlashcards[j]] = [filteredFlashcards[j], filteredFlashcards[i]];
+      }
+      fcIndex = 0;
+      renderCurrentFlashcard();
+      showToast('已隨機重新洗牌字卡！');
+    }
+
+    function markFlashcard(status) {
+      if (filteredFlashcards.length === 0) return;
+      const card = filteredFlashcards[fcIndex];
+      fcProgress[card.id] = status;
+      localStorage.setItem('kmu_neuro_fc_progress', JSON.stringify(fcProgress));
+      updateFlashcardCounts();
+      showToast(status === 'mastered' ? '已標記為「已熟記」' : '已加入「需加強」清單');
+      nextFlashcard();
+    }
+
+    function resetFlashcardProgress() {
+      fcProgress = {};
+      localStorage.removeItem('kmu_neuro_fc_progress');
+      updateFlashcardCounts();
+      renderCurrentFlashcard();
+      showToast('已重設所有字卡熟記紀錄');
+    }
+
+    // Keyboard shortcuts for Flashcards
+    document.addEventListener('keydown', (e) => {
+      if (currentModule !== 'flashcards') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipFlashcard();
+      } else if (e.code === 'ArrowRight') {
+        nextFlashcard();
+      } else if (e.code === 'ArrowLeft') {
+        prevFlashcard();
+      }
+    });
+
+    // =========================================================
+    // MODULE 3: 114 EXAM PRACTICE & QUIZ MODE
+    // =========================================================
+    function updateQuizDashboard() {
+      const badge = document.getElementById('wrong-pool-badge');
+      const numEl = document.getElementById('wrong-count-num');
+      if (wrongQuestionPool.length > 0) {
+        badge.classList.remove('hidden');
+        numEl.textContent = wrongQuestionPool.length;
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function startQuiz(mode) {
+      let pool = [...QUIZ_QUESTIONS];
+
+      if (mode === 'wrong') {
+        if (wrongQuestionPool.length === 0) {
+          showToast('目前錯題庫是空的，太棒了！請先進行測驗。');
+          return;
+        }
+        pool = QUIZ_QUESTIONS.filter(q => wrongQuestionPool.includes(q.qNum));
+      } else if (mode === 'random10' || mode === 'random20') {
+        if (currentTopic !== 'all') {
+          pool = pool.filter(q => q.topic === currentTopic);
+        }
+        // Shuffle pool
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        const limit = mode === 'random10' ? 10 : 20;
+        pool = pool.slice(0, Math.min(limit, pool.length));
+      }
+
+      activeQuizList = pool;
+      currentQuizIdx = 0;
+      quizScore = 0;
+      quizResults = [];
+
+      document.getElementById('quiz-setup').classList.add('hidden');
+      document.getElementById('quiz-summary').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = activeQuizList[currentQuizIdx];
+      const total = activeQuizList.length;
+
+      document.getElementById('q-progress-current').textContent = currentQuizIdx + 1;
+      document.getElementById('q-progress-total').textContent = total;
+      document.getElementById('q-score-live').textContent = quizScore;
+      document.getElementById('q-progress-bar').style.width = `${((currentQuizIdx + 1) / total) * 100}%`;
+
+      document.getElementById('q-topic-tag').textContent = TOPIC_NAMES[q.topic];
+      document.getElementById('q-orig-num').textContent = `114 期末考 Q${q.qNum}`;
+      document.getElementById('q-question-text').textContent = q.question;
+
+      const expBox = document.getElementById('q-explanation-box');
+      expBox.classList.add('hidden');
+      document.getElementById('q-next-btn').classList.add('hidden');
+
+      const optionsContainer = document.getElementById('q-options-list');
+      optionsContainer.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `q-opt-${idx}`;
+        btn.onclick = () => selectQuizOption(idx);
+        btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-deepsea-500 hover:bg-deepsea-50/40 transition-all flex items-start gap-3.5 group';
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg bg-slate-100 group-hover:bg-deepsea-700 group-hover:text-white text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition-colors">${letters[idx]}</span>
+          <span class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">${optText}</span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectQuizOption(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const q = activeQuizList[currentQuizIdx];
+      const isCorrect = selectedIdx === q.answerIndex;
+
+      if (isCorrect) {
+        quizScore++;
+        document.getElementById('q-score-live').textContent = quizScore;
+        // Remove from wrong pool if answered correctly
+        wrongQuestionPool = wrongQuestionPool.filter(num => num !== q.qNum);
+      } else {
+        // Add to wrong pool
+        if (!wrongQuestionPool.includes(q.qNum)) {
+          wrongQuestionPool.push(q.qNum);
+        }
+      }
+      localStorage.setItem('kmu_neuro_wrong_pool', JSON.stringify(wrongQuestionPool));
+      quizResults.push({ qNum: q.qNum, topic: q.topic, correct: isCorrect });
+
+      // Style Options
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`q-opt-${idx}`);
+        btn.disabled = true;
+        btn.classList.remove('hover:border-deepsea-500', 'hover:bg-deepsea-50/40');
+
+        if (idx === q.answerIndex) {
+          btn.classList.remove('border-slate-200');
+          btn.classList.add('border-sage-500', 'bg-sage-50');
+          btn.querySelector('span:first-child').className = 'w-7 h-7 rounded-lg bg-sage-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.remove('border-slate-200');
+          btn.classList.add('border-rose-500', 'bg-rose-50');
+          btn.querySelector('span:first-child').className = 'w-7 h-7 rounded-lg bg-rose-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5';
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      // Show Explanation
+      const expBox = document.getElementById('q-explanation-box');
+      const resBadge = document.getElementById('q-result-badge');
+      expBox.classList.remove('hidden');
+
+      if (isCorrect) {
+        resBadge.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-sage-600"></i> <span class="text-sage-700">答對了！</span>`;
+      } else {
+        resBadge.innerHTML = `<i data-lucide="x-circle" class="w-4 h-4 text-rose-600"></i> <span class="text-rose-700">答錯了（正確答案：${['A', 'B', 'C', 'D'][q.answerIndex]}）</span>`;
+      }
+
+      document.getElementById('q-source-tag').textContent = q.source;
+      document.getElementById('q-explanation-text').textContent = q.explanation;
+
+      const nextBtn = document.getElementById('q-next-btn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.querySelector('span').textContent = currentQuizIdx + 1 === activeQuizList.length ? '查看測驗成績報告' : '下一題';
+
+      lucide.createIcons();
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuizIdx + 1 < activeQuizList.length) {
+        currentQuizIdx++;
+        renderQuizQuestion();
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    function showQuizSummary() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-summary').classList.remove('hidden');
+
+      const total = quizResults.length;
+      const pct = total > 0 ? Math.round((quizScore / total) * 100) : 0;
+      document.getElementById('summary-score-text').textContent = `${quizScore} / ${total}`;
+      document.getElementById('summary-percent-text').textContent = `(${pct}%)`;
+
+      const breakdownEl = document.getElementById('summary-breakdown');
+      breakdownEl.innerHTML = '<h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">各單元答對率統計</h4>';
+
+      Object.keys(TOPIC_NAMES).forEach(tKey => {
+        const sub = quizResults.filter(r => r.topic === tKey);
+        if (sub.length === 0) return;
+        const subCorrect = sub.filter(r => r.correct).length;
+        const subPct = Math.round((subCorrect / sub.length) * 100);
+
+        breakdownEl.innerHTML += `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-700">${TOPIC_NAMES[tKey]}</span>
+              <span class="text-deepsea-800">${subCorrect} / ${sub.length} (${subPct}%)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div class="bg-deepsea-600 h-2 rounded-full" style="width: ${subPct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      updateQuizDashboard();
+      lucide.createIcons();
+    }
+
+    function exitQuiz() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-summary').classList.add('hidden');
+      document.getElementById('quiz-setup').classList.remove('hidden');
+      updateQuizDashboard();
+    }
+
+    // =========================================================
+    // INITIALIZATION
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTables();
+      updateFlashcardCounts();
+      updateQuizDashboard();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
