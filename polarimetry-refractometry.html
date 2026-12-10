@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旋光度與折射率測定｜藥學國考互動複習系統</title>
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-light: #eff6ff;
+    --accent: #0d9488;
+    --accent-light: #f0fdfa;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --correct: #16a34a;
+    --correct-bg: #dcfce7;
+    --wrong: #dc2626;
+    --wrong-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 40px;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+    color: white;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  header h1 { font-size: 1.5rem; margin-bottom: 6px; letter-spacing: 0.5px; }
+  header p { font-size: 0.9rem; opacity: 0.9; }
+
+  .nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    background: white;
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .tab-btn {
+    padding: 10px 18px;
+    border: 1.5px solid var(--border);
+    background: white;
+    color: var(--text-main);
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 2px 6px rgba(30,64,175,0.25);
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .card h2 {
+    font-size: 1.15rem;
+    color: var(--primary);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--primary-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 0.75rem;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .badge-teal {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    min-width: 520px;
+  }
+  th, td {
+    padding: 11px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background-color: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  tr:hover td { background-color: #f8fafc; }
+  .formula-box {
+    background: #f1f5f9;
+    border-left: 4px solid var(--primary);
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    font-size: 1rem;
+    margin: 10px 0;
+    color: #0f172a;
+  }
+  .highlight-note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-top: 10px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .mini-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .mini-box h3 {
+    font-size: 0.98rem;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  ul.clean-list { padding-left: 20px; font-size: 0.92rem; }
+  ul.clean-list li { margin-bottom: 6px; }
+
+  /* Flashcards */
+  .fc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .fc-filter {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    background: white;
+  }
+  .flashcard-stage {
+    perspective: 1000px;
+    max-width: 640px;
+    margin: 0 auto 18px;
+    cursor: pointer;
+  }
+  .flashcard-inner {
+    position: relative;
+    width: 100%;
+    min-height: 250px;
+    transition: transform 0.55s;
+    transform-style: preserve-3d;
+  }
+  .flashcard-stage.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+  }
+  .fc-face {
+    position: absolute;
+    width: 100%;
+    min-height: 250px;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+    border: 1px solid var(--border);
+  }
+  .fc-front {
+    background: white;
+  }
+  .fc-front .fc-cat {
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 700;
+    background: var(--accent-light);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .fc-front .fc-q {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  .fc-front .fc-hint {
+    margin-top: 16px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .fc-back {
+    background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+    transform: rotateY(180deg);
+    border: 1.5px solid #93c5fd;
+  }
+  .fc-back .fc-a {
+    font-size: 1.05rem;
+    color: #0f172a;
+    line-height: 1.65;
+  }
+  .fc-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+  }
+  .btn {
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn:hover { opacity: 0.9; }
+  .btn-outline {
+    background: white;
+    color: var(--text-main);
+    border: 1.5px solid var(--border);
+  }
+
+  /* Quiz */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .quiz-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .quiz-q {
+    font-weight: 700;
+    font-size: 1.02rem;
+    margin-bottom: 12px;
+    color: #0f172a;
+  }
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .opt-btn {
+    text-align: left;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 0.94rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text-main);
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .opt-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+    color: #14532d;
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong);
+    color: #7f1d1d;
+  }
+  .quiz-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    font-size: 0.88rem;
+    color: #334155;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>旋光度（Rotatory Power）與折射率測定（Refractometry）</h1>
+  <p>藥物分析學核心考點・分類對照表・翻牌字卡・隨機測驗</p>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('tables', this)">📊 分類對照表</button>
+  <button class="tab-btn" onclick="switchTab('flashcards', this)">🗂️ 翻牌字卡</button>
+  <button class="tab-btn" onclick="switchTab('quiz', this)">✍️ 隨機小測驗</button>
+</nav>
+
+<div class="container">
+
+  <!-- SECTION 1: TABLES -->
+  <div id="tables" class="section active">
+
+    <!-- 1. 旋光度 vs 折射率 總覽對照 -->
+    <div class="card">
+      <h2><span class="badge">核心總覽</span> 旋光度測定 vs. 折射率測定 總對照表</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>旋光度測定（Rotatory Power）</th>
+              <th>折射率測定（Refractometric Measurements）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>物理本質</strong></td>
+              <td>平面偏極光通過<strong>不對稱中心（對掌中心）</strong>化合物時，振動平面發生順時針或逆時針旋轉。</td>
+              <td>光線從空氣進入介質時速度變慢產生曲折；折射率 $n = V_{air}/V_{M} = \sin i / \sin r$。</td>
+            </tr>
+            <tr>
+              <td><strong>代表符號</strong></td>
+              <td>比旋光度 $[lpha]_{D}^{T}$（藥典常用 $20^\circ	ext{C}$ 或 $25^\circ	ext{C}$）</td>
+              <td>折射率 $n_{D}^{T}$（藥典常用 $20^\circ	ext{C}$，中華藥典 $25^\circ	ext{C}$，玫瑰油 $30^\circ	ext{C}$）</td>
+            </tr>
+            <tr>
+              <td><strong>標準光源</strong></td>
+              <td>鈉光譜 D 線（波長 <strong>589 nm</strong> / <strong>589.3 nm</strong>）</td>
+              <td>鈉光 D 線（<strong>589.3 nm</strong>）；阿培氏折射計可用白色鎢絲燈搭配<strong>補償稜鏡（Amici prism）</strong>校正。</td>
+            </tr>
+            <tr>
+              <td><strong>核心儀器</strong></td>
+              <td>旋光計（Polarimeter）</td>
+              <td>阿培氏折射計（Abbe Refractometer，範圍 <strong>1.300～1.700</strong>）、浸入式折光計</td>
+            </tr>
+            <tr>
+              <td><strong>藥學應用</strong></td>
+              <td>定性鑑別、純度檢查（差異愈大純度愈低）、濃度定量、療效指標（如左旋 hyoscyamine 散瞳效力大於消旋 atropine）。</td>
+              <td>藥品物理常數鑑別、純度評估、溶液濃度與混合比例測定（如水中含醇百分比、葡萄糖 Brix% 濃度）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2. 對掌性與光學活性觀念 -->
+    <div class="card">
+      <h2><span class="badge">旋光基礎</span> 對掌性（Chirality）與光學活性關鍵名詞</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>專有名詞</th>
+              <th>核心定義與國考必背考點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>不對稱碳 / 對掌中心</strong><br>(Chiral center)</td>
+              <td>碳原子之四個共價鍵分別連接 <strong>4 個不同原子團</strong>，分子與其鏡像<strong>不能重疊</strong>。歷史：1811 年 Biot 於石英發現；1849 年 Pasteur 分離酒石酸（tartaric acid）結晶。</td>
+            </tr>
+            <tr>
+              <td><strong>對掌異構物性質</strong><br>(Enantiomers)</td>
+              <td>一般反應合成會等量生成；空間距離與分子間作用力相同，<strong>僅旋光方向相反</strong>，且與其他<strong>對掌性物質</strong>（如體內蛋白質活性端）作用時速率與活性不同。</td>
+            </tr>
+            <tr>
+              <td><strong>右旋 vs. 左旋</strong><br>(d / l 與 + / -)</td>
+              <td><strong>右旋（Dextrorotatory）</strong>：順時針旋轉，以「<strong>+</strong>」或 <strong>d</strong> 表示。<br><strong>左旋（Levorotatory）</strong>：逆時針旋轉，以「<strong>-</strong>」或 <strong>l</strong> 表示。<br>⚠️ <strong>R/S 絕對組態與 + / - 旋光方向無必然關係！</strong></td>
+            </tr>
+            <tr>
+              <td><strong>外消旋化合物</strong><br>(Racemate)</td>
+              <td>兩個對掌異構物<strong>等莫耳混合（50% R + 50% S）</strong>，偏轉角度互相抵銷，屬於<strong>光學不活性</strong>，字首以 <strong>(±)</strong> 表示，如 (±)2-phenylsuccinic acid。</td>
+            </tr>
+            <tr>
+              <td><strong>代表性藥物實例</strong></td>
+              <td>• <strong>Penicillamine</strong>：<strong>S-型</strong>治療慢性關節炎；<strong>R-型</strong>無效且具劇毒。<br>• <strong>散瞳作用（Mydriatic）</strong>：左旋 <strong>hyoscyamine</strong> 活性 &gt; 光學不活性 <strong>atropine</strong>。<br>• 天然醣類與天然 DNA 幾乎皆為<strong>右旋</strong>形式。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. 比旋光度公式與影響因素 -->
+    <div class="card">
+      <h2><span class="badge">計算與操作</span> 比旋光度公式、旋光計構造與藥典規範</h2>
+      <div class="formula-box">
+        溶液比旋光度： [α]<sub>D</sub><sup>T</sup> = (100 × a) / (l × c) = (100 × a) / (l × p × d)
+      </div>
+      <div class="grid-2">
+        <div class="mini-box">
+          <h3>📐 公式參數與影響因素</h3>
+          <ul class="clean-list">
+            <li><strong>a</strong>：實測旋光度（度數）</li>
+            <li><strong>l</strong>：貯液管長度（單位 <strong>dm</strong>；<strong>1 dm = 10 cm = 100 mm</strong>，常見 1 dm 或 2 dm）</li>
+            <li><strong>c</strong>：每 <strong>100 mL</strong> 溶液中所含溶質克數（g/100 mL）</li>
+            <li><strong>p</strong>：每 100 g 溶液含溶質克數；<strong>d</strong>：該溫度下溶液比重</li>
+            <li><strong>影響旋光度因素</strong>：濃度、貯液管長度、溫度、光波波長、物質特性。</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h3>🔬 旋光計（Polarimeter）光路順序</h3>
+          <ul class="clean-list">
+            <li><strong>光路順序</strong>：單色光源（鈉燈）→ 透鏡 → <strong>起偏鏡（Nicol prism，冰島閃鋅礦／方解石製成）</strong> → <strong>貯液管</strong> → <strong>檢偏鏡（Analyzer prism）</strong> → 望遠鏡／目鏡。</li>
+            <li><strong>半影角（Half-shadow angle, 2X）</strong>：起偏鏡環狀開口一半遮以<strong>薄石英板</strong>（相位差半波長），產生兩束偏極光；旋轉檢偏鏡使<strong>左右半圓亮度完全一致</strong>時讀取刻度。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight-note">
+        <strong>📌 藥典測定與實驗考點：</strong><br>
+        1. <strong>空白與溫度</strong>：測定前後均須以<strong>溶劑作空白校正</strong>（若二次校正零點變動須重測）；溶液須澄清無氣泡，若有混懸須過濾並<strong>棄去初濾液</strong>；藥典讀數至 <strong>0.01°</strong>，取 <strong>3 次平均</strong>（蔗糖實驗測至少 5 次，乾燥於 105°C 至恆量，法定比旋光度不少於 <strong>+65.9°</strong>）。<br>
+        2. <strong>葡萄糖變旋作用（Mutarotation）</strong>：加<strong>氨試液</strong>促進達到穩定平衡（<strong>α-glucose 36%</strong>，$[lpha]_D=+112.2^\circ$；<strong>β-glucose 64%</strong>，$[lpha]_D=+18.7^\circ$），平衡後比旋光度約 <strong>+52.5°～53°</strong>（計算值 $+52.36^\circ$）。
+      </div>
+    </div>
+
+    <!-- 4. 常見旋光性物質表 -->
+    <div class="card">
+      <h2><span class="badge badge-teal">簡報數據表</span> 常見溶液比旋光度對照表（表 10-1）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>旋光性物質</th>
+              <th>溶劑</th>
+              <th>溫度 (°C)</th>
+              <th>比旋光度 [α]<sub>D</sub></th>
+              <th>記憶重點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>麥芽醣（Maltose）</strong></td><td>水</td><td>20</td><td><strong>+136.9°</strong></td><td>表列右旋數值最大</td></tr>
+            <tr><td><strong>蔗糖（Sucrose）</strong></td><td>水</td><td>20</td><td><strong>+66.5°</strong></td><td>藥典規格不少於 +65.9°</td></tr>
+            <tr><td><strong>乳醣（Lactose）</strong></td><td>水</td><td>15</td><td><strong>+56.0°</strong></td><td>右旋（15°C）</td></tr>
+            <tr><td><strong>右旋醣 / 葡萄糖（Glucose）</strong></td><td>水</td><td>20</td><td><strong>+52.5°</strong></td><td>變旋平衡後約 +52.5°</td></tr>
+            <tr><td><strong>樟腦（Camphor）</strong></td><td>乙醇</td><td>25</td><td><strong>+43.8°</strong></td><td>溶於乙醇、右旋</td></tr>
+            <tr><td><strong>酒石酸鈉鉀複鹽</strong></td><td>水</td><td>20</td><td><strong>+29.8°</strong></td><td>右旋</td></tr>
+            <tr><td><strong>酒石酸（Tartaric acid）</strong></td><td>水</td><td>20</td><td><strong>+13.4°</strong></td><td>Pasteur 經典研究物質</td></tr>
+            <tr><td><strong>硫酸金雞鈉鹼（Quinine sulfate）</strong></td><td>醇</td><td>17</td><td><strong>-57.5°</strong></td><td><strong>左旋（負值）</strong>、溶於醇</td></tr>
+            <tr><td><strong>左旋醣 / 果糖（Fructose）</strong></td><td>水</td><td>20</td><td><strong>-93.0°</strong></td><td><strong>左旋（負值）</strong>、左旋最強</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 5. 折射率原理與阿培氏折射計構造 -->
+    <div class="card">
+      <h2><span class="badge badge-teal">折射率核心</span> 折射率公式、溫度校正與阿培氏折射計</h2>
+      <div class="formula-box">
+        折射率定義： n = V<sub>air</sub> / V<sub>M</sub> = sin i / sin r &nbsp;|&nbsp; 阿培氏臨界角公式（i = 90°）： n = N × sin r<sub>c</sub>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>考點分類</th>
+              <th>核心內容與數據</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>光學幾何定義</strong></td>
+              <td>• <strong>擦過入射（Grazing incidence）</strong>：入射角 $i = 90^\circ$。<br>• <strong>臨界角（Critical angle, $r_c$）</strong>：$i = 90^\circ$ 時的最大折射角；此時形成的<strong>臨界光線（Critical ray）</strong>為視野明暗交界線之基礎（$N$ 為稜鏡折射率常數）。</td>
+            </tr>
+            <tr>
+              <td><strong>水校正與溫度影響</strong></td>
+              <td>• 儀器以純水校正：<strong>20°C 時為 1.3330</strong>；<strong>25°C 時為 1.3325</strong>。<br>• 溫度效應：<strong>溫度每上升 1°C，折射率下降 0.0004</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>核心稜鏡組件</strong></td>
+              <td>• <strong>第一稜鏡（主稜鏡）</strong>：直接放置樣本，不可刮傷。<br>• <strong>第二稜鏡（漫射稜鏡, Diffusing prism）</strong>：表面<strong>白色磨砂處理</strong>以平均分散光源；兩稜鏡標準間距 <strong>0.2 mm</strong>；切換桿轉向前可升高 <strong>1 cm</strong> 方便清理高黏度樣本。<br>• <strong>補償稜鏡（Compensating / Amici prism）</strong>：消除白光色散，使讀值相當於<strong>鈉光 D 線（589.3 nm）</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>操作與讀值規範</strong></td>
+              <td>• <strong>乾燥劑盒指示</strong>：<strong>藍色</strong>代表正常乾燥；<strong>紅色</strong>代表受潮失效須立即更新。<br>• <strong>操作步驟</strong>：滴 1～2 滴樣本 → 調<strong>顏色補償旋鈕</strong>使明暗界線清晰無色 → 調<strong>測量旋鈕</strong>使明暗界線精準落在<strong>十字髮線交叉點</strong>。<br>• <strong>有效數字讀值</strong>：刻度至<strong>小數點後第 3 位</strong>，讀取時須加上<strong>第 4 位估計值</strong>（刻度窗上方為 $n_D$，下方為 <strong>Brix %</strong> 糖濃度）。<br>• <strong>定量分析標準曲線</strong>：常用 <strong>NaNO<sub>3</sub>/H<sub>2</sub>O</strong> 或 <strong>KNO<sub>3</sub>/H<sub>2</sub>O</strong>，作 <strong>5 點以上</strong>折射率對濃度圖。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 6. 原子與有機物折射率 -->
+    <div class="card">
+      <h2><span class="badge badge-teal">結構與數據</span> 原子折射率規律（表 10-3）與有機物折射率（表 10-2）</h2>
+      <div class="grid-2">
+        <div class="mini-box">
+          <h3>🧪 原子與官能基折射率大小規律</h3>
+          <ul class="clean-list">
+            <li><strong>鹵素（隨原子量增加而大增）</strong>：F (<strong>1.0</strong>) &lt; Cl (<strong>5.967</strong>) &lt; Br (<strong>8.865</strong>) &lt; I (<strong>13.900</strong>，表列最高)</li>
+            <li><strong>含硫基團數值極高</strong>：硫羰基 C=S (<strong>7.97</strong>) &gt; 硫醇基 S-H (<strong>7.69</strong>)</li>
+            <li><strong>碳鍵結</strong>：C (<strong>2.418</strong>) &gt; 三鍵 C≡C (<strong>2.398</strong>) &gt; 雙鍵 C=C (<strong>1.733</strong>)；H = <strong>1.100</strong></li>
+            <li><strong>含氧基團</strong>：羰基 C=O (<strong>2.211</strong>) &gt; 醚/酯 C-O- (<strong>1.643</strong>) &gt; 羥基 O-H (<strong>1.525</strong>)</li>
+            <li><strong>含氮基團</strong>：芳香族硝基 NO<sub>2</sub> (<strong>7.30</strong>) &gt; 腈基 -C≡N (<strong>5.459</strong>)；<strong>芳香族胺 &gt; 脂肪族胺</strong>，且<strong>三級胺 &gt; 二級胺 &gt; 一級胺</strong>。</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h3>🛢️ 芳香烴類折射率比較（20°C）</h3>
+          <ul class="clean-list">
+            <li><strong>鄰二甲苯（o-Xylene）</strong>：<strong>1.50449</strong>（密度 0.8791，皆為表列最高）</li>
+            <li><strong>苯（Benzene）</strong>：<strong>1.50108</strong>（密度 0.87900，比分光度 S = 248.4 最高）</li>
+            <li><strong>間二甲苯（m-Xylene）</strong>：<strong>1.49712</strong></li>
+            <li><strong>甲苯（Toluene）</strong>：<strong>1.49682</strong></li>
+            <li><strong>1,2,4-三甲基苯</strong>：<strong>1.4962</strong></li>
+            <li><strong>乙基苯（Ethylbenzene）</strong>：<strong>1.49577</strong></li>
+            <li><strong>對二甲苯（p-Xylene）</strong>：<strong>1.49575</strong>（二甲苯三異構物中最低）</li>
+            <li><strong>丙基苯（Propylbenzene）</strong>：<strong>1.49121</strong>（表列最低）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 2: FLASHCARDS -->
+  <div id="flashcards" class="section">
+    <div class="card">
+      <div class="fc-controls">
+        <div>
+          <label for="fcCategory" style="font-weight:600; font-size:0.9rem;">篩選單元：</label>
+          <select id="fcCategory" class="fc-filter" onchange="filterFlashcards()">
+            <option value="all">全部考點（24 張）</option>
+            <option value="polar">旋光度與對掌性（13 張）</option>
+            <option value="refract">折射率與折射計（11 張）</option>
+          </select>
+        </div>
+        <span id="fcCounter" style="font-weight:700; color:var(--primary);">1 / 24</span>
+      </div>
+
+      <div class="flashcard-stage" id="fcStage" onclick="flipCard()">
+        <div class="flashcard-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-cat" id="fcCat">分類</div>
+            <div class="fc-q" id="fcQ">題目載入中...</div>
+            <div class="fc-hint">👆 點擊卡片翻面查看詳解</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-a" id="fcA">答案載入中...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-nav">
+        <button class="btn btn-outline" onclick="prevCard()">⬅️ 上一張</button>
+        <button class="btn btn-outline" onclick="shuffleCards()">🔀 隨機洗牌</button>
+        <button class="btn" onclick="nextCard()">下一張 ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: QUIZ -->
+  <div id="quiz" class="section">
+    <div class="card">
+      <div class="quiz-header">
+        <div>
+          <h2 style="border:none; margin:0; padding:0;">國考模擬隨機小測驗（每次隨機 10 題）</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted);">題庫涵蓋公式計算、藥典規範、儀器構造與實驗數據</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span id="quizScore" style="font-weight:700; color:var(--primary); font-size:1rem;">得分：0 / 10</span>
+          <button class="btn" onclick="generateQuiz()">🔄 重新出題</button>
+        </div>
+      </div>
+      <div id="quizContainer"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Tab switching
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Flashcards Data
+const allFlashcards = [
+  { cat: "polar", tag: "旋光基礎", q: "什麼是「不對稱中心（對掌中心）」？具光學活性的條件為何？", a: "碳原子四個鍵分別連接 <strong>4 個不同原子團</strong>，使分子與鏡像<strong>不能重疊</strong>。具有不對稱碳之化合物能使平面偏極光向左或向右旋轉，稱為光學活性。" },
+  { cat: "polar", tag: "旋光基礎", q: "R / S 絕對組態與右旋（+ / d）、左旋（- / l）有必然關係嗎？", a: "<strong>無必然關係！</strong><br>R 型或 S 型在旋光計上的偏轉方向可能是順時針（右旋 +）也可能是逆時針（左旋 -），必須由實驗測定才能得知。" },
+  { cat: "polar", tag: "旋光基礎", q: "什麼是「外消旋化合物（Racemate）」？其光學活性為何？", a: "兩個對掌異構物以<strong>等莫耳混合（50% R + 50% S）</strong>，左旋與右旋角度互相抵銷，屬於<strong>光學不活性</strong>化合物，字首以 <strong>(±)</strong> 表示。" },
+  { cat: "polar", tag: "臨床實例", q: "Penicillamine 的 S-型與 R-型對掌異構物有何臨床差異？", a: "<strong>S-penicillamine</strong> 是治療慢性關節炎的強力藥物；<strong>R-型異構物</strong>則無療效且具<strong>劇毒</strong>。" },
+  { cat: "polar", tag: "臨床實例", q: "Hyoscyamine 與 Atropine 的散瞳（mydriatic）效力比較為何？", a: "<strong>左旋（l-）hyoscyamine</strong> 的散瞳作用大於<strong>光學不活性（外消旋）的 atropine</strong>，證明旋光度可作為療效指標。" },
+  { cat: "polar", tag: "儀器構造", q: "旋光計（Polarimeter）的核心光路零件排列順序為何？", a: "<strong>單色光源（鈉燈 589 nm）→ 透鏡 → 起偏鏡（Nicol prism）→ 貯液管 → 檢偏鏡（Analyzer prism）→ 望遠鏡／目鏡</strong>。" },
+  { cat: "polar", tag: "儀器原理", q: "尼可偏極鏡（Nicol prism）是由什麼礦物製成的？", a: "由<strong>冰島閃鋅礦石（Iceland spar，方解石）</strong>製成，能將非極化光轉變為只沿單一平面振動的平面偏極光。" },
+  { cat: "polar", tag: "儀器原理", q: "什麼是「半影角（Half-shadow angle）」？測定終點如何判斷？", a: "起偏鏡環狀開口一半遮以<strong>薄石英板</strong>（改變半波長相位）產生兩束偏極光，其偏極面夾角 <strong>2X</strong> 即為半影角。轉動檢偏鏡至視野<strong>左右兩半圓明暗亮度完全一致</strong>時讀取刻度。" },
+  { cat: "polar", tag: "核心公式", q: "溶液「比旋光度 [α]<sub>D</sub><sup>T</sup>」的計算公式與各符號單位為何？", a: "<strong>[α]<sub>D</sub><sup>T</sup> = (100 × a) / (l × c) = (100 × a) / (l × p × d)</strong><br>• a：實測旋光度<br>• l：貯液管長度（<strong>dm</strong>，1 dm = 10 cm）<br>• c：每 <strong>100 mL</strong> 溶液含溶質克數（g/100 mL）" },
+  { cat: "polar", tag: "變旋作用", q: "為何測定葡萄糖旋光度時要加「氨試液」？平衡比例與比旋光度為何？", a: "加氨試液可促進葡萄糖的<strong>變旋作用（mutarotation）</strong>加速達到平衡：<br>• <strong>α-glucose 36%</strong>（+112.2°）+ <strong>β-glucose 64%</strong>（+18.7°）<br>• 平衡後比旋光度約 <strong>+52.5°～53°</strong>（計算值 +52.36°）。" },
+  { cat: "polar", tag: "藥典規範", q: "中華藥典測定旋光度的標準波長、溫度、讀數精度與校正規定為何？", a: "• 波長：鈉光 D 線 <strong>589.3 nm</strong>；溫度：<strong>20°C</strong>（或 25°C）<br>• 讀數至 <strong>0.01°</strong>，取 <strong>3 次平均</strong><br>• 測定<strong>前後均須以溶劑作空白校正</strong>；若有混懸須過濾並<strong>棄去初濾液</strong>。" },
+  { cat: "polar", tag: "數據記憶", q: "簡報表 10-1 中，哪兩個物質是「左旋（負值）」？", a: "1. <strong>左旋醣（果糖 Fructose，水，20°C）</strong>：<strong>-93.0°</strong><br>2. <strong>硫酸金雞鈉鹼（Quinine sulfate，醇，17°C）</strong>：<strong>-57.5°</strong>" },
+  { cat: "polar", tag: "數據記憶", q: "蔗糖（Sucrose）與麥芽醣（Maltose）在水中的比旋光度各為多少？", a: "• <strong>蔗糖（20°C）</strong>：<strong>+66.5°</strong>（實驗法定規格不少於 +65.9°）<br>• <strong>麥芽醣（20°C）</strong>：<strong>+136.9°</strong>（表列最高右旋值）" },
+  { cat: "refract", tag: "基本定義", q: "折射率（Index of refraction, n）的物理定義與公式為何？", a: "光在空氣中之速度與在介質中速度之比：<br><strong>n = V<sub>air</sub> / V<sub>M</sub> = sin i / sin r</strong><br>（光由低密度進入高密度介質時，折射角 r 小於入射角 i）" },
+  { cat: "refract", tag: "光學原理", q: "什麼是「擦過入射（Grazing incidence）」與「臨界角（r<sub>c</sub>）」？", a: "當入射角 <strong>i = 90°</strong> 時稱為<strong>擦過入射</strong>，此時的折射角達到最大值稱為<strong>臨界角（r<sub>c</sub>）</strong>。阿培氏折射計公式為：<strong>n = N × sin r<sub>c</sub></strong>（N 為稜鏡折射率）。" },
+  { cat: "refract", tag: "校正與溫度", q: "阿培氏折射計（Abbe Refractometer）的測定範圍、純水校正值與溫度係數為何？", a: "• 測定範圍：<strong>1.300～1.700</strong><br>• 純水校正值：<strong>20°C 為 1.3330</strong>；<strong>25°C 為 1.3325</strong><br>• 溫度影響：<strong>溫度每上升 1°C，折射率下降 0.0004</strong>。" },
+  { cat: "refract", tag: "儀器構造", q: "阿培氏折射計使用白色光源，為何測得的仍是鈉光 D 線（589.3 nm）的折射率？", a: "因為光路中裝有<strong>補償稜鏡（Compensating prism / Amici prism）</strong>，能抵消白光產生的色散現象，使刻度讀值相當於鈉光 D 線（589.3 nm）。" },
+  { cat: "refract", tag: "儀器構造", q: "阿培氏折射計「第一稜鏡」與「第二稜鏡」的功能與間距為何？", a: "• <strong>第一稜鏡（主稜鏡）</strong>：放置待測樣本，嚴防刮傷。<br>• <strong>第二稜鏡（漫射稜鏡）</strong>：表面呈<strong>白色磨砂狀</strong>以平均分散光源；兩稜鏡標準間距 <strong>0.2 mm</strong>，切換桿前推可升高 <strong>1 cm</strong> 方便清理高黏度樣本。" },
+  { cat: "refract", tag: "維護與讀值", q: "阿培氏折射計的「乾燥劑」顏色變化代表什麼意義？", a: "• <strong>藍色</strong>：代表乾燥劑仍處於正常乾燥狀態。<br>• <strong>紅色</strong>：代表<strong>已受潮失效</strong>，必須立即更換。" },
+  { cat: "refract", tag: "操作規範", q: "讀取阿培氏折射計刻度時，有效數字應取到小數點後第幾位？", a: "儀器刻度劃分至<strong>小數點後第 3 位</strong>，讀取數值時應加上<strong>第 4 位估計值</strong>（刻度窗上方為 n<sub>D</sub>，下方為 Brix %）。" },
+  { cat: "refract", tag: "溫度條件", q: "一般藥典、中華藥典與玫瑰油（Rose oil）測定折射率的標準溫度各為多少？", a: "• 一般藥典：<strong>20°C</strong><br>• 中華藥典：<strong>25°C</strong><br>• 玫瑰油：<strong>30°C</strong>" },
+  { cat: "refract", tag: "原子折射率", q: "在表 10-3 原子折射率中，鹵素（F, Cl, Br, I）的大小順序與極值為何？", a: "隨原子序增大而顯著增加：<br><strong>F (1.0) &lt; Cl (5.967) &lt; Br (8.865) &lt; I (13.900)</strong><br>其中 <strong>I（13.900）</strong>為表列最高，F（1.0）為最低。" },
+  { cat: "refract", tag: "原子折射率", q: "含氮基團的原子折射率，脂肪族胺 vs. 芳香族胺、一二三級胺的大小規律為何？", a: "<strong>芳香族胺 &gt; 脂肪族胺</strong>，且<strong>三級胺 &gt; 二級胺 &gt; 一級胺</strong>。<br>（此外，芳香族硝基 NO<sub>2</sub> = 7.30，腈基 -C≡N = 5.459）" },
+  { cat: "refract", tag: "有機物數據", q: "二甲苯三種異構物（鄰、間、對）的折射率 n<sub>D</sub><sup>20</sup> 大小排序為何？", a: "<strong>鄰二甲苯（1.50449）&gt; 間二甲苯（1.49712）&gt; 對二甲苯（1.49575）</strong><br>（鄰二甲苯同時也是表 10-2 中密度與折射率最高者）。" }
+];
+
+let currentCards = [...allFlashcards];
+let currentIndex = 0;
+
+function renderCard() {
+  const stage = document.getElementById('fcStage');
+  stage.classList.remove('flipped');
+  const card = currentCards[currentIndex];
+  document.getElementById('fcCat').textContent = card.tag;
+  document.getElementById('fcQ').innerHTML = card.q;
+  document.getElementById('fcA').innerHTML = card.a;
+  document.getElementById('fcCounter').textContent = `${currentIndex + 1} / ${currentCards.length}`;
+}
+
+function flipCard() {
+  document.getElementById('fcStage').classList.toggle('flipped');
+}
+
+function nextCard() {
+  currentIndex = (currentIndex + 1) % currentCards.length;
+  renderCard();
+}
+
+function prevCard() {
+  currentIndex = (currentIndex - 1 + currentCards.length) % currentCards.length;
+  renderCard();
+}
+
+function filterFlashcards() {
+  const val = document.getElementById('fcCategory').value;
+  currentCards = val === 'all' ? [...allFlashcards] : allFlashcards.filter(c => c.cat === val);
+  currentIndex = 0;
+  renderCard();
+}
+
+function shuffleCards() {
+  for (let i = currentCards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [currentCards[i], currentCards[j]] = [currentCards[j], currentCards[i]];
+  }
+  currentIndex = 0;
+  renderCard();
+}
+
+// Quiz Bank (18 questions)
+const quizBank = [
+  {
+    q: "已知葡萄糖平衡後比旋光度為 +52.5°，某葡萄糖溶液以 20 cm（2 dm）貯液管測得旋光度為 +5.25°，求該溶液濃度（% w/v）為何？",
+    opts: ["2.5%", "5.0%", "10.0%", "52.5%"],
+    ans: 1,
+    exp: "代入公式 [α] = 100a / (lc) → +52.5 = (100 × 5.25) / (2 × c) → c = 525 / 105 = 5.0% (g/100 mL)。"
+  },
+  {
+    q: "關於對掌分子與旋光性的敘述，下列何者「錯誤」？",
+    opts: [
+      "不對稱碳原子是指碳的四個鍵各連接不同的原子團",
+      "R 型異構物必為右旋性（+），S 型異構物必為左旋性（-）",
+      "外消旋化合物由 50% R 型與 50% S 型等莫耳混合，不具光學活性",
+      "S-penicillamine 可治療慢性關節炎，但 R-型不具療效甚至有劇毒"
+    ],
+    ans: 1,
+    exp: "R/S 絕對組態與右旋（+）/左旋（-）無必然關係，R 型可能順時針或逆時針偏轉。"
+  },
+  {
+    q: "葡萄糖水溶液加入氨試液可加速變旋作用（mutarotation）達到平衡，平衡時 α-glucose 與 β-glucose 的比例各為多少？",
+    opts: [
+      "α-glucose 50%、β-glucose 50%",
+      "α-glucose 64%、β-glucose 36%",
+      "α-glucose 36%、β-glucose 64%",
+      "α-glucose 80%、β-glucose 20%"
+    ],
+    ans: 2,
+    exp: "平衡時 α-glucose 占 36%（[α]=+112.2°），β-glucose 占 64%（[α]=+18.7°），加權平均約 +52.36°（約 +52.5°～53°）。"
+  },
+  {
+    q: "下列常見物質的比旋光度測定結果中，何者使平面偏極光「向左旋轉（負值）」？",
+    opts: [
+      "蔗糖（Sucrose）水溶液",
+      "麥芽醣（Maltose）水溶液",
+      "左旋醣（Fructose）水溶液",
+      "樟腦（Camphor）乙醇溶液"
+    ],
+    ans: 2,
+    exp: "表 10-1 中左旋的物質為左旋醣/果糖（-93.0°）與硫酸金雞鈉鹼（-57.5°）；蔗糖（+66.5°）、麥芽醣（+136.9°）、樟腦（+43.8°）皆為右旋。"
+  },
+  {
+    q: "依中華藥典與實驗規範測定旋光度時，下列操作何者正確？",
+    opts: [
+      "僅需在測定前以溶劑作一次空白校正即可",
+      "若待測液略有混懸小粒，過濾後應收集初濾液直接測定",
+      "標準光源為鈉光譜 D 線（589.3 nm），讀數至 0.01° 並取 3 次平均",
+      "貯液管長度預設為 10 dm"
+    ],
+    ans: 2,
+    exp: "測定「前後」皆須作空白校正；若有混懸過濾後須「棄去初濾液」；貯液管長度預設為 1 dm（100 mm）。"
+  },
+  {
+    q: "旋光計（Polarimeter）中，能將普通非極化光轉變為單一平面偏極光的尼可偏極鏡（Nicol prism），是由下列何種礦物製成？",
+    opts: [
+      "氟化鈣（螢石）",
+      "冰島閃鋅礦石（Iceland spar，方解石）",
+      "溴化鉀（KBr）",
+      "氯化鈉（NaCl）"
+    ],
+    ans: 1,
+    exp: "尼可偏極鏡（Nicol prism）是由冰島閃鋅礦石（Iceland spar，方解石）製成。"
+  },
+  {
+    q: "旋光計的「半影角（Half-shadow angle）」是利用下列何種元件遮住起偏鏡環狀開口的一半所產生？",
+    opts: [
+      "薄石英板（使相位改變半波長）",
+      "磨砂玻璃板",
+      "Amici 補償稜鏡",
+      "硫酸銅濾光片"
+    ],
+    ans: 0,
+    exp: "環狀開口 C 有一半被薄石英板遮住，使通過光線相位改變半波長而產生兩束偏極光，其夾角 2X 即為半影角。"
+  },
+  {
+    q: "以純水校正阿培氏折射計（Abbe Refractometer）時，20°C 與 25°C 的標準折射率分別為何？",
+    opts: [
+      "20°C 為 1.3325；25°C 為 1.3330",
+      "20°C 為 1.3330；25°C 為 1.3325",
+      "20°C 為 1.3300；25°C 為 1.3350",
+      "20°C 為 1.5010；25°C 為 1.4968"
+    ],
+    ans: 1,
+    exp: "純水在 20°C 時折射率為 1.3330，25°C 時為 1.3325；溫度每上升 1°C，折射率下降 0.0004。"
+  },
+  {
+    q: "測定液體折射率時，若溫度上升 2°C，折射率數值會如何變化？",
+    opts: [
+      "上升 0.0008",
+      "下降 0.0008",
+      "上升 0.0004",
+      "完全不受溫度影響"
+    ],
+    ans: 1,
+    exp: "溫度每上升 1°C，折射率下降 0.0004；故上升 2°C 會使折射率下降 0.0008。"
+  },
+  {
+    q: "阿培氏折射計可使用一般白色鎢絲燈作為光源，卻能讀出相當於鈉光 D 線（589.3 nm）的折射率，主要歸功於哪個元件？",
+    opts: [
+      "尼可偏極鏡（Nicol prism）",
+      "補償稜鏡（Compensating / Amici prism）",
+      "第二漫射稜鏡（Diffusing prism）",
+      "薄石英相位板"
+    ],
+    ans: 1,
+    exp: "阿培氏折射計內部配備 Amici prism（補償稜鏡／顏色補償旋鈕），可抵消白光色散，使其相當於鈉光 D 線 589.3 nm。"
+  },
+  {
+    q: "關於阿培氏折射計各部構造與維護的敘述，下列何者「錯誤」？",
+    opts: [
+      "可測定折射率範圍為 1.300～1.700",
+      "第一稜鏡與第二稜鏡之間的標準間距為 0.2 mm",
+      "乾燥劑盒顯示紅色代表乾燥狀態良好，藍色代表已受潮",
+      "刻度劃分至小數點後第 3 位，讀值時應加上第 4 位估計值"
+    ],
+    ans: 2,
+    exp: "乾燥劑顯示「藍色」代表仍為乾燥狀態；顯示「紅色」代表已受潮失去作用，須立即更換。"
+  },
+  {
+    q: "在阿培氏折射計的「擦過入射（Grazing incidence）」條件下，入射角 i 與折射率計算公式為何？",
+    opts: [
+      "i = 0°，n = N / sin r_c",
+      "i = 45°，n = N × cos r_c",
+      "i = 90°，n = N × sin r_c",
+      "i = 90°，n = sin r_c / N"
+    ],
+    ans: 2,
+    exp: "擦過入射時入射角 i = 90°（sin 90° = 1），此時折射角達最大值稱為臨界角 r_c，折射率 n = N × sin r_c。"
+  },
+  {
+    q: "下列三種物質在藥典中測定折射率的標準溫度，何者配對正確？",
+    opts: [
+      "一般藥典 25°C、中華藥典 20°C、玫瑰油 30°C",
+      "一般藥典 20°C、中華藥典 25°C、玫瑰油 30°C",
+      "一般藥典 20°C、中華藥典 30°C、玫瑰油 25°C",
+      "三者皆統一規定在 20°C 測定"
+    ],
+    ans: 1,
+    exp: "一般藥典測定溫度為 20°C，中華藥典為 25°C，玫瑰油為 30°C。"
+  },
+  {
+    q: "根據原子折射率表（表 10-3），下列各原子或基團中，何者的原子折射率數值最大？",
+    opts: [
+      "F（氟）",
+      "Cl（氯）",
+      "Br（溴）",
+      "I（碘）"
+    ],
+    ans: 3,
+    exp: "鹵素原子折射率隨原子量增加而大增：F (1.0) < Cl (5.967) < Br (8.865) < I (13.900)。"
+  },
+  {
+    q: "關於含氮基團的原子折射率大小比較，下列何者正確？",
+    opts: [
+      "第一脂肪族胺 > 第二脂肪族胺 > 第三脂肪族胺",
+      "脂肪族胺 > 芳香族胺",
+      "第三芳香族胺 > 第二芳香族胺 > 第一芳香族胺",
+      "醯胺 > 芳香族硝基（NO2）"
+    ],
+    ans: 2,
+    exp: "芳香族胺（3.21 / 3.59 / 4.36）> 脂肪族胺（2.322 / 2.499 / 2.840），且三級 > 二級 > 一級；芳香族硝基高達 7.30。"
+  },
+  {
+    q: "根據有機物折射率表（表 10-2），二甲苯三種異構物的折射率（n<sub>D</sub><sup>20</sup>）由大到小排列為何？",
+    opts: [
+      "對二甲苯 > 間二甲苯 > 鄰二甲苯",
+      "鄰二甲苯 > 間二甲苯 > 對二甲苯",
+      "間二甲苯 > 鄰二甲苯 > 對二甲苯",
+      "三者折射率完全相同"
+    ],
+    ans: 1,
+    exp: "鄰二甲苯（1.50449）> 間二甲苯（1.49712）> 對二甲苯（1.49575）。"
+  },
+  {
+    q: "關於實驗室利用阿培氏折射計進行定量分析（如 NaNO<sub>3</sub> 或 KNO<sub>3</sub> 水溶液）的敘述，下列何者正確？",
+    opts: [
+      "不同濃度的同一物質，其折射率完全相同",
+      "折射率測定僅能用於定性鑑別，無法用於定量分析",
+      "製作標準曲線圖時，應配置 5 點以上已知濃度，以折射率對濃度作圖",
+      "固體樣本可直接放在稜鏡上測量，不需溶於溶劑"
+    ],
+    ans: 2,
+    exp: "定量分析需配製 5 點以上標準品作出「折射率對濃度」標準曲線；固體須先溶於相同溶劑並配成相同濃度才能比對。"
+  },
+  {
+    q: "比較散瞳作用（Mydriatic）效力時，下列何者正確？",
+    opts: [
+      "右旋 hyoscyamine > 左旋 hyoscyamine",
+      "左旋 hyoscyamine > 光學不活性 atropine",
+      "光學不活性 atropine > 左旋 hyoscyamine",
+      "兩者不具任何散瞳活性差異"
+    ],
+    ans: 1,
+    exp: "左旋（l-）hyoscyamine 的瞳孔擴散作用大於光學不活性的 atropine。"
+  }
+];
+
+let currentQuiz = [];
+let score = 0;
+
+function generateQuiz() {
+  score = 0;
+  document.getElementById('quizScore').textContent = `得分：0 / 10`;
+  const shuffled = [...quizBank].sort(() => Math.random() - 0.5);
+  currentQuiz = shuffled.slice(0, 10);
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+
+  currentQuiz.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-item';
+    let optsHtml = item.opts.map((opt, oIdx) => 
+      `<button class="opt-btn" onclick="checkAnswer(${idx}, ${oIdx}, this)">${String.fromCharCode(65+oIdx)}. ${opt}</button>`
+    ).join('');
+
+    div.innerHTML = `
+      <div class="quiz-q">${idx + 1}. ${item.q}</div>
+      <div class="quiz-options" id="qOpts-${idx}">${optsHtml}</div>
+      <div class="quiz-exp" id="qExp-${idx}">💡 <strong>解析：</strong>${item.exp}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function checkAnswer(qIdx, oIdx, btn) {
+  const parent = document.getElementById(`qOpts-${qIdx}`);
+  const buttons = parent.querySelectorAll('.opt-btn');
+  const item = currentQuiz[qIdx];
+
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === item.ans) b.classList.add('correct');
+  });
+
+  if (oIdx === item.ans) {
+    score++;
+    document.getElementById('quizScore').textContent = `得分：${score} / 10`;
+  } else {
+    btn.classList.add('wrong');
+  }
+  document.getElementById(`qExp-${qIdx}`).style.display = 'block';
+}
+
+// Init
+renderCard();
+generateQuiz();
+</script>
+</body>
+</html>
