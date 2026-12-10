@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>藥物分析學：UV & Vis 光譜分析國考互動複習系統</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    /* 3D 翻牌字卡動畫樣式 */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .flashcard-inner {
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .formula-box {
+      font-family: 'Times New Roman', Georgia, serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列 -->
+  <header class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-teal-800 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="bg-teal-400/20 text-teal-200 border border-teal-400/30 text-xs font-semibold px-2.5 py-0.5 rounded-full">KMU 藥學系國考衝刺</span>
+            <span class="text-indigo-200 text-xs">依據柯黃盛老師 127 頁簡報嚴格整理</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">
+            藥物分析學：UV & Vis 光譜分析互動複習系統
+          </h1>
+        </div>
+        <!-- 主功能分頁切換按鈕 -->
+        <nav class="flex bg-indigo-950/50 p-1 rounded-xl border border-indigo-700/50 self-start md:self-auto">
+          <button onclick="switchMainTab('tables')" id="tab-tables" class="main-tab-btn px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all bg-white text-indigo-900 shadow-sm flex items-center gap-1.5">
+            <span>📊</span> 分類對照表
+          </button>
+          <button onclick="switchMainTab('flashcards')" id="tab-flashcards" class="main-tab-btn px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all text-indigo-100 hover:text-white flex items-center gap-1.5">
+            <span>🗂️</span> 翻牌字卡
+          </button>
+          <button onclick="switchMainTab('quiz')" id="tab-quiz" class="main-tab-btn px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all text-indigo-100 hover:text-white flex items-center gap-1.5">
+            <span>✍️</span> 隨機小測驗
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== 分頁 1：分類對照表 ==================== -->
+    <section id="section-tables" class="space-y-6">
+      <!-- 子分類篩選標籤 -->
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+            <span class="w-2 h-6 bg-teal-600 rounded-full"></span>
+            核心考點分類對照表
+          </h2>
+          <div class="relative w-full sm:w-64">
+            <input type="text" id="tableSearchInput" onkeyup="filterTableContent()" placeholder="搜尋關鍵字 (如: Quartz, 紅移, 540...)" class="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <span class="absolute left-3 top-2 text-slate-400 text-sm">🔍</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchSubTable('em')" id="subbtn-em" class="sub-table-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition">
+            (a) 電磁波光譜與能量
+          </button>
+          <button onclick="switchSubTable('inst')" id="subbtn-inst" class="sub-table-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            (b) 儀器構造與元件
+          </button>
+          <button onclick="switchSubTable('trans')" id="subbtn-trans" class="sub-table-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            (c) 電子躍遷與光譜位移
+          </button>
+          <button onclick="switchSubTable('color')" id="subbtn-color" class="sub-table-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            (d) 比色法與藥典應用
+          </button>
+          <button onclick="switchSubTable('beer')" id="subbtn-beer" class="sub-table-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            (e) Beer-Lambert 公式與換算器
+          </button>
+        </div>
+      </div>
+
+      <!-- (a) 電磁波光譜與能量/波長/分子影響對照表 -->
+      <div id="subtable-em" class="sub-table-panel space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-2xl">
+            <div class="text-xs font-bold text-indigo-600 uppercase tracking-wider">量子能量與波長關係</div>
+            <div class="text-xl font-bold text-indigo-950 mt-1 formula-box">E = hν = hC / λ</div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              • <strong>h (Planck's constant)</strong> = 6.6256 × 10<sup>-27</sup> erg·sec<br>
+              • <strong>C (真空光速)</strong> = 3 × 10<sup>10</sup> cm/sec<br>
+              • <strong>國考必考：</strong>波長 (λ) 越短，頻率 (ν) 與波數越高，能量 (E) 越大！能量與強度無關。
+            </p>
+          </div>
+          <div class="bg-teal-50 border border-teal-100 p-4 rounded-2xl">
+            <div class="text-xs font-bold text-teal-700 uppercase tracking-wider">波數 (Wavenumber) 單位換算</div>
+            <div class="text-xl font-bold text-teal-950 mt-1 formula-box">波數 (cm<sup>-1</sup>) = 10<sup>7</sup> / λ(nm) = 10<sup>4</sup> / μm</div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              • 1 cm = 10 mm = 10<sup>4</sup> μm = 10<sup>7</sup> nm = 10<sup>8</sup> Å<br>
+              • <strong>簡報例題：</strong>2000 cm<sup>-1</sup> = 5000 nm = 5 μm = 50,000 Å<br>
+              • <strong>簡報例題：</strong>280 nm 輻射能 = 7.09 × 10<sup>-12</sup> erg
+            </p>
+          </div>
+          <div class="bg-amber-50 border border-amber-100 p-4 rounded-2xl">
+            <div class="text-xs font-bold text-amber-700 uppercase tracking-wider">分子內在能量與光譜交互作用</div>
+            <div class="text-base font-bold text-amber-950 mt-1">電子能(100) ＞ 振動能(1) ＞ 轉動能(0.01)</div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              • <strong>移動能 (Translational energy, E<sub>t</sub>)：</strong>受溫度影響，<strong>與分光吸光度測定法無關</strong>！<br>
+              • <strong>三種交互作用：</strong>Absorption (吸收)、Emission (放射)、Scattering (散射，無能量轉移)。
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse searchable-table">
+              <thead>
+                <tr class="bg-slate-800 text-white text-xs sm:text-sm">
+                  <th class="p-3.5 font-semibold">電磁輻射區域</th>
+                  <th class="p-3.5 font-semibold">波長範圍 (Wavelength)</th>
+                  <th class="p-3.5 font-semibold">能量與波數特徵</th>
+                  <th class="p-3.5 font-semibold">對原子/分子之影響 (躍遷型態)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-indigo-900">Gamma-ray (γ-射線)</td>
+                  <td class="p-3.5 font-mono">5 × 10<sup>-5</sup> ~ 0.14 nm</td>
+                  <td class="p-3.5">能量最高、波長最短</td>
+                  <td class="p-3.5">原子核能階變化 (Nuclear transition)</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-indigo-900">X-ray (X-射線)</td>
+                  <td class="p-3.5 font-mono">0.01 ~ 10 nm</td>
+                  <td class="p-3.5">高能量</td>
+                  <td class="p-3.5">內層電子躍遷 (Inner-shell electrons)</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-indigo-900">Vacuum UV (真空紫外光)</td>
+                  <td class="p-3.5 font-mono">10 ~ 180 nm (或 &lt; 200 nm)</td>
+                  <td class="p-3.5">易被空氣中 O<sub>2</sub> 吸收，需抽真空</td>
+                  <td class="p-3.5">鍵結電子 (σ → σ* 單鍵斷裂、n → σ*)</td>
+                </tr>
+                <tr class="bg-indigo-50/60 hover:bg-indigo-50">
+                  <td class="p-3.5 font-bold text-indigo-700">UV (近紫外光 / 石英紫外光)</td>
+                  <td class="p-3.5 font-mono font-bold text-indigo-700">200 ~ 380 nm (常用 200-400 nm)</td>
+                  <td class="p-3.5">50,000 ~ 26,300 cm<sup>-1</sup>；靈敏度 1~10 ppm (μg/mL)</td>
+                  <td class="p-3.5 font-medium">外層價電子躍遷 (Valence electrons：<strong>π → π*</strong> 與 <strong>n → π*</strong>)</td>
+                </tr>
+                <tr class="bg-teal-50/60 hover:bg-teal-50">
+                  <td class="p-3.5 font-bold text-teal-700">Visible (可見光 / 比色法)</td>
+                  <td class="p-3.5 font-mono font-bold text-teal-700">380 ~ 780 nm (或 400-800 nm)</td>
+                  <td class="p-3.5">紫光(400nm)能量高；紅光(700nm)能量低</td>
+                  <td class="p-3.5 font-medium">外層價電子躍遷 (高共軛系統或有色錯合物)</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-slate-800">Near-IR (近紅外光)</td>
+                  <td class="p-3.5 font-mono">780 ~ 2,500 nm (0.78 ~ 2.5 μm)</td>
+                  <td class="p-3.5">倍頻與合頻區</td>
+                  <td class="p-3.5">分子振動與轉動 (Overtone)</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-slate-800">Infrared (IR 紅外光)</td>
+                  <td class="p-3.5 font-mono">2.5 ~ 25 μm (2,500 ~ 25,000 nm)</td>
+                  <td class="p-3.5 font-mono">4,000 ~ 400 cm<sup>-1</sup> (指紋區 1300-600)</td>
+                  <td class="p-3.5">分子振動與轉動 (伸縮 Stretching & 彎曲 Bending)</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-slate-800">Microwave (微波)</td>
+                  <td class="p-3.5 font-mono">7.5×10<sup>5</sup> ~ 3.75×10<sup>6</sup> nm (至 30 cm)</td>
+                  <td class="p-3.5">低能量</td>
+                  <td class="p-3.5">分子純轉動 (Molecular rotation)</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-slate-800">Radio wave (無線電波)</td>
+                  <td class="p-3.5 font-mono">0.6 ~ 10 m</td>
+                  <td class="p-3.5">能量最低、波長最長</td>
+                  <td class="p-3.5">核子自旋態改變 (NMR 核磁共振原理)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- (b) 儀器構造與元件對照表 -->
+      <div id="subtable-inst" class="sub-table-panel hidden space-y-5">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-indigo-600 mb-2">分光光度計光路順序 (Components of Spectrophotometer)</div>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-bold">
+            <span class="px-3 py-2 bg-amber-100 text-amber-900 rounded-xl border border-amber-200">1. Source (光源)</span>
+            <span class="text-slate-400">➔</span>
+            <span class="px-3 py-2 bg-indigo-100 text-indigo-900 rounded-xl border border-indigo-200">2. Monochromator (單色器)</span>
+            <span class="text-slate-400">➔</span>
+            <span class="px-3 py-2 bg-teal-100 text-teal-900 rounded-xl border border-teal-200">3. Sample (貯液管樣品室)</span>
+            <span class="text-slate-400">➔</span>
+            <span class="px-3 py-2 bg-purple-100 text-purple-900 rounded-xl border border-purple-200">4. Detector (偵測器)</span>
+            <span class="text-slate-400">➔</span>
+            <span class="px-3 py-2 bg-slate-100 text-slate-800 rounded-xl border border-slate-200">5. Amplifier & Readout</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse searchable-table">
+              <thead>
+                <tr class="bg-slate-800 text-white text-xs sm:text-sm">
+                  <th class="p-3.5 font-semibold">儀器構造</th>
+                  <th class="p-3.5 font-semibold">元件名稱 (英文必背)</th>
+                  <th class="p-3.5 font-semibold">適用光譜區 / 波長</th>
+                  <th class="p-3.5 font-semibold">國考重點與特性比較</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-amber-800" rowspan="4">1. 光源<br>(Radiation Source)</td>
+                  <td class="p-3.5 font-bold">Deuterium arc lamp (D<sub>2</sub> lamp 氘燈) / 氫燈</td>
+                  <td class="p-3.5 font-mono text-indigo-700 font-semibold">UV 區 (190 ~ 350 nm)</td>
+                  <td class="p-3.5">提供連續紫外光譜，強度高且穩定。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold">Tungsten lamp (鎢絲燈) / Quartz halogen lamp</td>
+                  <td class="p-3.5 font-mono text-teal-700 font-semibold">Visible 區 (350 ~ 900 nm)</td>
+                  <td class="p-3.5">可見光光譜分析最常用之光源。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold">Mercury arc lamp (汞弧燈)</td>
+                  <td class="p-3.5 font-mono">UV 區特定譜線</td>
+                  <td class="p-3.5"><strong>國考必考：</strong>用於分光光度計<strong>波長刻度表之校正</strong>！</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold">Glow bars / Ceramic rod (陶瓷棒)</td>
+                  <td class="p-3.5 font-mono">Infrared (IR 紅外光區)</td>
+                  <td class="p-3.5">通電加熱後發光，作為紅外光光源。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-indigo-800" rowspan="2">2. 單色器<br>(Monochromator)</td>
+                  <td class="p-3.5 font-bold">Diffraction grating (繞射光柵)</td>
+                  <td class="p-3.5">UV / Vis / IR 皆常用</td>
+                  <td class="p-3.5"><strong>最常使用！</strong>具備：(1) 較高色散率 (Higher dispersion)；(2) <strong>線性色散 (Linear dispersion)</strong>。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold">Prism (稜鏡)</td>
+                  <td class="p-3.5">UV (石英稜鏡) / Vis (玻璃)</td>
+                  <td class="p-3.5">色散為<strong>非線性 (Nonlinear)</strong>，短波長區色散較大、長波長區較小。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-teal-800" rowspan="3">3. 貯液管材質<br>(Sample Cell / Cuvette)</td>
+                  <td class="p-3.5 font-bold text-indigo-700">Quartz (石英 / 熔融矽)</td>
+                  <td class="p-3.5 font-mono font-bold text-indigo-700">UV 區 (200 ~ 380 nm)</td>
+                  <td class="p-3.5"><strong>國考必考：</strong>UV 測定唯一適用材質 (亦可測 Vis)，標準光徑 b = 1 cm。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-teal-700">Glass (玻璃)</td>
+                  <td class="p-3.5 font-mono font-bold text-teal-700">Visible 區 (&gt; 350 nm)</td>
+                  <td class="p-3.5">玻璃會吸收 350 nm 以下紫外光，故<strong>僅限可見光區</strong>使用。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold">NaCl / KBr (氯化鈉 / 溴化鉀)</td>
+                  <td class="p-3.5 font-mono">Infrared (IR 紅外光區)</td>
+                  <td class="p-3.5">紅外光無法穿透石英與玻璃，需用鹼金屬鹵化物鹽片 (怕水氣)。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-purple-800" rowspan="2">4. 偵測器<br>(Detector)</td>
+                  <td class="p-3.5 font-bold">Photomultiplier tube (PMT 光電倍增管) / Phototube</td>
+                  <td class="p-3.5 font-mono">UV - Vis 區</td>
+                  <td class="p-3.5">利用光電效應將光子訊號逐級放大轉換為電流，靈敏度極高。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold">Thermocouple (熱電偶)</td>
+                  <td class="p-3.5 font-mono">Infrared (IR 紅外光區)</td>
+                  <td class="p-3.5">基於熱能吸收 (Absorption of heat) 產生溫差電動勢。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-slate-800">5. 儀器校正<br>(Calibration)</td>
+                  <td class="p-3.5 font-bold">波長校正 vs 吸光度校正</td>
+                  <td class="p-3.5">藥典規定</td>
+                  <td class="p-3.5">• <strong>波長校正：</strong>汞弧燈或氧化鈥玻璃 (Holmium oxide)，最大吸收波長誤差超過 <strong>± 1 nm</strong> 需校正。<br>• <strong>吸光度校正：</strong>已知透射率之<strong>鉻酸鉀標準溶液 (K<sub>2</sub>CrO<sub>4</sub>)</strong>。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- (c) 電子躍遷能階與光譜位移術語對照表 -->
+      <div id="subtable-trans" class="sub-table-panel hidden space-y-5">
+        <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-2xl border border-indigo-100">
+          <h3 class="text-sm font-bold text-indigo-900 mb-1">電子躍遷能量大小順序 (由大到小)</h3>
+          <div class="text-base sm:text-lg font-extrabold text-indigo-700 font-mono">
+            σ → σ* (&lt;150 nm) ＞ σ → π* ＞ n → σ* (150~200 nm) ＞ π → π* (200~250 nm) ＞ n → π* (250~400 nm)
+          </div>
+          <p class="text-xs text-slate-600 mt-1">※ 躍遷所需能量越大，吸收波長 (λ) 越短！一般 UV-Vis (200-400 nm) 主要觀測 <strong>π → π*</strong> 與 <strong>n → π*</strong>。</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse searchable-table">
+              <thead>
+                <tr class="bg-slate-800 text-white text-xs sm:text-sm">
+                  <th class="p-3.5 font-semibold">躍遷類型 / 術語</th>
+                  <th class="p-3.5 font-semibold">英文名稱</th>
+                  <th class="p-3.5 font-semibold">波長 / 強度 (ε) 特徵</th>
+                  <th class="p-3.5 font-semibold">代表化合物與國考重點解析</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-slate-800">σ → σ* 躍遷</td>
+                  <td class="p-3.5 font-mono">Sigma to Sigma star</td>
+                  <td class="p-3.5 font-mono">&lt; 150 nm (Vacuum UV)</td>
+                  <td class="p-3.5">飽和烷類單鍵 (如 C-H, C-C)，能量極高會造成鍵結斷裂，<strong>一般 UV 光譜無法觀測</strong>。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-slate-800">n → σ* 躍遷</td>
+                  <td class="p-3.5 font-mono">Nonbonding to Sigma star</td>
+                  <td class="p-3.5 font-mono">150 ~ 200 nm (通常 &lt; 200 nm)</td>
+                  <td class="p-3.5">含未鍵結電子 (N, O, S, 鹵素) 之<strong>飽和化合物</strong>，如 H<sub>2</sub>O, NH<sub>3</sub>, Ethanol (醇), Ether (醚), Amine (胺), CH<sub>2</sub>Cl<sub>2</sub>。</td>
+                </tr>
+                <tr class="bg-indigo-50/50 hover:bg-indigo-50">
+                  <td class="p-3.5 font-bold text-indigo-800">π → π* 躍遷</td>
+                  <td class="p-3.5 font-mono">Pi to Pi star</td>
+                  <td class="p-3.5 font-mono">200 ~ 250 nm (共軛可延長)<br><strong>ε = 1,000 ~ 10,000 (強吸收)</strong></td>
+                  <td class="p-3.5">含雙鍵/參鍵/苯環/共軛系統之不飽和分子 (如 Alkene, Benzene, β-carotene, Hemoglobin)。<strong>定量分析最主要依據！</strong></td>
+                </tr>
+                <tr class="bg-teal-50/50 hover:bg-teal-50">
+                  <td class="p-3.5 font-bold text-teal-800">n → π* 躍遷</td>
+                  <td class="p-3.5 font-mono">Nonbonding to Pi star</td>
+                  <td class="p-3.5 font-mono">250 ~ 400 nm (所需能量最低)<br><strong>ε = 10 ~ 100 (弱吸收)</strong></td>
+                  <td class="p-3.5">同時具未鍵結電子與不飽和鍵，如<strong>飽和醛類、酮類 (C=O, ~280 nm)</strong>、偶氮 (-N=N-)、硝基 (-NO<sub>2</sub>)。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-purple-800">發色團 vs 助色團</td>
+                  <td class="p-3.5 font-mono">Chromophore vs Auxochrome</td>
+                  <td class="p-3.5">發色團自身有吸收；助色團自身無吸收</td>
+                  <td class="p-3.5">• <strong>Chromophore (發色團)：</strong>具不飽和共價鍵之官能基 (C=C, C=O, N=N, NO<sub>2</sub>, 苯環)。<br>• <strong>Auxochrome (助色團)：</strong>具孤對電子之飽和基團 (<strong>-OH, -SH, -NH<sub>2</sub>, -Cl, -Br, -I</strong>)，接上發色團會產生<strong>紅移 + 增色</strong>。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-rose-700">紅移 (長波移動)</td>
+                  <td class="p-3.5 font-mono font-bold text-rose-700">Bathochromic shift (Red shift)</td>
+                  <td class="p-3.5">λ<sub>max</sub> 變長 (能量變低)</td>
+                  <td class="p-3.5">共軛雙鍵增加 (如 Polyenes)、接助色團、或 <strong>Phenol 加 NaOH 變成 Phenolate ion (270 → 287 nm)</strong>。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-blue-700">藍移 (短波移動)</td>
+                  <td class="p-3.5 font-mono font-bold text-blue-700">Hypsochromic shift (Blue shift)</td>
+                  <td class="p-3.5">λ<sub>max</sub> 變短 (能量變高)</td>
+                  <td class="p-3.5">共軛破壞或孤對電子質子化，如 <strong>Aniline 加 HCl 變成 Anilinium ion (280 → 254 nm)</strong>。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-emerald-700">增色效應 vs 減色效應</td>
+                  <td class="p-3.5 font-mono">Hyperchromic vs Hypochromic</td>
+                  <td class="p-3.5">ε<sub>max</sub> 增大 vs ε<sub>max</sub> 減小</td>
+                  <td class="p-3.5">• <strong>Hyperchromic (增色)：</strong>吸收強度增加 (如 Phenol 加鹼 ε 由 1,450 → 2,600)。<br>• <strong>Hypochromic (減色)：</strong>吸收強度降低 (如 Aniline 加酸 ε 由 1,430 → 160)。</td>
+                </tr>
+                <tr class="bg-amber-50/50 hover:bg-amber-50">
+                  <td class="p-3.5 font-bold text-amber-900">pH 效應與 pKa 測定</td>
+                  <td class="p-3.5 font-mono">pKa = pH + log[(A<sub>i</sub> - A)/(A - A<sub>u</sub>)]</td>
+                  <td class="p-3.5">測定 pH 需選在 <strong>pKa ± 1</strong> 範圍內</td>
+                  <td class="p-3.5">• <strong>Phenylephrine (含酚基)：</strong>0.1M NaOH (解離態 A<sub>i</sub>) 紅移且增色 (292 nm)。<br>• <strong>Procaine (含芳香胺)：</strong>0.1M HCl (質子化) 藍移且減色。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- (d) 比色法互補色與藥典定量應用實例表 -->
+      <div id="subtable-color" class="sub-table-panel hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- 左側：互補色對照表 -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-teal-800 text-white px-4 py-3 font-bold text-sm">
+              可見光吸收波長與觀察互補色對照表 (簡報第 88 頁)
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse searchable-table text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <th class="p-3 font-semibold">吸收波長 (nm)</th>
+                    <th class="p-3 font-semibold">被吸收之光色</th>
+                    <th class="p-3 font-semibold">肉眼觀察色 (互補色)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr>
+                    <td class="p-3 font-mono font-bold">380 - 450 nm</td>
+                    <td class="p-3"><span class="inline-block w-3 h-3 rounded-full bg-purple-600 mr-1.5 align-middle"></span>Violet (紫光)</td>
+                    <td class="p-3 font-semibold text-lime-700">Yellow-green (黃綠色)</td>
+                  </tr>
+                  <tr class="bg-amber-50/40">
+                    <td class="p-3 font-mono font-bold">450 - 480 nm</td>
+                    <td class="p-3"><span class="inline-block w-3 h-3 rounded-full bg-blue-600 mr-1.5 align-middle"></span>Blue (藍光)</td>
+                    <td class="p-3 font-semibold text-amber-600">Yellow (黃色) ※Riboflavine</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-mono font-bold">480 - 490 nm</td>
+                    <td class="p-3"><span class="inline-block w-3 h-3 rounded-full bg-cyan-600 mr-1.5 align-middle"></span>Green-blue (綠藍)</td>
+                    <td class="p-3 font-semibold text-orange-600">Orange (橙色)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-mono font-bold">490 - 500 nm</td>
+                    <td class="p-3"><span class="inline-block w-3 h-3 rounded-full bg-teal-500 mr-1.5 align-middle"></span>Blue-green (藍綠)</td>
+                    <td class="p-3 font-semibold text-red-600">Red (紅色)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-mono font-bold">500 - 570 nm</td>
+                    <td class="p-3"><span class="inline-block w-3 h-3 rounded-full bg-green-600 mr-1.5 align-middle"></span>Green (綠光)</td>
+                    <td class="p-3 font-semibold text-purple-700">Purple to red-violet (紫紅)</td>
+                  </tr>
+                  <tr class="bg-blue-50/40">
+                    <td class="p-3 font-mono font-bold">570 - 590 nm</td>
+                    <td class="p-3"><span class="inline-block w-3 h-3 rounded-full bg-yellow-400 mr-1.5 align-middle"></span>Yellow (黃光)</td>
+                    <td class="p-3 font-semibold text-blue-700">Blue (藍色) ※國考常考</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-mono font-bold">590 - 620 nm</td>
+                    <td class="p-3"><span class="inline-block w-3 h-3 rounded-full bg-orange-500 mr-1.5 align-middle"></span>Orange (橙光)</td>
+                    <td class="p-3 font-semibold text-cyan-700">Green-blue (綠藍色)</td>
+                  </tr>
+                  <tr class="bg-emerald-50/40">
+                    <td class="p-3 font-mono font-bold">620 - 780 nm</td>
+                    <td class="p-3"><span class="inline-block w-3 h-3 rounded-full bg-red-600 mr-1.5 align-middle"></span>Red (紅光)</td>
+                    <td class="p-3 font-semibold text-teal-700">Blue-green (藍綠色)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 右側：藥物分析與藥典定量應用實例 -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-indigo-800 text-white px-4 py-3 font-bold text-sm">
+              藥物成分與藥典 UV/Vis 定量・定性應用彙整
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse searchable-table text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <th class="p-3 font-semibold">分析類別</th>
+                    <th class="p-3 font-semibold">藥物 / 成分 (英文)</th>
+                    <th class="p-3 font-semibold">測定波長 / 試劑與國考考點</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr>
+                    <td class="p-3 font-bold text-indigo-800">天然有色物<br>(直接比色)</td>
+                    <td class="p-3 font-semibold">Evans blue<br>Methylene blue<br>Indocyanine green</td>
+                    <td class="p-3">• Evans blue：<strong>610 nm</strong><br>• Methylene blue：<strong>663 nm</strong><br>• Indocyanine green：<strong>785 nm</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-teal-800">金屬錯合比色</td>
+                    <td class="p-3 font-semibold">Adrenaline (Epinephrine)</td>
+                    <td class="p-3">與 <strong>Iron(II) 亞鐵離子</strong>形成錯合物，於 <strong>540 nm</strong> 測定注射液含量。</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-purple-800">衍生化：腙類<br>(Hydrazone)</td>
+                    <td class="p-3 font-semibold">Metyrapone<br>Progesterone</td>
+                    <td class="p-3">含酮基 (C=O)，與 <strong>2,4-dinitrophenylhydrazine</strong> 反應生成 Hydrazone，Metyrapone 於 <strong>450 nm</strong> 測定。</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-rose-800">衍生化：席夫鹼<br>(Schiff base)</td>
+                    <td class="p-3 font-semibold">Sulfisoxazole<br>(Sulfonamides 磺胺類)</td>
+                    <td class="p-3"><strong>芳香一級胺 (Arylamine)</strong> 與 <strong>醛類 (如 Vanillin)</strong> 縮合形成 Schiff base (-HC=N-) 行分光光度測定。</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-amber-800">衍生化：重氮偶合<br>(Diazo coupling)</td>
+                    <td class="p-3 font-semibold">芳香胺類 (Arylamines)<br>Bilirubin (膽紅質)</td>
+                    <td class="p-3">• 芳香胺加 NaNO<sub>2</sub>/HCl 重氮化，再與 <strong>N-(1-naphthyl)ethylenediamine</strong> 或 β-naphthol 偶合。<br>• Bilirubin 生成 Azobilirubin 於 <strong>600 nm</strong> 測定。</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-emerald-800">藥典特殊顯色</td>
+                    <td class="p-3 font-semibold">Steroids (類固醇)<br>Berberine chloride</td>
+                    <td class="p-3">• 類固醇具 α-ketol 側鏈，加 <strong>Blue tetrazolium</strong> 行可見光吸光度法。<br>• 藥典直接 UV 測定：Griseofulvin、Vitamin A、Folic acid、Cyanocobalamin。</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-slate-800">UV 定量與鑑別</td>
+                    <td class="p-3 font-semibold">Acetaminophen (244 nm)<br>Hydrocortisone vs Betamethasone</td>
+                    <td class="p-3">• Acetaminophen：比例對照法 10C(A<sub>u</sub>/A<sub>s</sub>)。<br>• Hydrocortisone 與 Betamethasone 可藉由 UV 吸收光譜形狀作<strong>定性鑑別</strong>；Ethambutol HCl 與 Iodoform 無共軛發色團<strong>不適合 UV 檢測</strong>。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- (e) Beer-Lambert Law 相關公式與單位換算速查表 -->
+      <div id="subtable-beer" class="sub-table-panel hidden space-y-5">
+        <!-- 互動式小工具：即時換算器 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- 工具 1：%T 與 A 互換 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-indigo-200">
+            <h3 class="text-base font-bold text-indigo-900 flex items-center gap-2 mb-3">
+              <span>🧮</span> 互動工具 1：透光率 (%T) 與吸光度 (A) 即時換算
+            </h3>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">透光率 %T (0.01 ~ 100)</label>
+                <input type="number" id="calc-t" value="53" step="any" oninput="convertTtoA()" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">吸光度 Absorbance (A)</label>
+                <input type="number" id="calc-a" value="0.2757" step="any" oninput="convertAtoT()" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+              </div>
+            </div>
+            <div id="calc-ta-formula" class="mt-3 p-2.5 bg-indigo-50 rounded-xl text-xs text-indigo-800 font-mono">
+              公式：A = 2 - log(%T) = 2 - log(53) = 0.2757
+            </div>
+          </div>
+
+          <!-- 工具 2：ε、a 與 E(1%, 1cm) 互換 -->
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-teal-200">
+            <h3 class="text-base font-bold text-teal-900 flex items-center gap-2 mb-3">
+              <span>🧪</span> 互動工具 2：莫耳吸光係數 (ε) 與比吸光度 (E<sup>1%</sup><sub>1cm</sub>) 換算
+            </h3>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">分子量 (MW)</label>
+                <input type="number" id="calc-mw" value="240" oninput="convertCoeff('mw')" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-mono text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">比吸光度 E<sup>1%</sup><sub>1cm</sub></label>
+                <input type="number" id="calc-e1" value="11.25" oninput="convertCoeff('e1')" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-mono text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">莫耳係數 ε</label>
+                <input type="number" id="calc-eps" value="270" oninput="convertCoeff('eps')" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-mono text-sm">
+              </div>
+            </div>
+            <div id="calc-coeff-formula" class="mt-3 p-2.5 bg-teal-50 rounded-xl text-xs text-teal-800 font-mono">
+              換算：a = E(1%,1cm)/10 = 1.125；ε = a × MW = 270
+            </div>
+          </div>
+        </div>
+
+        <!-- Beer-Lambert 公式速查表 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse searchable-table text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-800 text-white">
+                  <th class="p-3.5 font-semibold">定律 / 參數名稱</th>
+                  <th class="p-3.5 font-semibold">核心公式</th>
+                  <th class="p-3.5 font-semibold">各符號單位 (國考超級陷阱區！)</th>
+                  <th class="p-3.5 font-semibold">說明與應用</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-indigo-900">透光率 (Transmittance, T)</td>
+                  <td class="p-3.5 font-mono font-bold">T = I / I<sub>0</sub><br>%T = (I / I<sub>0</sub>) × 100%</td>
+                  <td class="p-3.5">無單位 (0 ~ 1 或 0% ~ 100%)</td>
+                  <td class="p-3.5">Bouguer's (Lambert's) law：與光徑 b 呈指數遞減關係。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-indigo-900">吸光度 (Absorbance, A)</td>
+                  <td class="p-3.5 font-mono font-bold">A = -log T = log(1/T) = log(I<sub>0</sub>/I)<br>A = 2 - log(%T)</td>
+                  <td class="p-3.5"><strong>無單位 (Dimensionless)</strong></td>
+                  <td class="p-3.5">與光徑 b 及濃度 c 成正比。記憶點：%T=10% → A=1；%T=1% → A=2。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-teal-900">吸光率 (Absorptivity, a)</td>
+                  <td class="p-3.5 font-mono font-bold">A = a × b × c</td>
+                  <td class="p-3.5">b：<strong>cm</strong><br>c：<strong>g / L</strong> (或 g/1000mL)<br>a：L · g<sup>-1</sup> · cm<sup>-1</sup></td>
+                  <td class="p-3.5">與濃度、光徑無關，但會受<strong>波長、溶劑、溫度、pH</strong>影響。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-teal-900">莫耳吸光係數 (ε)<br>(Molar absorptivity)</td>
+                  <td class="p-3.5 font-mono font-bold">A = ε × b × c<br>ε = a × MW</td>
+                  <td class="p-3.5">b：<strong>cm</strong> (常考陷阱寫 mm！)<br>c：<strong>mol / L (M)</strong><br>ε：L · mol<sup>-1</sup> · cm<sup>-1</sup></td>
+                  <td class="p-3.5">又稱 Molar extinction coefficient。ε 越大，微量分析靈敏度越高。</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-3.5 font-bold text-purple-900">比吸光度 (E<sup>1%</sup><sub>1cm</sub> / A<sup>1%</sup><sub>1cm</sub>)<br>(Specific absorptivity)</td>
+                  <td class="p-3.5 font-mono font-bold">A = E<sup>1%</sup><sub>1cm</sub> × b × c<br>E<sup>1%</sup><sub>1cm</sub> = 10 × a<br>ε = E<sup>1%</sup><sub>1cm</sub> × (MW / 10)</td>
+                  <td class="p-3.5">b：<strong>1 cm</strong><br>c：<strong>% w/v (g / 100 mL)</strong></td>
+                  <td class="p-3.5">中華藥典最常用！1% w/v 為 1g/100mL (= 10 g/L)，故 E<sup>1%</sup><sub>1cm</sub> 為 a 的 10 倍。</td>
+                </tr>
+                <tr class="bg-rose-50/50 hover:bg-rose-50">
+                  <td class="p-3.5 font-bold text-rose-900">定律偏差與定量方法</td>
+                  <td class="p-3.5 font-mono font-bold">比例對照法：C<sub>u</sub> = C<sub>s</sub> × (A<sub>u</sub> / A<sub>s</sub>)<br>雙波長鑑別：A<sub>1</sub> / A<sub>2</sub> = a<sub>1</sub> / a<sub>2</sub> = 常數</td>
+                  <td class="p-3.5">高濃度時會產生<strong>負偏差</strong> (線性向下彎曲)</td>
+                  <td class="p-3.5">定量兩大法：(1) 標準曲線法 (Standard curve)；(2) 比例對照法 (Ratio comparison)。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 2：翻牌字卡 ==================== -->
+    <section id="section-flashcards" class="hidden space-y-6">
+      <!-- 頂部控制列 -->
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="filterFlashcards('all')" class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white" data-cat="all">全部字卡</button>
+          <button onclick="filterFlashcards('basic')" class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-cat="basic">基礎原理與光譜</button>
+          <button onclick="filterFlashcards('beer')" class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-cat="beer">Beer-Lambert 公式</button>
+          <button onclick="filterFlashcards('inst')" class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-cat="inst">儀器構造</button>
+          <button onclick="filterFlashcards('trans')" class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-cat="trans">電子躍遷與位移</button>
+          <button onclick="filterFlashcards('app')" class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200" data-cat="app">藥物分析與藥典</button>
+          <button onclick="filterFlashcards('review')" class="fc-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-100 text-amber-800 hover:bg-amber-200" data-cat="review">⭐ 需加強 (<span id="review-count">0</span>)</button>
+        </div>
+
+        <div class="flex items-center gap-2 self-end lg:self-auto">
+          <button onclick="shuffleFlashcards()" class="px-3 py-1.5 bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 rounded-xl text-xs font-semibold flex items-center gap-1 transition">
+            <span>🔀</span> 隨機洗牌
+          </button>
+          <span class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl" id="fc-counter">1 / 38</span>
+        </div>
+      </div>
+
+      <!-- 3D 翻牌主舞台 -->
+      <div class="max-w-2xl mx-auto">
+        <div class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer" onclick="flipCurrentCard()">
+          <div id="flashcard-inner" class="flashcard-inner relative w-full h-full transform-style-3d">
+            <!-- 正面 -->
+            <div class="backface-hidden absolute inset-0 bg-white rounded-3xl shadow-md border-2 border-indigo-100 p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fc-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">分類標籤</span>
+                <span id="fc-status-tag" class="text-xs font-semibold text-slate-400">點擊卡片翻面 ↻</span>
+              </div>
+              <div class="my-auto text-center px-2">
+                <div class="text-xs text-slate-400 uppercase tracking-widest mb-2">國考核心考點</div>
+                <h3 id="fc-front-text" class="text-xl sm:text-2xl font-bold text-slate-800 leading-snug">載入中...</h3>
+              </div>
+              <div class="text-center text-xs text-indigo-500 font-medium">
+                按空白鍵 (Space) 或點擊卡片查看解析
+              </div>
+            </div>
+
+            <!-- 背面 -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-indigo-900 to-teal-900 text-white rounded-3xl shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                <span class="text-xs font-bold text-teal-300">💡 考點解析與記憶口訣</span>
+                <span class="text-xs text-indigo-200">點擊翻回正面 ↺</span>
+              </div>
+              <div id="fc-back-text" class="my-auto text-sm sm:text-base leading-relaxed space-y-2 overflow-y-auto max-h-56 pr-1">
+                解析內容
+              </div>
+              <div class="pt-2 border-t border-white/15 flex justify-between items-center text-xs text-teal-200">
+                <span id="fc-mnemonic">記憶口訣</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部導覽與熟記標記按鈕 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-6">
+          <button onclick="prevCard()" class="px-4 py-2.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl text-sm font-semibold shadow-sm transition">
+            ← 上一張
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button onclick="markCardStatus('review')" id="btn-mark-review" class="px-4 py-2.5 bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-800 rounded-xl text-sm font-semibold transition">
+              ⚠️ 需加強
+            </button>
+            <button onclick="markCardStatus('mastered')" id="btn-mark-mastered" class="px-4 py-2.5 bg-emerald-50 border border-emerald-300 hover:bg-emerald-100 text-emerald-800 rounded-xl text-sm font-semibold transition">
+              ✅ 已熟記
+            </button>
+          </div>
+
+          <button onclick="nextCard()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold shadow-sm transition">
+            下一張 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 3：隨機小測驗 ==================== -->
+    <section id="section-quiz" class="hidden space-y-6">
+      <!-- 測驗設定面板 -->
+      <div id="quiz-setup" class="max-w-2xl mx-auto bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200 text-center space-y-6">
+        <div class="w-16 h-16 bg-indigo-100 text-indigo-700 rounded-2xl flex items-center justify-center text-3xl mx-auto">
+          📝
+        </div>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-800">藥師國考歷屆試題隨機測驗</h2>
+          <p class="text-sm text-slate-600 mt-2">
+            嚴格收錄老師簡報第 100~127 頁共 <strong>38 題</strong>真實國考題（涵蓋計算題、觀念題與中華藥典分析題），每題皆附完整推導與詳解。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+          <button onclick="startQuiz(10)" class="p-4 rounded-2xl border-2 border-indigo-100 hover:border-indigo-600 bg-indigo-50/50 hover:bg-indigo-50 transition text-center group">
+            <div class="text-lg font-bold text-indigo-900 group-hover:text-indigo-700">10 題快速練習</div>
+            <div class="text-xs text-slate-500 mt-1">適合零碎時間隨堂測驗</div>
+          </button>
+          <button onclick="startQuiz(20)" class="p-4 rounded-2xl border-2 border-teal-100 hover:border-teal-600 bg-teal-50/50 hover:bg-teal-50 transition text-center group">
+            <div class="text-lg font-bold text-teal-900 group-hover:text-teal-700">20 題模擬測驗</div>
+            <div class="text-xs text-slate-500 mt-1">完整檢視計算與觀念盲點</div>
+          </button>
+          <button onclick="startWrongQuiz()" id="btn-wrong-quiz" class="p-4 rounded-2xl border-2 border-amber-100 hover:border-amber-500 bg-amber-50/50 hover:bg-amber-50 transition text-center group">
+            <div class="text-lg font-bold text-amber-900 group-hover:text-amber-700">錯題重練 (<span id="wrong-pool-count">0</span>)</div>
+            <div class="text-xs text-slate-500 mt-1">針對答錯題目集中火力</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 測驗進行面板 -->
+      <div id="quiz-active" class="hidden max-w-3xl mx-auto space-y-5">
+        <!-- 進度條與計分 -->
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-600 mb-2">
+            <span id="quiz-progress-text">第 1 題 / 共 10 題</span>
+            <span class="text-indigo-600" id="quiz-score-text">目前得分：0</span>
+          </div>
+          <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="bg-gradient-to-r from-indigo-600 to-teal-500 h-full transition-all duration-300" style="width: 10%"></div>
+          </div>
+        </div>
+
+        <!-- 題目卡片 -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200 space-y-5">
+          <div class="flex items-center justify-between">
+            <span id="quiz-q-tag" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">簡報第 100 頁</span>
+            <span id="quiz-q-type" class="text-xs font-semibold text-indigo-600">觀念題</span>
+          </div>
+
+          <h3 id="quiz-question-text" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">
+            題目載入中...
+          </h3>
+
+          <div id="quiz-options" class="space-y-2.5">
+            <!-- 選項由 JS 動態生成 -->
+          </div>
+
+          <!-- 即時詳解區塊 -->
+          <div id="quiz-explanation" class="hidden p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div id="quiz-feedback-title" class="font-bold text-sm sm:text-base"></div>
+            <p id="quiz-explanation-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <div class="flex justify-between items-center pt-2">
+            <button onclick="resetQuizToSetup()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">
+              ✕ 結束測驗
+            </button>
+            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold shadow-sm transition">
+              下一題 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 測驗結算面板 -->
+      <div id="quiz-result" class="hidden max-w-2xl mx-auto bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-200 text-center space-y-6">
+        <div class="text-5xl">🎯</div>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-800">測驗完成！</h2>
+          <p class="text-sm text-slate-500 mt-1">以下為本次測驗成績統計</p>
+        </div>
+        <div class="bg-gradient-to-r from-indigo-50 to-teal-50 p-6 rounded-2xl border border-indigo-100">
+          <div class="text-4xl font-extrabold text-indigo-900" id="result-score-display">80 分</div>
+          <div class="text-sm text-slate-600 mt-2" id="result-detail-display">答對 8 題 / 共 10 題</div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="resetQuizToSetup()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold shadow-sm transition">
+            返回測驗大廳
+          </button>
+          <button onclick="startWrongQuiz()" id="result-retry-wrong-btn" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-sm font-semibold shadow-sm transition">
+            立即重練錯題
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+      藥物分析學 (Spectrophotometric Analysis: UV & Vis) 互動式複習網頁 • 內容嚴格擷取自高醫大藥學系簡報 (P.1–P.127)
+    </div>
+  </footer>
+
+  <!-- 訊息提示框 (取代 alert) -->
+  <div id="toast-msg" class="fixed bottom-5 right-5 bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+    提示訊息
+  </div>
+
+  <script>
+    // ==================== 工具提示函數 ====================
+    function showToast(msg) {
+      const toast = document.getElementById('toast-msg');
+      toast.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    // ==================== 主分頁切換 ====================
+    function switchMainTab(tabName) {
+      ['tables', 'flashcards', 'quiz'].forEach(t => {
+        document.getElementById(`section-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.remove('bg-white', 'text-indigo-900', 'shadow-sm');
+        btn.classList.add('text-indigo-100');
+      });
+      document.getElementById(`section-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.add('bg-white', 'text-indigo-900', 'shadow-sm');
+      activeBtn.classList.remove('text-indigo-100');
+    }
+
+    // ==================== 子表格切換與搜尋 ====================
+    function switchSubTable(subName) {
+      ['em', 'inst', 'trans', 'color', 'beer'].forEach(s => {
+        document.getElementById(`subtable-${s}`).classList.add('hidden');
+        const btn = document.getElementById(`subbtn-${s}`);
+        btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      document.getElementById(`subtable-${subName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`subbtn-${subName}`);
+      activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+      activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+    }
+
+    function filterTableContent() {
+      const query = document.getElementById('tableSearchInput').value.toLowerCase().trim();
+      const rows = document.querySelectorAll('.searchable-table tbody tr');
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(query) ? '' : 'none';
+      });
+    }
+
+    // ==================== 互動計算器邏輯 ====================
+    function convertTtoA() {
+      const tVal = parseFloat(document.getElementById('calc-t').value);
+      const formulaBox = document.getElementById('calc-ta-formula');
+      if (isNaN(tVal) || tVal <= 0 || tVal > 100) {
+        formulaBox.textContent = '請輸入 0.01 ~ 100 之間的有效透光率 (%T)';
+        return;
+      }
+      const aVal = 2 - Math.log10(tVal);
+      document.getElementById('calc-a').value = aVal.toFixed(4);
+      formulaBox.textContent = `公式：A = 2 - log(%T) = 2 - log(${tVal}) = ${aVal.toFixed(4)}`;
+    }
+
+    function convertAtoT() {
+      const aVal = parseFloat(document.getElementById('calc-a').value);
+      const formulaBox = document.getElementById('calc-ta-formula');
+      if (isNaN(aVal) || aVal < 0) {
+        formulaBox.textContent = '請輸入大於或等於 0 的吸光度 (A)';
+        return;
+      }
+      const tVal = Math.pow(10, 2 - aVal);
+      document.getElementById('calc-t').value = tVal.toFixed(2);
+      formulaBox.textContent = `公式：%T = 10^(2 - A) = 10^(2 - ${aVal}) = ${tVal.toFixed(2)}%`;
+    }
+
+    function convertCoeff(source) {
+      const mw = parseFloat(document.getElementById('calc-mw').value);
+      const e1Input = document.getElementById('calc-e1');
+      const epsInput = document.getElementById('calc-eps');
+      const formulaBox = document.getElementById('calc-coeff-formula');
+
+      if (isNaN(mw) || mw <= 0) {
+        formulaBox.textContent = '請輸入有效的分子量 (MW)';
+        return;
+      }
+
+      if (source === 'e1' || source === 'mw') {
+        const e1 = parseFloat(e1Input.value);
+        if (!isNaN(e1)) {
+          const a = e1 / 10;
+          const eps = e1 * (mw / 10);
+          epsInput.value = eps.toFixed(2);
+          formulaBox.textContent = `換算：a = E(1%,1cm)/10 = ${a.toFixed(3)}；ε = E(1%,1cm) × MW / 10 = ${eps.toFixed(2)}`;
+        }
+      } else if (source === 'eps') {
+        const eps = parseFloat(epsInput.value);
+        if (!isNaN(eps)) {
+          const a = eps / mw;
+          const e1 = a * 10;
+          e1Input.value = e1.toFixed(3);
+          formulaBox.textContent = `換算：a = ε/MW = ${a.toFixed(3)}；E(1%,1cm) = 10 × a = ${e1.toFixed(3)}`;
+        }
+      }
+    }
+
+    // ==================== 翻牌字卡資料 (38張) ====================
+    const flashcardsData = [
+      // 基礎原理與光譜
+      { id: 1, cat: 'basic', catName: '基礎原理與光譜', front: 'UV 與 Visible 光譜的標準波長範圍為何？', back: '• <strong>UV (紫外光)：</strong>200 ~ 380 nm (或 200 ~ 400 nm)<br>• <strong>Visible (可見光)：</strong>380 ~ 780 nm (或 400 ~ 800 nm)<br>• <strong>Vacuum UV (真空紫外光)：</strong>10 ~ 180 nm (或 &lt; 200 nm)', mnemonic: '口訣：UV 200-380，Vis 380-780' },
+      { id: 2, cat: 'basic', catName: '基礎原理與光譜', front: '分子的四種內在能量中，哪一種與分光吸光度測定法「無關」？', back: '<strong>移動能 (Translational energy, E<sub>t</sub>)</strong>！<br>移動能主要受「溫度」影響，與光譜吸收無關。光譜僅涉及：電子能(100) ＞ 振動能(1) ＞ 轉動能(0.01)。', mnemonic: '移動只看溫度，光譜只看電振轉 (100 : 1 : 0.01)' },
+      { id: 3, cat: 'basic', catName: '基礎原理與光譜', front: '電磁波波長 (λ)、波數 (cm⁻¹) 與能量 (E) 的換算公式？', back: '• <strong>能量公式：</strong>E = hν = hC / λ (h = 6.6256 × 10<sup>-27</sup> erg·sec)<br>• <strong>波數公式：</strong>波數 (cm<sup>-1</sup>) = 10<sup>7</sup> / λ(nm) = 10<sup>4</sup> / μm<br>• 波長越短，波數越大，能量越高！', mnemonic: '1 cm = 10⁷ nm，所以波數 = 10⁷ 除以 nm' },
+      { id: 4, cat: 'basic', catName: '基礎原理與光譜', front: '電磁波與物質的三種交互作用中，何者「沒有能量轉移」？', back: '<strong>Scattering (散射)</strong>：僅改變光的方向 (redirection of light)，沒有能量轉移。<br>• Absorption (吸收)：低能階 → 高能階<br>• Emission (放射)：高能階 → 低能階', mnemonic: '散射只轉向不轉能' },
+      { id: 5, cat: 'basic', catName: '基礎原理與光譜', front: '分光吸光度測定法相較於傳統重量法/容量法的靈敏度優勢？', back: '• <strong>分光吸光度法：</strong>0.001 ~ 0.01 mg/mL (即 <strong>1 ~ 10 μg/mL</strong> 或 <strong>1 ~ 10 ppm</strong>)<br>• 傳統重量/容量法：約 0.1 mg/mL (靈敏度差了 10~100 倍)。', mnemonic: 'UV 靈敏度在 μg/mL (ppm) 等級！' },
+      { id: 6, cat: 'basic', catName: '基礎原理與光譜', front: '各波段電磁波對物質造成的能階變化為何？', back: '• <strong>γ-ray：</strong>原子核能階<br>• <strong>X-ray：</strong>內層電子<br>• <strong>UV/Vis：</strong>外層鍵結價電子<br>• <strong>IR (紅外光)：</strong>分子振動與轉動<br>• <strong>Microwave：</strong>分子純轉動<br>• <strong>Radio wave (NMR)：</strong>核子自旋態', mnemonic: 'UV動外電，IR振轉，微波純轉，無線電自旋' },
+
+      // Beer-Lambert 公式
+      { id: 7, cat: 'beer', catName: 'Beer-Lambert 公式', front: '吸光度 (A) 與透光率 (T / %T) 的完整關係式？', back: '• T = I / I<sub>0</sub><br>• <strong>A = -log T = log(1/T) = log(I<sub>0</sub>/I) = 2 - log(%T)</strong><br>• 速算：T = 10% (0.1) → A = 1；T = 1% (0.01) → A = 2；T = 50% → A ≈ 0.301', mnemonic: 'A = 2 減 log(%T)' },
+      { id: 8, cat: 'beer', catName: 'Beer-Lambert 公式', front: 'Beer-Lambert Law 三種常見形式與濃度單位陷阱！', back: '1. <strong>A = a b c</strong>：c 單位為 <strong>g/L</strong>；a 為 absorptivity<br>2. <strong>A = ε b c</strong>：c 單位為 <strong>mol/L (M)</strong>；ε 為 molar absorptivity<br>3. <strong>A = E<sup>1%</sup><sub>1cm</sub> b c</strong>：c 單位為 <strong>% w/v (g/100mL)</strong><br>※ 光徑 <strong>b</strong> 的單位永遠是 <strong>cm</strong> (不是 mm)！', mnemonic: 'a配g/L，ε配M，E1%配%w/v，b永遠是cm！' },
+      { id: 9, cat: 'beer', catName: 'Beer-Lambert 公式', front: '莫耳吸光係數 (ε)、吸光率 (a) 與比吸光度 (E¹%₁cm) 的換算公式？', back: '• <strong>ε = a × MW</strong><br>• <strong>E<sup>1%</sup><sub>1cm</sub> = 10 × a</strong> (因為 1% w/v = 10 g/L)<br>• <strong>ε = E<sup>1%</sup><sub>1cm</sub> × (MW / 10)</strong>', mnemonic: 'E1% 是 a 的 10 倍；ε 是 a 乘以分子量' },
+      { id: 10, cat: 'beer', catName: 'Beer-Lambert 公式', front: '吸光率 (a) 與莫耳吸光係數 (ε) 會受哪些因素影響？不受什麼影響？', back: '• <strong>會影響：</strong>物質本質、<strong>波長 (λ)</strong>、溶劑 (Solvent)、溫度、pH 值。<br>• <strong>不影響：</strong>樣品濃度 (c)、光徑長度 (b)、入射光強度 (I<sub>0</sub>)。', mnemonic: '常數只看波長溶劑溫pH，不看濃度與光徑' },
+      { id: 11, cat: 'beer', catName: 'Beer-Lambert 公式', front: '什麼情況下會偏離 Beer-Lambert Law？偏差方向為何？', back: '當<strong>溶液濃度過高</strong>時，分子間交互作用增加，吸光度不再與濃度呈線性正比，曲線會<strong>向下彎曲 (負偏差)</strong>。', mnemonic: '高濃度會產生負偏差（線性向下彎）' },
+      { id: 12, cat: 'beer', catName: 'Beer-Lambert 公式', front: '雙波長吸光度比值 (A₁ / A₂) 有何分析用途？', back: '在固定光徑與濃度下，<strong>A<sub>1</sub> / A<sub>2</sub> = (a<sub>1</sub>bc) / (a<sub>2</sub>bc) = a<sub>1</sub> / a<sub>2</sub> = 常數</strong>。<br>此比值為化合物的固有特性，可用於<strong>藥物定性鑑別 (Identification)</strong>。', mnemonic: '雙波長比值為常數，用來做定性鑑別！' },
+
+      // 儀器構造
+      { id: 13, cat: 'inst', catName: '儀器構造', front: 'UV 區與 Visible 區各自使用什麼光源 (Source)？', back: '• <strong>UV 區 (190-350 nm)：</strong>Deuterium arc lamp (D<sub>2</sub> lamp 氘燈) 或氫燈<br>• <strong>Visible 區 (350-900 nm)：</strong>Tungsten lamp (鎢絲燈) 或石英鹵素燈<br>• <strong>IR 區：</strong>Glow bars (陶瓷棒)', mnemonic: 'UV用氘燈(D2)，Vis用鎢絲燈' },
+      { id: 14, cat: 'inst', catName: '儀器構造', front: '單色器 (Monochromator) 中，繞射光柵 (Grating) 與稜鏡 (Prism) 的比較？', back: '• <strong>Diffraction grating (繞射光柵)：</strong>最常用！色散率高且為<strong>線性色散 (Linear)</strong>。<br>• <strong>Prism (稜鏡)：</strong>色散為<strong>非線性 (Nonlinear)</strong>，短波長色散大、長波長色散小。', mnemonic: '光柵線性高解析，稜鏡非線性' },
+      { id: 15, cat: 'inst', catName: '儀器構造', front: 'UV、Visible、IR 各自使用什麼材質的貯液管 (Sample Cell)？', back: '• <strong>UV 區：Quartz (石英)</strong> (唯一可透過 200-380 nm)<br>• <strong>Visible 區：Glass (玻璃)</strong> (玻璃會吸收 &lt;350 nm 紫外光)<br>• <strong>IR 區：NaCl 或 KBr</strong> 鹽片', mnemonic: 'UV石英、Vis玻璃、IR氯化鈉' },
+      { id: 16, cat: 'inst', catName: '儀器構造', front: 'UV-Vis 與 IR 分光光度計各自常用的偵測器 (Detector) 為何？', back: '• <strong>UV-Vis 區：Photomultiplier tube (PMT 光電倍增管)</strong> 或 Phototube<br>• <strong>IR 區：Thermocouple (熱電偶)</strong> (偵測熱能變化)', mnemonic: 'UV-Vis光電倍增，IR熱電偶' },
+      { id: 17, cat: 'inst', catName: '儀器構造', front: '藥典規定如何校正分光光度計的「波長」與「吸光度」？誤差容許值？', back: '• <strong>波長校正：</strong>使用 <strong>Mercury arc lamp (汞弧燈)</strong> 或氧化鈥玻璃，若與藥典所載相差超過 <strong>± 1 nm</strong> 則需校正。<br>• <strong>吸光度校正：</strong>使用已知透射率之<strong>鉻酸鉀標準溶液 (K<sub>2</sub>CrO<sub>4</sub>)</strong>。', mnemonic: '波長用汞燈(差±1nm校正)，吸光度用鉻酸鉀' },
+
+      // 電子躍遷與位移
+      { id: 18, cat: 'trans', catName: '電子躍遷與位移', front: '五種電子躍遷的能量大小順序為何？', back: '<strong>σ → σ* ＞ σ → π* ＞ n → σ* ＞ π → π* ＞ n → π*</strong><br>所需能量越大，吸收波長越短。', mnemonic: 'σ到σ*能量最大，n到π*能量最小' },
+      { id: 19, cat: 'trans', catName: '電子躍遷與位移', front: '比較 π → π* 與 n → π* 的吸收波長與莫耳吸光係數 (ε) 大小！', back: '• <strong>π → π*：</strong>波長較短 (200-250 nm)，強度極強 <strong>(ε = 1,000 ~ 10,000)</strong>。<br>• <strong>n → π*：</strong>波長較長 (250-400 nm)，強度很弱 <strong>(ε = 10 ~ 100)</strong>。<br>※ 例：CH<sub>3</sub>CH=CHCHO 在 217nm (ε=16,000) 為 π→π*，321nm (ε=20) 為 n→π*。', mnemonic: 'π→π*強吸收(上千)，n→π*弱吸收(數十)' },
+      { id: 20, cat: 'trans', catName: '電子躍遷與位移', front: '哪些化合物會產生 n → σ* 躍遷？', back: '含有未鍵結電子 (N, O, S, 鹵素) 的<strong>飽和化合物</strong>，例如：Alcohols (醇類如 ethanol)、Ethers (醚類)、Amines (胺類)、H<sub>2</sub>O、CH<sub>2</sub>Cl<sub>2</sub>。吸收峰多在 150~200 nm。', mnemonic: '飽和雜原子(醇、醚、胺)跑 n → σ*' },
+      { id: 21, cat: 'trans', catName: '電子躍遷與位移', front: '什麼是 Chromophore (發色團) 與 Auxochrome (助色團)？常見助色團有哪些？', back: '• <strong>Chromophore (發色團)：</strong>具不飽和鍵能吸收 UV/Vis 的官能基 (C=C, C=O, N=N, NO<sub>2</sub>, 苯環)。<br>• <strong>Auxochrome (助色團)：</strong>本身無吸收，但接上發色團會造成紅移與增色的飽和基團：<strong>-OH, -SH, -NH<sub>2</sub>, -Cl, -Br, -I</strong>。', mnemonic: '助色團：OH、SH、NH2、鹵素' },
+      { id: 22, cat: 'trans', catName: '電子躍遷與位移', front: '解釋四大光譜位移術語：Bathochromic, Hypsochromic, Hyperchromic, Hypochromic！', back: '• <strong>Bathochromic shift (紅移)：</strong>λ<sub>max</sub> 移向<strong>長波長</strong><br>• <strong>Hypsochromic shift (藍移)：</strong>λ<sub>max</sub> 移向<strong>短波長</strong><br>• <strong>Hyperchromic effect (增色效應)：</strong>吸收強度 (ε) <strong>增加</strong><br>• <strong>Hypochromic effect (減色效應)：</strong>吸收強度 (ε) <strong>降低</strong>', mnemonic: 'Batho長波紅移，Hypso短波藍移；Hyper增色，Hypo減色' },
+      { id: 23, cat: 'trans', catName: '電子躍遷與位移', front: 'Phenol 加入 NaOH 與 Aniline 加入 HCl，各自發生什麼光譜變化？', back: '• <strong>Phenol + NaOH → Phenolate ion：</strong>氧負離子孤對電子與苯環共軛增強，發生 <strong>Bathochromic (紅移 270→287 nm) + Hyperchromic (增色 ε 1,450→2,600)</strong>。<br>• <strong>Aniline + HCl → Anilinium ion：</strong>氮孤對電子被質子化失去共軛，發生 <strong>Hypsochromic (藍移 280→254 nm) + Hypochromic (減色 ε 1,430→160)</strong>。', mnemonic: '酚加鹼變負離子→紅移增色；苯胺加酸變銨鹽→藍移減色' },
+      { id: 24, cat: 'trans', catName: '電子躍遷與位移', front: '化合物的共軛雙鍵 (Conjugation) 越多，光譜會如何改變？', back: '共軛系統越長，HOMO-LUMO 能階差越小，吸收波長 (λ<sub>max</sub>) 會產生 <strong>Bathochromic shift (紅移，波長變長)</strong>，且吸收強度 (ε) 會<strong>大幅增加 (Hyperchromic)</strong>。如 β-carotene 延伸至可見光區呈深色。', mnemonic: '共軛越多，波長越長(紅移)，強度越高(增色)' },
+      { id: 25, cat: 'trans', catName: '電子躍遷與位移', front: '如何利用 UV/Vis 光譜測定弱酸或弱鹼藥物的 pKa 值？選用緩衝液 pH 的原則？', back: '• <strong>公式：</strong><strong>pKa = pH + log [ (A<sub>i</sub> - A) / (A - A<sub>u</sub>) ]</strong><br>(A<sub>i</sub>：完全解離態吸光度；A<sub>u</sub>：完全未解離態吸光度)<br>• <strong>條件：</strong>所選緩衝液之 pH 必須在 <strong>pKa ± 1</strong> 範圍內。', mnemonic: 'pKa = pH + log[(Ai - A)/(A - Au)]，緩衝液選 pKa ± 1' },
+
+      // 藥物分析與藥典
+      { id: 26, cat: 'app', catName: '藥物分析與藥典', front: '吸光黃光 (570-590 nm) 與吸光藍光 (450-480 nm)，肉眼分別看到什麼顏色？', back: '• 吸收 <strong>Yellow (570-590 nm)</strong> → 觀察到互補色 <strong>Blue (藍色)</strong><br>• 吸收 <strong>Blue (450-480 nm)</strong> → 觀察到互補色 <strong>Yellow (黃色)</strong> (例如 Riboflavine 維生素 B2 水溶液呈黃色)', mnemonic: '藍黃互補、紅綠互補、紫黃綠互補' },
+      { id: 27, cat: 'app', catName: '藥物分析與藥典', front: '簡報中三個天然有色化合物 (Evans blue, Methylene blue, Indocyanine green) 的最大吸收波長？', back: '• <strong>Evans blue：</strong>λ<sub>max</sub> = <strong>610 nm</strong><br>• <strong>Methylene blue：</strong>λ<sub>max</sub> = <strong>663 nm</strong><br>• <strong>Indocyanine green：</strong>λ<sub>max</sub> = <strong>785 nm</strong>', mnemonic: 'Evans 610，Methylene 663，Indocyanine 785' },
+      { id: 28, cat: 'app', catName: '藥物分析與藥典', front: 'Adrenaline (Epinephrine) 注射液如何以比色法進行定量分析？', back: '利用 Adrenaline 結構中的鄰苯二酚 (Catechol) 與 <strong>Iron(II) (亞鐵離子)</strong> 形成有色錯合物，於波長 <strong>540 nm</strong> 處測定吸光度。', mnemonic: '腎上腺素 + 亞鐵(Fe²⁺) → 540 nm 比色' },
+      { id: 29, cat: 'app', catName: '藥物分析與藥典', front: 'Metyrapone 與 Progesterone 如何進行衍生化定量？', back: '兩者皆含有<strong>酮基 (Ketone, C=O)</strong>，可與 <strong>2,4-dinitrophenylhydrazine</strong> 反應生成 <strong>Hydrazone (腙類)</strong> 衍生物，Metyrapone 於 <strong>450 nm</strong> 測定吸光度。', mnemonic: '酮基 + 2,4-DNPH → Hydrazone (450 nm)' },
+      { id: 30, cat: 'app', catName: '藥物分析與藥典', front: '什麼是 Schiff base？主要應用於哪一類藥物的分光光度定量？', back: '• <strong>Schiff base (-HC=N-)：</strong>由<strong>芳香一級胺 (Arylamine)</strong> 與<strong>醛類 (Aldehyde，如 Vanillin)</strong> 縮合形成。<br>• <strong>應用藥物：</strong><strong>Sulfonamides (磺胺類藥物，如 Sulfisoxazole)</strong>。', mnemonic: '磺胺類(芳香胺) + 醛類(Vanillin) → Schiff base' },
+      { id: 31, cat: 'app', catName: '藥物分析與藥典', front: '芳香胺類 (Arylamines) 重氮化偶合比色法的試劑為何？', back: '先加 NaNO<sub>2</sub> / HCl 進行重氮化 (Diazotization)，再與偶合試劑 <strong>N-(1-naphthyl)ethylenediamine</strong> (Bratton-Marshall 試劑) 或 β-naphthol 反應產生有色偶氮化合物。', mnemonic: '芳香胺重氮化 + N-(1-naphthyl)ethylenediamine' },
+      { id: 32, cat: 'app', catName: '藥物分析與藥典', front: '中華藥典中，測定類固醇 (Steroids) 含量常加入何種試劑行可見光比色法？', back: '加入 <strong>Blue tetrazolium</strong> (與類固醇 C17 位的 α-ketol 側鏈反應呈色)，以<strong>可見光吸光度法</strong>測定。', mnemonic: '類固醇 + Blue tetrazolium → 可見光測定' },
+      { id: 33, cat: 'app', catName: '藥物分析與藥典', front: '下列哪些藥物「沒有」共軛發色團，因此「不適合」直接用 UV 光譜檢測？', back: '• <strong>Ethambutol HCl</strong> (抗結核藥，無苯環或共軛雙鍵)<br>• <strong>Iodoform (CHI<sub>3</sub>)</strong><br>• 胺基醣苷類抗生素 (Kanamycin, Neomycin, Gentamicin 需衍生化)；而 <strong>Griseofulvin</strong> 可直接 UV 定量！', mnemonic: 'Ethambutol、Iodoform、胺基醣苷類無共軛不測UV' },
+      { id: 34, cat: 'app', catName: '藥物分析與藥典', front: '中華藥典中，哪些常見維生素與生物鹼可直接以 UV/Vis 分光光度法定量？', back: '• <strong>Vitamin A 膠囊、Folic acid (葉酸)、Cyanocobalamin (Vit B12)：</strong>直接 UV 分光吸光度法。<br>• <strong>Berberine chloride (小檗鹼)：</strong>可見光分光光度法。<br>• <strong>Vinblastine / Vincristine sulfate：</strong>紫外光吸光度測定法。', mnemonic: 'Vit A、葉酸、B12、長春花鹼皆可用UV定量' },
+      { id: 35, cat: 'app', catName: '藥物分析與藥典', front: '固定波長 UV 檢測器分析「含苯環化合物」時，最常設定在幾 nm？', back: '最常固定於 <strong>254 nm</strong> (剛好對應低壓汞燈的主要放射譜線及苯環的 B band 吸收區)。', mnemonic: '苯環固定波長檢測首選 254 nm' },
+      { id: 36, cat: 'app', catName: '藥物分析與藥典', front: 'USP 規定 Acetaminophen 錠劑的 UV 定量波長與計算公式為何？', back: '於波長 <strong>244 nm</strong> 處測定樣品與標準品吸光度，採用比例對照法公式：<strong>10 C (A<sub>u</sub> / A<sub>s</sub>)</strong>。', mnemonic: 'Acetaminophen 測 244 nm，公式 10C(Au/As)' },
+      { id: 37, cat: 'app', catName: '藥物分析與藥典', front: 'Bilirubin (膽紅質) 衍生化後於多少 nm 以分光光度計測定？', back: 'Bilirubin 與偶氮化合物反應生成 Azobilirubin，於波長 <strong>600 nm</strong> 處測定吸光度。', mnemonic: 'Azobilirubin 測 600 nm' },
+      { id: 38, cat: 'app', catName: '藥物分析與藥典', front: 'UV 光譜相較於 IR 與 NMR 的優缺點比較？', back: '• <strong>缺點：</strong>吸收峰較寬 (Broad peaks)，提供的結構資訊較少，專一性較低 (Non-specificity)，需標準品對照。<br>• <strong>優點：</strong>收集速度快、操作簡便、儀器較便宜、靈敏度極高 (僅需 ng ~ μg 級樣品)。', mnemonic: 'UV峰寬資訊少，但快、便宜、極靈敏' }
+    ];
+
+    let currentFcList = [...flashcardsData];
+    let currentFcIndex = 0;
+    let fcStatusMap = {}; // id -> 'mastered' | 'review'
+
+    function updateReviewCount() {
+      const count = Object.values(fcStatusMap).filter(v => v === 'review').length;
+      document.getElementById('review-count').textContent = count;
+    }
+
+    function renderFlashcard() {
+      const inner = document.getElementById('flashcard-inner');
+      inner.classList.remove('rotate-y-180');
+
+      if (currentFcList.length === 0) {
+        document.getElementById('fc-badge').textContent = '無符合卡片';
+        document.getElementById('fc-front-text').textContent = '目前此分類沒有字卡，請切換其他分類！';
+        document.getElementById('fc-back-text').innerHTML = '';
+        document.getElementById('fc-mnemonic').textContent = '';
+        document.getElementById('fc-counter').textContent = '0 / 0';
+        return;
+      }
+
+      const card = currentFcList[currentFcIndex];
+      document.getElementById('fc-badge').textContent = card.catName;
+      document.getElementById('fc-front-text').innerHTML = card.front;
+      document.getElementById('fc-back-text').innerHTML = card.back;
+      document.getElementById('fc-mnemonic').textContent = '🔑 ' + card.mnemonic;
+      document.getElementById('fc-counter').textContent = `${currentFcIndex + 1} / ${currentFcList.length}`;
+
+      const status = fcStatusMap[card.id];
+      const statusTag = document.getElementById('fc-status-tag');
+      if (status === 'mastered') {
+        statusTag.innerHTML = '<span class="text-emerald-600 font-bold">✅ 已熟記</span>';
+      } else if (status === 'review') {
+        statusTag.innerHTML = '<span class="text-amber-600 font-bold">⚠️ 需加強</span>';
+      } else {
+        statusTag.textContent = '點擊卡片翻面 ↻';
+      }
+    }
+
+    function flipCurrentCard() {
+      if (currentFcList.length === 0) return;
+      document.getElementById('flashcard-inner').classList.toggle('rotate-y-180');
+    }
+
+    function nextCard() {
+      if (currentFcList.length === 0) return;
+      currentFcIndex = (currentFcIndex + 1) % currentFcList.length;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      if (currentFcList.length === 0) return;
+      currentFcIndex = (currentFcIndex - 1 + currentFcList.length) % currentFcList.length;
+      renderFlashcard();
+    }
+
+    function markCardStatus(status) {
+      if (currentFcList.length === 0) return;
+      const card = currentFcList[currentFcIndex];
+      fcStatusMap[card.id] = status;
+      updateReviewCount();
+      renderFlashcard();
+      showToast(status === 'mastered' ? '已標記為「已熟記」✅' : '已加入「需加強」清單 ⚠️');
+    }
+
+    function filterFlashcards(cat) {
+      document.querySelectorAll('.fc-cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('bg-indigo-600', 'text-white');
+          btn.classList.remove('bg-slate-100', 'text-slate-700', 'bg-amber-100', 'text-amber-800');
+        } else {
+          btn.classList.remove('bg-indigo-600', 'text-white');
+          if (btn.dataset.cat === 'review') {
+            btn.classList.add('bg-amber-100', 'text-amber-800');
+          } else {
+            btn.classList.add('bg-slate-100', 'text-slate-700');
+          }
+        }
+      });
+
+      if (cat === 'all') {
+        currentFcList = [...flashcardsData];
+      } else if (cat === 'review') {
+        currentFcList = flashcardsData.filter(c => fcStatusMap[c.id] === 'review');
+      } else {
+        currentFcList = flashcardsData.filter(c => c.cat === cat);
+      }
+      currentFcIndex = 0;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = currentFcList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [currentFcList[i], currentFcList[j]] = [currentFcList[j], currentFcList[i]];
+      }
+      currentFcIndex = 0;
+      renderFlashcard();
+      showToast('字卡已隨機洗牌 🔀');
+    }
+
+    // 鍵盤支援翻牌與切換
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('section-flashcards').classList.contains('hidden')) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipCurrentCard();
+      } else if (e.code === 'ArrowRight') {
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        prevCard();
+      }
+    });
+
+    // ==================== 隨機小測驗題庫 (嚴格擷取簡報 P.100~127 共 38 題) ====================
+    const quizBank = [
+      {
+        id: 1, page: '簡報第 100 頁', type: '計算題',
+        q: '當物質之吸光度 A = 1，則其透光率 (transmittance, T) 為何？',
+        options: ['(A) 10%', '(B) 20%', '(C) 40%', '(D) 50%'],
+        ans: 0,
+        exp: '根據公式 A = -log T = log(1/T)。當 A = 1 時，1/T = 10¹ = 10，故 T = 0.1 = 10%。'
+      },
+      {
+        id: 2, page: '簡報第 100 頁', type: '觀念題',
+        q: '有關 CH₃-(CH=CH)ₙ-CH₃ 系列化合物，下列何者之光譜最大吸收波長 (λmax) 會最短，比吸光度 A(1%, 1cm) 會最小？',
+        options: ['(A) CH₃-(CH=CH)₃-CH₃', '(B) CH₃-(CH=CH)₄-CH₃', '(C) CH₃-(CH=CH)₅-CH₃', '(D) CH₃-(CH=CH)₆-CH₃'],
+        ans: 0,
+        exp: '共軛雙鍵數越多，產生紅移 (λmax 變長) 且吸收強度增大。因此共軛雙鍵最少者 (n=3，λmax = 275 nm，A1% = 2800) 其 λmax 最短、比吸光度最小。'
+      },
+      {
+        id: 3, page: '簡報第 100 / 116 頁', type: '觀念題',
+        q: '分子在一定溫度下皆具有內在能量，下列哪一種內在能與分光吸光度測定法無關？',
+        options: ['(A) 電子能 (electronic energy)', '(B) 移動能 (translational energy)', '(C) 轉動能 (rotational energy)', '(D) 振動能 (vibrational energy)'],
+        ans: 1,
+        exp: '移動能 (Translational energy, Et) 僅受「溫度」影響，不涉及光子的量子化吸收，故與分光吸光度測定法無關。'
+      },
+      {
+        id: 4, page: '簡報第 101 頁', type: '觀念題',
+        q: '下列何種藥物可形成 Schiff base 而應用於定量？',
+        options: ['(A) 類固醇 (Steroids)', '(B) 毛地黃苷類 (Digitalis glycosides)', '(C) 磺胺類 (Sulfonamides)', '(D) 酚類 (Phenols)'],
+        ans: 2,
+        exp: '磺胺類藥物 (如 Sulfisoxazole) 含有芳香一級胺 (-NH₂)，可與醛類 (如 Vanillin) 縮合形成 Schiff base (-HC=N-) 進行分光吸光度定量。'
+      },
+      {
+        id: 5, page: '簡報第 101 頁', type: '觀念題',
+        q: '下列何者是 Beer-Lambert law 之正確公式？（L：檢液厚度，c：檢液濃度，k：常數，Po：入射光強度，P：透過光強度）',
+        options: ['(A) log(P / Po) = k c L', '(B) log(Po / P) = k c L', '(C) Po / P = k c L', '(D) P / Po = k c L'],
+        ans: 1,
+        exp: '吸光度 A = -log T = log(1/T) = log(Po / P) = k c L。注意分子為入射光 Po，分母為透過光 P！'
+      },
+      {
+        id: 6, page: '簡報第 102 頁', type: '計算題',
+        q: '在特定條件下（光徑為 1 cm），某藥物溶液之分子吸光係數 (ε) 為 10⁵，欲測定吸光度在 0.1 時，該溶液調配濃度為多少？',
+        options: ['(A) 10⁻⁶ M', '(B) 10⁻⁵ M', '(C) 10⁻⁴ M', '(D) 10⁻³ M'],
+        ans: 0,
+        exp: '代入 A = ε × b × c → 0.1 = 10⁵ × 1 × c → c = 0.1 / 10⁵ = 10⁻⁶ M。'
+      },
+      {
+        id: 7, page: '簡報第 102 頁', type: '觀念題',
+        q: 'β-carotene 呈深紫色，主要因下列何種能階遷移對可視光之吸收？',
+        options: ['(A) σ → σ*', '(B) n → π*', '(C) n → σ*', '(D) π → π*'],
+        ans: 3,
+        exp: 'β-carotene 具有長鏈共軛雙鍵系統，屬於 π 電子之 π → π* 躍遷，使吸收波長紅移至可見光區。'
+      },
+      {
+        id: 8, page: '簡報第 102 頁', type: '觀念題',
+        q: 'Riboflavine 水溶液呈黃色，因其吸收可視光譜領域在哪裡？',
+        options: ['(A) 黃色 (570-590 nm)', '(B) 紅色 (620-780 nm)', '(C) 藍色 (450-480 nm)', '(D) 綠色 (500-570 nm)'],
+        ans: 2,
+        exp: '肉眼看到「黃色」，代表溶液吸收了黃色的互補色「藍色 (450-480 nm)」。'
+      },
+      {
+        id: 9, page: '簡報第 102 頁', type: '觀念題',
+        q: '有關藍伯比爾定律 (Lambert-Beer Laws) A = εlc 之敘述，下列何者為誤？',
+        options: ['(A) ε 為 molar absorptivity；l 為 path length 單位為 mm', '(B) c 為 concentration, mol/L', '(C) A 無單位，在一定範圍內與 c 呈線性關係', '(D) 如某化合物之 absorptivity 為 120，其分子量為 200，則 ε 為 24000'],
+        ans: 0,
+        exp: '(A) 錯誤！光徑 l (path length) 的標準單位為「cm」，而非 mm。選項 (D) ε = a × MW = 120 × 200 = 24,000 為正確。'
+      },
+      {
+        id: 10, page: '簡報第 102 / 106 頁', type: '觀念題',
+        q: 'UV 吸收光譜中，n → σ* 電子能量的轉移發生在下列何種化合物中？',
+        options: ['(A) 飽和醛類、酮類', '(B) 具共軛系統之醛類、酮類', '(C) 烷類', '(D) 醚、醇、胺類 (如 ethanol)'],
+        ans: 3,
+        exp: '醚、醇 (ethanol)、胺類等含有孤對電子 (N, O, S, 鹵素) 的「飽和化合物」會發生 n → σ* 躍遷。飽和醛酮因有 C=O 雙鍵則為 n → π*。'
+      },
+      {
+        id: 11, page: '簡報第 103 頁', type: '觀念題',
+        q: '下列波長何者在紅外光 (IR) 範圍內？',
+        options: ['(A) 250 nm', '(B) 700 nm', '(C) 4 μm', '(D) 600 μm'],
+        ans: 2,
+        exp: '紅外光 (IR) 波長範圍為 2.5 ~ 25 μm (2,500 ~ 25,000 nm)，故 4 μm 落在 IR 範圍內。250 nm 為 UV，700 nm 為 Vis，600 μm 為遠紅外/微波交界。'
+      },
+      {
+        id: 12, page: '簡報第 103 頁', type: '觀念題',
+        q: '在有機化合物的紫外光譜 (200-400 nm) 中，無法觀測到下列何種電子能量的轉變？',
+        options: ['(A) σ → σ*', '(B) n → σ*', '(C) n → π*', '(D) π → π*'],
+        ans: 0,
+        exp: 'σ → σ* 躍遷所需能量極高，吸收波長小於 150 nm (位於真空紫外光區 Vacuum UV)，一般紫外光譜儀無法觀測。'
+      },
+      {
+        id: 13, page: '簡報第 103 頁', type: '觀念題',
+        q: '波長由 350 nm shift 至 280 nm 之現象稱為：',
+        options: ['(A) Bathochromic shift', '(B) Hyperchromic shift', '(C) Hypochromic shift', '(D) Hypsochromic shift'],
+        ans: 3,
+        exp: '波長變短 (350 → 280 nm) 稱為藍移或短波移動，英文為 Hypsochromic shift (Blue shift)。'
+      },
+      {
+        id: 14, page: '簡報第 103 / 107 頁', type: '計算題',
+        q: 'Amobarbital 溶液，以紫外光光譜分析儀於 239 nm 下測吸光，其吸光度為 0.48，另配製標準 Amobarbital 1.2 μg/mL 於同條件下測定其吸光度為 0.40，此溶液之濃度為：',
+        options: ['(A) 0.81 μg/mL', '(B) 1.12 μg/mL', '(C) 1.08 μg/mL', '(D) 1.44 μg/mL'],
+        ans: 3,
+        exp: '利用比例對照法公式：Cu = Cs × (Au / As) = 1.2 × (0.48 / 0.40) = 1.44 μg/mL。（若 Au 為 0.36 則為 1.08 μg/mL）。'
+      },
+      {
+        id: 15, page: '簡報第 104 頁', type: '計算題',
+        q: '已知某藥物濃度為 8.0 mg/100 mL，其透光度 (transmittance) 為 54%，則其比吸光度 E(1%, 1cm) 應為若干？（光徑 1 cm）',
+        options: ['(A) 33.5', '(B) 48.2', '(C) 77.0', '(D) 83.9'],
+        ans: 0,
+        exp: '1. 先求吸光度 A = 2 - log(54) = 2 - 1.7324 = 0.2676。<br>2. 將濃度換算為 % w/v (g/100mL)：8.0 mg/100 mL = 0.008 g/100 mL = 0.008%。<br>3. 代入 A = E(1%, 1cm) × b × c → E(1%, 1cm) = 0.2676 / (1 × 0.008) = 33.45 ≈ 33.5。'
+      },
+      {
+        id: 16, page: '簡報第 104 頁', type: '觀念題',
+        q: 'Phenol 溶於 NaOH 水溶液中會出現下列何種情形？(1) 最大吸收波長往長波移動 (2) 最大吸收波長往短波移動 (3) 莫耳吸收係數降低 (4) 莫耳吸收係數提高',
+        options: ['(A) (2)(4)', '(B) (2)(3)', '(C) (1)(4)', '(D) (1)(3)'],
+        ans: 2,
+        exp: 'Phenol 加 NaOH 變成 Phenolate ion (C₆H₅O⁻)，孤對電子與苯環共軛增強，發生紅移 (270 → 287 nm，往長波移動) 與增色效應 (ε 由 1450 提高至 2600)，故選 (1)(4)。'
+      },
+      {
+        id: 17, page: '簡報第 105 / 124 頁', type: '計算題',
+        q: 'USP Acetaminophen 之定量如下：取檢品 100 mg 加水至 500 mL，取 5 mL 再加水至 100 mL，以分光光度計於 244 nm 下測量，上述稀釋檢品之濃度約為：',
+        options: ['(A) 10 mg/mL', '(B) 0.1 mg/mL', '(C) 10 μg/mL', '(D) 1 μg/mL'],
+        ans: 2,
+        exp: '第一次稀釋：100 mg / 500 mL = 0.2 mg/mL = 200 μg/mL。<br>第二次稀釋 (5 mL → 100 mL，稀釋 20 倍)：200 μg/mL ÷ 20 = 10 μg/mL。'
+      },
+      {
+        id: 18, page: '簡報第 105 / 108 頁', type: '計算題',
+        q: '配製某藥物之溶液 (MW: 250)，其濃度為 5.4 × 10⁻⁴ M，此溶液置於 1 cm cell 中於 254 nm 下測定，其吸光度為 0.27，則 ε (Molar absorptivity) 及 a (Absorptivity) 各為多少？',
+        options: ['(A) 5.0 × 10³, 2.00', '(B) 5.0 × 10², 2.00', '(C) 5.0 × 10², 0.20', '(D) 5.0 × 10⁴, 2.00'],
+        ans: 1,
+        exp: '1. ε = A / (b × c) = 0.27 / (1 × 5.4 × 10⁻⁴) = 500 = 5.0 × 10²。<br>2. 因為 ε = a × MW → a = ε / MW = 500 / 250 = 2.00。'
+      },
+      {
+        id: 19, page: '簡報第 106 頁', type: '計算題',
+        q: '波數為 2000 cm⁻¹ 之電磁波，其波長約為：',
+        options: ['(A) 2500 nm', '(B) 3000 nm', '(C) 4000 nm', '(D) 5000 nm'],
+        ans: 3,
+        exp: '根據波數公式：波數 (cm⁻¹) = 10⁷ / λ(nm) → λ(nm) = 10⁷ / 2000 = 5000 nm (即 5 μm)。'
+      },
+      {
+        id: 20, page: '簡報第 106 / 117 頁', type: '計算題',
+        q: '已知 Planck 常數為 6.62 × 10⁻²⁷ erg·sec，在波長為 280 nm 時之輻射能量為多少爾格 (erg)？',
+        options: ['(A) 9.93 × 10⁻¹² 爾格', '(B) 7.82 × 10⁻¹² 爾格', '(C) 7.09 × 10⁻¹² 爾格', '(D) 5.52 × 10⁻¹² 爾格'],
+        ans: 2,
+        exp: 'E = hC / λ = (6.62 × 10⁻²⁷ erg·sec × 3 × 10¹⁰ cm/sec) / (280 × 10⁻⁷ cm) = 7.09 × 10⁻¹² erg。（簡報第 21 頁原題！）'
+      },
+      {
+        id: 21, page: '簡報第 107 / 118 頁', type: '計算題',
+        q: '某藥物溶液之濃度為 1.0 mg/100 mL，其透光率為 10%，則其比吸光度 E(1%, 1cm) 為：(光徑 1 cm)',
+        options: ['(A) 1', '(B) 10', '(C) 100', '(D) 1000'],
+        ans: 3,
+        exp: '1. 透光率 T = 10% → 吸光度 A = 2 - log(10) = 1。<br>2. 濃度 c = 1.0 mg/100 mL = 0.001 g/100 mL = 0.001% w/v。<br>3. E(1%, 1cm) = A / (b × c) = 1 / (1 × 0.001) = 1000。'
+      },
+      {
+        id: 22, page: '簡報第 108 頁', type: '觀念題',
+        q: '化合物之分子吸光係數 (ε) 與下列分析法何者無關？',
+        options: ['(A) 紫外光分析', '(B) 可見光分析', '(C) 核磁共振 (NMR)', '(D) 紅外光分析'],
+        ans: 2,
+        exp: '核磁共振 (NMR) 測量的是磁場中核子自旋態改變與化學位移 (ppm)，不使用 Beer-Lambert Law 之分子吸光係數 (ε)。'
+      },
+      {
+        id: 23, page: '簡報第 109 頁', type: '觀念題',
+        q: '藥典中，測定類固醇 (Steroids) 加 Blue tetrazolium 的方法為：',
+        options: ['(A) 螢光光度法', '(B) 紫外光吸光度法', '(C) 可見光吸光度法', '(D) 紅外光吸光度法'],
+        ans: 2,
+        exp: 'Blue tetrazolium 與類固醇還原性側鏈反應生成有色產物 (Formazan)，屬於衍生化比色法，故使用「可見光吸光度法」。'
+      },
+      {
+        id: 24, page: '簡報第 110 頁', type: '計算題',
+        q: '錠劑依藥典步驟用分光吸光度測定法做含量測定，每錠重 ω mg，取其磨粉 w mg 溶解成 V mL，過濾測濾液得吸光度 A，已知 E(1%, 1cm) 之數值，每錠含量以 mg/tablet 表示時，下列哪一個公式是正確的？',
+        options: [
+          '(A) (A / E¹%₁cm) × (V / 100) × 1000 × (ω / w)',
+          '(B) (A / E¹%₁cm) × V × (ω / w)',
+          '(C) (A / E¹%₁cm) × (V / 100) × (w / ω)',
+          '(D) E¹%₁cm × A × V × (ω / w)'
+        ],
+        ans: 0,
+        exp: '推導：濃度 c (% w/v, g/100mL) = A / E¹%₁cm → V mL 溶液中含主成分克數 = (A / E¹%₁cm) × (V / 100) g → 換算成毫克乘以 1000 mg → 再乘以 (每錠重 ω / 取樣重 w) 即得每錠 mg 數！'
+      },
+      {
+        id: 25, page: '簡報第 111 頁', type: '計算題',
+        q: '某不同濃度藥物在 390 nm 之吸光值呈線性（濃度 35.0 μg/mL 時 A = 0.291）。今取一 500 mg 錠劑溶於 100 mL 之溶液，再稀釋 100 倍，此稀釋溶液之透光率 (Transmittance, T) 為何？',
+        options: ['(A) 21%', '(B) 38%', '(C) 42%', '(D) 61%'],
+        ans: 1,
+        exp: '1. 稀釋後濃度 = (500 mg / 100 mL) ÷ 100 = 0.05 mg/mL = 50 μg/mL。<br>2. 比例計算吸光度 A = 0.291 × (50 / 35.0) = 0.4157。<br>3. 換算透光率 %T = 10^(2 - 0.4157) = 10^1.5843 ≈ 38.4% ≈ 38%。'
+      },
+      {
+        id: 26, page: '簡報第 112 頁', type: '觀念題',
+        q: '檢體經反應後生成衍生物，其中哪一個藥物是做成 Hydrazone (腙類) 來測定的？',
+        options: ['(A) Betazole HCl', '(B) Piperazine citrate', '(C) Progesterone', '(D) Benzethonium chloride'],
+        ans: 2,
+        exp: 'Progesterone (黃體素) 結構含有酮基 (C=O)，可與 2,4-dinitrophenylhydrazine 反應生成 Hydrazone 衍生物進行定量。'
+      },
+      {
+        id: 27, page: '簡報第 112 頁', type: '觀念題',
+        q: 'N-(1-naphthyl)ethylenediamine 可用於測定下列何類化合物，以便利用分光吸光度測定法做含量測定？',
+        options: ['(A) Ketone', '(B) Aliphatic fatty acid', '(C) Aryl amine (芳香胺)', '(D) Aldehyde'],
+        ans: 2,
+        exp: '芳香胺類 (Aryl amine) 經亞硝酸鈉重氮化後，與偶合試劑 N-(1-naphthyl)ethylenediamine 反應產生紫紅色偶氮染料進行比色定量。'
+      },
+      {
+        id: 28, page: '簡報第 114 頁', type: '觀念題',
+        q: 'CH₃CH=CHCHO 之極大吸收波長分別為 217 nm (ε=16,000) 及 321 nm (ε=20)，則下列何種電子轉移與 321 nm 有關？',
+        options: ['(A) σ → σ*', '(B) π → π*', '(C) n → σ*', '(D) n → π*'],
+        ans: 3,
+        exp: '321 nm 波長較長且莫耳吸光係數極小 (ε = 20，介於 10~100 之間)，為典型的 n → π* 躍遷；而 217 nm (ε = 16,000) 則為 π → π* 躍遷。'
+      },
+      {
+        id: 29, page: '簡報第 115 頁', type: '觀念題',
+        q: '膽紅質 (Bilirubin) 與偶氮化合物反應生成偶氮膽紅質 (Azobilirubin)，可於波長多少 nm 處以分光光度計測其含量？',
+        options: ['(A) 405 nm', '(B) 520 nm', '(C) 580 nm', '(D) 600 nm'],
+        ans: 3,
+        exp: '簡報第 115 頁考古題：Azobilirubin 之測定波長為 600 nm。'
+      },
+      {
+        id: 30, page: '簡報第 118 頁', type: '觀念題',
+        q: '下列何種基團在一般 UV 下無吸收？',
+        options: ['(A) C=O', '(B) -C₆H₅', '(C) -NO₂', '(D) -C₂H₅'],
+        ans: 3,
+        exp: '-C₂H₅ (乙基) 為飽和烷基，僅有 σ 鍵，在一般 UV (200-380 nm) 下無吸收；其餘三者皆為發色團 (Chromophores)。'
+      },
+      {
+        id: 31, page: '簡報第 118 頁', type: '觀念題',
+        q: '日光中黃光被吸收後，呈現的光的顏色為：',
+        options: ['(A) 黑', '(B) 紅', '(C) 藍', '(D) 綠'],
+        ans: 2,
+        exp: '黃光 (570-590 nm) 的互補色為藍色 (Blue)。'
+      },
+      {
+        id: 32, page: '簡報第 118 頁', type: '觀念題',
+        q: '藥物標準品之紫外光光譜其最大吸收波長，若與藥典正文所載相差超過何種範圍 (nm) 時，則儀器需校正？',
+        options: ['(A) ± 1', '(B) ± 2', '(C) ± 3', '(D) ± 5'],
+        ans: 0,
+        exp: '藥典規定分光光度計之波長容許誤差為 ± 1 nm，超過此範圍需以汞弧燈或氧化鈥濾光片重新校正。'
+      },
+      {
+        id: 33, page: '簡報第 120 頁', type: '觀念題',
+        q: '中華藥典中，以下列何種方法進行維生素 A 膠囊之定量？',
+        options: ['(A) 螢光光度測定法', '(B) 分光吸光度測定法', '(C) 紅外線吸光度測定法', '(D) 生物法'],
+        ans: 1,
+        exp: 'Vitamin A 具有長鏈共軛雙鍵系統，在 UV 區 (約 325 nm) 有強烈吸收，藥典採用「分光吸光度測定法」定量。'
+      },
+      {
+        id: 34, page: '簡報第 120 頁', type: '觀念題',
+        q: '下列何種溶液可用於分光光度計吸光度之刻度校正？',
+        options: ['(A) 蒸餾水', '(B) 已知透射率之鉻酸鉀標準溶液', '(C) 硫酸銅標準溶液', '(D) 無水酒精'],
+        ans: 1,
+        exp: '吸光度 (Absorbance) 刻度校正使用「已知透射率之鉻酸鉀 (K₂CrO₄) 標準溶液」；波長校正則使用汞弧燈。'
+      },
+      {
+        id: 35, page: '簡報第 122 頁', type: '計算題',
+        q: '藥品濃度為 36 mg/mL 時，吸光度 A(390nm) = 0.8，則濃度為 45 mg/mL 時，溶液之透光率 (Transmittance, T) 為何？',
+        options: ['(A) 10%', '(B) 20%', '(C) 30%', '(D) 50%'],
+        ans: 0,
+        exp: '1. 由正比關係求 45 mg/mL 之吸光度：A = 0.8 × (45 / 36) = 1.0。<br>2. 當 A = 1.0 時，透光率 T = 10% (因為 A = 2 - log 10 = 1)。'
+      },
+      {
+        id: 36, page: '簡報第 122 頁', type: '觀念題',
+        q: '下列中華藥典抗生素藥品中，何者可直接（即不經衍生化過程）以分光吸光度測定法進行其定量分析？',
+        options: ['(A) 硫酸康絲菌素注射液 (Kanamycin)', '(B) 灰黴素錠 (Griseofulvin tablets)', '(C) 硫酸新絲菌素錠 (Neomycin)', '(D) 硫酸紫菌素注射液 (Gentamicin)'],
+        ans: 1,
+        exp: 'Griseofulvin (灰黴素) 結構含有共軛環己烯酮與苯環發色團，可直接以 UV 分光吸光度法定量；其餘三者皆為胺基醣苷類 (Aminoglycosides)，缺乏發色團。'
+      },
+      {
+        id: 37, page: '簡報第 124 頁', type: '觀念題',
+        q: '下列何種藥物不適合以紫外光檢測？',
+        options: ['(A) Acetylsalicylic acid (Aspirin)', '(B) Diazepam', '(C) Ethambutol hydrochloride', '(D) Sulfisoxazole'],
+        ans: 2,
+        exp: 'Ethambutol HCl 結構為脂肪族二胺醇，完全沒有不飽和雙鍵或苯環發色團，故不適合用 UV 檢測。'
+      },
+      {
+        id: 38, page: '簡報第 125 頁', type: '觀念題',
+        q: '在 USP 中，Epinephrine Injection 亦可以分光光度法進行定量。請問該定量法中是以 epinephrine 與下列何種金屬離子作用產生顏色後定量？',
+        options: ['(A) 鈰', '(B) 銅', '(C) 鐵 (Iron)', '(D) 銀'],
+        ans: 2,
+        exp: '簡報第 94 頁：Epinephrine (Adrenaline) 與 Iron(II) (亞鐵離子) 形成紫色錯合物，於 540 nm 測定。'
+      }
+    ];
+
+    let activeQuizList = [];
+    let currentQIndex = 0;
+    let quizScore = 0;
+    let wrongQuestionIds = new Set();
+    let hasAnsweredCurrent = false;
+
+    function updateWrongPoolCount() {
+      document.getElementById('wrong-pool-count').textContent = wrongQuestionIds.size;
+    }
+
+    function startQuiz(count) {
+      const shuffled = [...quizBank].sort(() => Math.random() - 0.5);
+      activeQuizList = shuffled.slice(0, Math.min(count, quizBank.length));
+      beginQuizSession();
+    }
+
+    function startWrongQuiz() {
+      if (wrongQuestionIds.size === 0) {
+        showToast('目前沒有答錯的題目紀錄喔！請先進行練習 🎉');
+        return;
+      }
+      activeQuizList = quizBank.filter(q => wrongQuestionIds.has(q.id)).sort(() => Math.random() - 0.5);
+      beginQuizSession();
+    }
+
+    function beginQuizSession() {
+      currentQIndex = 0;
+      quizScore = 0;
+      hasAnsweredCurrent = false;
+
+      document.getElementById('quiz-setup').classList.add('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      hasAnsweredCurrent = false;
+      const qObj = activeQuizList[currentQIndex];
+      const total = activeQuizList.length;
+
+      document.getElementById('quiz-progress-text').textContent = `第 ${currentQIndex + 1} 題 / 共 ${total} 題`;
+      document.getElementById('quiz-score-text').textContent = `目前答對：${quizScore} 題`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQIndex + 1) / total) * 100}%`;
+
+      document.getElementById('quiz-q-tag').textContent = qObj.page;
+      document.getElementById('quiz-q-type').textContent = qObj.type;
+      document.getElementById('quiz-question-text').textContent = qObj.q;
+
+      const optionsDiv = document.getElementById('quiz-options');
+      optionsDiv.innerHTML = '';
+
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-sm sm:text-base font-medium text-slate-700 transition flex items-center justify-between';
+        btn.innerHTML = `<span>${optText}</span><span class="opt-icon text-base"></span>`;
+        btn.onclick = () => selectQuizOption(idx, btn);
+        optionsDiv.appendChild(btn);
+      });
+
+      document.getElementById('quiz-explanation').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+    }
+
+    function selectQuizOption(selectedIdx, btnElement) {
+      if (hasAnsweredCurrent) return;
+      hasAnsweredCurrent = true;
+
+      const qObj = activeQuizList[currentQIndex];
+      const allBtns = document.querySelectorAll('.quiz-opt-btn');
+      const isCorrect = selectedIdx === qObj.ans;
+
+      allBtns.forEach((b, idx) => {
+        b.disabled = true;
+        b.classList.remove('hover:border-indigo-400', 'hover:bg-indigo-50/40');
+        if (idx === qObj.ans) {
+          b.classList.remove('border-slate-200');
+          b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-bold');
+          b.querySelector('.opt-icon').textContent = '✅';
+        } else if (idx === selectedIdx && !isCorrect) {
+          b.classList.remove('border-slate-200');
+          b.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+          b.querySelector('.opt-icon').textContent = '❌';
+        }
+      });
+
+      const fbTitle = document.getElementById('quiz-feedback-title');
+      if (isCorrect) {
+        quizScore++;
+        wrongQuestionIds.delete(qObj.id);
+        fbTitle.innerHTML = '<span class="text-emerald-700">🎉 答對了！觀念非常清晰！</span>';
+      } else {
+        wrongQuestionIds.add(qObj.id);
+        fbTitle.innerHTML = `<span class="text-rose-700">💡 答錯囉！正確答案是 ${qObj.options[qObj.ans]}</span>`;
+      }
+
+      updateWrongPoolCount();
+      document.getElementById('quiz-score-text').textContent = `目前答對：${quizScore} 題`;
+      document.getElementById('quiz-explanation-text').innerHTML = qObj.exp;
+      document.getElementById('quiz-explanation').classList.remove('hidden');
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.textContent = currentQIndex === activeQuizList.length - 1 ? '查看測驗成績 🎯' : '下一題 →';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      if (currentQIndex < activeQuizList.length - 1) {
+        currentQIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+
+      const total = activeQuizList.length;
+      const pct = Math.round((quizScore / total) * 100);
+      document.getElementById('result-score-display').textContent = `${pct} 分`;
+      document.getElementById('result-detail-display').textContent = `共作答 ${total} 題，答對 ${quizScore} 題（累計錯題庫：${wrongQuestionIds.size} 題）`;
+    }
+
+    function resetQuizToSetup() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-setup').classList.remove('hidden');
+    }
+
+    // ==================== 初始化 ====================
+    window.onload = function() {
+      renderFlashcard();
+      updateReviewCount();
+      updateWrongPoolCount();
+    };
+  </script>
+</body>
+</html>
