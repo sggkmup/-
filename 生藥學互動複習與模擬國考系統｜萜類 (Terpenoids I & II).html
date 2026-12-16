@@ -1,0 +1,3009 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生藥學互動複習與模擬國考系統｜萜類 (Terpenoids I & II)</title>
+  <style>
+    /* ==========================================================================
+       設計系統與色彩變數 (Academic Pharmacy Knowledge Base Theme)
+       ========================================================================== */
+    :root {
+      --bg-ivory: #FBF9F5;
+      --surface-white: #FFFFFF;
+      --surface-warm: #F4F0E8;
+      --primary-emerald: #1B4D3E;
+      --primary-emerald-hover: #143A2F;
+      --primary-emerald-light: #E6F0EC;
+      --accent-ochre: #B45309;
+      --accent-ochre-light: #FEF3C7;
+      --text-main: #1E293B;
+      --text-muted: #57606F;
+      --border-subtle: #E2DDD2;
+      --success-bg: #DCFCE7;
+      --success-border: #16A34A;
+      --success-text: #14532D;
+      --error-bg: #FEE2E2;
+      --error-border: #DC2626;
+      --error-text: #7F1D1D;
+      --shadow-sm: 0 2px 6px rgba(27, 77, 62, 0.06);
+      --shadow-md: 0 6px 18px rgba(27, 77, 62, 0.10);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-ivory);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 頂部固定導覽列 */
+    header.top-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--primary-emerald);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      padding: 0.75rem 1.25rem;
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-badge {
+      background-color: var(--accent-ochre);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title h1 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-tab-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #F1F5F9;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .nav-tab-btn.active {
+      background: var(--bg-ivory);
+      color: var(--primary-emerald);
+      border-color: var(--bg-ivory);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* 主容器 */
+    main.app-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 通用卡片與按鈕 */
+    .card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-emerald);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-emerald-hover);
+    }
+
+    .btn-ochre {
+      background-color: var(--accent-ochre);
+      color: #FFFFFF;
+    }
+
+    .btn-ochre:hover {
+      background-color: #92400E;
+    }
+
+    .btn-outline {
+      background-color: var(--surface-white);
+      color: var(--primary-emerald);
+      border-color: var(--primary-emerald);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary-emerald-light);
+    }
+
+    .btn-ghost {
+      background-color: var(--surface-warm);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      background-color: #EAE3D5;
+    }
+
+    /* ==========================================================================
+       分頁一：互動配對訓練場 (Matching Arena)
+       ========================================================================== */
+    .set-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .set-pill-btn {
+      text-align: left;
+      background: var(--surface-white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .set-pill-btn:hover {
+      border-color: var(--primary-emerald);
+      background: var(--primary-emerald-light);
+    }
+
+    .set-pill-btn.active {
+      background: var(--primary-emerald);
+      color: #FFFFFF;
+      border-color: var(--primary-emerald);
+      box-shadow: var(--shadow-md);
+    }
+
+    .set-pill-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-ochre);
+    }
+
+    .set-pill-btn.active .set-pill-tag {
+      color: #FDE68A;
+    }
+
+    .set-pill-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .arena-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-wrapper {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--primary-emerald);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-warm);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-emerald), #2E7D65);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .matching-columns {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .matching-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .col-header {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+      padding-left: 0.25rem;
+    }
+
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .match-item {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      line-height: 1.45;
+    }
+
+    .match-item:hover:not(.matched) {
+      border-color: var(--primary-emerald);
+      background-color: #F7FBF9;
+      transform: translateY(-1px);
+    }
+
+    .match-item.selected {
+      background-color: var(--accent-ochre-light);
+      border-color: var(--accent-ochre);
+      color: #78350F;
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.16);
+    }
+
+    .match-item.matched {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      cursor: default;
+      opacity: 0.88;
+    }
+
+    .match-item.matched::after {
+      content: "✓";
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--success-border);
+      flex-shrink: 0;
+    }
+
+    .match-item.wrong-shake {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+      animation: shake 0.36s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .scientific-italic {
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       分頁二 & 分頁三：選擇題測驗與歷屆國考題庫共用樣式
+       ========================================================================== */
+    .exam-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stats-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .stat-chip {
+      background: var(--surface-warm);
+      border: 1px solid var(--border-subtle);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .stat-chip.correct {
+      background: var(--success-bg);
+      border-color: #86EFAC;
+      color: var(--success-text);
+    }
+
+    .stat-chip.wrong {
+      background: var(--error-bg);
+      border-color: #FCA5A5;
+      color: var(--error-text);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-chip {
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip.active {
+      background: var(--primary-emerald);
+      color: #FFFFFF;
+      border-color: var(--primary-emerald);
+    }
+
+    .question-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .q-num-badge {
+      background: var(--primary-emerald);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .q-source-badge {
+      background: var(--accent-ochre-light);
+      color: #92400E;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .q-stem {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      line-height: 1.55;
+    }
+
+    /* 結構題視覺卡片輔助區塊 */
+    .structure-note-box {
+      background: #F8FAFC;
+      border: 1px dashed #94A3B8;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.86rem;
+      color: #334155;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-ivory);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.72rem 1rem;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary-emerald);
+      background: var(--primary-emerald-light);
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      color: #1E293B;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 700;
+    }
+
+    .option-btn.opt-correct .option-letter {
+      background: var(--success-border);
+      color: #FFFFFF;
+    }
+
+    .option-btn.opt-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .option-btn.opt-wrong .option-letter {
+      background: var(--error-border);
+      color: #FFFFFF;
+    }
+
+    /* 詳解區 */
+    .explanation-box {
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      background-color: #F4F7F5;
+      border-left: 4px solid var(--primary-emerald);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .explanation-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .exp-header {
+      font-weight: 700;
+      color: var(--primary-emerald);
+      margin-bottom: 0.45rem;
+      font-size: 0.94rem;
+    }
+
+    .exp-core {
+      margin-bottom: 0.65rem;
+      color: var(--text-main);
+    }
+
+    .exp-options-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid #D5E0DA;
+    }
+
+    .exp-options-list li {
+      font-size: 0.87rem;
+      line-height: 1.5;
+      color: #2D3748;
+    }
+
+    .exp-options-list li.is-ans {
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    /* 單題模式導航控制列 */
+    .single-nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* 訊息提示 Toast */
+    .toast-banner {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--primary-emerald);
+      color: #FFFFFF;
+      padding: 0.75rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部固定導覽列 -->
+  <header class="top-navbar">
+    <div class="nav-container">
+      <div class="brand-title">
+        <span class="brand-badge">Pharmacognosy</span>
+        <h1>生藥學互動複習與模擬國考系統｜萜類 (Terpenoids I &amp; II)</h1>
+      </div>
+      <nav class="nav-tabs" aria-label="主功能切換">
+        <button class="nav-tab-btn active" data-tab="matching-tab">
+          🧩 互動配對訓練場
+        </button>
+        <button class="nav-tab-btn" data-tab="mock-tab">
+          📝 仿真國考模擬測驗 (25題)
+        </button>
+        <button class="nav-tab-btn" data-tab="past-tab">
+          🏛️ 歷屆國考真題庫 (64題)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-container">
+
+    <!-- ======================================================================
+         分頁一：互動配對訓練場 (Matching Arena)
+         ====================================================================== -->
+    <section id="matching-tab" class="tab-section active">
+      <div class="set-selector-grid" id="matching-set-selector"></div>
+
+      <div class="card">
+        <div class="arena-toolbar">
+          <div>
+            <h2 id="current-set-title" style="font-size: 1.15rem; color: var(--primary-emerald); margin-bottom: 0.2rem;"></h2>
+            <p id="current-set-desc" style="font-size: 0.86rem; color: var(--text-muted);"></p>
+          </div>
+          <div class="progress-wrapper">
+            <div class="progress-label">
+              <span>配對完成進度</span>
+              <span id="match-score-text">0 / 0 (錯誤嘗試: 0)</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="match-progress-bar"></div>
+            </div>
+          </div>
+          <button class="btn btn-ochre" id="reshuffle-match-btn">🔀 重新洗牌重置</button>
+        </div>
+
+        <div class="matching-columns">
+          <div>
+            <div class="col-header" id="left-col-header">左側題目欄 (點擊選取)</div>
+            <div class="match-list" id="match-left-list"></div>
+          </div>
+          <div>
+            <div class="col-header" id="right-col-header">右側配對欄 (點擊對應項目)</div>
+            <div class="match-list" id="match-right-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         分頁二：仿真國考模擬測驗 (Mock Exam - 25題)
+         ====================================================================== -->
+    <section id="mock-tab" class="tab-section">
+      <div class="card">
+        <div class="exam-header-bar">
+          <div>
+            <h2 style="font-size: 1.18rem; color: var(--primary-emerald);">仿真藥師國考模擬測驗（高頻易混淆考點精選 25 題）</h2>
+            <p style="font-size: 0.86rem; color: var(--text-muted);">針對張訓碩老師 Terpenoids I &amp; II 講義細節命題，作答後立即顯示批改與講義出處詳解。</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <button class="btn btn-outline" id="mock-wrong-only-btn">🔍 只看錯題</button>
+            <button class="btn btn-ochre" id="mock-shuffle-btn">🔀 隨機重組題序</button>
+          </div>
+        </div>
+        <div class="stats-badges" id="mock-stats-bar"></div>
+      </div>
+
+      <div id="mock-questions-container"></div>
+    </section>
+
+    <!-- ======================================================================
+         分頁三：歷屆國考真題刷題庫 (Past Exam Bank - 64題)
+         ====================================================================== -->
+    <section id="past-tab" class="tab-section">
+      <div class="card">
+        <div class="exam-header-bar">
+          <div>
+            <h2 style="font-size: 1.18rem; color: var(--primary-emerald);">歷屆藥師國考真題完整題庫（共 64 題｜101/7 – 115/7）</h2>
+            <p style="font-size: 0.86rem; color: var(--text-muted);">完整收錄《Terpenoids I》P.47–51（18 題）與《Terpenoids II》P.58–67（46 題），附四個選項逐項解析。</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <button class="btn btn-primary" id="past-mode-toggle-btn">📖 切換為：單題專注刷題模式</button>
+            <button class="btn btn-ghost" id="past-reset-btn">↺ 清除作答紀錄</button>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="past-filter-bar">
+          <button class="filter-chip active" data-filter="all">全部真題 (64題)</button>
+          <button class="filter-chip" data-filter="T1">Terpenoids I 單萜與通論 (18題)</button>
+          <button class="filter-chip" data-filter="T2">Terpenoids II 倍半/雙/三/四萜 (46題)</button>
+          <button class="filter-chip" data-filter="wrong">❌ 只看答錯題目</button>
+        </div>
+
+        <div class="stats-badges" id="past-stats-bar"></div>
+      </div>
+
+      <div id="past-questions-container"></div>
+    </section>
+
+  </main>
+
+  <div class="toast-banner" id="toast-banner"></div>
+
+  <script>
+    /* ==========================================================================
+       一、資料庫定義：互動配對訓練場 (6 大獨立題組)
+       ========================================================================== */
+    const MATCHING_SETS = [
+      {
+        id: "set1",
+        tag: "Set 1 · English Only (No Chinese)",
+        title: "Set 1: Origin & Family (基原學名與科別)",
+        desc: "純英文訓練：請將生藥／活性成分與其基原植物學名及科別進行精準配對（含樟科新舊屬名對照）。",
+        leftHeader: "Crude Drug / Active Constituent",
+        rightHeader: "Botanical Origin & Family",
+        pairs: [
+          { id: "s1_1", left: "Camphor", right: "Cinnamomum camphora / Camphora officinarum (Lauraceae)" },
+          { id: "s1_2", left: "Eucalyptus oil", right: "Eucalyptus globulus (Myrtaceae)" },
+          { id: "s1_3", left: "Japanese peppermint oil", right: "Mentha arvensis var. piperascens (Labiatae / Lamiaceae)" },
+          { id: "s1_4", left: "Thyme oil", right: "Thymus vulgaris (Labiatae / Lamiaceae)" },
+          { id: "s1_5", left: "Horsemint oil", right: "Monarda punctata (Labiatae / Lamiaceae)" },
+          { id: "s1_6", left: "Oswego tea oil", right: "Monarda didyma (Labiatae / Lamiaceae)" },
+          { id: "s1_7", left: "Ajowan oil", right: "Carum copticum (Umbelliferae / Apiaceae)" },
+          { id: "s1_8", left: "Artemisinin (Qinghaosu)", right: "Artemisia annua (Asteraceae)" },
+          { id: "s1_9", left: "German chamomile (Matricaria)", right: "Matricaria recutita (Asteraceae)" },
+          { id: "s1_10", left: "Roman chamomile", right: "Chamaemelum nobile (Asteraceae)" },
+          { id: "s1_11", left: "Feverfew", right: "Tanacetum parthenium (Asteraceae)" },
+          { id: "s1_12", left: "Valerian", right: "Valeriana officinalis (Valerianaceae)" },
+          { id: "s1_13", left: "Forskolin (Colforsin)", right: "Coleus forskohlii (Lamiaceae / Labiatae)" },
+          { id: "s1_14", left: "Ginkgo", right: "Ginkgo biloba (Ginkgoaceae)" },
+          { id: "s1_15", left: "Taxol (Paclitaxel)", right: "Taxus brevifolia (Taxaceae)" },
+          { id: "s1_16", left: "10-Desacetylbaccatin III", right: "Taxus baccata (Taxaceae)" },
+          { id: "s1_17", left: "Azadirachtin (Neem)", right: "Azadirachta indica (Meliaceae)" }
+        ]
+      },
+      {
+        id: "set2",
+        tag: "Set 2 · English Only (No Chinese)",
+        title: "Set 2: Part Used (藥用部位)",
+        desc: "純英文訓練：將用藥部位與基原學名完全分開記憶，強化國考藥用部位辨識能力。",
+        leftHeader: "Crude Drug / Constituent",
+        rightHeader: "Medicinal Part Used",
+        pairs: [
+          { id: "s2_1", left: "Camphor", right: "Woody stems and roots (wood chipped & steam distilled)" },
+          { id: "s2_2", left: "Eucalyptus oil", right: "Fresh leaves" },
+          { id: "s2_3", left: "Japanese peppermint oil", right: "Flowering tops" },
+          { id: "s2_4", left: "Artemisinin", right: "Leaves and flowering tops" },
+          { id: "s2_5", left: "German chamomile", right: "Dried flower heads" },
+          { id: "s2_6", left: "Feverfew", right: "Leaves" },
+          { id: "s2_7", left: "Valerian", right: "Dried rhizome and roots" },
+          { id: "s2_8", left: "Forskolin", right: "Roots" },
+          { id: "s2_9", left: "Ginkgo", right: "Dried leaves" },
+          { id: "s2_10", left: "Taxol (Paclitaxel)", right: "Bark" },
+          { id: "s2_11", left: "10-Desacetylbaccatin III", right: "Needles (leaves)" }
+        ]
+      },
+      {
+        id: "set3",
+        tag: "Set 3 · English Only (No Chinese)",
+        title: "Set 3: Key Constituents & Skeletons (關鍵成分與骨架)",
+        desc: "純英文訓練：配對各生藥之指標成分、含量標準與核心化學骨架類型。",
+        leftHeader: "Crude Drug / Source",
+        rightHeader: "Key Constituents & Chemical Skeleton",
+        pairs: [
+          { id: "s3_1", left: "Eucalyptus oil", right: "70–85% Cineole (eucalyptol; cajuputol)" },
+          { id: "s3_2", left: "German chamomile", right: "(-)-α-Bisabolol, Bisaboloxides A/B, Matricin (guaianolide)" },
+          { id: "s3_3", left: "Feverfew", right: "Parthenolide (germacranolide lactone)" },
+          { id: "s3_4", left: "Valerian", right: "Valerenic acid, Valerenolic acid, Valepotriates (iridoid)" },
+          { id: "s3_5", left: "Forskolin", right: "Labdane diterpenoid (7β-acetoxy-8,13-epoxy-1α,6β,9α-trihydroxylabd-14-en-11-one)" },
+          { id: "s3_6", left: "Ginkgo standardized extract", right: "24% Flavone glycosides & 6% Terpenoids (Ginkgolides A, B, C, M)" },
+          { id: "s3_7", left: "Taxol", right: "Taxane ring (6/8/6) + 4-membered oxetane ring + C-13 ester side chain" },
+          { id: "s3_8", left: "Artemisinin", right: "Sesquiterpene lactone with internal peroxide linkage (cadinane type)" },
+          { id: "s3_9", left: "Stevia", right: "Stevioside (diterpene glycoside, 300x sweeter than sucrose)" },
+          { id: "s3_10", left: "Azadirachta indica", right: "Azadirachtin (limonoid / tetranortriterpenoid)" },
+          { id: "s3_11", left: "Tretinoin", right: "All-trans retinoic acid" },
+          { id: "s3_12", left: "Isotretinoin", right: "13-cis retinoic acid" }
+        ]
+      },
+      {
+        id: "set4",
+        tag: "Set 4 · English Only (No Chinese)",
+        title: "Set 4: Terpenoid Classes & Isoprene Units (萜類分類與異戊二烯單位)",
+        desc: "純英文訓練：配對萜類碳數分類、Isoprene 單位數、生合成前驅物與代表性混合萜類 (Meroterpenoids)。",
+        leftHeader: "Terpenoid Classification",
+        rightHeader: "Isoprene Units, Precursors & Examples",
+        pairs: [
+          { id: "s4_1", left: "Hemiterpenoids (C5H8)", right: "1 isoprene unit (e.g., Tiglic acid, Angelic acid, Isovaleric acid, Prenol)" },
+          { id: "s4_2", left: "Monoterpenoids (C10H16)", right: "2 isoprene units (GPP precursor; e.g., Menthol, Camphor, Thymol, Cineole)" },
+          { id: "s4_3", left: "Sesquiterpenoids (C15H24)", right: "3 isoprene units (FPP precursor; e.g., Artemisinin, Matricin, Parthenolide)" },
+          { id: "s4_4", left: "Diterpenoids (C20H32)", right: "4 isoprene units (GGPP precursor; e.g., Taxol, Forskolin, Ginkgolides, Abietic acid)" },
+          { id: "s4_5", left: "Sesterterpenoids (C25H40)", right: "5 isoprene units" },
+          { id: "s4_6", left: "Triterpenoids (C30H48)", right: "6 isoprene units (Squalene precursor; e.g., Lanosterol, Saponins, Limonoids)" },
+          { id: "s4_7", left: "Tetraterpenoids / Carotenoids (C40H60)", right: "8 isoprene units (Phytoene intermediate; e.g., Lycopene, β-Carotene)" },
+          { id: "s4_8", left: "Meroterpenoids (Isoprene unit)", right: "Ergot alkaloids (Ergoline)" },
+          { id: "s4_9", left: "Meroterpenoids (Monoterpenoid unit)", right: "Cannabinoids, Quinine" },
+          { id: "s4_10", left: "Meroterpenoids (Diterpenoid unit)", right: "Phylloquinones (Vitamin K1), Tocopherols (Vitamin E)" }
+        ]
+      },
+      {
+        id: "set5",
+        tag: "Set 5 · 繁體中文藥理與臨床應用",
+        title: "Set 5: 藥理製劑與臨床用途",
+        desc: "配對各萜類藥物之使用濃度、藥理機轉與臨床適應症。",
+        leftHeader: "生藥成分與製劑濃度",
+        rightHeader: "藥理機轉與臨床用途",
+        pairs: [
+          { id: "s5_1", left: "Camphor (0.1–3% 局部外用)", right: "局部止癢劑 (Topical antipruritic)" },
+          { id: "s5_2", left: "Camphor (高濃度達 11%)", right: "抗刺激劑 (Counterirritant)，緩解關節炎與神經痛" },
+          { id: "s5_3", left: "Cineole (Eucalyptol)", right: "鼻腔吸入劑防腐、輕微局部麻醉、支氣管炎刺激性祛痰劑" },
+          { id: "s5_4", left: "Menthol (0.1–1% 濃度)", right: "擴張血管產生清涼感，局部止癢、曬傷與足癬治療" },
+          { id: "s5_5", left: "Terpin hydrate (萜二醇)", right: "刺激呼吸道黏膜之祛痰劑 (Expectorant)" },
+          { id: "s5_6", left: "Thymol (0.1–1% 外用)", right: "抗黴菌與抗菌劑，局部防腐與鎮痛（效力強於酚但水溶性低）" },
+          { id: "s5_7", left: "Artemisinin (青蒿素)", right: "速效血液裂殖體殺滅劑，治療腦型瘧疾與抗氯奎寧惡性瘧" },
+          { id: "s5_8", left: "Chamomile (洋甘菊)", right: "驅風、解痙攣與抗發炎（歐洲人參，花草茶僅含 10–15% 揮發油）" },
+          { id: "s5_9", left: "Feverfew (小白菊)", right: "抑制血小板釋放 Serotonin，預防偏頭痛與傳統解熱" },
+          { id: "s5_10", left: "Valerian (纈草)", right: "抗焦慮劑與助眠劑（成分 valepotriates 不耐熱，乾燥須低於 40°C）" },
+          { id: "s5_11", left: "Forskolin (毛喉素)", right: "不經受體直接活化 Adenylate cyclase 增加 cAMP，具治療氣喘、青光眼與高血壓潛力" },
+          { id: "s5_12", left: "Ginkgolides (銀杏內酯)", right: "拮抗血小板活化因子 (PAF)，改善腦部與周邊動脈循環障礙" },
+          { id: "s5_13", left: "Taxol (紫杉醇)", right: "促進微管蛋白 (Tubulin) 聚合形成穩定無功能微管，阻斷細胞週期於 Late G2/M 期，治療卵巢癌與乳癌" },
+          { id: "s5_14", left: "Tretinoin (全反式維生素A酸)", right: "局部外用（乳膏/凝膠），促進表皮有絲分裂與更新，治療尋常性痤瘡 (Acne vulgaris)" },
+          { id: "s5_15", left: "Isotretinoin (13-順式維生素A酸)", right: "口服治療頑固性囊腫型痤瘡與角質化異常，具強烈致畸胎性（停藥後須避孕至少 1 個月）" },
+          { id: "s5_16", left: "β-Carotene (β-胡蘿蔔素)", right: "治療紅血球生成性原紫質病 (EPP) 之光敏感症（過量會造成手掌腳底皮膚變黃之胡蘿蔔素血症）" }
+        ]
+      },
+      {
+        id: "set6",
+        tag: "Set 6 · 繁體中文化學指標與考點",
+        title: "Set 6: 生合成、化學特性與結構關鍵指標",
+        desc: "配對旋光度、半合成前驅物、結構活性關係 (SAR) 與體內代謝關鍵指標。",
+        leftHeader: "化學／生合成指標項目",
+        rightHeader: "核心化學特性與檢驗指標",
+        pairs: [
+          { id: "s6_1", left: "天然樟腦 vs. 合成樟腦旋光度", right: "天然為右旋 (+41° 至 +43°)；合成者由 α-Pinene 合成，為不具旋光性之外消旋體" },
+          { id: "s6_2", left: "合成薄荷腦 (Racemic menthol) 原料", right: "可由麝香草酚 (Thymol) 經氫化反應合成而得" },
+          { id: "s6_3", left: "倍半萜內酯 (Sesquiterpenoid lactones) 活性基團", right: "具 α-methylene-γ-lactone 系統，能與酵素硫醇基 (Thiol) 或胺基反應產生抗腫瘤與抗菌活性" },
+          { id: "s6_4", left: "蒿甲醚 (Artemether) vs. 青蒿酯鈉 (Sodium artesunate)", right: "蒿甲醚為甲醚衍生物（脂溶性更高、效價更強）；青蒿酯鈉為半琥珀酸酯鈉鹽（水溶性，可靜脈注射）" },
+          { id: "s6_5", left: "Taxol 結構活性關係 (SAR)", right: "C-13 位酯類側鏈為細胞毒殺活性所必須；C-2' 位羥基 (OH) 可增強活性；環骨架為 6/8/6 系統" },
+          { id: "s6_6", left: "10-Desacetylbaccatin III 優勢", right: "採自歐洲紫杉 (Taxus baccata) 針葉（可再生不傷樹皮），比 Taxol 少 1 個乙醯基且無 C-13 側鏈，為半合成紫杉醇之前驅物" },
+          { id: "s6_7", left: "類胡蘿蔔素轉化為 Vitamin A 條件", right: "結構中必須至少含有一個未經羥基化 (Unhydroxylated) 的 β-ionone 環（故 Lycopene 無法轉化）" },
+          { id: "s6_8", left: "體內 Vitamin A 儲存與代謝", right: "肝臟正常儲存量可供應成人 2 年所需；腸道黏膜由 β-carotene oxygenase 裂解為 Retinal 再還原為 Retinol" }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       二、資料庫定義：仿真國考模擬測驗 (25 題高頻易混淆考點)
+       ========================================================================== */
+    const MOCK_QUESTIONS = [
+      {
+        id: "m1",
+        source: "Terpenoids I · P.31",
+        stem: "依據近期植物分類學修訂，傳統樟樹基原 Cinnamomum camphora 已被改隸屬於 Camphora 屬，其最新修訂之學名為下列何者？",
+        options: [
+          "Camphora officinarum",
+          "Camphora micrantha",
+          "Camphora parthenoxylon",
+          "Camphora glandulifera"
+        ],
+        answer: 0,
+        core: "樟樹 Cinnamomum camphora 在最新分類修訂中改名為 Camphora officinarum（屬於樟科 Lauraceae）。",
+        optExp: [
+          "(A) 正確：樟樹 Cinnamomum camphora 改名為 Camphora officinarum。",
+          "(B) 錯誤：Camphora micrantha 為冇樟（牛樟為其同種異名）。",
+          "(C) 錯誤：Camphora parthenoxylon 為黃樟。",
+          "(D) 錯誤：Camphora glandulifera 為雲南樟。"
+        ]
+      },
+      {
+        id: "m2",
+        source: "Terpenoids I · P.33–34",
+        stem: "下列有關天然樟腦（Natural camphor）與合成樟腦（Synthetic camphor）之比較，何者錯誤？",
+        options: [
+          "天然樟腦之比旋光度（specific rotation）介於 +41° 至 +43° 之間",
+          "合成樟腦通常以 α-pinene 為起始原料經重排、水解與氧化製得",
+          "合成樟腦為左旋性（levorotatory）光學活性物質",
+          "樟腦於 0.1–3% 濃度作為局部止癢劑，高濃度達 11% 時作為抗刺激劑（counterirritant）"
+        ],
+        answer: 2,
+        core: "合成樟腦為不具光學活性之外消旋體（optically inactive racemic form），並非左旋性。",
+        optExp: [
+          "(A) 正確：天然樟腦具右旋性，比旋光度為 +41° 至 +43°。",
+          "(B) 正確：合成樟腦由 α-pinene 轉化為 bornyl esters，水解成 isoborneol 再氧化為 camphor。",
+          "(C) 錯誤：合成樟腦為不具光學活性之外消旋體（racemic form）。",
+          "(D) 正確：低濃度（0.1–3%）止癢；高濃度（最高 11%）作為 counterirritant 緩解關節炎與神經痛。"
+        ]
+      },
+      {
+        id: "m3",
+        source: "Terpenoids I · P.36–37",
+        stem: "關於桉葉油主成分 Cineole（又稱 eucalyptol 或 cajuputol）之製備與用途，下列敘述何者錯誤？",
+        options: [
+          "基原植物為桃金孃科（Myrtaceae）之 Eucalyptus globulus 新鮮葉片",
+          "桉葉油中約含有 70–85% 之 cineole",
+          "可由 terpin hydrate 經酸處理脫水（dehydration）製得",
+          "化學結構屬於雙環單萜酚類（bicyclic monoterpene phenol）"
+        ],
+        answer: 3,
+        core: "Cineole 為雙環單萜醚類（bicyclic monoterpene ether / cyclic ether），而非酚類。",
+        optExp: [
+          "(A) 正確：源自 Eucalyptus globulus (Myrtaceae) 之新鮮葉片水蒸氣蒸餾。",
+          "(B) 正確：無色揮發油含 70–85% cineole。",
+          "(C) 正確：除分餾冷凍或磷酸沉澱法外，亦可由 terpin hydrate 酸脫水獲得。",
+          "(D) 錯誤：結構中具環氧橋鍵（cyclic ether），為醚類而非酚類。"
+        ]
+      },
+      {
+        id: "m4",
+        source: "Terpenoids I · P.38–40",
+        stem: "下列有關薄荷腦（Menthol）之藥理作用與化學特性敘述，何者正確？",
+        options: [
+          "日本薄荷油基原為 Mentha arvensis var. piperascens 的乾燥根部",
+          "天然薄荷腦為右旋（+）-menthol，而合成者為外消旋體",
+          "於 0.1–1% 濃度時可擴張血管並抑制皮膚感覺受器產生清涼感，具止癢作用",
+          "口服高劑量時具強心作用，會使心跳加快、血壓上升"
+        ],
+        answer: 2,
+        core: "Menthol 在 0.1–1% 低濃度具局部止癢（antipruritic）作用，1–16% 則作為抗刺激劑（counterirritant）。",
+        optExp: [
+          "(A) 錯誤：使用部位為地上開花頂端（flowering tops），非根部。",
+          "(B) 錯誤：天然薄荷腦為左旋（-）-menthol。",
+          "(C) 正確：0.1–1% 濃度擴張血管並產生清涼感，用於輕微燒燙傷、曬傷與足癬止癢。",
+          "(D) 錯誤：口服小劑量具驅風（carminative）作用，大劑量會抑制心臟（depressant effect on the heart）。"
+        ]
+      },
+      {
+        id: "m5",
+        source: "Terpenoids I · P.42–45",
+        stem: "關於 Terpin hydrate 與 Thymol 之敘述，下列何者錯誤？",
+        options: [
+          "Terpin hydrate 可由松節油（turpentine oil）在酒精存在下與硝酸反應製得，臨床作為祛痰劑",
+          "Thymol 可由 m-cresol 與 propylene 經催化反應合成而得",
+          "Thymol 具有極佳的水溶性，因此常配製成高濃度水溶液作為強效口腔殺菌劑",
+          "Carum copticum（Umbelliferae）所含 ajowan oil 亦為 thymol 之天然來源之一"
+        ],
+        answer: 2,
+        core: "Thymol 殺菌力雖強於 phenol，但受限於「水溶性低（low solubility in water）」、刺激性與易受蛋白質影響。",
+        optExp: [
+          "(A) 正確：Terpin hydrate（terpinol）為黏膜刺激性祛痰劑（expectorant）。",
+          "(B) 正確：工業上可由 m-cresol 或 p-cymene 合成 thymol。",
+          "(C) 錯誤：Thymol 水溶性低，故在漱口水中僅有有限的殺菌效力。",
+          "(D) 正確：Thymol 來自唇形科（Thymus vulgaris, Monarda punctata, M. didyma）與繖形科（Carum copticum）。"
+        ]
+      },
+      {
+        id: "m6",
+        source: "Terpenoids I · P.12–13",
+        stem: "自然界中由異戊二烯單位（isoprene units）與非異戊二烯生合成路徑混合構成的化合物稱為 Meroterpenoids，下列配對何者錯誤？",
+        options: [
+          "麥角生物鹼（Ergot alkaloids / Ergoline）— 含 1 個 isoprene unit (C5)",
+          "大麻素（Cannabinoids）— 含 monoterpenoid unit (GPP)",
+          "奎寧（Quinine）— 含 monoterpenoid unit",
+          "維生素 E（Tocopherols）— 含 sesquiterpenoid unit (FPP)"
+        ],
+        answer: 3,
+        core: "Phylloquinones（Vitamin K1）與 Tocopherols（Vitamin E）均含有「雙萜單位（Diterpenoid unit）」。",
+        optExp: [
+          "(A) 正確：Ergoline 結構含有 1 個來自 DMAPP 的 C5 isoprene unit。",
+          "(B) 正確：Cannabinoids 由 olivetolic acid 與 geranyl pyrophosphate (monoterpenoid unit) 縮合而成。",
+          "(C) 正確：Quinine 結構中的 quinuclidine 環源自 monoterpenoid (secologanin)。",
+          "(D) 錯誤：Vitamin E 與 Vitamin K1 均含雙萜（diterpenoid，C20 phytyl）側鏈。"
+        ]
+      },
+      {
+        id: "m7",
+        source: "Terpenoids II · P.4–8",
+        stem: "關於倍半萜內酯（Sesquiterpenoid lactones）之化學結構與生物活性，下列敘述何者錯誤？",
+        options: [
+          "其活性中心常包含 α-methylene-γ-lactone 系統或 α,β-不飽和羰基",
+          "可作為親電性受體，與生物體內酵素之硫醇基（thiol）或胺基（amino）發生反應",
+          "Germacranolide 骨架為兩個六員環相連之雙環系統（two fused six-membered rings）",
+          "Guaianolide 骨架為五員環與七員環併合（five-membered ring fused to a seven-membered ring）"
+        ],
+        answer: 2,
+        core: "Germacranolide 為「十員大環（ten-membered ring）」系統；兩個六員環相連者為 Eudesmanolide。",
+        optExp: [
+          "(A) 正確：α-methylene-γ-lactone、α,β-unsaturated carbonyls 與 epoxides 為其活性官能基。",
+          "(B) 正確：易與酵素上的親核基團（thiol、amino groups）共價結合，具抗腫瘤與抗菌活性。",
+          "(C) 錯誤：Germacranolide 為十員環；Eudesmanolide 才是兩個六員環併合。",
+          "(D) 正確：Guaianolide 為 5/7 併環系統（如 Matricin）。"
+        ]
+      },
+      {
+        id: "m8",
+        source: "Terpenoids II · P.9–12",
+        stem: "關於抗瘧藥物青蒿素（Artemisinin）及其半合成衍生物之敘述，下列何者錯誤？",
+        options: [
+          "分離自菊科植物 Artemisia annua 之葉片與開花頂端",
+          "結構中的內過氧橋鍵（internal peroxide linkage）為抗瘧活性所必須",
+          "Artemether 為甲醚衍生物，水溶性極佳，專供靜脈注射使用",
+          "對抗氯奎寧惡性瘧原蟲（chloroquine-resistant Plasmodium falciparum）及腦型瘧疾均有效，但因復發率高需採合併療法"
+        ],
+        answer: 2,
+        core: "Artemether 脂溶性更高且效價更強；供靜脈注射的水溶性衍生物為「Sodium artesunate（青蒿酯鈉）」。",
+        optExp: [
+          "(A) 正確：基原為 Artemisia annua (Asteraceae) 的葉與花頂。",
+          "(B) 正確：1,2,4-trioxane 環上的內過氧橋鍵是產生自由基殺滅瘧原蟲的核心。",
+          "(C) 錯誤：Artemether 為脂溶性甲醚衍生物；Sodium artesunate（半琥珀酸酯鈉鹽）才具水溶性可供 IV 注射。",
+          "(D) 正確：為速效血液裂殖體殺滅劑，清除腦型瘧疾原蟲速度優於 quinine 與 chloroquine，但需併用其他抗瘧藥防復發。"
+        ]
+      },
+      {
+        id: "m9",
+        source: "Terpenoids II · P.13–15",
+        stem: "洋甘菊（Chamomile）有「歐洲人參」之稱，下列有關德國洋甘菊（Matricaria recutita）之敘述何者錯誤？",
+        options: [
+          "藥用部位為乾燥頭狀花序（dried flower heads），具驅風、解痙攣與抗發炎作用",
+          "其揮發油主成分 (-)-α-bisabolol 屬於倍半萜醇類",
+          "所含成分 Matricin 屬於 germacranolide 型倍半萜內酯",
+          "傳統花草茶（infusion）僅能萃取出植物體中約 10–15% 的揮發油成分"
+        ],
+        answer: 2,
+        core: "Matricin（prochamazulene）屬於「guaianolide」型倍半萜內酯（5/7 併環），而非 germacranolide。",
+        optExp: [
+          "(A) 正確：德國洋甘菊用部為乾燥花頭，羅馬洋甘菊則為 Chamaemelum nobile。",
+          "(B) 正確：(-)-α-bisabolol 及 bisaboloxides A, B 為主要抗發炎倍半萜成分。",
+          "(C) 錯誤：Matricin 為 guaianolide 型內酯（8α-acetoxy-4α-hydroxyguaia-1(10),2-dien-12,6α-olide）。",
+          "(D) 正確：脂溶性揮發油在熱水泡茶中僅釋出 10–15%，故全草萃取物療效更佳。"
+        ]
+      },
+      {
+        id: "m10",
+        source: "Terpenoids II · P.16–17",
+        stem: "關於小白菊（Feverfew, Tanacetum parthenium）用於偏頭痛預防之敘述，下列何者正確？",
+        options: [
+          "藥用部位為乾燥根莖，每日建議劑量為 125 mg",
+          "活性指標成分為 Parthenolide，製劑中含量至少須達 0.2% 以上",
+          "Parthenolide 透過促進血小板釋放血清素（serotonin）來收縮腦血管",
+          "Parthenolide 化學骨架屬於 eudesmanolide 型倍半萜內酯"
+        ],
+        answer: 1,
+        core: "Feverfew 使用部位為「葉部」，含至少 0.2% parthenolide（germacranolide 型），可拮抗並抑制血小板釋放 serotonin。",
+        optExp: [
+          "(A) 錯誤：藥用部位為葉片（leaves），非根莖。",
+          "(B) 正確：乾燥葉片每日劑量約 125 mg，且製劑規範須含至少 0.2% parthenolide。",
+          "(C) 錯誤：Parthenolide 為 serotonin 拮抗劑，可「抑制」血小板釋放 serotonin。",
+          "(D) 錯誤：Parthenolide 屬於 germacranolide 型（十員環）倍半萜內酯。"
+        ]
+      },
+      {
+        id: "m11",
+        source: "Terpenoids II · P.18–19",
+        stem: "下列有關纈草（Valeriana officinalis）成分與加工儲存條件之敘述，何者錯誤？",
+        options: [
+          "藥用部位為乾燥根莖與根（dried rhizome and roots），具抗焦慮與助眠作用",
+          "揮發油中含有倍半萜類成分 valerenic acid 與 valerenolic acid",
+          "助眠成分 valepotriates 屬於雙環單萜類（iridoids），熱穩定性極佳，高溫烘焙可增加含量",
+          "植物材料乾燥溫度必須控制在 40°C 以下，以免 valepotriates 分解"
+        ],
+        answer: 2,
+        core: "Valepotriates 為親脂性環烯醚萜類（bicyclic monoterpenoids / iridoids），化學性質極不穩定，遇熱易分解。",
+        optExp: [
+          "(A) 正確：敗醬科（Valerianaceae）纈草之乾燥根莖與根用於抗焦慮與失眠。",
+          "(B) 正確：揮發油含 bornyl acetate 及倍半萜酸類 valerenic acid、valerenolic acid 等。",
+          "(C) 錯誤：Valepotriates 極不穩定，僅存在於新鮮植物或低於 40°C 乾燥之藥材中。",
+          "(D) 正確：乾燥溫度需低於 40°C 以保留 valepotriates。"
+        ]
+      },
+      {
+        id: "m12",
+        source: "Terpenoids II · P.22–23",
+        stem: "下列有關雙萜類（Diterpenoids）代表性化合物之生物活性配對，何者錯誤？",
+        options: [
+          "Abietic acid（松脂酸）— 保護針葉樹免受微生物感染與昆蟲啃食",
+          "Gibberellin A1（赤黴素）— 促進植物生長之植物荷爾蒙",
+          "Podolactone A（羅漢松內酯）— 促進植物快速開花與發芽之生長激素",
+          "Stevioside（甜菊苷）— 少數與糖基結合之雙萜配糖體，甜度約為蔗糖的 300 倍"
+        ],
+        answer: 2,
+        core: "Podolactones 為「植物生長抑制劑（plant growth inhibitors）」，與促進生長的 gibberellins 作用相反。",
+        optExp: [
+          "(A) 正確：Abietic acid 為三環雙萜樹脂酸，具防禦功能。",
+          "(B) 正確：Gibberellins 刺激植物生長。",
+          "(C) 錯誤：Podolactones 為植物生長抑制劑（plant growth inhibitors）。",
+          "(D) 正確：雙萜類極少形成配糖體，Stevioside 為重要例外，甜度約蔗糖 300 倍。"
+        ]
+      },
+      {
+        id: "m13",
+        source: "Terpenoids II · P.24–25",
+        stem: "關於印度傳統阿育吠陀草藥成分 Forskolin（Colforsin）之敘述，下列何者錯誤？",
+        options: [
+          "分離自唇形科（Lamiaceae）植物 Coleus forskohlii 之根部",
+          "化學結構屬於 labdane 型雙萜類（labdane diterpenoid）",
+          "必須先與細胞膜上的 β-腎上腺素受體（β-adrenergic receptor）結合才能活化 adenylate cyclase",
+          "具有治療充血性心肌病變、支氣管氣喘、青光眼與高血壓之潛力"
+        ],
+        answer: 2,
+        core: "Forskolin 係以「不依賴受體的方式（receptor-independent manner）」直接刺激 adenylate cyclase 生成 cAMP。",
+        optExp: [
+          "(A) 正確：基原為 Coleus forskohlii (Lamiaceae / Labiatae) 的根。",
+          "(B) 正確：為含環氧基與乙醯氧基之 labdane 型雙萜。",
+          "(C) 錯誤：不需透過受體即可直接活化 adenylate cyclase，故可克服 β-agonist 長期使用導致的受體去敏感化（desensitization）。",
+          "(D) 正確：提升細胞內 cAMP，具擴張支氣管、降眼壓與降血壓潛力。"
+        ]
+      },
+      {
+        id: "m14",
+        source: "Terpenoids II · P.26–28",
+        stem: "關於臨床使用之標準化銀杏葉萃取物（Ginkgo biloba extract）之組成與藥理機轉，下列何者正確？",
+        options: [
+          "使用丙酮-水（acetone-water）萃取乾燥銀杏葉，標準化為含 24% terpenoids 與 6% flavone glycosides",
+          "所含 Ginkgolides A, B, C, M 結構中具有三個內酯環（three lactones），屬於倍半萜內酯",
+          "Ginkgolides 可拮抗血小板活化因子（PAF），抑制血小板凝集並增加血液流動性",
+          "銀杏葉萃取物在美國 FDA 已正式核准為治療腦血管疾病之處方藥"
+        ],
+        answer: 2,
+        core: "銀杏標準化萃取物含「24% flavone glycosides（rutin type）與 6% terpenoids（ginkgolides 雙萜內酯）」，可拮抗 PAF。",
+        optExp: [
+          "(A) 錯誤：比例寫反，應為 24% flavone glycosides 與 6% terpenoids。",
+          "(B) 錯誤：Ginkgolides 含有三個內酯環，但碳數為 C20，屬於「雙萜內酯（diterpenoid lactones）」（註：Bilobalide 才是倍半萜）。",
+          "(C) 正確：Ginkgolides 阻斷 PAF 引起之血小板凝集、支氣管收縮與發炎，改善腦部及周邊循環。",
+          "(D) 錯誤：在歐洲為核准藥品，但在美國僅作為膳食補充劑（dietary supplement，每錠常含 40 mg）。"
+        ]
+      },
+      {
+        id: "m15",
+        source: "Terpenoids II · P.29–32",
+        stem: "關於抗癌藥物紫杉醇（Taxol / Paclitaxel）之作用機轉與臨床製劑特性，下列何者錯誤？",
+        options: [
+          "可促進微管蛋白（tubulin）聚合，誘導形成穩定且無功能的微管（nonfunctional microtubules）",
+          "使癌細胞週期停滯於晚期的 G2 期與 M 期（late G2 phase and M phase）",
+          "結構中第 13 位（C-13）的酯類側鏈為細胞毒殺活性所必須，而第 2' 位的羥基（OH）可增強活性",
+          "具高度水溶性，可直接以生理食鹽水溶解進行靜脈輸注"
+        ],
+        answer: 3,
+        core: "Taxol 具高度疏水性（hydrophobic），靜脈輸注製劑必須先以聚氧乙烯蓖麻油（polyoxyethylated castor oil）助溶。",
+        optExp: [
+          "(A) 正確：與長春花生物鹼（抑制聚合）相反，Taxol 促進微管聚合並防止解聚。",
+          "(B) 正確：破壞微管動態平衡，將細胞阻斷在 late G2 與 M 期。",
+          "(C) 正確：C-13 ester side chain 為必需基團，C-2' OH 增強活性。",
+          "(D) 錯誤：Taxol 極度疏水，需用 polyoxyethylated castor oil 增溶後，再以生理食鹽水或葡萄糖液稀釋注射。"
+        ]
+      },
+      {
+        id: "m16",
+        source: "Terpenoids II · P.32–34",
+        stem: "比較半合成前驅物 10-Desacetylbaccatin III 與 Taxol 之結構與來源差異，下列何者正確？",
+        options: [
+          "10-Desacetylbaccatin III 主要分離自太平洋紫杉（Taxus brevifolia）的樹皮",
+          "10-Desacetylbaccatin III 結構中仍保留 C-13 位完整的苯甲醯胺酯類側鏈",
+          "與 Taxol 相比，10-Desacetylbaccatin III 在 C-10 位少了一個乙醯基（acetyl group）",
+          "採收 10-Desacetylbaccatin III 會導致紫杉樹木死亡，因此無法永續生產"
+        ],
+        answer: 2,
+        core: "10-Desacetylbaccatin III 採自歐洲紫杉（Taxus baccata）可再生的針葉，結構比 Taxol 少 1 個 C-10 乙醯基且無 C-13 側鏈。",
+        optExp: [
+          "(A) 錯誤：來源為歐洲紫杉 Taxus baccata 的針葉（needles）。",
+          "(B) 錯誤：10-Desacetylbaccatin III 在 C-13 位僅為羥基（-OH），半合成時才接上側鏈。",
+          "(C) 正確：名稱中的 10-desacetyl 即代表第 10 號碳上少了一個乙醯基。",
+          "(D) 錯誤：採收針葉不會傷害樹木，為可快速再生的永續資源。"
+        ]
+      },
+      {
+        id: "m17",
+        source: "Terpenoids II · P.37–38",
+        stem: "關於三萜類（Triterpenoids）及其生態防禦成分之敘述，下列何者錯誤？",
+        options: [
+          "由 6 個 isoprene units 組成，共有 C30 非環狀前驅物 squalene",
+          "皂苷（Saponins）為三萜醇類與糖結合形成之配糖體，對冷血動物（如軟體動物）具有毒性",
+          "印度楝（Azadirachta indica）所含之 azadirachtin 屬於 tetranortriterpenoid（limonoid），具昆蟲拒食（antifeedant）作用",
+          "植物蛻皮激素（Phytoecdysones）可促進植食性昆蟲健康成長並加速產卵"
+        ],
+        answer: 3,
+        core: "Phytoecdysones 會「干擾昆蟲變態發育（disrupt metamorphosis）」，作為植物防禦機制。",
+        optExp: [
+          "(A) 正確：6 個 C5 單位經由 squalene 環化而成，主要分為四環與五環兩大類。",
+          "(B) 正確：皂苷具界面活性與溶血性，對冷血動物具高毒性。",
+          "(C) 正確：Azadirachtin 為去四碳三萜（tetranortriterpenoid / limonoid），是強效昆蟲拒食劑。",
+          "(D) 錯誤：Phytoecdysones 會破壞啃食植物之昆蟲的變態過程。"
+        ]
+      },
+      {
+        id: "m18",
+        source: "Terpenoids II · P.40–44",
+        stem: "關於類胡蘿蔔素（Carotenoids）之生合成與結構分類，下列敘述何者錯誤？",
+        options: [
+          "在植物葉綠體（chloroplasts）以及細菌、真菌的色素體（chromatophores）中生合成",
+          "由兩分子 geranylgeranyl pyrophosphate (GGPP) 經尾對尾（tail-to-tail）雙聚形成 prephytoene pyrophosphate",
+          "碳數超過 40 個（如 C45、C50）之類胡蘿蔔素稱為 homocarotenoids；氧化斷裂後碳數少於 40 個者稱為 apocarotenoids",
+          "不含氧的單純不飽和碳氫類胡蘿蔔素以 lycopene 為代表；含氧衍生物則統稱為 xanthophylls"
+        ],
+        answer: 1,
+        core: "講義 P.40 明確指出：GGPP 係經過「頭對頭雙聚（head-to-head dimerization）」形成 prephytoene pyrophosphate 再轉變為 phytoene。",
+        optExp: [
+          "(A) 正確：生合成場所為植物葉綠體及微生物色素體。",
+          "(B) 錯誤：講義 P.40 記載為 head-to-head dimerization（註：P.44 圖示中心對稱鍵結標示為 tail-to-tail，但生合成反應步驟定義為 head-to-head dimerization）。",
+          "(C) 正確：如 Sarcinaxanthin (C50H72O2) 為 homocarotenoid；少於 C40 為 apocarotenoid。",
+          "(D) 正確：純碳氫化合物為 carotenes（如 lycopene），含氧衍生物（如葉黃素）為 xanthophylls。"
+        ]
+      },
+      {
+        id: "m19",
+        source: "Terpenoids II · P.47–52",
+        stem: "關於維生素 A（Vitamin A）及其前驅物（Provitamin A）在人體內的轉化與生理功能，下列何者錯誤？",
+        options: [
+          "類胡蘿蔔素結構中必須至少含有一個「未經羥基化（unhydroxylated）的 β-ionone 環」才能轉化為 Vitamin A",
+          "β-Carotene 在腸道黏膜細胞中經 β-carotene oxygenase 裂解生成 retinal，再經 NADH 還原為 retinol",
+          "Retinyl phosphate 在糖蛋白（glycoprotein）生合成過程中負責傳遞糖基",
+          "正常均衡飲食的成人，肝臟所儲存的 Vitamin A 僅足夠供應約 2 個月所需"
+        ],
+        answer: 3,
+        core: "正常飲食成人肝臟中儲存的 Vitamin A 總量足夠供應人體「2 年（2 years）」所需。",
+        optExp: [
+          "(A) 正確：α-carotene、β-carotene、γ-carotene 與 cryptoxanthin 均符合此條件；lycopene 無環故不可轉化。",
+          "(B) 正確：腸道吸收後裂解為視黃醛（retinal）再還原為視黃醇（retinol）。",
+          "(C) 正確：Retinyl phosphate 為糖基載體，參與細胞受體等特定糖蛋白合成。",
+          "(D) 錯誤：正常情況下約 1/3 儲存於體內組織（尤其肝臟），足夠成人 2 年需求。"
+        ]
+      },
+      {
+        id: "m20",
+        source: "Terpenoids II · P.53–55",
+        stem: "比較臨床常用維生素 A 酸衍生物 Tretinoin 與 Isotretinoin 之差異，下列何者錯誤？",
+        options: [
+          "Tretinoin 為全反式維生素 A 酸（all-trans retinoic acid），主要作為局部外用製劑治療尋常性痤瘡",
+          "Isotretinoin 為 13-順式維生素 A 酸（13-cis retinoic acid），可口服治療頑固性囊腫型痤瘡",
+          "懷孕婦女禁用 Isotretinoin，且停藥後至少須持續避孕 1 個月",
+          "服用高劑量 β-Carotene 治療紅血球生成性原紫質病（EPP）時，血中 Vitamin A 濃度會急劇飆升導致嚴重中毒"
+        ],
+        answer: 3,
+        core: "長期服用 β-Carotene 雖會使血中 carotene 升高並引起皮膚變黃（carotenemia），但血中「Vitamin A 濃度不會超過正常值」。",
+        optExp: [
+          "(A) 正確：Tretinoin 促進表皮細胞有絲分裂與更新，外用治療 acne vulgaris。",
+          "(B) 正確：Isotretinoin 用於嚴重囊腫型痤瘡與角質化異常疾病。",
+          "(C) 正確：具強致畸胎性，停藥後至少需避孕 1 個月。",
+          "(D) 錯誤：β-carotene 轉化為 Vitamin A 受酵素調控，治療期間血中 Vitamin A 不會高於正常值，但會造成手掌與腳底皮膚變黃（carotenemia）。"
+        ]
+      },
+      {
+        id: "m21",
+        source: "Terpenoids I · P.15–22",
+        stem: "關於萜類生合成路徑（Acetate-Mevalonic acid pathway）之關鍵酵素與中間體，下列敘述何者正確？",
+        options: [
+          "HMG-CoA reductase 催化 mevalonic acid 氧化生成 HMG-CoA",
+          "Mevalonate-5-pyrophosphate decarboxylase 消耗 1 分子 ATP 並脫去 CO2，生成 Isopentenyl pyrophosphate (IPP)",
+          "兩分子 IPP 直接進行頭對尾縮合即可生成 Geranyl pyrophosphate (GPP)",
+          "Squalene 是由兩分子 Geranyl pyrophosphate (GPP) 尾對尾縮合而成"
+        ],
+        answer: 1,
+        core: "5-Pyrophosphomevalonic acid 經 mevalonate-5-pyrophosphate decarboxylase 作用（消耗 ATP 並脫羧）生成 IPP。",
+        optExp: [
+          "(A) 錯誤：HMG-CoA reductase 消耗 2 分子 NADPH，將 HMG-CoA「還原」為 (3R)-mevalonic acid。",
+          "(B) 正確：脫羧並釋出 ADP + Pi，形成 C5 基本建構單元 IPP。",
+          "(C) 錯誤：必須由 1 分子「DMAPP」與 1 分子「IPP」縮合才生成 GPP。",
+          "(D) 錯誤：Squalene (C30) 是由兩分子「Farnesyl pyrophosphate (FPP, C15)」縮合而成。"
+        ]
+      },
+      {
+        id: "m22",
+        source: "Terpenoids I · P.27",
+        stem: "下列單萜類化合物與其碳骨架分類（structural class）之配對，何者錯誤？",
+        options: [
+          "Citronellal — Acyclic (Myrcane / Geranilane class)",
+          "Menthol — Monocyclic (Menthane class)",
+          "Camphor — Bicyclic (Bornane class)",
+          "Thujone — Bicyclic (Pinane class)"
+        ],
+        answer: 3,
+        core: "(-)-Thujone 屬於 Bicyclic 單萜中的「Thujane class」；Pinane class 代表為 (+)-α-Pinene。",
+        optExp: [
+          "(A) 正確：Citronellal、Linalool、Geranial 均為非環狀（acyclic）單萜。",
+          "(B) 正確：Menthol 與 Thymol 均為單環（monocyclic）menthane 骨架。",
+          "(C) 正確：Borneol 與 Camphor 均為雙環（bicyclic）bornane 骨架。",
+          "(D) 錯誤：Thujone 屬於 Thujane class；Pinene 屬於 Pinane class。"
+        ]
+      },
+      {
+        id: "m23",
+        source: "Terpenoids II · P.4 & 18",
+        stem: "歷史上最早從自然界分離出來的兩種倍半萜類（Sesquiterpenoids）化合物分別為何？",
+        options: [
+          "Artemisinin 與 Parthenolide",
+          "β-Cadinene 與 β-Caryophyllene",
+          "Matricin 與 (-)-α-Bisabolol",
+          "Valerenic acid 與 Abscisic acid"
+        ],
+        answer: 1,
+        core: "最早分離的倍半萜為來自杜松焦油（oil of cade）的 β-cadinene 與來自丁香油（clove oil）的 β-caryophyllene。",
+        optExp: [
+          "(A) 錯誤：Artemisinin 於 1972 年才確定結構。",
+          "(B) 正確：講義 P.4 明確指出 β-cadinene 與 β-caryophyllene 為最早分離的倍半萜。",
+          "(C) 錯誤：為洋甘菊之抗發炎倍半萜成分。",
+          "(D) 錯誤：Abscisic acid 為植物脫落酸荷爾蒙；Valerenic acid 來自纈草。"
+        ]
+      },
+      {
+        id: "m24",
+        source: "Terpenoids I · P.43",
+        stem: "下列何者不屬於唇形科（Labiatae / Lamiaceae）之含 Thymol 精油基原植物？",
+        options: [
+          "Thymus vulgaris (Thyme oil)",
+          "Monarda punctata (Horsemint oil)",
+          "Monarda didyma (Oswego tea oil)",
+          "Carum copticum (Ajowan oil)"
+        ],
+        answer: 3,
+        core: "Carum copticum（印度藏茴香，Ajowan oil）雖富含 thymol，但其植物科別屬於「繖形科（Umbelliferae / Apiaceae）」。",
+        optExp: [
+          "(A) 屬於唇形科（Labiatae）。",
+          "(B) 屬於唇形科（Labiatae）。",
+          "(C) 屬於唇形科（Labiatae）。",
+          "(D) 正確答案：Carum copticum 屬於繖形科（Umbelliferae）。"
+        ]
+      },
+      {
+        id: "m25",
+        source: "Terpenoids II · P.30 & 48",
+        stem: "在化學結構與官能基的辨識上，下列化合物與其官能基／骨架特徵配對何者錯誤？",
+        options: [
+          "Vitamin A alcohol (Retinol) — 含有伯醇羥基（-CH2OH）與 β-ionone 環",
+          "Taxol — 含有四員氧雜環丁烷環（4-membered oxetane ring）與 6/8/6 三環骨架",
+          "Camphor — 含有二級醇羥基（-OH），屬於雙環單萜醇類",
+          "Menthol — 含有二級醇羥基（-OH），屬於單環單萜醇類"
+        ],
+        answer: 2,
+        core: "Camphor（樟腦）結構中為「酮基（ketone, C=O）」，屬於雙環單萜酮類；Borneol（龍腦）才是醇類。",
+        optExp: [
+          "(A) 正確：Retinol 具一級醇羥基，氧化後依序成為 retinal（醛）與 retinoic acid（羧酸）。",
+          "(B) 正確：Taxol 具特殊 6/8/6 taxane 骨架及四員 oxetane 環。",
+          "(C) 錯誤：Camphor 含酮基（=O），故 113/2 國考曾以此作為錯誤選項命題。",
+          "(D) 正確：Menthol 為單環單萜醇類（menthane-3-ol）。"
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       三、資料庫定義：歷屆國考真題完整題庫 (共 64 題，完整收錄兩份講義)
+       ========================================================================== */
+    const PAST_EXAM_QUESTIONS = [
+      // -------------------- Terpenoids I (P.47-51, 共 18 題) --------------------
+      {
+        id: "t1_1", part: "T1", year: "101/7", page: "Terpenoids I · P.47 #1",
+        stem: "下列何者為 Thymol 之構造？",
+        structureNote: "【結構圖特徵判讀】題幹四個選項皆為單環單萜類（C10）結構：Thymol 為「2-isopropyl-5-methylphenol」（芳香苯環上同時帶有 -OH、甲基與異丙基，且 -OH 與異丙基位於鄰位）。",
+        options: [
+          "單環單萜醛類（Citronellal / Geranial 類開鏈醛結構，具 -CHO 基團）",
+          "對位薄荷醇結構（Menthol，環己烷飽和六員環接 -OH、甲基與異丙基，無苯環）",
+          "2-isopropyl-5-methylphenol（芳香苯環上接有酚基 -OH，且鄰位為異丙基、間位為甲基之酚類結構）",
+          "Carvacrol 結構（5-isopropyl-2-methylphenol，酚基 -OH 與甲基位於鄰位）"
+        ],
+        answer: 2,
+        core: "Thymol（麝香草酚）為芳香性單環單萜酚類（2-isopropyl-5-methylphenol），苯環上的酚羥基（-OH）與異丙基（isopropyl）呈鄰位（ortho）排列。",
+        optExp: [
+          "(A) 錯誤：為含醛基（-CHO）之非芳香性開鏈單萜結構。",
+          "(B) 錯誤：為飽和六員環單萜醇類 Menthol，不含苯環。",
+          "(C) 正確：符合 Thymol（2-isopropyl-5-methylphenol）之苯環取代位置。",
+          "(D) 錯誤：為異構物 Carvacrol（2-methyl-5-isopropylphenol），-OH 與甲基相鄰。"
+        ]
+      },
+      {
+        id: "t1_2", part: "T1", year: "102/7", page: "Terpenoids I · P.47 #2",
+        stem: "下列何者參與 terpenoids 之生合成？",
+        options: [
+          "Acetate-malonate",
+          "Acetate-mevalonate",
+          "Shikimic acid",
+          "Pyruvate-shikimic acid"
+        ],
+        answer: 1,
+        core: "萜類（Terpenoids）與類固醇主要經由 Acetate-mevalonate pathway（MVA 路徑，或植物葉綠體中之 MEP 路徑）生合成。",
+        optExp: [
+          "(A) 錯誤：Acetate-malonate 路徑主要生成脂肪酸、聚酮類（polyketides）、蒽醌類等。",
+          "(B) 正確：3 分子 Acetyl-CoA 經 HMG-CoA 生成 Mevalonic acid，進而轉化為 IPP 與 DMAPP 合成萜類。",
+          "(C) 錯誤：Shikimic acid（莽草酸）路徑主要生成芳香族胺基酸、苯丙素類（phenylpropanoids）、香豆素與生物鹼。",
+          "(D) 錯誤：為干擾選項。"
+        ]
+      },
+      {
+        id: "t1_3", part: "T1", year: "103/2", page: "Terpenoids I · P.47 #3",
+        stem: "下列何者為非芳香性單萜類精油成分？",
+        options: [
+          "Cinnamaldehyde",
+          "Anethole",
+          "Myristicin",
+          "Menthol"
+        ],
+        answer: 3,
+        core: "Menthol（薄荷腦）為飽和六員環（menthane 骨架）之非芳香性單環單萜醇類；其餘三者皆為具苯環之苯丙素類（Phenylpropanoids）。",
+        optExp: [
+          "(A) 錯誤：Cinnamaldehyde（桂皮醛）為苯丙素類（C6-C3 芳香族化合物），由 shikimic acid 路徑生成。",
+          "(B) 錯誤：Anethole（大茴香腦）為含甲氧基苯環之苯丙素類精油成分。",
+          "(C) 錯誤：Myristicin（肉豆蔻醚）為含亞甲二氧基苯環之苯丙素類成分。",
+          "(D) 正確：Menthol 為由 2 個 isoprene 構成之非芳香性單環單萜醇。"
+        ]
+      },
+      {
+        id: "t1_4", part: "T1", year: "103/7", page: "Terpenoids I · P.47 #4",
+        stem: "下列有關薄荷腦（menthol）的敘述，何者正確？",
+        options: [
+          "天然的薄荷腦多為右旋",
+          "其結構為雙環且含酚基之單萜",
+          "消旋薄荷腦可由麝香草酚氫化合成而得",
+          "大劑量的薄荷腦會刺激心臟作用"
+        ],
+        answer: 2,
+        core: "天然薄荷腦為左旋 (-)-menthol；消旋薄荷腦 (±)-menthol 可由芳香族單萜酚類 Thymol（麝香草酚）經催化氫化合成而得。",
+        optExp: [
+          "(A) 錯誤：天然薄荷腦（源自 Mentha arvensis var. piperascens）為左旋（levorotatory, (-)-menthol）。",
+          "(B) 錯誤：Menthol 為「單環（monocyclic）」且含「二級醇基（secondary alcohol）」之飽和單萜，非雙環亦無酚基。",
+          "(C) 正確：Thymol 苯環經氫化還原後可製得消旋（racemic）薄荷腦。",
+          "(D) 錯誤：口服大劑量薄荷腦對心臟具「抑制作用（depressant effect on the heart）」。"
+        ]
+      },
+      {
+        id: "t1_5", part: "T1", year: "104/2", page: "Terpenoids I · P.48 #5",
+        stem: "下列何者為單環單萜類成分？",
+        options: [
+          "Citronellal",
+          "Menthol",
+          "Pinene",
+          "Thujone"
+        ],
+        answer: 1,
+        core: "依講義 P.27 分類：Citronellal 為開鏈（acyclic）；Menthol 為單環（monocyclic）；Pinene 與 Thujone 為雙環（bicyclic）。",
+        optExp: [
+          "(A) 錯誤：Citronellal 為開鏈（acyclic）單萜醛類。",
+          "(B) 正確：Menthol 為單環（monocyclic, menthane class）單萜醇類。",
+          "(C) 錯誤：Pinene 為雙環（bicyclic, pinane class）單萜。",
+          "(D) 錯誤：Thujone 為雙環（bicyclic, thujane class）單萜酮類。"
+        ]
+      },
+      {
+        id: "t1_6", part: "T1", year: "104/2", page: "Terpenoids I · P.48 #6",
+        stem: "下列何者為麝香草特異香味之主成分？",
+        options: [
+          "Carvone",
+          "Eugenol",
+          "Thymol",
+          "Vanillin"
+        ],
+        answer: 2,
+        core: "Thymol（麝香草酚）存在於唇形科 Thymus vulgaris（麝香草 / 銀斑百里香）揮發油中，具特異香味與防腐抗菌作用。",
+        optExp: [
+          "(A) 錯誤：Carvone 為留蘭香（spearmint）與葛縷子（caraway）之主成分。",
+          "(B) 錯誤：Eugenol（丁香酚）為丁香（clove）精油主成分，屬苯丙素類。",
+          "(C) 正確：Thymol 為 thyme oil 之主要香氣與藥效成分。",
+          "(D) 錯誤：Vanillin（香草醛）為香莢蘭（vanilla）主成分。"
+        ]
+      },
+      {
+        id: "t1_7", part: "T1", year: "104/7", page: "Terpenoids I · P.48 #7",
+        stem: "Terpenoids 之單元體 isoprene 之結構為？",
+        structureNote: "【結構圖特徵判讀】Isoprene（異戊二烯，C5H8）為 2-methyl-1,3-butadiene，具有「支鏈五碳」以及「兩個共軛雙鍵（CH2=C(CH3)-CH=CH2）」。",
+        options: [
+          "CH3-C(CH3)=CH-CH3（2-methyl-2-butene，僅含 1 個雙鍵）",
+          "CH2=C(CH3)-CH2-CH3（2-methyl-1-butene，僅含 1 個雙鍵）",
+          "CH2=C(CH3)-CH=CH2（2-methyl-1,3-butadiene，含兩個共軛雙鍵之支鏈五碳二烯）",
+          "CH3-C(CH3)=C=CH2（3-methyl-1,2-butadiene，含累積雙鍵 allene 結構）"
+        ],
+        answer: 2,
+        core: "Isoprene 化學名為 2-methyl-1,3-butadiene（C5H8），特徵為 2 號碳接甲基，且在 1,2 位與 3,4 位各有一個不飽和雙鍵。",
+        optExp: [
+          "(A) 錯誤：分子式為 C5H10，只有 1 個雙鍵，非異戊二烯。",
+          "(B) 錯誤：分子式為 C5H10，只有 1 個雙鍵。",
+          "(C) 正確：符合 2-methyl-1,3-butadiene（C5H8）之正確結構（講義 P.4）。",
+          "(D) 錯誤：為累積二烯（allene）結構，非異戊二烯。"
+        ]
+      },
+      {
+        id: "t1_8", part: "T1", year: "104/7", page: "Terpenoids I · P.48 #8",
+        stem: "下列有關薄荷中單萜類（monoterpenoid）生合成的敘述，何者正確？",
+        structureNote: "【生合成路徑判讀（參考講義 P.41 圖示）】(+)-Pulegone 為核心分支中間體：氧化環化可生成 (+)-menthofuran；雙鍵還原可生成 (-)-menthone（進一步還原為 (-)-menthol 與 (+)-neomenthol）或 (+)-isomenthone（進一步還原為 (+)-isomenthol）。",
+        options: [
+          "(+)-pulegone 為 (+)-menthofuran 之前驅物",
+          "(+)-neomenthol 為 (-)-menthol 之前驅物",
+          "(-)-menthone 為 (+)-isomenthol 之前驅物",
+          "(+)-isomenthone 為 (+)-pulegone 之前驅物"
+        ],
+        answer: 0,
+        core: "依據 Mentha x piperita 單萜生合成途徑（講義 P.41），(+)-pulegone 經氧化環化可直接轉變為 (+)-menthofuran。",
+        optExp: [
+          "(A) 正確：(+)-pulegone 是生成 (+)-menthofuran、(-)-menthone 與 (+)-isomenthone 的共同上游前驅物。",
+          "(B) 錯誤：(-)-menthone 經不同立體選擇性還原酶分別生成 (-)-menthol 與 (+)-neomenthol，兩者為平行產物。",
+          "(C) 錯誤：(+)-isomenthol 是由 (+)-isomenthone 還原而來，而非 (-)-menthone。",
+          "(D) 錯誤：方向相反，(+)-pulegone 還原才生成 (+)-isomenthone。"
+        ]
+      },
+      {
+        id: "t1_9", part: "T1", year: "104/7", page: "Terpenoids I · P.49 #9",
+        stem: "下列有關萜類之生合成敘述，何者錯誤？",
+        options: [
+          "單萜類由一個 DMAPP (3,3-dimethylallyl pyrophosphate) 與一個 IPP (isopentenyl pyrophosphate) 組成",
+          "倍半萜類由一個 DMAPP 與二個 IPP 組成",
+          "雙萜類由二個 isoprene units 組成",
+          "三萜類由二個 DMAPP 與四個 IPP 組成"
+        ],
+        answer: 2,
+        core: "雙萜類（Diterpenoids, C20）是由「4 個（four）isoprene units」組成（即 1 個 DMAPP + 3 個 IPP 形成 GGPP）；2 個 isoprene units 為單萜類。",
+        optExp: [
+          "(A) 正確：C5 (DMAPP) + C5 (IPP) = C10 (GPP，單萜類)。",
+          "(B) 正確：C5 (DMAPP) + 2 × C5 (IPP) = C15 (FPP，倍半萜類)。",
+          "(C) 錯誤：雙萜類為 C20，由 4 個 isoprene units 組成。",
+          "(D) 正確：三萜類（C30）由 2 分子 FPP（各含 1 個 DMAPP + 2 個 IPP）縮合而成，總計 2 個 DMAPP 與 4 個 IPP。"
+        ]
+      },
+      {
+        id: "t1_10", part: "T1", year: "105/2", page: "Terpenoids I · P.49 #10",
+        stem: "薄荷腦屬於下列何種成分？",
+        options: [
+          "酯類",
+          "醇類",
+          "醛類",
+          "酚類"
+        ],
+        answer: 1,
+        core: "薄荷腦（Menthol）結構為單環飽和六員環接上一個二級羥基（-OH），屬於單環單萜醇類。",
+        optExp: [
+          "(A) 錯誤：薄荷油中另含薄荷酯（menthyl acetate），但薄荷腦本身為醇類。",
+          "(B) 正確：Menthol 字尾 -ol 即代表醇類（alcohol）。",
+          "(C) 錯誤：醛類如 citral、citronellal。",
+          "(D) 錯誤：酚類如 thymol、carvacrol。"
+        ]
+      },
+      {
+        id: "t1_11", part: "T1", year: "105/2", page: "Terpenoids I · P.49 #11",
+        stem: "下列何成分可用於合成樟腦（camphor）？",
+        options: [
+          "cineole",
+          "pinene",
+          "thujone",
+          "fenchone"
+        ],
+        answer: 1,
+        core: "工業合成樟腦（synthetic camphor）以 α-pinene 為起始物，經甲酸重排成 bornyl esters，水解為 isoborneol 後氧化即得 camphor（講義 P.33）。",
+        optExp: [
+          "(A) 錯誤：Cineole 為桉葉油主成分。",
+          "(B) 正確：Pinene（松節油主成分）為合成樟腦之原料。",
+          "(C) 錯誤：Thujone 為側柏酮，具神經毒性。",
+          "(D) 錯誤：Fenchone 為小茴香酮。"
+        ]
+      },
+      {
+        id: "t1_12", part: "T1", year: "106/2", page: "Terpenoids I · P.49 #12",
+        stem: "關於生合成之敘述，下列何者錯誤？",
+        options: [
+          "萜類以 acetate-malonate 路徑生合成",
+          "單萜類生合成之中間物為 geranyl pyrophosphate",
+          "cinnamaldehyde 之生合成係經由 shikimic acid 路徑",
+          "倍半萜係由 3 個 isoprene 組成"
+        ],
+        answer: 0,
+        core: "萜類係經由「acetate-mevalonate (MVA)」路徑（或 MEP 路徑）生合成，而非 acetate-malonate 路徑。",
+        optExp: [
+          "(A) 錯誤：Acetate-malonate 生成聚酮與脂肪酸；萜類走 acetate-mevalonate 路徑。",
+          "(B) 正確：GPP (C10) 為單萜類直接前驅物。",
+          "(C) 正確：Cinnamaldehyde 為苯丙素類，源自 shikimic acid 路徑。",
+          "(D) 正確：倍半萜（Sesquiterpenoids, C15）由 3 個 C5 isoprene 單位組成。"
+        ]
+      },
+      {
+        id: "t1_13", part: "T1", year: "108/2", page: "Terpenoids I · P.50 #13",
+        stem: "Triterpenoid 是由幾個 isoprene 單位所構成？",
+        options: [
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        answer: 2,
+        core: "Triterpenoid（三萜類）分子式為 C30H48，由 6 個 C5 isoprene 單位所構成。",
+        optExp: [
+          "(A) 錯誤：2 個 isoprene 為 Monoterpenoid (C10)。",
+          "(B) 錯誤：4 個 isoprene 為 Diterpenoid (C20)。",
+          "(C) 正確：6 個 isoprene 為 Triterpenoid (C30)。",
+          "(D) 錯誤：8 個 isoprene 為 Tetraterpenoid / Carotenoid (C40)。"
+        ]
+      },
+      {
+        id: "t1_14", part: "T1", year: "110/2", page: "Terpenoids I · P.50 #14",
+        stem: "下列何者為 cannabinoids 生合成之中間物（intermediate）？",
+        options: [
+          "thymol pyrophosphate",
+          "geranyl pyrophosphate",
+          "farnesyl pyrophosphate",
+          "geranylgeranyl pyrophosphate"
+        ],
+        answer: 1,
+        core: "Cannabinoids（大麻素）屬於混合萜類（Meroterpenoids），由聚酮類 olivetolic acid 與單萜前驅物「geranyl pyrophosphate (GPP)」縮合而成（講義 P.13, 15）。",
+        optExp: [
+          "(A) 錯誤：無此生合成中間體。",
+          "(B) 正確：Cannabinoids 含有單萜單位，其中間體為 GPP。",
+          "(C) 錯誤：FPP 為倍半萜與三萜之中間體。",
+          "(D) 錯誤：GGPP 為雙萜與四萜之中間體。"
+        ]
+      },
+      {
+        id: "t1_15", part: "T1", year: "111/2", page: "Terpenoids I · P.50 #15",
+        stem: "桉葉（Eucalyptus globulus）之揮發油主成分為？",
+        options: [
+          "cineole",
+          "pinene",
+          "borneol",
+          "citronellal"
+        ],
+        answer: 0,
+        core: "Eucalyptus globulus（桃金孃科）新鮮葉片蒸餾所得之桉葉油含有 70–85% 之 cineole（eucalyptol）。",
+        optExp: [
+          "(A) 正確：Cineole 為桉葉油最主要成分。",
+          "(B) 錯誤：Pinene 為松節油（turpentine oil）主成分。",
+          "(C) 錯誤：Borneol 為龍腦（冰片）。",
+          "(D) 錯誤：Citronellal 為香茅油（citronella oil）主成分。"
+        ]
+      },
+      {
+        id: "t1_16", part: "T1", year: "112/2", page: "Terpenoids I · P.50 #16",
+        stem: "麝香酚（thymol）非下列何種基原植物之主要藥效成分？",
+        options: [
+          "Thymus vulgaris",
+          "Monarda punctata",
+          "Carum copticum",
+          "Mentha arvensis"
+        ],
+        answer: 3,
+        core: "Mentha arvensis（日本薄荷）之主要藥效成分為薄荷腦（Menthol），而非 thymol。",
+        optExp: [
+          "(A) 錯誤：Thymus vulgaris（唇形科，thyme oil）主含 thymol。",
+          "(B) 錯誤：Monarda punctata（唇形科，horsemint oil）主含 thymol。",
+          "(C) 錯誤：Carum copticum（繖形科，ajowan oil）主含 thymol。",
+          "(D) 正確答案：Mentha arvensis 主含 menthol。"
+        ]
+      },
+      {
+        id: "t1_17", part: "T1", year: "113/2", page: "Terpenoids I · P.50 #17",
+        stem: "下列關於樟腦（camphor）之敘述，何者錯誤？",
+        options: [
+          "為醇類化合物",
+          "天然產者為右旋性",
+          "pinene 可為合成 camphor 之原料",
+          "為局部止癢劑"
+        ],
+        answer: 0,
+        core: "Camphor 結構中具有酮基（C=O），屬於「雙環單萜酮類（ketone）」，並非醇類。",
+        optExp: [
+          "(A) 錯誤敘述（本題答案）：Camphor 為酮類化合物（bornan-2-one），還原後的產物 borneol 才是醇類。",
+          "(B) 正確：天然樟腦比旋光度為 +41° 至 +43°（右旋）。",
+          "(C) 正確：α-Pinene 可經半合成路徑製備外消旋樟腦。",
+          "(D) 正確：0.1–3% 濃度作為局部止癢劑（topical antipruritic）。"
+        ]
+      },
+      {
+        id: "t1_18", part: "T1", year: "114/7", page: "Terpenoids I · P.51 #18",
+        stem: "下列生藥成分何者歸屬於單環單萜類（monocyclic monoterpenoids）？",
+        options: [
+          "citronellal",
+          "linalool",
+          "thymol",
+          "thujone"
+        ],
+        answer: 2,
+        core: "依據講義 P.27：Thymol 與 Menthol 皆歸屬於單環單萜類（Menthane class）。",
+        optExp: [
+          "(A) 錯誤：Citronellal 為非環狀（acyclic）單萜。",
+          "(B) 錯誤：Linalool 為非環狀（acyclic）單萜醇。",
+          "(C) 正確：Thymol 具單一芳香六員環，屬於單環單萜酚類。",
+          "(D) 錯誤：Thujone 為雙環（bicyclic, thujane class）單萜酮。"
+        ]
+      },
+
+      // -------------------- Terpenoids II (P.58-67, 共 46 題) --------------------
+      {
+        id: "t2_1", part: "T2", year: "101/7", page: "Terpenoids II · P.58 #1",
+        stem: "下列何者之主要成分為 (-)-α-bisabolol 及 (-)-α-bisaboloxides A, B 等？",
+        options: [
+          "Rosemary",
+          "Chamomile",
+          "Violet",
+          "Jasmine"
+        ],
+        answer: 1,
+        core: "洋甘菊（Chamomile）揮發油主要含有 (-)-α-bisabolol、(-)-α-bisaboloxides A, B 以及 guaianolide 內酯 matricin。",
+        optExp: [
+          "(A) 錯誤：Rosemary（迷迭香）主含 cineole、camphor、borneol 與 rosmarinic acid。",
+          "(B) 正確：德國與羅馬洋甘菊皆含沒藥醇類（bisabolols）具抗發炎活性。",
+          "(C) 錯誤：Violet（紫羅蘭）主含 ionones 等成分。",
+          "(D) 錯誤：Jasmine（茉莉）主含 benzyl acetate、jasmone 等。"
+        ]
+      },
+      {
+        id: "t2_2", part: "T2", year: "102/2", page: "Terpenoids II · P.58 #2",
+        stem: "β-Carotene 由幾個 isoprene unit 構成？",
+        options: [
+          "3",
+          "5",
+          "6",
+          "8"
+        ],
+        answer: 3,
+        core: "β-Carotene 屬於四萜類（Tetraterpenoids / Carotenoids, C40），由 8 個 C5 isoprene units 構成。",
+        optExp: [
+          "(A) 錯誤：3 個為倍半萜（C15）。",
+          "(B) 錯誤：5 個為二倍半萜（Sesterterpenoids, C25）。",
+          "(C) 錯誤：6 個為三萜（C30）。",
+          "(D) 正確：8 個 isoprene units 構成 C40 類胡蘿蔔素。"
+        ]
+      },
+      {
+        id: "t2_3", part: "T2", year: "102/2", page: "Terpenoids II · P.58 #3",
+        stem: "下列何者非 sesquiterpene 類化合物？",
+        options: [
+          "Abscisic acid",
+          "Anethole",
+          "Cadinene",
+          "Caryophyllene"
+        ],
+        answer: 1,
+        core: "Anethole（大茴香腦）為含苯環之苯丙素類（Phenylpropanoid），非倍半萜類。",
+        optExp: [
+          "(A) 錯誤：Abscisic acid（脫落酸）為倍半萜類植物荷爾蒙（講義 P.4）。",
+          "(B) 正確答案：Anethole 經由 shikimic acid 路徑生成，屬苯丙素類。",
+          "(C) 錯誤：β-Cadinene 為最早分離之雙環倍半萜。",
+          "(D) 錯誤：β-Caryophyllene 為丁香油中之雙環倍半萜。"
+        ]
+      },
+      {
+        id: "t2_4", part: "T2", year: "102/2", page: "Terpenoids II · P.58 #4",
+        stem: "下列何者為生藥 feverfew 之基原？",
+        options: [
+          "Tanacetum parthenium",
+          "Matricaria recutita",
+          "Valeriana officinalis",
+          "Coleus forskohlii"
+        ],
+        answer: 0,
+        core: "Feverfew（小白菊）之基原為菊科（Asteraceae）植物 Tanacetum parthenium。",
+        optExp: [
+          "(A) 正確：Tanacetum parthenium 為小白菊基原。",
+          "(B) 錯誤：Matricaria recutita 為德國洋甘菊（German chamomile）。",
+          "(C) 錯誤：Valeriana officinalis 為纈草（Valerian）。",
+          "(D) 錯誤：Coleus forskohlii 為毛喉鞘蕊花（含 forskolin）。"
+        ]
+      },
+      {
+        id: "t2_5", part: "T2", year: "102/7", page: "Terpenoids II · P.58 #5",
+        stem: "Taxol 結構中，含 benzamide 之側鏈係接在 taxane 環骨架之第幾位碳上？",
+        options: [
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        answer: 3,
+        core: "Taxol 結構中第 13 號碳（C-13）所接之含 benzamide 酯類側鏈（phenylisoserine side chain）為其抗癌細胞毒殺活性所必須。",
+        optExp: [
+          "(A) 錯誤：C-10 位接有乙醯氧基（acetoxy group）。",
+          "(B) 錯誤：C-11 為橋頭雙鍵碳。",
+          "(C) 錯誤：C-12 為雙鍵碳接甲基。",
+          "(D) 正確：C-13 位酯類側鏈為 SAR 關鍵必需基團（講義 P.30）。"
+        ]
+      },
+      {
+        id: "t2_6", part: "T2", year: "102/7", page: "Terpenoids II · P.58 #6",
+        stem: "下列何種植物具抗焦慮及幫助睡眠之作用？",
+        options: [
+          "Tanacetum parthenium",
+          "Matricaria recutita",
+          "Valeriana officinalis",
+          "Coleus forskohlii"
+        ],
+        answer: 2,
+        core: "纈草（Valeriana officinalis）之乾燥根莖與根在歐洲傳統使用超過千年，作為抗焦慮劑（antianxiety）與助眠劑（sleep aid）。",
+        optExp: [
+          "(A) 錯誤：Tanacetum parthenium（小白菊）用於解熱與偏頭痛預防。",
+          "(B) 錯誤：Matricaria recutita（洋甘菊）用於驅風、解痙攣與抗發炎。",
+          "(C) 正確：Valeriana officinalis 含 valerenic acid 與 valepotriates 助眠抗焦慮。",
+          "(D) 錯誤：Coleus forskohlii 含 forskolin 活化 adenylate cyclase。"
+        ]
+      },
+      {
+        id: "t2_7", part: "T2", year: "102/7", page: "Terpenoids II · P.59 #7",
+        stem: "下列有關 taxol 之敘述，何者錯誤？",
+        options: [
+          "為卵巢癌、乳癌之化療藥物",
+          "具 taxane 和 4-membered oxetane ring 骨架",
+          "為水溶性，靜脈點滴使用",
+          "環上第 13 位之側鏈為細胞毒活性所必備"
+        ],
+        answer: 2,
+        core: "Taxol 具高度疏水性（hydrophobic），非水溶性，臨床靜脈輸注需以 polyoxyethylated castor oil 助溶。",
+        optExp: [
+          "(A) 正確：治療轉移性卵巢癌與乳癌。",
+          "(B) 正確：具 6/8/6 taxane 三環與四員 oxetane 氧雜環丁烷環。",
+          "(C) 錯誤敘述（本題答案）：Taxol 水溶性極差（hydrophobic）。",
+          "(D) 正確：C-13 酯類側鏈為細胞毒殺活性必需基團。"
+        ]
+      },
+      {
+        id: "t2_8", part: "T2", year: "103/2", page: "Terpenoids II · P.59 #8",
+        stem: "三萜類生合成之途徑中，下列何者為其環化前之共同中間體？",
+        options: [
+          "Squalene",
+          "Phytol",
+          "Limonene",
+          "Tretinoin"
+        ],
+        answer: 0,
+        core: "所有三萜類（Triterpenoids, C30）與類固醇皆源自共同的非環狀 C30 前驅物「Squalene（鯊烯）」（講義 P.37）。",
+        optExp: [
+          "(A) 正確：2 分子 FPP 縮合生成 Squalene，再經環化形成四環或五環三萜。",
+          "(B) 錯誤：Phytol 為雙萜醇（葉綠素側鏈）。",
+          "(C) 錯誤：Limonene 為單環單萜。",
+          "(D) 錯誤：Tretinoin 為全反式維生素 A 酸。"
+        ]
+      },
+      {
+        id: "t2_9", part: "T2", year: "103/2", page: "Terpenoids II · P.59 #9",
+        stem: "下列何種生藥適用於解痙攣及抗發炎？",
+        options: [
+          "Valerian",
+          "Feverfew",
+          "Chamomile",
+          "Forskolin"
+        ],
+        answer: 2,
+        core: "洋甘菊（Chamomile）具驅風（carminative）、解痙攣（spasmolytic）與抗發炎（anti-inflammatory）三大活性（講義 P.13）。",
+        optExp: [
+          "(A) 錯誤：Valerian 用於抗焦慮與助眠。",
+          "(B) 錯誤：Feverfew 用於偏頭痛預防與解熱。",
+          "(C) 正確：Chamomile 所含揮發油（bisabolol, matricin）與黃酮類協同產生解痙攣與抗發炎作用。",
+          "(D) 錯誤：Forskolin 用於心衰竭、氣喘、青光眼與高血壓研究。"
+        ]
+      },
+      {
+        id: "t2_10", part: "T2", year: "103/7", page: "Terpenoids II · P.59 #10",
+        stem: "具有抗瘧疾活性之青蒿素（artemisinin）為下列何類成分？",
+        options: [
+          "Monoterpene",
+          "Sesquiterpene",
+          "Diterpene",
+          "Triterpene"
+        ],
+        answer: 1,
+        core: "Artemisinin（青蒿素）為含內過氧橋鍵之倍半萜內酯（Sesquiterpene lactone，cadinane 骨架）。",
+        optExp: [
+          "(A) 錯誤：單萜為 C10。",
+          "(B) 正確：青蒿素為 C15 倍半萜類。",
+          "(C) 錯誤：雙萜為 C20。",
+          "(D) 錯誤：三萜為 C30。"
+        ]
+      },
+      {
+        id: "t2_11", part: "T2", year: "103/7", page: "Terpenoids II · P.59 #11",
+        stem: "下列有關 parthenolide 的敘述，何者正確？",
+        options: [
+          "其為 Valeriana officinalis L. 的主要成分",
+          "可刺激血小板釋放 serotonin",
+          "屬於 germacranolide 型之倍半萜類",
+          "富含在 feverfew 的花中，每日咀嚼其花可抗癌"
+        ],
+        answer: 2,
+        core: "Parthenolide 為小白菊（Tanacetum parthenium）葉部所含之 germacranolide 型倍半萜內酯，可抑制血小板釋放 serotonin。",
+        optExp: [
+          "(A) 錯誤：來源為 Tanacetum parthenium，非 Valeriana officinalis。",
+          "(B) 錯誤：為 serotonin 拮抗劑，「抑制」血小板釋放 serotonin。",
+          "(C) 正確：具十員大環之 germacranolide 內酯骨架。",
+          "(D) 錯誤：使用部位為「葉片（leaves）」，用於預防偏頭痛而非咀嚼花朵抗癌。"
+        ]
+      },
+      {
+        id: "t2_12", part: "T2", year: "104/2", page: "Terpenoids II · P.60 #12",
+        stem: "下列有關臨床使用的抗癌藥 Taxol 之敘述，何者錯誤？",
+        options: [
+          "主要源自 Taxus brevifolia 植物的樹皮",
+          "其化學構造屬 triterpenoids",
+          "Taxane 環之 C-13 位上所接酯類側鏈為活性必須基團",
+          "可由葉部所含 10-deacetylbaccatin III 當前驅物，經半合成製得"
+        ],
+        answer: 1,
+        core: "Taxol 化學結構屬於「雙萜類（Diterpenoids, C20 taxane 骨架）」，而非三萜類。",
+        optExp: [
+          "(A) 正確：最初自太平洋紫杉 Taxus brevifolia 樹皮分離。",
+          "(B) 錯誤敘述（本題答案）：Taxol 屬於雙萜類（diterpenoids）。",
+          "(C) 正確：C-13 位酯類側鏈為細胞毒殺活性必需基團。",
+          "(D) 正確：可由歐洲紫杉 Taxus baccata 針葉所含 10-desacetylbaccatin III 半合成。"
+        ]
+      },
+      {
+        id: "t2_13", part: "T2", year: "104/2", page: "Terpenoids II · P.60 #13",
+        stem: "下列有關臨床使用的抗癌藥 Taxol 之敘述，何者錯誤？",
+        options: [
+          "為一脂溶性 diterpenoid 化合物",
+          "可讓 cell cycle 停在 S phase",
+          "目前多由 10-deacetylbaccatin III 經反應而得",
+          "C-13 位上之酯取代基為其細胞毒活性之必要取代基"
+        ],
+        answer: 1,
+        core: "Taxol 促進微管聚合並干擾紡錘絲功能，將細胞週期阻斷於「Late G2 phase 與 M phase」，而非 S phase。",
+        optExp: [
+          "(A) 正確：為疏水性雙萜化合物。",
+          "(B) 錯誤敘述（本題答案）：阻斷於 late G2 與 M phase（有絲分裂期），非 S 期。",
+          "(C) 正確：目前主要利用 10-desacetylbaccatin III 進行半合成。",
+          "(D) 正確：C-13 酯類側鏈為活性必須。"
+        ]
+      },
+      {
+        id: "t2_14", part: "T2", year: "104/2", page: "Terpenoids II · P.60 #14",
+        stem: "Lycopene 及其氧化衍生物所形成的 carotenoids，又稱為：",
+        options: [
+          "Xanthophylls",
+          "Chlorophylls",
+          "Erythrophylls",
+          "Vitamin A series"
+        ],
+        answer: 0,
+        core: "講義 P.44 指出：類胡蘿蔔素（carotenoids）為基於 lycopene 的不飽和碳氫化合物，而其含氧衍生物（oxygenated derivatives）統稱為「Xanthophylls（葉黃素類）」。",
+        optExp: [
+          "(A) 正確：類胡蘿蔔素之含氧衍生物稱為 xanthophylls。",
+          "(B) 錯誤：Chlorophylls 為葉綠素（四吡咯卟啉環）。",
+          "(C) 錯誤：Erythrophylls 為花青素類紅色植物色素。",
+          "(D) 錯誤：Vitamin A 僅為部分含未羥基化 β-ionone 環之類胡蘿蔔素裂解產物。"
+        ]
+      },
+      {
+        id: "t2_15", part: "T2", year: "105/2", page: "Terpenoids II · P.60 #15",
+        stem: "下列有關 Valeriana officinalis 之敘述，何者錯誤？",
+        options: [
+          "valerenic acid 為雙萜類",
+          "valerenolic acid 為其成分之一",
+          "藥用部位為根莖與根",
+          "valepotriates 可幫助睡眠"
+        ],
+        answer: 0,
+        core: "Valerenic acid 結構含有 15 個碳，屬於「倍半萜類（Sesquiterpenoid）」，而非雙萜類。",
+        optExp: [
+          "(A) 錯誤敘述（本題答案）：Valerenic acid 與 valerenolic acid 皆為倍半萜類（sesquiterpenoids）。",
+          "(B) 正確：Valerenolic acid 亦存在於纈草揮發油中。",
+          "(C) 正確：使用部位為乾燥根莖與根（dried rhizome and roots）。",
+          "(D) 正確：Valepotriates（環烯醚萜類）具助眠作用。"
+        ]
+      },
+      {
+        id: "t2_16", part: "T2", year: "105/7", page: "Terpenoids II · P.61 #16",
+        stem: "下列何者為纈草根之主要用途？",
+        options: [
+          "antihypertension",
+          "antiulcer",
+          "antianxiety",
+          "antidiabetics"
+        ],
+        answer: 2,
+        core: "纈草（Valerian）臨床主要作為抗焦慮劑（antianxiety agent）與助眠劑（sleep aid）。",
+        optExp: [
+          "(A) 錯誤：降血壓非其主要用途。",
+          "(B) 錯誤：抗潰瘍非其主要用途。",
+          "(C) 正確：Antianxiety（抗焦慮）與助眠。",
+          "(D) 錯誤：降血糖非其主要用途。"
+        ]
+      },
+      {
+        id: "t2_17", part: "T2", year: "105/7", page: "Terpenoids II · P.61 #17",
+        stem: "下列有關 taxol 之敘述，何者錯誤？",
+        options: [
+          "10-desacetylbaccatin III 為其半合成原料",
+          "屬雙萜類結構",
+          "第 13 號碳上的酯類支鏈為抗癌活性之必要基團",
+          "可抑制微管蛋白（tubulin）的聚合"
+        ],
+        answer: 3,
+        core: "Taxol 的獨特機轉是「促進（enhances）微管蛋白（tubulin）的聚合」，形成穩定且不會解聚的無功能微管。",
+        optExp: [
+          "(A) 正確：由 Taxus baccata 針葉提取 10-desacetylbaccatin III 半合成。",
+          "(B) 正確：為 taxane 骨架雙萜類。",
+          "(C) 正確：C-13 酯類側鏈為細胞毒殺活性必要基團。",
+          "(D) 錯誤敘述（本題答案）：Taxol 是「促進」tubulin 聚合（抑制聚合者為長春花生物鹼 vincristine/vinblastine）。"
+        ]
+      },
+      {
+        id: "t2_18", part: "T2", year: "106/2", page: "Terpenoids II · P.61 #18",
+        stem: "下列生藥與成分之配對，何者錯誤？",
+        options: [
+          "Cinnamomum camphora — camphor",
+          "Chamaemelum nobile — (-)-α-bisabolol",
+          "Mentha piperita — forskolin",
+          "Tanacetum parthenium — parthenolide"
+        ],
+        answer: 2,
+        core: "Forskolin 的基原植物為「Coleus forskohlii」；Mentha piperita（胡椒薄荷）主含 menthol 與 menthone。",
+        optExp: [
+          "(A) 正確：樟樹含樟腦 camphor。",
+          "(B) 正確：羅馬洋甘菊（Chamaemelum nobile）含 (-)-α-bisabolol。",
+          "(C) 錯誤配對（本題答案）：Forskolin 來自 Coleus forskohlii，而非薄荷。",
+          "(D) 正確：小白菊（Tanacetum parthenium）含 parthenolide。"
+        ]
+      },
+      {
+        id: "t2_19", part: "T2", year: "106/2", page: "Terpenoids II · P.61 #19",
+        stem: "Taxol 可由下列何者製備而得？",
+        options: [
+          "baccatin III",
+          "procaine",
+          "salicin",
+          "stigmasterol"
+        ],
+        answer: 0,
+        core: "Taxol 可由紫杉葉部所含的 baccatin III 或 10-desacetylbaccatin III 經半合成（接上 C-13 側鏈）製備而得。",
+        optExp: [
+          "(A) 正確：Baccatin III / 10-desacetylbaccatin III 具備 taxane 核心骨架，可半合成 Taxol。",
+          "(B) 錯誤：Procaine 為局部麻醉劑。",
+          "(C) 錯誤：Salicin 為水楊苷（酚配糖體）。",
+          "(D) 錯誤：Stigmasterol 為植物固醇（用於合成類固醇荷爾蒙）。"
+        ]
+      },
+      {
+        id: "t2_20", part: "T2", year: "106/7", page: "Terpenoids II · P.61 #20",
+        stem: "下列何種成分具有 peroxide 鍵結？",
+        options: [
+          "parthenolide",
+          "loganin",
+          "artemisinin",
+          "terpin hydrate"
+        ],
+        answer: 2,
+        core: "青蒿素（Artemisinin）結構中含有特殊的內過氧橋鍵（internal peroxide linkage, -O-O-），為抗瘧活性關鍵。",
+        optExp: [
+          "(A) 錯誤：Parthenolide 含 epoxide（環氧基）與 γ-lactone，無 peroxide。",
+          "(B) 錯誤：Loganin 為環烯醚萜配糖體（iridoid glycoside）。",
+          "(C) 正確：Artemisinin 具有 1,2,4-trioxane 內過氧橋鍵。",
+          "(D) 錯誤：Terpin hydrate 為單環單萜二醇水合物。"
+        ]
+      },
+      {
+        id: "t2_21", part: "T2", year: "106/7", page: "Terpenoids II · P.61 #21",
+        stem: "下列何種成分可能用於青光眼與高血壓之治療？",
+        options: [
+          "bilobalide",
+          "ginkgolides",
+          "ginkgotoxin",
+          "forskolin"
+        ],
+        answer: 3,
+        core: "Forskolin 可直接活化 adenylate cyclase 提升 cAMP，除心衰竭與氣喘外，亦具治療青光眼（降眼壓）與高血壓（舒張血管）之潛力（講義 P.25）。",
+        optExp: [
+          "(A) 錯誤：Bilobalide 為銀杏所含倍半萜內酯。",
+          "(B) 錯誤：Ginkgolides 為銀杏雙萜內酯，拮抗 PAF 改善周邊與腦循環。",
+          "(C) 錯誤：Ginkgotoxin 為銀杏種子（白果）中的神經毒性維生素 B6 拮抗劑。",
+          "(D) 正確：Forskolin 具治療青光眼與高血壓潛力。"
+        ]
+      },
+      {
+        id: "t2_22", part: "T2", year: "107/2", page: "Terpenoids II · P.62 #22",
+        stem: "下列有關 feverfew 敘述，何者錯誤？",
+        options: [
+          "用於解熱",
+          "使用部位為葉部",
+          "屬菊科植物",
+          "含 guaianolide type sesquiterpene"
+        ],
+        answer: 3,
+        core: "Feverfew（小白菊）主成分 parthenolide 屬於「germacranolide type」倍半萜內酯，而非 guaianolide type（洋甘菊的 matricin 才是 guaianolide）。",
+        optExp: [
+          "(A) 正確：Feverfew 英文原意即為「退燒（febrifuge / antipyretic）」，並用於預防偏頭痛。",
+          "(B) 正確：藥用部位為葉片（leaves）。",
+          "(C) 正確：基原 Tanacetum parthenium 屬於菊科（Asteraceae）。",
+          "(D) 錯誤敘述（本題答案）：所含 parthenolide 為 germacranolide 型（十員環）。"
+        ]
+      },
+      {
+        id: "t2_23", part: "T2", year: "107/7", page: "Terpenoids II · P.62 #23",
+        stem: "下列何者不屬於倍半萜結構？",
+        options: [
+          "matricin",
+          "valepotriates",
+          "valerenic acid",
+          "eudesmol"
+        ],
+        answer: 1,
+        core: "Valepotriates 屬於「環烯醚萜類（iridoids，即雙環單萜類 bicyclic monoterpenoids）」，非倍半萜結構（講義 P.19）。",
+        optExp: [
+          "(A) 錯誤：Matricin 為洋甘菊之 guaianolide 型倍半萜內酯。",
+          "(B) 正確答案：Valepotriates 為雙環單萜（iridoid）衍生物。",
+          "(C) 錯誤：Valerenic acid 為纈草之倍半萜酸。",
+          "(D) 錯誤：Eudesmol 為 eudesmane 骨架之倍半萜醇。"
+        ]
+      },
+      {
+        id: "t2_24", part: "T2", year: "108/2", page: "Terpenoids II · P.62 #24",
+        stem: "下列有關萜類生藥之敘述，何者錯誤？",
+        options: [
+          "洋甘菊 Matricaria recutita 之使用部位為花",
+          "Tanacetum parthenium 之使用部位為葉子",
+          "feverfew 具解熱作用",
+          "parthenolide 為雙萜類化合物"
+        ],
+        answer: 3,
+        core: "Parthenolide 為「倍半萜內酯（sesquiterpenoid lactone）」，並非雙萜類。",
+        optExp: [
+          "(A) 正確：德國洋甘菊使用部位為乾燥頭狀花序（dried flower heads）。",
+          "(B) 正確：小白菊使用部位為葉部。",
+          "(C) 正確：傳統作為解熱劑（antipyretic）及偏頭痛預防。",
+          "(D) 錯誤敘述（本題答案）：Parthenolide 為 C15 倍半萜類。"
+        ]
+      },
+      {
+        id: "t2_25", part: "T2", year: "108/7", page: "Terpenoids II · P.62 #25",
+        stem: "下列關於 taxol 之敘述，何者正確？",
+        options: [
+          "屬於 sesquiterpene",
+          "水溶性佳",
+          "主要由 Taxus brevifolia 枝葉取得",
+          "10-desacetylbaccatin III 為其半合成原料"
+        ],
+        answer: 3,
+        core: "10-Desacetylbaccatin III 分離自歐洲紫杉（Taxus baccata）針葉，為半合成 Taxol 的重要前驅原料。",
+        optExp: [
+          "(A) 錯誤：Taxol 屬於雙萜類（diterpenoid）。",
+          "(B) 錯誤：Taxol 疏水性強，水溶性極差。",
+          "(C) 錯誤：天然 Taxol 主要自太平洋紫杉 Taxus brevifolia 的「樹皮（bark）」取得。",
+          "(D) 正確：利用 10-desacetylbaccatin III 半合成可解決樹皮採收破壞樹木的問題。"
+        ]
+      },
+      {
+        id: "t2_26", part: "T2", year: "108/7", page: "Terpenoids II · P.62 #26",
+        stem: "有關 artemisinin 之敘述，下列何者正確？",
+        options: [
+          "是 labdane 型雙萜",
+          "Artemisia 與 Chamaemelum 均屬菊科",
+          "其生合成前驅物是 geranyl pyrophosphate",
+          "主含於其基原植物之根部"
+        ],
+        answer: 1,
+        core: "黃花蒿（Artemisia annua）與羅馬洋甘菊（Chamaemelum nobile）皆屬於菊科（Asteraceae / Compositae）。",
+        optExp: [
+          "(A) 錯誤：Artemisinin 為 cadinane 型倍半萜內酯（Forskolin 才是 labdane 型雙萜）。",
+          "(B) 正確：兩者皆為菊科植物。",
+          "(C) 錯誤：倍半萜生合成前驅物為 farnesyl pyrophosphate (FPP)。",
+          "(D) 錯誤：Artemisinin 主含於葉片與開花頂端（leaves and flowering tops）。"
+        ]
+      },
+      {
+        id: "t2_27", part: "T2", year: "109/2", page: "Terpenoids II · P.63 #27",
+        stem: "Parthenolide 屬於下列何種倍半萜內酯類之骨架類型？",
+        options: [
+          "germacranolide",
+          "guaianolide",
+          "eudesmanolide",
+          "xanthanolide"
+        ],
+        answer: 0,
+        core: "講義 P.16 明確標示：Parthenolide 為 germacranolide 型（十員大環）倍半萜內酯。",
+        optExp: [
+          "(A) 正確：Parthenolide 屬於 germacranolide 骨架。",
+          "(B) 錯誤：Guaianolide 為 5/7 併環（如 Matricin）。",
+          "(C) 錯誤：Eudesmanolide 為 6/6 雙環（如 Santonin）。",
+          "(D) 錯誤：Xanthanolide 為蒼耳內酯骨架。"
+        ]
+      },
+      {
+        id: "t2_28", part: "T2", year: "109/7", page: "Terpenoids II · P.63 #28",
+        stem: "β-Carotene 為生合成 vitamin A 之重要中間物，如過度使用易造成何種副作用？",
+        options: [
+          "貧血",
+          "高血壓",
+          "皮膚色素沉積",
+          "高血脂"
+        ],
+        answer: 2,
+        core: "連續數週大量攝取 β-Carotene 會引起胡蘿蔔素血症（carotenemia），造成手掌與腳底皮膚明顯變黃（yellowing of the skin / 皮膚色素沉積）。",
+        optExp: [
+          "(A) 錯誤：不會造成貧血。",
+          "(B) 錯誤：不會造成高血壓。",
+          "(C) 正確：造成手掌與腳底皮膚變黃之色素沉積現象（carotenemia），停藥後可逐漸消退。",
+          "(D) 錯誤：不會造成高血脂。"
+        ]
+      },
+      {
+        id: "t2_29", part: "T2", year: "110/2", page: "Terpenoids II · P.63 #29",
+        stem: "青蒿素可治療瘧疾，是從那一屬植物中提煉出來？",
+        options: [
+          "Artemisia",
+          "Pyrethrum",
+          "Valeriana",
+          "Magnolia"
+        ],
+        answer: 0,
+        core: "青蒿素（Artemisinin）分離自菊科蒿屬植物黃花蒿（Artemisia annua L.）。",
+        optExp: [
+          "(A) 正確：Artemisia 屬。",
+          "(B) 錯誤：Pyrethrum 為除蟲菊屬（含殺蟲成分 pyrethrins）。",
+          "(C) 錯誤：Valeriana 為纈草屬。",
+          "(D) 錯誤：Magnolia 為木蘭屬（厚朴、辛夷）。"
+        ]
+      },
+      {
+        id: "t2_30", part: "T2", year: "110/2", page: "Terpenoids II · P.63 #30",
+        stem: "下列有關 ginkgolide A 之敘述，何者錯誤？",
+        options: [
+          "具內酯（lactone）結構",
+          "分離自銀杏葉",
+          "具有 anti-PAF 作用",
+          "化學性質不穩定"
+        ],
+        answer: 3,
+        core: "Ginkgolides 為多環籠狀雙萜內酯（含三個內酯環），其化學性質相當穩定（化學性質不穩定者為纈草之 valepotriates）。",
+        optExp: [
+          "(A) 正確：結構中含有 3 個五員內酯環（diterpenoid lactones）。",
+          "(B) 正確：分離自 Ginkgo biloba 乾燥葉片。",
+          "(C) 正確：拮抗血小板活化因子（PAF），改善血液循環。",
+          "(D) 錯誤敘述（本題答案）：Ginkgolides 結構堅固穩定，非不穩定物質。"
+        ]
+      },
+      {
+        id: "t2_31", part: "T2", year: "110/7", page: "Terpenoids II · P.63 #31",
+        stem: "下列關於生藥成分 forskolin 之敘述，何者錯誤？",
+        options: [
+          "屬於 sesquiterpenoid 類成分",
+          "基原植物為 Coleus forskohlii",
+          "得自基原植物之根部",
+          "具治療青光眼及高血壓之潛力"
+        ],
+        answer: 0,
+        core: "Forskolin 屬於「雙萜類（labdane diterpenoid）」，而非倍半萜類（sesquiterpenoid）。",
+        optExp: [
+          "(A) 錯誤敘述（本題答案）：Forskolin 為 C20 雙萜類。",
+          "(B) 正確：基原為唇形科 Coleus forskohlii。",
+          "(C) 正確：分離自根部（roots）。",
+          "(D) 正確：活化 adenylate cyclase 提升 cAMP，具治療青光眼與高血壓潛力。"
+        ]
+      },
+      {
+        id: "t2_32", part: "T2", year: "111/7", page: "Terpenoids II · P.64 #32",
+        stem: "Coleus forskohlii 含 forskolin，其植物科別為何？",
+        options: [
+          "Apiaceae",
+          "Lamiaceae",
+          "Asteraceae",
+          "Valerianaceae"
+        ],
+        answer: 1,
+        core: "Coleus forskohlii 屬於唇形科（Lamiaceae / Labiatae）。",
+        optExp: [
+          "(A) 錯誤：Apiaceae 為繖形科（如 Carum copticum）。",
+          "(B) 正確：Lamiaceae（唇形科）。",
+          "(C) 錯誤：Asteraceae 為菊科（如 Artemisia, Matricaria, Tanacetum）。",
+          "(D) 錯誤：Valerianaceae 為敗醬科（如 Valeriana officinalis）。"
+        ]
+      },
+      {
+        id: "t2_33", part: "T2", year: "112/2", page: "Terpenoids II · P.64 #33",
+        stem: "下列何種生藥成分之結構具有 internal peroxide linkage？",
+        options: [
+          "forskolin",
+          "artemisinin",
+          "santonin",
+          "parthenolide"
+        ],
+        answer: 1,
+        core: "Artemisinin（青蒿素）具有分子內過氧橋鍵（internal peroxide linkage），是抗瘧疾的關鍵藥效團。",
+        optExp: [
+          "(A) 錯誤：Forskolin 含環氧基（8,13-epoxy）與酮基，無過氧鍵。",
+          "(B) 正確：Artemisinin 含內過氧橋鍵。",
+          "(C) 錯誤：Santonin 為 eudesmanolide 型倍半萜內酯（驅蟲成分）。",
+          "(D) 錯誤：Parthenolide 含 epoxide 與 γ-lactone。"
+        ]
+      },
+      {
+        id: "t2_34", part: "T2", year: "112/2", page: "Terpenoids II · P.64 #34",
+        stem: "下列關於銀杏之敘述，何者錯誤？",
+        options: [
+          "丙酮／水萃取物之主要成分為 flavonoids 與 terpenoids",
+          "ginkgolides 為含 lactone 的 sesquiterpenoids",
+          "ginkgolides 可抑制血小板活化因子",
+          "基原植物為 Ginkgo biloba"
+        ],
+        answer: 1,
+        core: "Ginkgolides 屬於含三個內酯環的「雙萜類（diterpenoids）」，而非倍半萜類（sesquiterpenoids）。",
+        optExp: [
+          "(A) 正確：標準化丙酮/水萃取物含 24% flavone glycosides 與 6% terpenoids。",
+          "(B) 錯誤敘述（本題答案）：Ginkgolides 為 C20 雙萜內酯（diterpenoid lactones）。",
+          "(C) 正確：為 PAF 拮抗劑。",
+          "(D) 正確：基原為銀杏科活化石植物 Ginkgo biloba。"
+        ]
+      },
+      {
+        id: "t2_35", part: "T2", year: "112/7", page: "Terpenoids II · P.64 #35",
+        stem: "下列生藥活性成分之化學結構，何者不含內酯基（lactone）？",
+        options: [
+          "ginkgolide A",
+          "forskolin",
+          "artemisinin",
+          "parthenolide"
+        ],
+        answer: 1,
+        core: "Forskolin 為 labdane 型雙萜，結構中含有酮基（11-one）、乙醯氧基（7β-acetoxy）與環氧基（8,13-epoxy），不含內酯環（lactone）。",
+        optExp: [
+          "(A) 錯誤：Ginkgolide A 含有 3 個五員內酯環。",
+          "(B) 正確答案：Forskolin 不含 lactone 結構。",
+          "(C) 錯誤：Artemisinin 結構右下方含有一個六員 δ-內酯環（δ-lactone）。",
+          "(D) 錯誤：Parthenolide 含有 α-methylene-γ-lactone 五員內酯環。"
+        ]
+      },
+      {
+        id: "t2_36", part: "T2", year: "113/2", page: "Terpenoids II · P.64 #36",
+        stem: "印度楝（Azadirachta indica）所含 azadirachtin 之主要用途為何？",
+        options: [
+          "photo-protection",
+          "anti-hypertension",
+          "insect anti-feeding",
+          "anti-hyperglycemic"
+        ],
+        answer: 2,
+        core: "講義 P.38 指出：楝科植物 Azadirachta indica 所含之 limonoid（tetranortriterpenoid）成分 azadirachtin 具有昆蟲拒食（insect antifeedant）作用。",
+        optExp: [
+          "(A) 錯誤：光保護為類胡蘿蔔素功能。",
+          "(B) 錯誤：降血壓非其主要用途。",
+          "(C) 正確：天然植物源昆蟲拒食劑（insect anti-feeding）。",
+          "(D) 錯誤：降血糖非其主要用途。"
+        ]
+      },
+      {
+        id: "t2_37", part: "T2", year: "113/7", page: "Terpenoids II · P.65 #37",
+        stem: "Isotretinoin 衍生自維生素 A，可用於治療皮膚角質化疾病，下列何者為其結構？",
+        structureNote: "【結構圖特徵判讀（講義 P.53–54）】Tretinoin 為全反式（all-trans）維生素 A 酸；Isotretinoin 為「13-順式（13-cis）維生素 A 酸」，其側鏈末端接羧基（-COOH）的雙鍵呈順式（cis）彎折構型。",
+        options: [
+          "側鏈雙鍵全為反式（all-trans）且末端為羧基（-COOH）— 此為 Tretinoin",
+          "側鏈末端接羧基（-COOH）之雙鍵呈順式（13-cis）彎折構型 — 此為 Isotretinoin",
+          "側鏈全反式且末端為伯醇基（-CH2OH）— 此為 Retinol (Vitamin A alcohol)",
+          "環內多一個雙鍵之 3-dehydroretinol 結構"
+        ],
+        answer: 1,
+        core: "Isotretinoin 化學名為 13-cis retinoic acid，特徵為末端羧酸（-COOH）相鄰的雙鍵為順式（cis）幾何異構物。",
+        optExp: [
+          "(A) 錯誤：此為全反式維生素 A 酸 Tretinoin（all-trans retinoic acid）。",
+          "(B) 正確：末端雙鍵為順式彎折的 13-cis retinoic acid 即為 Isotretinoin。",
+          "(C) 錯誤：末端為醇基（-OH），為維生素 A 醇（Retinol）。",
+          "(D) 錯誤：為 3-dehydroretinol（Vitamin A2）。"
+        ]
+      },
+      {
+        id: "t2_38", part: "T2", year: "113/7", page: "Terpenoids II · P.65 #38",
+        stem: "下列有關 10-de(s)acetylbaccatin III 的敘述，何者正確？",
+        options: [
+          "主要來自 Taxus baccata 葉部",
+          "抗腫瘤效果優於 taxol",
+          "不具 taxane 架構",
+          "比 taxol 結構上少 2 個乙醯（acetyl）基"
+        ],
+        answer: 0,
+        core: "10-Desacetylbaccatin III 主要分離自歐洲紫杉（Taxus baccata）的針葉（needles），比 Taxol 少 1 個乙醯基且無 C-13 側鏈。",
+        optExp: [
+          "(A) 正確：來自 Taxus baccata 針葉，為可再生資源。",
+          "(B) 錯誤：因缺少 C-13 必需酯類側鏈，其直接抗腫瘤活性遠弱於 Taxol，須經半合成接上側鏈。",
+          "(C) 錯誤：具備完整的 6/8/6 taxane 三環與 oxetane 骨架。",
+          "(D) 錯誤：Taxol 在 C-4 與 C-10 各有 1 個乙醯基（共 2 個）；10-desacetylbaccatin III 僅少「1 個」C-10 乙醯基（仍保留 C-4 乙醯基）。"
+        ]
+      },
+      {
+        id: "t2_39", part: "T2", year: "114/2", page: "Terpenoids II · P.65 #39",
+        stem: "下列有關生藥之敘述，何者錯誤？",
+        options: [
+          "German chamomile 又稱為 matricaria",
+          "valerian 可用於抗焦慮",
+          "forskolin 可活化 adenylate cyclase",
+          "ginkgolides 可活化 platelet-activating factor"
+        ],
+        answer: 3,
+        core: "Ginkgolides 為血小板活化因子之「拮抗劑／抑制劑（inhibit PAF）」，而非活化劑。",
+        optExp: [
+          "(A) 正確：德國洋甘菊 Matricaria recutita 又稱 matricaria。",
+          "(B) 正確：纈草用於抗焦慮與助眠。",
+          "(C) 正確：Forskolin 直接活化 adenylate cyclase。",
+          "(D) 錯誤敘述（本題答案）：Ginkgolides 抑制 PAF 引起之血小板凝集。"
+        ]
+      },
+      {
+        id: "t2_40", part: "T2", year: "114/2", page: "Terpenoids II · P.65 #40",
+        stem: "維生素 A（Vitamin A）之化學結構具下列何種官能基？",
+        options: [
+          "羥基",
+          "酯基",
+          "羧基",
+          "酮基"
+        ],
+        answer: 0,
+        core: "天然主要形式的維生素 A 為視黃醇（Retinol / Vitamin A alcohol），側鏈末端具有一級醇「羥基（-OH）」（講義 P.47–48）。",
+        optExp: [
+          "(A) 正確：Retinol 含有羥基（hydroxyl group）。",
+          "(B) 錯誤：商業安定化劑型常製成 acetate 或 palmitate 酯類，但維生素 A 本體為醇類。",
+          "(C) 錯誤：含羧基者為維生素 A 酸（Retinoic acid）。",
+          "(D) 錯誤：維生素 A 不含酮基。"
+        ]
+      },
+      {
+        id: "t2_41", part: "T2", year: "114/2", page: "Terpenoids II · P.66 #41",
+        stem: "Taxus baccata 針葉含何種主要成分，可作為半合成 taxol 之起始物？",
+        options: [
+          "baccatin VI",
+          "diacetylbaccatin III",
+          "monoacetylbaccatin III",
+          "10-de(s)acetylbaccatin III"
+        ],
+        answer: 3,
+        core: "歐洲紫杉（Taxus baccata）針葉富含 10-desacetylbaccatin III，是半合成紫杉醇（Taxol）之標準起始原料。",
+        optExp: [
+          "(A) 錯誤：非標準半合成起始物。",
+          "(B) 錯誤：名稱錯誤。",
+          "(C) 錯誤：名稱錯誤。",
+          "(D) 正確：10-de(s)acetylbaccatin III。"
+        ]
+      },
+      {
+        id: "t2_42", part: "T2", year: "115/2", page: "Terpenoids II · P.66 #42",
+        stem: "Artemether 是青蒿素（artemisinin）之 methyl ether 衍生物，具有下列何種特性？",
+        options: [
+          "脂溶性較青蒿素高",
+          "可以靜脈給藥",
+          "抗瘧作用較青蒿素低",
+          "對瘧原蟲（Plasmodium falciparum）的清除效果，較 quinine 弱"
+        ],
+        answer: 0,
+        core: "講義 P.10 明確比較：Artemether 為甲醚衍生物，具有「更高的脂溶性（more lipid soluble）」且「抗瘧效價更強（more potent）」。",
+        optExp: [
+          "(A) 正確：Artemether 脂溶性比 artemisinin 高，可製成油性肌肉注射劑或口服製劑。",
+          "(B) 錯誤：水溶性可靜脈注射者為半琥珀酸酯鈉鹽 Sodium artesunate。",
+          "(C) 錯誤：其抗瘧效價比原型 artemisinin 更強（more potent）。",
+          "(D) 錯誤：青蒿素類對腦型瘧疾之寄生蟲清除速度均明顯優於 quinine 與 chloroquine。"
+        ]
+      },
+      {
+        id: "t2_43", part: "T2", year: "115/2", page: "Terpenoids II · P.66 #43",
+        stem: "洋甘菊（Chamomile）已成為常用花草茶之一，下列何者為 guaianolide 倍半萜類成分 matricin 之結構？",
+        structureNote: "【結構圖特徵判讀（講義 P.66）】題幹附有四個典型結構圖：(A) 含內過氧橋鍵的 Artemisinin；(B) 具羧基的 Valerenic acid；(C) 具「五員環併七員環（5/7 併環）＋五員 γ-內酯環＋乙醯氧基（-OCOCH3）」的 Matricin；(D) 單環倍半萜醇 (-)-α-Bisabolol。",
+        options: [
+          "三環含內過氧橋鍵（-O-O-）與 δ-內酯之結構 — 此為 Artemisinin",
+          "雙環倍半萜羧酸（含 -COOH 側鏈）之結構 — 此為 Valerenic acid",
+          "五員環併七員環（guaianolide 5/7 併環骨架）且接有 γ-內酯環與 -OCOCH3 之結構 — 此為 Matricin",
+          "單環六員環接異戊烯基側鏈與 -OH 之倍半萜醇結構 — 此為 (-)-α-Bisabolol"
+        ],
+        answer: 2,
+        core: "Matricin（母菊素）為 guaianolide 型倍半萜內酯，化學名為 8α-acetoxy-4α-hydroxyguaia-1(10),2-dien-12,6α-olide，具特徵性的 5/7 併環與 γ-內酯。",
+        optExp: [
+          "(A) 錯誤：此圖為青蒿素（Artemisinin）。",
+          "(B) 錯誤：此圖為纈草烯酸（Valerenic acid）。",
+          "(C) 正確：此圖為洋甘菊所含 guaianolide 內酯 Matricin（講義 P.14）。",
+          "(D) 錯誤：此圖為洋甘菊所含沒藥醇 (-)-α-Bisabolol。"
+        ]
+      },
+      {
+        id: "t2_44", part: "T2", year: "115/2", page: "Terpenoids II · P.67 #44",
+        stem: "Taxol（結構如下圖）之 taxane 骨架，具下列何種環系統（ring system）？",
+        structureNote: "【結構圖特徵判讀（講義 P.30 & 67）】Taxol 核心的 taxane 骨架由左側 A 環（六員環）、中央 B 環（八員大環）與右側 C 環（六員環）併合而成，並於 C 環下方併接一個四員 oxetane 環。",
+        options: [
+          "6/7/6",
+          "6/8/6",
+          "5/7/6",
+          "5/8/6"
+        ],
+        answer: 1,
+        core: "講義 P.30 特別標註：Taxol 的 taxane 核心三環系統為「6/8/6」環系統（另含一個四員 oxetane 環）。",
+        optExp: [
+          "(A) 錯誤：中央 B 環為八員環而非七員環。",
+          "(B) 正確：Taxane 骨架為典型的 6/8/6 三環系統。",
+          "(C) 錯誤：A 環為六員環而非五員環。",
+          "(D) 錯誤：A 環為六員環而非五員環。"
+        ]
+      },
+      {
+        id: "t2_45", part: "T2", year: "115/7", page: "Terpenoids II · P.67 #45",
+        stem: "Lycopene 經由下列何種反應後，形成 β-carotene？",
+        options: [
+          "methylation",
+          "cyclization",
+          "hydroxylation",
+          "dehydration"
+        ],
+        answer: 1,
+        core: "Lycopene（番茄紅素）為開鏈（acyclic）C40 類胡蘿蔔素，其分子兩端經過「環化反應（cyclization）」形成兩個 β-ionone 環後，即轉變為 β-carotene。",
+        optExp: [
+          "(A) 錯誤：兩者分子式皆為 C40H56，未增加甲基。",
+          "(B) 正確：開鏈 lycopene 兩端閉環（cyclization）形成 β-ionone 環即得 β-carotene。",
+          "(C) 錯誤：羥基化（hydroxylation）會生成葉黃素類（xanthophylls，如 zeaxanthin、lutein）。",
+          "(D) 錯誤：非脫水反應。"
+        ]
+      },
+      {
+        id: "t2_46", part: "T2", year: "115/7", page: "Terpenoids II · P.67 #46",
+        stem: "下列何者為不含內酯基（lactone）之倍半萜化合物？",
+        options: [
+          "germacranolide",
+          "β-cadinene",
+          "guaianolide",
+          "eudesmanolide"
+        ],
+        answer: 1,
+        core: "字尾「-olide」即代表內酯（lactone，講義 P.7）；β-cadinene（字尾 -ene）為雙環不飽和碳氫倍半萜烯，不含內酯基。",
+        optExp: [
+          "(A) 錯誤：Germacranolide（字尾 -olide）為十員環倍半萜內酯。",
+          "(B) 正確：β-Cadinene 為純碳氫化合物（C15H24），不含任何氧原子與內酯基。",
+          "(C) 錯誤：Guaianolide（字尾 -olide）為 5/7 併環倍半萜內酯。",
+          "(D) 錯誤：Eudesmanolide（字尾 -olide）為 6/6 雙環倍半萜內酯。"
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       四、狀態管理與工具函式
+       ========================================================================== */
+    const state = {
+      // 分頁一：配對訓練狀態
+      activeSetIndex: 0,
+      selectedLeftId: null,
+      matchedIds: new Set(),
+      wrongAttempts: 0,
+      shuffledLeft: [],
+      shuffledRight: [],
+
+      // 分頁二：模擬考狀態
+      mockOrder: MOCK_QUESTIONS.map((_, i) => i),
+      mockAnswers: {}, // { qId: selectedIndex }
+      mockWrongOnly: false,
+
+      // 分頁三：歷屆國考真題狀態
+      pastFilter: "all", // 'all' | 'T1' | 'T2' | 'wrong'
+      pastSingleMode: false,
+      pastSingleIdx: 0,
+      pastAnswers: {} // { qId: selectedIndex }
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast-banner");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    /* 格式化英文學名為斜體輔助 */
+    function formatAcademicText(text) {
+      const genera = [
+        "Cinnamomum camphora", "Camphora officinarum", "Eucalyptus globulus",
+        "Mentha arvensis", "var. piperascens", "Thymus vulgaris",
+        "Monarda punctata", "Monarda didyma", "Carum copticum",
+        "Artemisia annua", "Matricaria recutita", "Chamaemelum nobile",
+        "Tanacetum parthenium", "Valeriana officinalis", "Coleus forskohlii",
+        "Ginkgo biloba", "Taxus brevifolia", "Taxus baccata",
+        "Azadirachta indica", "Mentha piperita", "Plasmodium falciparum"
+      ];
+      let html = text;
+      genera.forEach(term => {
+        const regex = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, "g");
+        html = html.replace(regex, '<span class="scientific-italic">$1</span>');
+      });
+      return html;
+    }
+
+    /* ==========================================================================
+       五、主分頁切換邏輯
+       ========================================================================== */
+    document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const targetId = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
+        document.getElementById(targetId).classList.add("active");
+      });
+    });
+
+    /* ==========================================================================
+       六、分頁一：互動配對訓練場邏輯
+       ========================================================================== */
+    function initMatchingSet(index) {
+      state.activeSetIndex = index;
+      state.selectedLeftId = null;
+      state.matchedIds = new Set();
+      state.wrongAttempts = 0;
+
+      const currentSet = MATCHING_SETS[index];
+      state.shuffledLeft = shuffleArray(currentSet.pairs);
+      state.shuffledRight = shuffleArray(currentSet.pairs);
+
+      renderMatchingSelector();
+      renderMatchingBoard();
+    }
+
+    function renderMatchingSelector() {
+      const container = document.getElementById("matching-set-selector");
+      container.innerHTML = MATCHING_SETS.map((set, idx) => `
+        <button class="set-pill-btn ${idx === state.activeSetIndex ? "active" : ""}" onclick="initMatchingSet(${idx})">
+          <span class="set-pill-tag">${set.tag}</span>
+          <span class="set-pill-title">${set.title}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderMatchingBoard() {
+      const currentSet = MATCHING_SETS[state.activeSetIndex];
+      document.getElementById("current-set-title").textContent = currentSet.title;
+      document.getElementById("current-set-desc").textContent = currentSet.desc;
+      document.getElementById("left-col-header").textContent = currentSet.leftHeader;
+      document.getElementById("right-col-header").textContent = currentSet.rightHeader;
+
+      updateMatchingProgress();
+
+      const leftList = document.getElementById("match-left-list");
+      const rightList = document.getElementById("match-right-list");
+
+      leftList.innerHTML = state.shuffledLeft.map(item => {
+        const isMatched = state.matchedIds.has(item.id);
+        const isSelected = state.selectedLeftId === item.id;
+        return `
+          <button
+            class="match-item ${isMatched ? "matched" : ""} ${isSelected ? "selected" : ""}"
+            data-side="left"
+            data-id="${item.id}"
+            ${isMatched ? "disabled" : ""}
+          >
+            <span>${formatAcademicText(item.left)}</span>
+          </button>
+        `;
+      }).join("");
+
+      rightList.innerHTML = state.shuffledRight.map(item => {
+        const isMatched = state.matchedIds.has(item.id);
+        return `
+          <button
+            class="match-item ${isMatched ? "matched" : ""}"
+            data-side="right"
+            data-id="${item.id}"
+            ${isMatched ? "disabled" : ""}
+          >
+            <span>${formatAcademicText(item.right)}</span>
+          </button>
+        `;
+      }).join("");
+
+      // 綁定點擊事件
+      leftList.querySelectorAll(".match-item:not(.matched)").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          state.selectedLeftId = (state.selectedLeftId === id) ? null : id;
+          renderMatchingBoard();
+        });
+      });
+
+      rightList.querySelectorAll(".match-item:not(.matched)").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!state.selectedLeftId) {
+            showToast("請先點選左側欄位的項目，再點擊右側進行配對！");
+            return;
+          }
+          const rightId = btn.getAttribute("data-id");
+          if (rightId === state.selectedLeftId) {
+            // 配對成功
+            state.matchedIds.add(rightId);
+            state.selectedLeftId = null;
+            renderMatchingBoard();
+
+            if (state.matchedIds.size === currentSet.pairs.length) {
+              showToast(`🎉 恭喜完成「${currentSet.title}」全部 ${currentSet.pairs.length} 組配對！`);
+            }
+          } else {
+            // 配對錯誤震動提示
+            state.wrongAttempts++;
+            updateMatchingProgress();
+            btn.classList.add("wrong-shake");
+            setTimeout(() => btn.classList.remove("wrong-shake"), 400);
+          }
+        });
+      });
+    }
+
+    function updateMatchingProgress() {
+      const total = MATCHING_SETS[state.activeSetIndex].pairs.length;
+      const done = state.matchedIds.size;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById("match-score-text").textContent =
+        `${done} / ${total} (${pct}%) · 錯誤嘗試: ${state.wrongAttempts}`;
+      document.getElementById("match-progress-bar").style.width = `${pct}%`;
+    }
+
+    document.getElementById("reshuffle-match-btn").addEventListener("click", () => {
+      initMatchingSet(state.activeSetIndex);
+      showToast("已重新洗牌並重置本題組進度！");
+    });
+
+    /* ==========================================================================
+       七、通用選擇題渲染引擎 (用於模擬考與歷屆真題庫)
+       ========================================================================== */
+    function buildQuestionCardHTML(q, displayNumber, userAnswer, onAnswerCallbackName) {
+      const isAnswered = userAnswer !== undefined;
+      const letters = ["A", "B", "C", "D"];
+
+      const optionsHTML = q.options.map((optText, idx) => {
+        let extraClass = "";
+        if (isAnswered) {
+          if (idx === q.answer) {
+            extraClass = "opt-correct";
+          } else if (idx === userAnswer) {
+            extraClass = "opt-wrong";
+          }
+        }
+        return `
+          <button
+            class="option-btn ${extraClass}"
+            ${isAnswered ? "disabled" : ""}
+            onclick="${onAnswerCallbackName}('${q.id}', ${idx})"
+          >
+            <span class="option-letter">${letters[idx]}</span>
+            <span>${formatAcademicText(optText)}</span>
+          </button>
+        `;
+      }).join("");
+
+      const expListHTML = q.optExp.map((line, idx) => `
+        <li class="${idx === q.answer ? "is-ans" : ""}">${formatAcademicText(line)}</li>
+      `).join("");
+
+      return `
+        <article class="question-card" id="card-${q.id}">
+          <div class="q-meta">
+            <span class="q-num-badge">第 ${displayNumber} 題</span>
+            ${q.year ? `<span class="q-source-badge">藥師國考 ${q.year}</span>` : ""}
+            <span class="q-source-badge" style="background:#E6F0EC; color:#1B4D3E;">${q.page || q.source}</span>
+          </div>
+          <div class="q-stem">${formatAcademicText(q.stem)}</div>
+          ${q.structureNote ? `<div class="structure-note-box">${formatAcademicText(q.structureNote)}</div>` : ""}
+          <div class="options-grid">
+            ${optionsHTML}
+          </div>
+          <div class="explanation-box ${isAnswered ? "visible" : ""}">
+            <div class="exp-header">
+              ${isAnswered
+                ? (userAnswer === q.answer
+                    ? `✅ 答對了！正確答案：(${letters[q.answer]})`
+                    : `❌ 答錯了！您的選擇：(${letters[userAnswer]}) ｜ 正確答案：(${letters[q.answer]})`)
+                : ""}
+            </div>
+            <div class="exp-core"><strong>【核心考點解析】</strong>${formatAcademicText(q.core)}</div>
+            <ul class="exp-options-list">
+              ${expListHTML}
+            </ul>
+          </div>
+        </article>
+      `;
+    }
+
+    /* ==========================================================================
+       八、分頁二：仿真國考模擬測驗邏輯 (25題)
+       ========================================================================== */
+    window.handleMockAnswer = function(qId, optIdx) {
+      if (state.mockAnswers[qId] !== undefined) return;
+      state.mockAnswers[qId] = optIdx;
+      renderMockExam();
+    };
+
+    function renderMockExam() {
+      const container = document.getElementById("mock-questions-container");
+      const statsBar = document.getElementById("mock-stats-bar");
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      MOCK_QUESTIONS.forEach(q => {
+        if (state.mockAnswers[q.id] !== undefined) {
+          answeredCount++;
+          if (state.mockAnswers[q.id] === q.answer) correctCount++;
+        }
+      });
+      const wrongCount = answeredCount - correctCount;
+      const scorePct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      statsBar.innerHTML = `
+        <span class="stat-chip">作答進度：${answeredCount} / ${MOCK_QUESTIONS.length}</span>
+        <span class="stat-chip correct">答對：${correctCount} 題</span>
+        <span class="stat-chip wrong">答錯：${wrongCount} 題</span>
+        <span class="stat-chip">目前正確率：${scorePct}%</span>
+      `;
+
+      const orderedQuestions = state.mockOrder.map(idx => MOCK_QUESTIONS[idx]);
+      const filtered = state.mockWrongOnly
+        ? orderedQuestions.filter(q => state.mockAnswers[q.id] !== undefined && state.mockAnswers[q.id] !== q.answer)
+        : orderedQuestions;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); padding:2.5rem;">目前沒有符合「只看錯題」的題目！</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((q, idx) =>
+        buildQuestionCardHTML(q, idx + 1, state.mockAnswers[q.id], "handleMockAnswer")
+      ).join("");
+    }
+
+    document.getElementById("mock-wrong-only-btn").addEventListener("click", (e) => {
+      state.mockWrongOnly = !state.mockWrongOnly;
+      e.target.classList.toggle("btn-primary", state.mockWrongOnly);
+      e.target.classList.toggle("btn-outline", !state.mockWrongOnly);
+      e.target.textContent = state.mockWrongOnly ? "📋 顯示全部 25 題" : "🔍 只看錯題";
+      renderMockExam();
+    });
+
+    document.getElementById("mock-shuffle-btn").addEventListener("click", () => {
+      state.mockOrder = shuffleArray(MOCK_QUESTIONS.map((_, i) => i));
+      state.mockAnswers = {};
+      state.mockWrongOnly = false;
+      const wrongBtn = document.getElementById("mock-wrong-only-btn");
+      wrongBtn.classList.remove("btn-primary");
+      wrongBtn.classList.add("btn-outline");
+      wrongBtn.textContent = "🔍 只看錯題";
+      renderMockExam();
+      showToast("模擬測驗題序已重新洗牌並清除作答！");
+    });
+
+    /* ==========================================================================
+       九、分頁三：歷屆國考真題刷題庫邏輯 (64題)
+       ========================================================================== */
+    window.handlePastAnswer = function(qId, optIdx) {
+      if (state.pastAnswers[qId] !== undefined) return;
+      state.pastAnswers[qId] = optIdx;
+      renderPastExam();
+    };
+
+    function getFilteredPastQuestions() {
+      return PAST_EXAM_QUESTIONS.filter(q => {
+        if (state.pastFilter === "T1") return q.part === "T1";
+        if (state.pastFilter === "T2") return q.part === "T2";
+        if (state.pastFilter === "wrong") {
+          return state.pastAnswers[q.id] !== undefined && state.pastAnswers[q.id] !== q.answer;
+        }
+        return true;
+      });
+    }
+
+    function renderPastExam() {
+      const container = document.getElementById("past-questions-container");
+      const statsBar = document.getElementById("past-stats-bar");
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      PAST_EXAM_QUESTIONS.forEach(q => {
+        if (state.pastAnswers[q.id] !== undefined) {
+          answeredCount++;
+          if (state.pastAnswers[q.id] === q.answer) correctCount++;
+        }
+      });
+      const wrongCount = answeredCount - correctCount;
+
+      statsBar.innerHTML = `
+        <span class="stat-chip">總刷題進度：${answeredCount} / ${PAST_EXAM_QUESTIONS.length} 題</span>
+        <span class="stat-chip correct">答對：${correctCount} 題</span>
+        <span class="stat-chip wrong">答錯：${wrongCount} 題</span>
+      `;
+
+      const list = getFilteredPastQuestions();
+      if (list.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); padding:2.5rem;">此篩選條件下尚無題目（請先作答或切換篩選分類）。</div>`;
+        return;
+      }
+
+      if (state.pastSingleMode) {
+        if (state.pastSingleIdx >= list.length) state.pastSingleIdx = 0;
+        if (state.pastSingleIdx < 0) state.pastSingleIdx = list.length - 1;
+
+        const currentQ = list[state.pastSingleIdx];
+        const cardHTML = buildQuestionCardHTML(
+          currentQ,
+          `${state.pastSingleIdx + 1} / ${list.length}`,
+          state.pastAnswers[currentQ.id],
+          "handlePastAnswer"
+        );
+
+        container.innerHTML = `
+          ${cardHTML}
+          <div class="card single-nav-controls">
+            <button class="btn btn-outline" onclick="stepPastSingle(-1)">⬅️ 上一題</button>
+            <span style="font-weight:700; font-size:0.9rem; color:var(--primary-emerald);">
+              單題專注模式：第 ${state.pastSingleIdx + 1} 題（共 ${list.length} 題）
+            </span>
+            <button class="btn btn-primary" onclick="stepPastSingle(1)">下一題 ➡️</button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = list.map((q, idx) =>
+          buildQuestionCardHTML(q, idx + 1, state.pastAnswers[q.id], "handlePastAnswer")
+        ).join("");
+      }
+    }
+
+    window.stepPastSingle = function(delta) {
+      state.pastSingleIdx += delta;
+      renderPastExam();
+    };
+
+    document.querySelectorAll("#past-filter-bar .filter-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#past-filter-bar .filter-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.pastFilter = chip.getAttribute("data-filter");
+        state.pastSingleIdx = 0;
+        renderPastExam();
+      });
+    });
+
+    document.getElementById("past-mode-toggle-btn").addEventListener("click", (e) => {
+      state.pastSingleMode = !state.pastSingleMode;
+      state.pastSingleIdx = 0;
+      e.target.textContent = state.pastSingleMode
+        ? "📑 切換為：全題庫展開瀏覽模式"
+        : "📖 切換為：單題專注刷題模式";
+      renderPastExam();
+    });
+
+    document.getElementById("past-reset-btn").addEventListener("click", () => {
+      state.pastAnswers = {};
+      state.pastSingleIdx = 0;
+      renderPastExam();
+      showToast("已清除歷屆真題庫之作答紀錄！");
+    });
+
+    /* ==========================================================================
+       十、系統啟動初始化
+       ========================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      initMatchingSet(0);
+      renderMockExam();
+      renderPastExam();
+    });
+  </script>
+</body>
+</html>
