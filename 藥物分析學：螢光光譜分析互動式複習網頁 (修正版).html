@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>藥物分析學：Fluorescence Spectrophotometry 螢光光譜分析複習</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-dark: #1e3a8a;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #10b981;
+      --emerald-text: #065f46;
+      --rose-bg: #fff1f2;
+      --rose-border: #f43f5e;
+      --rose-text: #9f1239;
+      --amber-bg: #fffbeb;
+      --amber-border: #f59e0b;
+      --amber-text: #92400e;
+      --indigo-bg: #eef2ff;
+      --indigo-text: #312e81;
+      --teal-bg: #f0fdfa;
+      --teal-text: #134e4a;
+      --radius: 14px;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background-color: var(--slate-50);
+      color: var(--slate-800);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 1.75rem 1.25rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .header-kicker {
+      font-size: 0.85rem;
+      color: #93c5fd;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      font-weight: 800;
+      margin-top: 0.2rem;
+    }
+
+    .header-badge {
+      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      color: #e2e8f0;
+    }
+
+    /* Tabs */
+    nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--slate-200);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .nav-inner {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0 1.25rem;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 1rem 0.9rem;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      background-color: var(--slate-50);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Cards & Sections */
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--slate-200);
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .bg-blue { background: var(--primary-light); color: var(--primary-dark); }
+    .bg-indigo { background: var(--indigo-bg); color: var(--indigo-text); }
+    .bg-emerald { background: var(--emerald-bg); color: var(--emerald-text); }
+    .bg-amber { background: var(--amber-bg); color: var(--amber-text); }
+    .bg-teal { background: var(--teal-bg); color: var(--teal-text); }
+
+    .card-body {
+      padding: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.78rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .row-label {
+      font-weight: 700;
+      background: #f8fafc;
+      color: var(--slate-800);
+      white-space: nowrap;
+    }
+
+    .highlight {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* Formulas */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .formula-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .formula-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 0.35rem;
+    }
+
+    .formula-eq {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 0.35rem 0;
+      letter-spacing: 0.02em;
+    }
+
+    .formula-note {
+      font-size: 0.84rem;
+      color: var(--slate-600);
+      line-height: 1.5;
+    }
+
+    .chem-bar {
+      text-decoration: overline;
+    }
+
+    .mo-order {
+      display: inline-block;
+      margin-top: 0.35rem;
+      padding: 0.35rem 0.7rem;
+      background: #ffffff;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      font-weight: 700;
+      color: #3730a3;
+      font-size: 0.92rem;
+    }
+
+    /* Lists */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+    }
+
+    .clean-list li {
+      padding-left: 1.15rem;
+      position: relative;
+    }
+
+    .clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      margin-right: 0.35rem;
+    }
+
+    .pill-green { background: #d1fae5; color: #065f46; }
+    .pill-red { background: #ffe4e6; color: #9f1239; }
+    .pill-blue { background: #dbeafe; color: #1e40af; }
+
+    /* Flashcards */
+    .flashcard-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .fc-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.92rem;
+      color: var(--slate-600);
+    }
+
+    .fc-counter {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .perspective {
+      perspective: 1200px;
+      width: 100%;
+      height: 310px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .perspective.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .flip-front {
+      background: #ffffff;
+      border: 2px solid #dbeafe;
+      color: var(--slate-900);
+    }
+
+    .flip-back {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+      color: #ffffff;
+      transform: rotateY(180deg);
+    }
+
+    .fc-cat {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .flip-front .fc-cat {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .flip-back .fc-cat {
+      background: rgba(255, 255, 255, 0.18);
+      color: #dbeafe;
+    }
+
+    .fc-text {
+      font-size: clamp(1.08rem, 2.2vw, 1.32rem);
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .fc-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 0.7rem 1.25rem;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--slate-700);
+    }
+
+    .btn-outline:hover {
+      background: var(--slate-100);
+    }
+
+    .btn-soft {
+      background: var(--slate-100);
+      color: var(--slate-700);
+    }
+
+    .btn-soft:hover {
+      background: var(--slate-200);
+    }
+
+    /* Quiz */
+    .quiz-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .quiz-score-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .quiz-progress {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .quiz-q {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 1.15rem;
+      line-height: 1.55;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1.1rem;
+      border: 2px solid var(--slate-200);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--slate-800);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: #60a5fa;
+      background: #eff6ff;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--emerald-border);
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--rose-border);
+      background: var(--rose-bg);
+      color: var(--rose-text);
+    }
+
+    .quiz-feedback {
+      margin-top: 1.15rem;
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .fb-ok {
+      background: var(--emerald-bg);
+      border: 1px solid #a7f3d0;
+      color: var(--emerald-text);
+    }
+
+    .fb-no {
+      background: var(--rose-bg);
+      border: 1px solid #fecdd3;
+      color: var(--rose-text);
+    }
+
+    .quiz-footer {
+      margin-top: 1.25rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      background: var(--slate-100);
+      border-top: 1px solid var(--slate-200);
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.8rem;
+      color: var(--slate-500);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <div>
+        <div class="header-kicker">高雄醫學大學藥學系｜藥物分析學 (115-1)</div>
+        <h1>Fluorescence Spectrophotometry 螢光光譜分析</h1>
+      </div>
+      <div class="header-badge">柯黃盛助理教授簡報｜71 頁精華整理</div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav>
+    <div class="container nav-inner">
+      <button class="tab-btn active" id="tab-tables" onclick="switchTab('tables')">📊 分類對照表與考點</button>
+      <button class="tab-btn" id="tab-flashcards" onclick="switchTab('flashcards')">🗂️ 翻牌記憶字卡</button>
+      <button class="tab-btn" id="tab-quiz" onclick="switchTab('quiz')">📝 隨機國考小測驗</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- ==================== TAB 1: TABLES & KEY POINTS ==================== -->
+    <section id="section-tables" class="section-stack">
+
+      <!-- Table 1 -->
+      <div class="card">
+        <div class="card-header bg-blue">1. 三大光譜儀原理規格對照（FTIR vs UV-Vis vs 螢光光譜儀）</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>FTIR（傅立葉轉換紅外光譜儀）</th>
+                <th>UV-Vis（紫外可見光光譜儀）</th>
+                <th>螢光光譜儀（Fluorometry）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-label">測量類型</td>
+                <td>吸收型（亮背景、雜訊高）</td>
+                <td>吸收型（亮背景、雜訊高）</td>
+                <td class="highlight">發射型（暗背景、雜訊低、90° 垂直偵測）</td>
+              </tr>
+              <tr>
+                <td class="row-label">觀測波段</td>
+                <td>中紅外 4000–400 cm<sup>−1</sup>（2.5–25 μm）</td>
+                <td>紫外可見 190–1100 nm</td>
+                <td>激發 (Ex) + 發射 (Em) 紫外可見區（約 200–800 nm）</td>
+              </tr>
+              <tr>
+                <td class="row-label">分子互動</td>
+                <td>分子振動（官能基指紋）</td>
+                <td>電子躍遷（共軛雙鍵、帶色物）</td>
+                <td>激發後發光（發射波長 λ<sub>em</sub> &gt; 激發波長 λ<sub>ex</sub>）</td>
+              </tr>
+              <tr>
+                <td class="row-label">典型光源</td>
+                <td>紅外光源（Globar、SiC）</td>
+                <td>氘燈 + 鎢燈</td>
+                <td class="highlight">氙燈 Xenon arc lamp（連續 / 脈衝，300–1300 nm）</td>
+              </tr>
+              <tr>
+                <td class="row-label">典型偵測器</td>
+                <td>DTGS、MCT</td>
+                <td>光電倍增管 (PMT)、光電二極體 (PDA)</td>
+                <td>光電倍增管 (PMT)，位於激發光 <strong>90°</strong></td>
+              </tr>
+              <tr>
+                <td class="row-label">靈敏度 / 用途</td>
+                <td>官能基結構鑑定、固體粉末/薄膜</td>
+                <td>ppm 級（百萬分之一）、常規濃度定量</td>
+                <td class="highlight">ppb–ppt 級（比 UV-Vis 高 1–3 個數量級）、痕量分析</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 2 + Key Formulas -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header bg-indigo">2. 螢光 (Fluorescence) vs 磷光 (Phosphorescence)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>比較項目</th>
+                  <th>Fluorescence（螢光）</th>
+                  <th>Phosphorescence（磷光）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="row-label">電子自旋狀態</td>
+                  <td>單重態 Singlet（成對反平行）</td>
+                  <td>三重態 Triplet（不成對平行）</td>
+                </tr>
+                <tr>
+                  <td class="row-label">能量轉移</td>
+                  <td><strong>S<sub>1</sub> → S<sub>0</sub></strong>（ΔS = 0，spin allowed）</td>
+                  <td>經 ISC 系間跨越至 T<sub>1</sub>，<strong>T<sub>1</sub> → S<sub>0</sub></strong>（ΔS ≠ 0，spin forbidden）</td>
+                </tr>
+                <tr>
+                  <td class="row-label">落後 / 壽命時間</td>
+                  <td>≤ 10<sup>−5</sup> s（S<sub>1</sub> 壽命 10<sup>−10</sup>–10<sup>−7</sup> s；螢光 10<sup>−9</sup>–10<sup>−8</sup> s）</td>
+                  <td>≥ 10<sup>−4</sup> s（T<sub>1</sub> 壽命 10<sup>−6</sup>–10<sup>2</sup> s，另表列 10<sup>−8</sup>–1 s）</td>
+                </tr>
+                <tr>
+                  <td class="row-label">光源關閉後</td>
+                  <td>再發射過程立即停止</td>
+                  <td>持續發光（延遲較長）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-body" style="padding-top:0.85rem;">
+            <div style="font-size:0.88rem; color:var(--slate-700);">
+              <strong>分子軌域 (MO) 躍遷能量順序：</strong><br>
+              <span class="mo-order">n→π* &lt; π→π* &lt; n→σ* &lt; σ→π* &lt; σ→σ*</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header bg-emerald">核心公式與定量條件</div>
+          <div class="card-body">
+            <div class="formula-grid">
+              <div class="formula-box">
+                <div class="formula-title">螢光強度與濃度關係（稀薄溶液）</div>
+                <div class="formula-eq"><i>F</i> = <i>K</i>Φ<i>I</i><sub>0</sub>ε<i>bc</i></div>
+                <div class="formula-note">
+                  線性條件：<strong><i>A</i> = ε<i>bc</i> &lt; 0.05</strong>（穿透率 &gt; 90%）。<br>
+                  實務上 UV 吸光度最好 <strong>&lt; 0.02</strong>，濃度比 UV 法小 10–1000 倍，避免自猝滅 (self-quenching)。
+                </div>
+              </div>
+              <div class="formula-box">
+                <div class="formula-title">Beer’s Law 指數展開式</div>
+                <div class="formula-eq"><i>F</i> = <i>K</i>′<i>P</i><sub>0</sub>(1 − 10<sup>−ε<i>bc</i></sup>) ≈ 2.3<i>K</i>′ε<i>bcP</i><sub>0</sub> = <i>Kc</i></div>
+                <div class="formula-note">濃度過高時吸收再發射的螢光被未激發分子再吸收，檢量線斜率漸減。</div>
+              </div>
+              <div class="formula-box">
+                <div class="formula-title">量子產率 (Quantum Yield, Φ)</div>
+                <div class="formula-eq">Φ = 放出光子數 / 吸收光子數 = <i>k</i><sub>f</sub> / <i>k</i> = τ<sub>f</sub> / τ<sub>r</sub></div>
+                <div class="formula-note">數值範圍介於 <strong>0–1</strong> 之間。</div>
+              </div>
+              <div class="formula-box">
+                <div class="formula-title">斯托克斯位移 (Stokes Shift)</div>
+                <div class="formula-eq">Δ<span class="chem-bar">ν</span> = <span class="chem-bar">ν</span><sub>a</sub> − <span class="chem-bar">ν</span><sub>f</sub></div>
+                <div class="formula-note">例：BOZ 7 為 <strong>3540 cm<sup>−1</sup></strong> (488 / 590 nm)；Rhodamine 6G 為 <strong>1010 cm<sup>−1</sup></strong> (530 / 560 nm)。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table 3 -->
+      <div class="card">
+        <div class="card-header bg-amber">3. 影響螢光強度與猝滅 (Fluorescence Quenching) 因素</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>影響因素</th>
+                <th>作用方向與具體考點</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-label">溫度 (Temperature)</td>
+                <td><span class="pill pill-green">T ↓ → F ↑</span> 溫度每升高 <strong>1–2°C</strong>，碰撞與振動流失增加，螢光強度 <strong>F ↓ 1–2%</strong>。</td>
+              </tr>
+              <tr>
+                <td class="row-label">溶劑 (Solvent)</td>
+                <td><span class="pill pill-blue">極性 ↑ → π→π* 機率 ↑</span> 螢光增強且波長<strong>紅移</strong>；溶劑<strong>黏度 ↑ → F ↑</strong>；含重原子（Cl<sup>−</sup>、Br<sup>−</sup>、I<sup>−</sup>）→ <strong>F ↓</strong>。</td>
+              </tr>
+              <tr>
+                <td class="row-label">酸鹼值 (pH)</td>
+                <td>影響弱酸 / 弱鹼解離態與非解離態比例。例：<strong>苯胺 (Aniline)</strong> 在 pH 7–12 有藍色螢光（pH &lt; 2 或 &gt; 13 無）；<strong>苯酚 (Phenol)</strong> 酸性有螢光、鹼性無螢光。</td>
+              </tr>
+              <tr>
+                <td class="row-label">溶解氧 (Dissolved O<sub>2</sub>)</td>
+                <td><span class="pill pill-red">F ↓ 猝滅</span> O<sub>2</sub> 具順磁性，會促進系間跨越 (ISC) 使 S<sub>1</sub> 轉至 T<sub>1</sub>，或氧化螢光物質。</td>
+              </tr>
+              <tr>
+                <td class="row-label">濃度 (Concentration)</td>
+                <td>當 <strong><i>A</i> &gt; 0.05</strong>（穿透率 &lt; 90%）會發生<strong>自猝滅 (self-quenching)</strong>，螢光強度不再與濃度成線性正比。</td>
+              </tr>
+              <tr>
+                <td class="row-label">分子結構與取代基</td>
+                <td>
+                  <span class="pill pill-green">增強</span> 芳香環、高共軛雙鍵、環數增加、剛性結構 (rigid，如 Fluorescein &gt; Phenolphthalein)、推電子基（−OH、−NH<sub>2</sub>、−OCH<sub>3</sub>）。<br>
+                  <span class="pill pill-red">減弱 / 消失</span> 拉電子基（−NO<sub>2</sub>、−COOH、−NH<sub>3</sub><sup>+</sup>）、重鹵素取代（Iodobenzene = 0）。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 4 & Table 5 -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header bg-blue">4. 藥典定量應用與標準品</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>藥物 / 項目</th>
+                  <th>反應試劑與條件</th>
+                  <th>Ex / Em (nm)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="row-label">Thiamine HCl<br>(維生素 B<sub>1</sub>)</td>
+                  <td>NaOH 鹼性下加 <strong>K<sub>3</sub>Fe(CN)<sub>6</sub></strong>（鐵氰化鉀）氧化成 <strong>thiochrome</strong>（藍色螢光），以<strong>異丁醇</strong> (isobutyl alcohol) 萃取。</td>
+                  <td>365 / 435 nm<br><span style="font-size:0.8rem;color:var(--slate-500);">(國考題常寫 440 nm)</span></td>
+                </tr>
+                <tr>
+                  <td class="row-label">Riboflavin<br>(核黃素，B<sub>2</sub>)</td>
+                  <td>直接測定（適當 <strong>pH 5–6</strong> 微酸性）；加<strong>低亞硫酸鈉 (Na<sub>2</sub>S<sub>2</sub>O<sub>4</sub>)</strong> 破壞核黃素螢光做空白差值校正。</td>
+                  <td>444 / 530 nm</td>
+                </tr>
+                <tr>
+                  <td class="row-label">Quinine sulfate<br>(硫酸奎寧)</td>
+                  <td>溶於 <strong>0.1 N H<sub>2</sub>SO<sub>4</sub></strong> 常用作螢光光度計標準品溶液。（另一標準品：Fluorescein sodium 於 0.1 N NaOH）</td>
+                  <td>標準品校正</td>
+                </tr>
+                <tr>
+                  <td class="row-label">Aluminium (Al<sup>3+</sup>)<br>(注射用水/透析水)</td>
+                  <td>與 <strong>8-hydroxyquinoline</strong>（8-羥喹啉）形成具螢光之錯合物。</td>
+                  <td>392 / 518 nm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header bg-teal">5. 無機離子螢光測定試劑表（表 7-2）</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>離子</th>
+                  <th>螢光試劑</th>
+                  <th>Ex / Em</th>
+                  <th>靈敏度 (μg/mL)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="row-label">Al<sup>3+</sup></td>
+                  <td>茜素深紅 R (Alizarin garnet R)</td>
+                  <td>470 / 500 nm</td>
+                  <td>0.007</td>
+                </tr>
+                <tr>
+                  <td class="row-label">F<sup>−</sup></td>
+                  <td>茜素深紅 R 的 Al 錯合物（消光）</td>
+                  <td>470 / 500 nm</td>
+                  <td>0.001</td>
+                </tr>
+                <tr>
+                  <td class="row-label">B<sub>4</sub>O<sub>7</sub><sup>2−</sup></td>
+                  <td>安息香 (Benzoin)</td>
+                  <td>370 / 450 nm</td>
+                  <td>0.04</td>
+                </tr>
+                <tr>
+                  <td class="row-label">Cd<sup>2+</sup></td>
+                  <td>2-(<i>o</i>-羥苯基)-苯駢唑</td>
+                  <td>365 nm / 藍</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td class="row-label">Li<sup>+</sup></td>
+                  <td>8-羥喹啉 (8-hydroxyquinoline)</td>
+                  <td>370 / 580 nm</td>
+                  <td>0.2</td>
+                </tr>
+                <tr>
+                  <td class="row-label">Sn<sup>4+</sup></td>
+                  <td>黃烷醇 (Flavanol)</td>
+                  <td>400 / 470 nm</td>
+                  <td>0.1</td>
+                </tr>
+                <tr>
+                  <td class="row-label">Zn<sup>2+</sup></td>
+                  <td>安息香 (Benzoin)</td>
+                  <td>— / 綠光</td>
+                  <td>10</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: 3D FLASHCARDS ==================== -->
+    <section id="section-flashcards" class="hidden">
+      <div class="flashcard-wrap">
+        <div class="fc-topbar">
+          <span>點擊卡片翻面查看解答與考點</span>
+          <span class="fc-counter" id="card-counter">1 / 14</span>
+        </div>
+
+        <div class="perspective" id="flashcard" onclick="flipCard()">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="fc-cat" id="card-cat">原理</div>
+              <div class="fc-text" id="card-front">載入中...</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="fc-cat">解答與考點</div>
+              <div class="fc-text" id="card-back">載入中...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button class="btn btn-outline" onclick="prevCard()">← 上一張</button>
+          <button class="btn btn-soft" onclick="shuffleCards()">🔀 洗牌</button>
+          <button class="btn btn-primary" onclick="nextCard()">下一張 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: RANDOM QUIZ ==================== -->
+    <section id="section-quiz" class="hidden">
+      <div class="card quiz-wrap">
+        <div class="card-body">
+          <div class="quiz-header">
+            <div>
+              <h2 style="font-size:1.25rem; font-weight:800; color:var(--slate-900);">國考歷屆精選隨機測驗</h2>
+              <p style="font-size:0.86rem; color:var(--slate-500); margin-top:0.2rem;">嚴格擷取自講義第 58–71 頁考題</p>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.78rem; color:var(--slate-500);">目前得分</div>
+              <div class="quiz-score-num" id="quiz-score">0 / 0</div>
+            </div>
+          </div>
+
+          <div class="quiz-progress" id="quiz-progress">第 1 題</div>
+          <div class="quiz-q" id="quiz-question">載入中...</div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback hidden" id="quiz-feedback"></div>
+
+          <div class="quiz-footer">
+            <button class="btn btn-soft" onclick="restartQuiz()">🔄 重新洗牌測驗</button>
+            <button class="btn btn-primary hidden" id="next-btn" onclick="nextQuestion()">下一題 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    藥物分析學複習教材｜所有公式與化學式已改用純 HTML 與原生 Unicode 符號呈現（無外部 CDN 依賴）
+  </footer>
+
+  <script>
+    // ===== Tab Switching =====
+    function switchTab(tab) {
+      ['tables', 'flashcards', 'quiz'].forEach(t => {
+        document.getElementById('section-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+      });
+    }
+
+    // ===== Flashcards Data (Clean HTML / Unicode) =====
+    const flashcards = [
+      {
+        cat: '原理',
+        q: '螢光光譜儀靈敏度比 UV-Vis 高 1–3 個數量級的根本原因？',
+        a: '偵測器與激發光呈 90° 垂直排列，屬於「背景暗、雜訊低、訊雜比高」的發射型設計。'
+      },
+      {
+        cat: '能階',
+        q: '螢光 (Fluorescence) 與磷光 (Phosphorescence) 分別由哪兩個能階轉移產生？',
+        a: '螢光：單重態 S<sub>1</sub> → S<sub>0</sub>（≤ 10<sup>−5</sup> s）；<br>磷光：經 ISC 至三重態 T<sub>1</sub> → S<sub>0</sub>（≥ 10<sup>−4</sup> s）。'
+      },
+      {
+        cat: '光譜',
+        q: '分子軌域 (MO) 躍遷能量從低到高的順序為何？',
+        a: 'n→π* &lt; π→π* &lt; n→σ* &lt; σ→π* &lt; σ→σ*。'
+      },
+      {
+        cat: '公式',
+        q: '稀薄溶液中螢光強度與濃度的關係公式？',
+        a: '<i>F</i> = <i>K</i>Φ<i>I</i><sub>0</sub>ε<i>bc</i><br>與入射光強度 <i>I</i><sub>0</sub>、量子產率 Φ (0–1)、濃度 <i>c</i> 成正比。'
+      },
+      {
+        cat: '位移',
+        q: '什麼是 Stokes shift（斯托克斯位移）？',
+        a: 'Δ<span class="chem-bar">ν</span> = <span class="chem-bar">ν</span><sub>a</sub> − <span class="chem-bar">ν</span><sub>f</sub><br>因振動鬆弛熱能損失，發射波長 λ<sub>em</sub> 大於激發波長 λ<sub>ex</sub>。'
+      },
+      {
+        cat: '定量',
+        q: '螢光定量需在何種吸光度範圍才能避免自猝滅 (self-quenching)？',
+        a: '<i>A</i> &lt; 0.05（穿透率 &gt; 90%），實務上最好 <i>A</i> &lt; 0.02，濃度比 UV 法小 10–1000 倍。'
+      },
+      {
+        cat: '儀器',
+        q: '螢光分光光度計最常用的連續光源與樣品管材質為何？',
+        a: '光源：高壓氙燈 (Xenon arc lamp, 300–1300 nm)；<br>樣品管：四面透光之石英製樣品管 (Quartz cell)。'
+      },
+      {
+        cat: '結構',
+        q: '推電子基與拉電子基對芳香環螢光有何影響？',
+        a: '推電子基 (−OH、−NH<sub>2</sub>) 增強螢光；<br>拉電子基 (−NO<sub>2</sub>、−COOH、−NH<sub>3</sub><sup>+</sup>) 與重鹵素 (I<sup>−</sup>) 減弱或破壞螢光。'
+      },
+      {
+        cat: '干擾',
+        q: '溶解氧 (O<sub>2</sub>) 與溫度上升對螢光有何影響？',
+        a: 'O<sub>2</sub> 順磁性促進 ISC 造成猝滅 (F ↓)；<br>T ↑ 1–2°C → F ↓ 1–2%。'
+      },
+      {
+        cat: '藥典應用',
+        q: 'Thiamine HCl (維生素 B<sub>1</sub>) 的螢光定量原理？',
+        a: 'NaOH 鹼性下加 K<sub>3</sub>Fe(CN)<sub>6</sub> 氧化成 thiochrome（藍色螢光），以異丁醇萃取，λ<sub>ex</sub> 365 nm / λ<sub>em</sub> 435 nm。'
+      },
+      {
+        cat: '藥典應用',
+        q: 'Riboflavin (維生素 B<sub>2</sub>) 測定時加入 Na<sub>2</sub>S<sub>2</sub>O<sub>4</sub>（低亞硫酸鈉）的目的？',
+        a: '破壞核黃素本身的螢光，以扣除背景干擾值（測定波長 λ<sub>ex</sub> 444 nm / λ<sub>em</sub> 530 nm，pH 5–6）。'
+      },
+      {
+        cat: '標準品',
+        q: '檢查螢光光度計最常用的標準品溶液為何？',
+        a: 'Quinine sulfate（硫酸奎寧）溶於 0.1 N H<sub>2</sub>SO<sub>4</sub> 中（或 Fluorescein sodium 於 0.1 N NaOH）。'
+      },
+      {
+        cat: '無機離子',
+        q: '測定透析水中 Al<sup>3+</sup> 使用哪種螢光試劑與波長？',
+        a: '8-hydroxyquinoline（8-羥喹啉），λ<sub>ex</sub> 392 nm / λ<sub>em</sub> 518 nm。'
+      },
+      {
+        cat: '無機離子',
+        q: '表 7-2 中茜素深紅 R (Alizarin garnet R) 可測定哪兩種離子？',
+        a: 'Al<sup>3+</sup>（直接錯合，0.007 μg/mL）與 F<sup>−</sup>（Al 錯合物消光，0.001 μg/mL）。'
+      }
+    ];
+
+    let cardIndex = 0;
+
+    function renderCard() {
+      const el = document.getElementById('flashcard');
+      el.classList.remove('flipped');
+      setTimeout(() => {
+        document.getElementById('card-cat').innerHTML = flashcards[cardIndex].cat;
+        document.getElementById('card-front').innerHTML = flashcards[cardIndex].q;
+        document.getElementById('card-back').innerHTML = flashcards[cardIndex].a;
+        document.getElementById('card-counter').textContent = `${cardIndex + 1} / ${flashcards.length}`;
+      }, 150);
+    }
+
+    function flipCard() {
+      document.getElementById('flashcard').classList.toggle('flipped');
+    }
+
+    function nextCard() {
+      cardIndex = (cardIndex + 1) % flashcards.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      cardIndex = (cardIndex - 1 + flashcards.length) % flashcards.length;
+      renderCard();
+    }
+
+    function shuffleCards() {
+      flashcards.sort(() => Math.random() - 0.5);
+      cardIndex = 0;
+      renderCard();
+    }
+
+    // ===== Quiz Data (16 National Exam Questions from Slides 58–71) =====
+    const rawQuestions = [
+      {
+        q: '測定核黃素 (Riboflavin) 含量時，所有使用到的試液之 pH 值應低於何者？（適當 pH 5–6）',
+        options: ['(A) 3', '(B) 5', '(C) 7', '(D) 9'],
+        ans: 2,
+        exp: '核黃素測定適當條件為微酸性 pH 5–6，故使用到的試液 pH 值應低於 7。'
+      },
+      {
+        q: '螢光測定計具有第一及第二片濾鏡，此二濾鏡呈：',
+        options: ['(A) 平行', '(B) 45°', '(C) 90°', '(D) 重疊'],
+        ans: 2,
+        exp: '偵測器與激發光呈 90° 垂直排列，避免透射光干擾並創造暗背景高靈敏度。'
+      },
+      {
+        q: 'Thiamine HCl 水溶液於 NaOH 鹼性下，以何種試藥處理氧化可得具藍色螢光的 thiochrome？',
+        options: ['(A) BrCN', '(B) K<sub>3</sub>Fe(CN)<sub>6</sub>（鐵氰化鉀）', '(C) Phenol', '(D) Resorcinol'],
+        ans: 1,
+        exp: '鹽酸硫胺 (B<sub>1</sub>) 在 NaOH 鹼性下以鐵氰化鉀 K<sub>3</sub>Fe(CN)<sub>6</sub> 氧化生成 thiochrome。（註：簡報 p.58 選項印誤，p.50 與 p.68–69 確認為 K<sub>3</sub>Fe(CN)<sub>6</sub>。）'
+      },
+      {
+        q: '下列關於螢光的敘述，何者不正確？',
+        options: [
+          '(A) 螢光的強度與入射光的強度無關',
+          '(B) 螢光的發射光譜與激發光譜呈鏡像',
+          '(C) 螢光激發光譜與吸收光譜很相像',
+          '(D) 當濃度高時，螢光強度與濃度間不再呈直線關係'
+        ],
+        ans: 0,
+        exp: '由 <i>F</i> = <i>K</i>Φ<i>I</i><sub>0</sub>ε<i>bc</i> 可知，螢光強度與入射光強度 <i>I</i><sub>0</sub> 成正比。'
+      },
+      {
+        q: '下列何種化合物的 0.1 N H<sub>2</sub>SO<sub>4</sub> 溶液常用作螢光光度測定法之標準品溶液？',
+        options: ['(A) 奎寧 (Quinine)', '(B) 吐根', '(C) 蛇根', '(D) 麻黃素'],
+        ans: 0,
+        exp: '特定濃度之硫酸奎寧溶於 0.1 N H<sub>2</sub>SO<sub>4</sub> 常用作螢光標準品；另一標準品為螢紅鈉 (Fluorescein sodium) 溶於 0.1 N NaOH。'
+      },
+      {
+        q: '維生素 B<sub>2</sub> 之含量測定法(中華藥典)步驟中，添加低亞硫酸鈉 (Na<sub>2</sub>S<sub>2</sub>O<sub>4</sub>) 之目的為何？',
+        options: [
+          '(A) 防止維生素 B<sub>2</sub> 氧化',
+          '(B) 做為呈色劑使其在可視光有吸光度',
+          '(C) 使維生素 B<sub>2</sub> 反應生成螢光性物質',
+          '(D) 破壞維生素 B<sub>2</sub> 之螢光'
+        ],
+        ans: 3,
+        exp: '加入低亞硫酸鈉 (Na<sub>2</sub>S<sub>2</sub>O<sub>4</sub>) 可破壞核黃素螢光，用以測量空白背景並相減校正。'
+      },
+      {
+        q: '做螢光光度測定時，溶液中如含有微量之下列何種氣體，則有消減螢光作用？',
+        options: ['(A) 氦氣 (He)', '(B) 氮氣 (N<sub>2</sub>)', '(C) 氧氣 (O<sub>2</sub>)', '(D) 以上皆是'],
+        ans: 2,
+        exp: '溶解氧 (O<sub>2</sub>) 具順磁性，會促進系間跨越 (ISC) 或氧化樣品，導致螢光猝滅 (F ↓)。'
+      },
+      {
+        q: '螢光測定計之光源，下列何者之發射光波長可由紫外光區延伸至紅外光區（300–1300 nm）？',
+        options: ['(A) 高壓氙燈 (Xe)', '(B) 鎢燈 (W)', '(C) 汞弧燈 (Hg)', '(D) 高壓氦燈 (He)'],
+        ans: 0,
+        exp: 'Xenon arc lamp（氙燈）提供 300–1300 nm 高強度連續光譜。'
+      },
+      {
+        q: '鹽酸硫胺 (Thiamine HCl) 經氧化後變成 thiochrome，此 thiochrome 是以下列何種溶媒萃出後以螢光計定量？',
+        options: ['(A) 甲苯', '(B) 異丁醇 (Isobutyl alcohol)', '(C) 氯仿', '(D) 乙醚'],
+        ans: 1,
+        exp: '依藥典步驟，氧化成 thiochrome 後以異丁醇 (isobutyl alcohol) 萃取測定。'
+      },
+      {
+        q: '經由下列何種電子能量轉移方式，使化合物分子放出螢光？（S<sub>0</sub>：基態單重態，S<sub>1</sub>：激發單重態，T<sub>1</sub>：激發三重態）',
+        options: ['(A) S<sub>0</sub> → S<sub>1</sub>', '(B) S<sub>0</sub> → T<sub>1</sub>', '(C) S<sub>1</sub> → S<sub>0</sub>', '(D) T<sub>1</sub> → S<sub>0</sub>'],
+        ans: 2,
+        exp: 'S<sub>1</sub> → S<sub>0</sub> 放出螢光（允許躍遷）；T<sub>1</sub> → S<sub>0</sub> 放出磷光（禁制躍遷 ΔS ≠ 0）。'
+      },
+      {
+        q: '螢光分析中之量子產率 (Quantum yield, Φ) 數值一般在下列何範圍？',
+        options: ['(A) 100–1000', '(B) 10–100', '(C) 1–10', '(D) 0–1'],
+        ans: 3,
+        exp: 'Φ = 放出光子數 / 吸收光子數 = <i>k</i><sub>f</sub> / <i>k</i> = τ<sub>f</sub> / τ<sub>r</sub>，範圍為 0–1。'
+      },
+      {
+        q: '螢光測定法之檢量圖，若標準液濃度一直追加至高濃度時，其檢量線斜率（螢光強度 / 濃度）會如何？',
+        options: ['(A) 不變', '(B) 漸減', '(C) 漸增', '(D) 變成負值'],
+        ans: 1,
+        exp: '高濃度時（<i>A</i> &gt; 0.05）發生自猝滅 (self-quenching)，發射光被未激發分子再吸收，斜率漸減。'
+      },
+      {
+        q: '下列何種偵測器對分析物最具有選擇性？',
+        options: ['(A) UV detector', '(B) RI detector', '(C) Fluorescence detector', '(D) ELSD'],
+        ans: 2,
+        exp: '螢光偵測器要求分析物同時符合特定激發與發射波長，選擇性與靈敏度均最高。'
+      },
+      {
+        q: '下列何種化合物其水溶液在鹼性下不具螢光或受酸性/鹼性解離影響？有關苯酚與苯胺之 pH 效應，何者正確？',
+        options: [
+          '(A) 苯胺在 pH 7–12 溶液中有藍色螢光',
+          '(B) 苯酚在鹼性溶液中有強螢光、酸性無螢光',
+          '(C) 硝基苯 (C<sub>6</sub>H<sub>5</sub>NO<sub>2</sub>) 具有極強螢光',
+          '(D) 碘苯 (C<sub>6</sub>H<sub>5</sub>I) 螢光強度大於氟苯 (C<sub>6</sub>H<sub>5</sub>F)'
+        ],
+        ans: 0,
+        exp: '苯胺 (Aniline) 在 pH 7–12 呈現藍色螢光（pH &lt; 2 或 &gt; 13 無）；苯酚酸性有螢光、鹼性無；硝基苯與碘苯螢光皆為 0。'
+      },
+      {
+        q: '下列有關螢光光度法的敘述，何者正確？',
+        options: [
+          '(A) 螢光波長較激發波長短',
+          '(B) 螢光強度幾乎不受溶液的 pH 值、溶劑種類的影響',
+          '(C) 通常低溫時螢光強度會增大',
+          '(D) 螢光分光光度計的光源一般使用鎢絲燈'
+        ],
+        ans: 2,
+        exp: '溫度降低可減少分子碰撞與振動能量流失，故低溫時螢光強度會增大（T ↓ 1–2°C，F ↑ 1–2%）。'
+      },
+      {
+        q: '下列何者為螢光發射波長與激發波長的正確關係？（以鹽酸硫胺氧化產物 thiochrome 為例）',
+        options: [
+          '(A) 以 365 nm 激發，可得約 240 nm 螢光',
+          '(B) 以 365 nm 激發，可得約 340 nm 螢光',
+          '(C) 以 365 nm 激發，可得約 435–440 nm 螢光',
+          '(D) 以 365 nm 激發，可得約 540 nm 螢光'
+        ],
+        ans: 2,
+        exp: 'Thiochrome 以 λ<sub>ex</sub> = 365 nm 激發，最大螢光發射波長 λ<sub>em</sub> 為 435 nm（國考選項常寫 440 nm，符合 λ<sub>em</sub> &gt; λ<sub>ex</sub>）。'
+      }
+    ];
+
+    let quizList = [];
+    let qIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function restartQuiz() {
+      quizList = [...rawQuestions].sort(() => Math.random() - 0.5);
+      qIndex = 0;
+      score = 0;
+      answered = false;
+      updateScore();
+      renderQuestion();
+    }
+
+    function updateScore() {
+      const done = qIndex + (answered ? 1 : 0);
+      document.getElementById('quiz-score').textContent = `${score} / ${done}`;
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const q = quizList[qIndex];
+      document.getElementById('quiz-progress').textContent = `第 ${qIndex + 1} / ${quizList.length} 題`;
+      document.getElementById('quiz-question').innerHTML = q.q;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('next-btn').classList.add('hidden');
+
+      const optsEl = document.getElementById('quiz-options');
+      optsEl.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerHTML = opt;
+        btn.onclick = () => checkAnswer(i, btn);
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected, btnEl) {
+      if (answered) return;
+      answered = true;
+      const q = quizList[qIndex];
+      const buttons = document.getElementById('quiz-options').children;
+      const fb = document.getElementById('quiz-feedback');
+
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].disabled = true;
+        if (i === q.ans) buttons[i].classList.add('correct');
+      }
+
+      if (selected === q.ans) {
+        score++;
+        fb.className = 'quiz-feedback fb-ok';
+        fb.innerHTML = `<strong>✅ 答對了！</strong><br>${q.exp}`;
+      } else {
+        btnEl.classList.add('wrong');
+        fb.className = 'quiz-feedback fb-no';
+        fb.innerHTML = `<strong>❌ 答錯了！</strong> 正解為 <strong>${q.options[q.ans]}</strong>。<br>${q.exp}`;
+      }
+
+      updateScore();
+      if (qIndex < quizList.length - 1) {
+        document.getElementById('next-btn').classList.remove('hidden');
+      }
+    }
+
+    function nextQuestion() {
+      if (qIndex < quizList.length - 1) {
+        qIndex++;
+        renderQuestion();
+      }
+    }
+
+    // Initialize
+    renderCard();
+    restartQuiz();
+  </script>
+</body>
+</html>
