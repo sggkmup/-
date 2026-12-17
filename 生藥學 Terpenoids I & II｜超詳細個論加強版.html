@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生藥學 Terpenoids I &amp; II｜超詳細個論加強版</title>
+  <style>
+    /* ============================================================
+       BASE DESIGN TOKENS & ZERO-DEPENDENCY ACADEMIC THEME
+       ============================================================ */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --red-text: #dc2626;
+      --red-bg: #fee2e2;
+      --red-border: #fecaca;
+      --green-text: #059669;
+      --green-bg: #d1fae5;
+      --green-border: #a7f3d0;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Highlight System */
+    .hl-red {
+      color: var(--red-text);
+      background-color: var(--red-bg);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      border: 1px solid var(--red-border);
+      display: inline-block;
+      line-height: 1.4;
+    }
+    .hl-green {
+      color: var(--green-text);
+      background-color: var(--green-bg);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      border: 1px solid var(--green-border);
+      display: inline-block;
+      line-height: 1.4;
+    }
+    .red-t { color: var(--red-text); font-weight: 700; }
+    .green-t { color: var(--green-text); font-weight: 700; }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header & Sticky Nav */
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(30, 58, 138, 0.25);
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; color: var(--text); line-height: 1.25; }
+    .brand p { font-size: 0.78rem; color: var(--text-subtle); margin-top: 2px; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid;
+    }
+    .legend-red { color: var(--red-text); background: var(--red-bg); border-color: var(--red-border); }
+    .legend-green { color: var(--green-text); background: var(--green-bg); border-color: var(--green-border); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-red { background: var(--red-text); }
+    .dot-green { background: var(--green-text); }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .tab-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+    }
+
+    /* Main Content */
+    main { flex: 1; padding: 22px 0 40px; }
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Toolbar / Search / Filter */
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-subtle);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 14px 9px 38px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .search-input:focus {
+      background: #fff;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: #1d4ed8; }
+    .chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: inherit;
+    }
+    .chip:hover { background: #e2e8f0; color: var(--text); }
+    .chip.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    /* Monograph Accordion Cards (Tab 1) */
+    .mono-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .drug-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .drug-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+    .drug-header {
+      padding: 15px 18px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+      border-bottom: 1px solid transparent;
+    }
+    .drug-card.open .drug-header {
+      background: var(--primary-light);
+      border-bottom-color: var(--primary-border);
+    }
+    .drug-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+    .drug-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fff;
+      background: var(--primary);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .drug-cat-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .drug-name { font-size: 1.05rem; font-weight: 800; color: var(--text); }
+    .drug-subtitle { font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+    .chevron {
+      width: 22px;
+      height: 22px;
+      color: var(--text-subtle);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+    .drug-card.open .chevron { transform: rotate(180deg); color: var(--primary); }
+    .drug-body {
+      display: none;
+      padding: 18px;
+      background: #fff;
+    }
+    .drug-card.open .drug-body { display: block; }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .detail-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .detail-item.full-width { grid-column: 1 / -1; }
+    .detail-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .detail-item ul { padding-left: 18px; margin-top: 4px; }
+    .detail-item li { margin-bottom: 3px; }
+
+    /* Mini Tables inside cards & Main Tables */
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+      background: #fff;
+    }
+    thead th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 800;
+      padding: 11px 13px;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+    .mini-table th, .mini-table td { padding: 6px 10px; font-size: 0.8rem; }
+
+    /* 3D Flashcards (Tab 3) */
+    .fc-stage {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .perspective { perspective: 1200px; }
+    .fc-card {
+      width: 100%;
+      height: 330px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+    .fc-front { background: #fff; }
+    .fc-back {
+      background: #0f172a;
+      color: #f8fafc;
+      transform: rotateY(180deg);
+      border-color: #1e293b;
+      overflow-y: auto;
+    }
+    .fc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .fc-cat { font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--surface-alt); color: var(--text-muted); }
+    .fc-back .fc-cat { background: #1e293b; color: #93c5fd; }
+    .fc-main { text-align: center; margin: auto 0; }
+    .fc-en { font-size: 1.65rem; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .fc-zh { font-size: 1.1rem; font-weight: 600; color: var(--primary); }
+    .fc-back-body { font-size: 0.95rem; line-height: 1.65; margin: auto 0; padding: 10px 0; }
+    .fc-hint { text-align: center; font-size: 0.78rem; color: var(--text-subtle); }
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Quiz (Tab 4) */
+    .quiz-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .quiz-stem { font-size: 1.08rem; font-weight: 700; color: var(--text); margin: 14px 0 18px; line-height: 1.55; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--primary-light); border-color: #60a5fa; }
+    .opt-btn.correct { background: #ecfdf5; border-color: #059669; color: #065f46; }
+    .opt-btn.wrong { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
+    .opt-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .exp-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      border: 1px solid;
+      display: none;
+    }
+    .exp-box.show { display: block; }
+    .exp-box.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .exp-box.err { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+    /* MVA Flow (Tab 5) */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .flow-node {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      position: relative;
+    }
+    .flow-step-num {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .flow-title { font-weight: 800; font-size: 0.94rem; color: var(--text); }
+    .flow-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* Section Heading */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+    .sec-head h2 { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+
+    footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 14px 0;
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      text-align: center;
+      margin-top: auto;
+    }
+
+    @media (max-width: 640px) {
+      .fc-card { height: 360px; }
+      .drug-header { padding: 12px 14px; }
+      .drug-body { padding: 14px; }
+      .quiz-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Sticky 5-Tab Navigation -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">C<sub>5</sub></div>
+          <div>
+            <h1>生藥學 Terpenoids I &amp; II｜超詳細個論加強版</h1>
+            <p>高雄醫學大學 藥學系 張訓碩老師 講義完整整理｜零外部依賴單一檔案版</p>
+          </div>
+        </div>
+        <div class="legend">
+          <span class="legend-item legend-red"><span class="dot dot-red"></span>國考考過高頻考點 (#dc2626)</span>
+          <span class="legend-item legend-green"><span class="dot dot-green"></span>講義重點與預測考點 (#059669)</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="monographs">1. 超詳細生藥個論庫 (16)</button>
+        <button class="tab-btn" data-tab="summary">2. 分類對照總表</button>
+        <button class="tab-btn" data-tab="flashcards">3. 3D 翻牌字卡 (36)</button>
+        <button class="tab-btn" data-tab="quiz">4. 隨機小測驗 (30)</button>
+        <button class="tab-btn" data-tab="biosyn">5. 生合成與樟腦學名</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================================================================
+         TAB 1: 超詳細生藥個論庫 (16 COMPLETE MONOGRAPHS)
+         ================================================================ -->
+    <section id="tab-monographs" class="tab-panel active">
+      <div class="panel-box">
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+            <input id="monoSearch" type="text" class="search-input" placeholder="搜尋生藥名、學名、科別、成分、濃度、製備法、機轉..." />
+          </div>
+          <div class="btn-group">
+            <button id="expandAllBtn" class="btn btn-primary">全部展開</button>
+            <button id="collapseAllBtn" class="btn">全部收合</button>
+          </div>
+        </div>
+        <div class="toolbar-row" style="margin-bottom:0;">
+          <div class="btn-group" id="monoFilters">
+            <button class="chip active" data-cat="all">全部 (16)</button>
+            <button class="chip" data-cat="mono">單萜類 (5)</button>
+            <button class="chip" data-cat="sesqui">倍半萜類 (4)</button>
+            <button class="chip" data-cat="di">雙萜類 (3)</button>
+            <button class="chip" data-cat="tri">三萜類 (1)</button>
+            <button class="chip" data-cat="tetra">四萜與維生素 A (3)</button>
+          </div>
+          <span id="monoCount" style="font-size:0.78rem;color:var(--text-subtle);font-weight:600;">顯示 16 / 16 筆個論</span>
+        </div>
+      </div>
+
+      <div id="monoList" class="mono-grid"></div>
+    </section>
+
+    <!-- ================================================================
+         TAB 2: 分類對照總表
+         ================================================================ -->
+    <section id="tab-summary" class="tab-panel">
+      <div class="panel-box">
+        <div class="sec-head">
+          <h2>萜類五大分類橫向比較總表</h2>
+          <span style="font-size:0.78rem;color:var(--text-subtle);">快速複習分子式、C5 單元數、生合成前驅物與國考必背關鍵</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>分類</th>
+                <th>碳數 / 分子式</th>
+                <th>Isoprene 單元</th>
+                <th>直接前驅物 / 連結方式</th>
+                <th>代表生藥 / 成分</th>
+                <th>核心考點</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Monoterpenoids<br>單萜類</strong></td>
+                <td>C<sub>10</sub> / C<sub>10</sub>H<sub>16</sub></td>
+                <td>2 units</td>
+                <td><span class="hl-red">GPP</span><br>(Head-to-Tail)</td>
+                <td>Camphor, Cineole, Menthol, Terpin hydrate, Thymol, Linalool</td>
+                <td>揮發油主成分；分無環/單環/雙環；<span class="green-t">Camphor 新屬名 Camphora officinarum</span></td>
+              </tr>
+              <tr>
+                <td><strong>Sesquiterpenoids<br>倍半萜類</strong></td>
+                <td>C<sub>15</sub> / C<sub>15</sub>H<sub>24</sub></td>
+                <td>3 units</td>
+                <td><span class="hl-red">FPP</span><br>(Head-to-Tail)</td>
+                <td>Artemisinin, Chamomile (Matricin), Feverfew (Parthenolide), Valerian</td>
+                <td>倍半萜內酯骨架：<span class="red-t">Germacranolide (10)</span> / Eudesmanolide (6+6) / <span class="red-t">Guaianolide (5+7)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Diterpenoids<br>雙萜類</strong></td>
+                <td>C<sub>20</sub> / C<sub>20</sub>H<sub>32</sub></td>
+                <td>4 units</td>
+                <td><span class="hl-red">GGPP</span><br>(Head-to-Tail)</td>
+                <td>Forskolin, Ginkgolides A/B/C/M, Taxol (Paclitaxel), Stevioside, Abietic acid</td>
+                <td><span class="red-t">Taxol oxetane ring、late G2/M</span>；<span class="red-t">Forskolin ↑cAMP</span>；<span class="red-t">Ginkgo 抑 PAF</span></td>
+              </tr>
+              <tr>
+                <td><strong>Triterpenoids<br>三萜類</strong></td>
+                <td>C<sub>30</sub> / C<sub>30</sub>H<sub>48</sub></td>
+                <td>6 units</td>
+                <td>2 × FPP → <span class="hl-red">Squalene</span><br>(Tail-to-Tail)</td>
+                <td>Cucurbitacins, Quassinoids, Saponins, Limonoids (Azadirachtin), Phytoecdysones</td>
+                <td>固醇類生合成前驅物；<span class="red-t">Azadirachtin 昆蟲拒食劑</span>；皂苷毒殺軟體動物</td>
+              </tr>
+              <tr>
+                <td><strong>Tetraterpenoids<br>四萜類 &amp; Vit A</strong></td>
+                <td>C<sub>40</sub> / C<sub>40</sub>H<sub>64</sub></td>
+                <td>8 units</td>
+                <td>2 × GGPP → <span class="hl-green">Phytoene</span><br>(Head-to-Head / Tail-to-Tail)</td>
+                <td>β-Carotene, Lycopene, Xanthophylls, Vitamin A (Retinol), Tretinoin, Isotretinoin</td>
+                <td><span class="green-t">未羥基化 β-ionone 環</span>；<span class="green-t">EPP 光敏感</span>；<span class="green-t">Isotretinoin 避孕 1 個月</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="sec-head">
+          <h2>單萜環數分類 &amp; 倍半萜內酯骨架速查</h2>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <div class="detail-label">單萜環數 (Monoterpenoids)</div>
+            <ul>
+              <li><strong>無環 Acyclic</strong>：Citronellal, Linalool, Geranial</li>
+              <li><strong>單環 Monocyclic</strong>：Menthol, Thymol, Limonene, Terpin hydrate</li>
+              <li><strong>雙環 Bicyclic</strong>：Camphor, Borneol, Pinene, Car-3-ene, Fenchone, Thujone</li>
+            </ul>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">倍半萜內酯骨架 (Sesquiterpene Lactones)</div>
+            <ul>
+              <li><span class="hl-red">Germacranolide (10員環)</span>：Parthenolide (Feverfew), Costunolide</li>
+              <li><strong>Eudesmanolide (6+6 雙環)</strong>：口訣 Eu-66</li>
+              <li><span class="hl-red">Guaianolide (5+7 雙環)</span>：Matricin (Chamomile)，口訣 Guai-57</li>
+            </ul>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Meroterpenoids (雜源萜類國考陷阱)</div>
+            <ul>
+              <li>含萜類＋非萜類來源：<span class="red-t">Ergot alkaloids</span>、<strong>Cannabinoids (CBG)</strong>、<strong>Quinine</strong>、<strong>Vitamin K<sub>1</sub></strong>、<strong>Vitamin E</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 3: 3D 翻牌字卡 (36 CARDS)
+         ================================================================ -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="panel-box">
+        <div class="toolbar-row" style="margin-bottom:8px;">
+          <div class="btn-group" id="fcFilters">
+            <button class="chip active" data-fc="all">全部 (36)</button>
+            <button class="chip" data-fc="red">國考紅字</button>
+            <button class="chip" data-fc="green">預測綠字</button>
+            <button class="chip" data-fc="mono">單萜</button>
+            <button class="chip" data-fc="sesqui">倍半萜</button>
+            <button class="chip" data-fc="di">雙萜/三萜</button>
+            <button class="chip" data-fc="tetra">四萜/Vit A</button>
+          </div>
+          <button id="fcShuffle" class="btn btn-primary">隨機洗牌</button>
+        </div>
+        <div style="font-size:0.8rem;color:var(--text-subtle);font-weight:600;" id="fcCounter">第 1 / 36 張</div>
+      </div>
+
+      <div class="fc-stage">
+        <div class="perspective">
+          <div id="fcCard" class="fc-card">
+            <div class="fc-face fc-front">
+              <div class="fc-top">
+                <span id="fcCat" class="fc-cat">單萜</span>
+                <span id="fcBadge" class="hl-red" style="font-size:0.75rem;">國考考過</span>
+              </div>
+              <div class="fc-main">
+                <div id="fcEn" class="fc-en">Camphor</div>
+                <div id="fcZh" class="fc-zh">樟腦</div>
+              </div>
+              <div class="fc-hint">點擊卡片或按空白鍵翻面</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-top" style="border-bottom:1px solid #334155;padding-bottom:8px;">
+                <span id="fcBackTitle" style="font-weight:700;font-size:0.9rem;color:#93c5fd;">Camphor｜樟腦</span>
+                <span id="fcBackBadge" class="hl-red" style="font-size:0.72rem;">國考考過</span>
+              </div>
+              <div id="fcBackBody" class="fc-back-body"></div>
+              <div class="fc-hint" style="color:#94a3b8;">再次點擊翻回正面</div>
+            </div>
+          </div>
+        </div>
+        <div class="fc-controls">
+          <button id="fcPrev" class="btn">← 上一張</button>
+          <span style="font-size:0.78rem;color:var(--text-subtle);">支援鍵盤空白鍵翻面</span>
+          <button id="fcNext" class="btn">下一張 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 4: 隨機小測驗 (30 QUESTIONS)
+         ================================================================ -->
+    <section id="tab-quiz" class="tab-panel">
+      <div id="quizSetup" class="quiz-card" style="text-align:center;">
+        <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">隨機小測驗｜30 題國考與預測題庫</h2>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:20px;">每題皆附紅綠字解析，作答即時批改與得分統計。</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px;">
+          <button class="chip active q-cnt" data-cnt="10">10 題</button>
+          <button class="chip q-cnt" data-cnt="20">20 題</button>
+          <button class="chip q-cnt" data-cnt="30">全部 30 題</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:24px;">
+          <button class="chip active q-mode" data-mode="all">全部混合</button>
+          <button class="chip q-mode" data-mode="red">僅國考紅字</button>
+          <button class="chip q-mode" data-mode="green">僅預測綠字</button>
+        </div>
+        <button id="startQuizBtn" class="btn btn-primary" style="padding:12px 32px;font-size:0.95rem;">開始隨機測驗 →</button>
+      </div>
+
+      <div id="quizActive" class="quiz-card" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:10px;">
+          <span id="qProgress" style="font-weight:800;font-size:0.9rem;">第 1 / 10 題</span>
+          <div style="display:flex;gap:14px;align-items:center;">
+            <span style="font-size:0.9rem;font-weight:700;">得分：<strong id="qScore" style="color:var(--primary);">0</strong></span>
+            <button id="quitQuizBtn" class="btn" style="padding:4px 10px;font-size:0.75rem;">結束</button>
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+          <span id="qBadge" class="hl-red" style="font-size:0.74rem;">國考考過</span>
+          <span id="qTag" class="drug-cat-badge">分類</span>
+        </div>
+        <div id="qStem" class="quiz-stem"></div>
+        <div id="qOpts" class="quiz-opts"></div>
+        <div id="qExp" class="exp-box"></div>
+        <div style="text-align:right;margin-top:16px;">
+          <button id="qNextBtn" class="btn btn-primary" style="display:none;">下一題 →</button>
+        </div>
+      </div>
+
+      <div id="quizResult" class="quiz-card" style="display:none;text-align:center;">
+        <div id="resPct" style="font-size:2.4rem;font-weight:900;color:var(--primary);margin-bottom:6px;">100%</div>
+        <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:4px;">測驗完成！</h3>
+        <p id="resText" style="font-size:0.9rem;color:var(--text-muted);margin-bottom:20px;"></p>
+        <button id="retryQuizBtn" class="btn btn-primary" style="padding:10px 24px;">重新設定測驗</button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 5: 生合成 MVA 路徑與樟腦新舊學名重點
+         ================================================================ -->
+    <section id="tab-biosyn" class="tab-panel">
+      <!-- MVA Pathway -->
+      <div class="panel-box">
+        <div class="sec-head">
+          <h2>1. Acetate-Mevalonate (MVA) 路徑完整步驟表</h2>
+          <span class="hl-red" style="font-size:0.75rem;">國考 114/2 必考</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:10px;">
+          所有萜類均源自 <span class="red-t">Acetate-Mevalonate pathway</span>（注意國考陷阱：非 Acetate-malonate / Shikimic acid pathway）。
+        </p>
+        <div class="flow-steps">
+          <div class="flow-node">
+            <div class="flow-step-num">Step 1</div>
+            <div class="flow-title">2 × Acetyl-CoA → Acetoacetyl-CoA</div>
+            <div class="flow-sub">酵素：Thiolase</div>
+          </div>
+          <div class="flow-node">
+            <div class="flow-step-num">Step 2</div>
+            <div class="flow-title">+ Acetyl-CoA → HMG-CoA</div>
+            <div class="flow-sub">酵素：HMG-CoA synthase</div>
+          </div>
+          <div class="flow-node" style="border-color:var(--red-border);background:#fef2f2;">
+            <div class="flow-step-num" style="color:var(--red-text);">Step 3 (限速步驟)</div>
+            <div class="flow-title">HMG-CoA → (3R)-Mevalonic acid (MVA)</div>
+            <div class="flow-sub"><span class="red-t">酵素：HMG-CoA reductase</span> (Statin 靶點)</div>
+          </div>
+          <div class="flow-node">
+            <div class="flow-step-num">Step 4</div>
+            <div class="flow-title">MVA → MVA-P → MVA-PP → IPP</div>
+            <div class="flow-sub">消耗 3 ATP，經磷酸化與去羧基產生活化 C<sub>5</sub></div>
+          </div>
+          <div class="flow-node">
+            <div class="flow-step-num">Step 5</div>
+            <div class="flow-title">IPP ⇄ DMAPP (互變異構)</div>
+            <div class="flow-sub">酵素：IPP isomerase</div>
+          </div>
+          <div class="flow-node">
+            <div class="flow-step-num">Step 6 (延長縮合)</div>
+      <!-- Camphor Name Update Card (Only Camphor) -->
+      <div class="panel-box">
+        <div class="sec-head">
+          <h2>2. 樟腦（Camphor）新舊學名重點整理</h2>
+          <span class="hl-green" style="font-size:0.75rem;">講義重點預測考點</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:12px;">
+          不需背誦全部樟科改名物種，僅需掌握<strong>樟腦（Camphor）</strong>這一組新舊學名與科別即可：
+        </p>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <div class="detail-label">舊學名 (傳統常見)</div>
+            <div style="font-size:0.95rem;"><em>Cinnamomum camphora</em> (L.) Nees et Ebermaier</div>
+            <div style="font-size:0.8rem;color:var(--text-subtle);margin-top:4px;">科別：Lauraceae（樟科）</div>
+          </div>
+          <div class="detail-item" style="border-color:var(--green-border);background:#ecfdf5;">
+            <div class="detail-label" style="color:var(--green-text);">新學名 (改隸 Camphora 屬)</div>
+            <div style="font-size:1rem;"><span class="hl-green"><em>Camphora officinarum</em></span></div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">部分現代分類文獻將原 <em>Cinnamomum</em> 屬之樟樹改隸 <em>Camphora</em> 屬。</div>
+          </div>
+          <div class="detail-item full-width">
+            <div class="detail-label">樟腦（Camphor）快速複習提醒</div>
+            <ul>
+              <li><strong>化學分類</strong>：雙環單萜酮類（<span class="red-t">酮類，非醇類</span>）。</li>
+              <li><strong>旋光度比較</strong>：天然品右旋 <span class="hl-green">(+)-camphor，[α]D +41° ~ +43°</span>；合成品為消旋體 (±)，無旋光性。</li>
+              <li><strong>濃度用途</strong>：0.1–3% 局部止癢劑；最高 11% 抗刺激劑（counterirritant）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      生藥學 Terpenoids I &amp; II｜超詳細個論加強版（terpenoids_detailed_review.html）｜資料嚴格依據高醫藥學系張訓碩老師講義整理
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       JAVASCRIPT DATA & INTERACTIVITY
+       ================================================================ -->
+  <script>
+    /* 1. ULTRA-DETAILED MONOGRAPHS DATA (ALL 16 ITEMS, ZERO OMISSIONS) */
+    const monographs = [
+      {
+        num: 1, cat: 'mono', catName: '單萜類',
+        name: 'Camphor（樟腦）',
+        sub: 'Cinnamomum camphora → Camphora officinarum (Lauraceae)',
+        badge: 'red', badgeText: '國考考過 + 綠字重點',
+        sections: [
+          { label: '基原與來源歷史', content: '原學名 <em>Cinnamomum camphora</em>，現改隸新屬名 <span class="hl-green">Camphora officinarum</span>（Lauraceae 樟科）。「Camphor」源自阿拉伯語 <strong>kafur</strong>。<strong>1900 年至二戰期間，台灣占全球樟腦產量 80%</strong>。' },
+          { label: '天然製備法', content: '取樟樹<strong>木頭切片</strong>進行水蒸氣蒸餾（steam distillation）；約 <strong>20–40 lb 木片可得 1 lb 粗品</strong>，再經離心與壓餅精製。' },
+          { label: '合成路徑（1945 年後）', content: '<strong>α-pinene</strong> → Al<sub>2</sub>O<sub>3</sub> / HCOOH / Rearrangement（Wagner-Meerwein 重排）→ <strong>bornyl esters</strong> → 水解為 <strong>isoborneol</strong> → Cr<sub>2</sub>O<sub>3</sub> 氧化為 <strong>camphor</strong>。' },
+          { label: '旋光性比較', content: '天然品：<span class="hl-green">+41° ~ +43°（右旋）</span>。<br>合成品：<strong>消旋體 (±)-camphor，無旋光性</strong>。' },
+          { label: '濃度與臨床用途', full: true, content: '<ul><li><strong>0.1–3%</strong>：局部止癢劑（antipruritic）。</li><li><strong>高達 11%</strong>：抗刺激劑（counterirritant），用於關節炎、神經痛。</li><li>塗抹胸頸部可止咳；蒸氣吸入具局部麻醉感。</li></ul>' }
+        ]
+      },
+      {
+        num: 2, cat: 'mono', catName: '單萜類',
+        name: 'Cineole（eucalyptol; cajuputol, 桉葉素）',
+        sub: 'Eucalyptus globulus (Myrtaceae)',
+        badge: 'green', badgeText: '講義預測考點',
+        sections: [
+          { label: '基原與部位', content: '基原：<em>Eucalyptus globulus</em>（Myrtaceae 桃金孃科），取<strong>新鮮葉子</strong>進行水蒸氣蒸餾。' },
+          { label: '含量與性狀', content: '含 <span class="hl-green">70–85% cineole</span>，具樟腦樣辛涼味。' },
+          { label: '3 種取得方法', full: true, content: '<ul><li>(1) 分餾後冷凍結晶。</li><li>(2) <span class="hl-green">加磷酸 (H<sub>3</sub>PO<sub>4</sub>) 生成結晶複合物</span>，再加水分解釋出純品。</li><li>(3) 由 terpin hydrate 加酸脫水合成。</li></ul>' },
+          { label: '臨床用途', full: true, content: '鼻噴劑殺菌與輕微麻醉；刺激性祛痰劑（expectorant），用於支氣管炎。' }
+        ]
+      },
+      {
+        num: 3, cat: 'mono', catName: '單萜類',
+        name: 'Menthol（薄荷醇 / 薄荷腦）',
+        sub: 'Mentha arvensis var. piperascens (Labiatae)',
+        badge: 'red', badgeText: '國考考過 + 綠字重點',
+        sections: [
+          { label: '基原與製備法', content: '<em>Mentha arvensis</em> var. <em>piperascens</em>（Labiatae 唇形科）開花頂端水蒸氣蒸餾得日本薄荷油。將油 <span class="hl-green">於 -22°C 冷凍結晶</span> 後，置於濾紙間壓榨純化。' },
+          { label: '旋光性比較', content: '天然品或合成左旋體：<strong>(-)-menthol</strong>（具典型強烈涼感）。<br>合成品：消旋體 <strong>(±)-menthol</strong>。' },
+          { label: '濃度與臨床用途', full: true, content: '<ul><li><strong>0.1–1%</strong>：擴張血管產生涼感止癢，治輕微燒曬傷、毒藤疹、香港腳。</li><li><strong>1–16%</strong>：抗刺激劑（counterirritant）。</li><li>與樟腦、桉葉油合用緩解鼻塞與支氣管炎；小劑量口服驅風，<span class="hl-red">大劑量抑制心臟</span>。</li></ul>' }
+        ]
+      },
+      {
+        num: 4, cat: 'mono', catName: '單萜類',
+        name: 'Terpin Hydrate（terpinol, 萜二醇）',
+        sub: 'cis-p-menthane-1,8-diol hydrate',
+        badge: 'green', badgeText: '講義預測考點',
+        sections: [
+          { label: '化學名稱', content: '<strong><em>cis-p</em>-menthane-1,8-diol hydrate</strong>（單環單萜二醇水合物）。' },
+          { label: '製備法', content: '由精餾<strong>松節油（turpentine oil）＋ HNO<sub>3</sub></strong> 在酒精（alcohol）存在下反應製得。' },
+          { label: '臨床用途', content: '<span class="hl-green">刺激黏膜之祛痰劑（expectorant）</span>，促進支氣管分泌。' }
+        ]
+      },
+      {
+        num: 5, cat: 'mono', catName: '單萜類',
+        name: 'Thymol（麝香草酚）',
+        sub: 'Thymus vulgaris / Monarda / Carum copticum',
+        badge: 'red', badgeText: '國考考過',
+        sections: [
+          { label: '4 大基原', content: '<ul><li><strong>Labiatae</strong>：<em>Thymus vulgaris</em>, <em>Monarda punctata</em>, <em>Monarda didyma</em></li><li><strong>Umbelliferae</strong>：<em>Carum copticum</em></li></ul>' },
+          { label: '合成原料', content: '<strong><em>m</em>-cresol + propylene</strong>（aluminum alkoxide 催化），或由 <strong><em>p</em>-cymene</strong> 合成。' },
+          { label: '分離與物理特性', content: '冷凍結晶；用 <strong>NaOH 形成鈉鹽</strong>轉入水層分離後再加酸游離；易<strong>微昇華（microsublimed）</strong>。' },
+          { label: '藥理與限制', content: '抗真菌與抗菌力強於 phenol，但<strong>水溶性低、具刺激性、易受蛋白質影響</strong>。濃度 <strong>0.1–1%</strong> 外用防腐止痛及漱口水。' }
+        ]
+      },
+      {
+        num: 6, cat: 'sesqui', catName: '倍半萜類',
+        name: 'Artemisinin（Qinghaosu, 青蒿素）',
+        sub: 'Artemisia annua (Asteraceae)',
+        badge: 'red', badgeText: '國考高頻',
+        sections: [
+          { label: '基原與歷史', content: '<em>Artemisia annua</em>（Asteraceae 菊科）葉與開花頂端；<strong>1972 年</strong>確認化學結構。' },
+          { label: '關鍵化學特徵', content: '含活性必需的 <span class="hl-red">internal peroxide linkage（內過氧基橋）</span>，並具 <strong>C-10 內酯</strong>結構。' },
+          { label: '兩大衍生物比較', content: '<ul><li><strong>Artemether</strong>：<span class="red-t">脂溶性</span>甲基醚衍生物，效價更高。</li><li><strong>Sodium artesunate</strong>：半琥珀酸酯鈉鹽，<span class="red-t">水溶性</span>，可靜脈注射。</li></ul>' },
+          { label: '臨床用途與缺點', content: '強力快速血內裂殖體殺滅劑，治 <em>P. vivax</em> 及抗氯奎寧 <em>P. falciparum</em>，腦性瘧疾清除率 &gt; quinine / chloroquine；缺點為<strong>復發率高</strong>，需合併治療（ACT）。' }
+        ]
+      },
+      {
+        num: 7, cat: 'sesqui', catName: '倍半萜類',
+        name: 'Chamomile（洋甘菊）',
+        sub: 'Matricaria recutita vs Chamaemelum nobile (Asteraceae)',
+        badge: 'red', badgeText: '國考考過',
+        sections: [
+          { label: '基原與別稱', content: '德國洋甘菊：<em>Matricaria recutita</em>（乾燥頭狀花序, Asteraceae）；羅馬洋甘菊：<em>Chamaemelum nobile</em>。別稱<strong>「歐洲人參」</strong>。' },
+          { label: '主要成分', content: '<strong>(-)-α-bisabolol</strong>、<strong>(-)-α-bisaboloxide A/B</strong>、<span class="hl-red">guaianolide 內酯 Matricin</span>（蒸餾時變藍色 chamazulene）。' },
+          { label: '用途與製劑注意', full: true, content: '驅風、解痙、抗發炎；黃酮與香豆素加強解痙。<strong>製劑注意</strong>：茶飲泡劑（infusion）僅含 <span class="green-t">10–15% 揮發油</span>，全植物萃取液抗發炎效果更佳。' }
+        ]
+      },
+      {
+        num: 8, cat: 'sesqui', catName: '倍半萜類',
+        name: 'Feverfew（小白菊）',
+        sub: 'Tanacetum parthenium (Asteraceae)',
+        badge: 'red', badgeText: '國考考過 + 綠字標準',
+        sections: [
+          { label: '基原與骨架', content: '<em>Tanacetum parthenium</em>（Asteraceae 菊科）葉部。主成分 <strong>Parthenolide</strong> 屬 <span class="hl-red">germacranolide（10 員環）</span>型倍半萜內酯。' },
+          { label: '作用機轉', content: '<span class="hl-red">血清素拮抗劑（Serotonin antagonist）</span>，抑制血小板釋放 serotonin。' },
+          { label: '用途與標準化劑量', full: true, content: '解熱、預防偏頭痛（降低頻率與嚴重度）。可咀嚼鮮葉；乾燥錠劑/膠囊至少需含 <span class="hl-green">0.2% parthenolide，每日劑量 125 mg</span>。' }
+        ]
+      },
+      {
+        num: 9, cat: 'sesqui', catName: '倍半萜類',
+        name: 'Valerian（纈草）',
+        sub: 'Valeriana officinalis (Valerianaceae)',
+        badge: 'green', badgeText: '講義重點預測',
+        sections: [
+          { label: '基原與用途', content: '<em>Valeriana officinalis</em>（Valerianaceae 敗醬科）乾燥根莖與根。使用超過千年，具<strong>抗焦慮與助眠</strong>作用。' },
+          { label: '成分兩大類', content: '<ul><li><strong>0.3–0.7% 臭味揮發油</strong>：Bornyl acetate、Valerenic acid、Valerenolic acid、Acetoxyvalerenolic acid。</li><li><strong>脂溶性環烯醚萜類</strong>：Valepotriates（纈草醚酯）。</li></ul>' },
+          { label: '穩定性關鍵與劑量', full: true, content: '<strong>Valepotriates 極不穩定</strong>，僅存在鮮品或 <span class="hl-green">&lt; 40°C 乾燥</span> 藥材中。泡茶劑量：<strong>2–3 g 乾燥藥材</strong>。' }
+        ]
+      },
+      {
+        num: 10, cat: 'di', catName: '雙萜類',
+        name: 'Forskolin（Colforsin, 毛喉素）',
+        sub: 'Coleus forskohlii (Lamiaceae / Labiatae)',
+        badge: 'red', badgeText: '國考 113/7',
+        sections: [
+          { label: '基原與骨架', content: '<em>Coleus forskohlii</em>（Lamiaceae/Labiatae 唇形科）根部，源自印度阿育吠陀醫學。骨架：<span class="hl-red">labdane 型雙萜</span>（無內酯基）。' },
+          { label: '作用機轉', content: '以<strong>不依賴受體（receptor-independent）</strong>方式直接 <span class="hl-red">活化 adenylate cyclase → 提升 cAMP</span>。' },
+          { label: '臨床潛力', full: true, content: '充血性心肌病（CHF）、支氣管氣喘（特別針對 <strong>β-agonist 重複使用導致受體減敏者</strong>）、青光眼、高血壓。' }
+        ]
+      },
+      {
+        num: 11, cat: 'di', catName: '雙萜類',
+        name: 'Ginkgo（銀杏）',
+        sub: 'Ginkgo biloba (Ginkgoaceae)',
+        badge: 'red', badgeText: '國考考過 + R1/R2/R3 表',
+        sections: [
+          { label: '基原與標準化比例', content: '<em>Ginkgo biloba</em>（Ginkgoaceae 銀杏科，活化石植物）乾燥葉濃縮丙酮-水萃取物。標準比例：<span class="hl-green">24% flavone glycosides</span>（如 rutin 減少微血管脆性）＋ <span class="hl-green">6% terpenoid lactones</span>。' },
+          { label: '作用機轉與法規', content: '<span class="hl-red">抑制血小板活化因子（PAF）</span>，阻止血小板凝集、支氣管收縮、血管擴張與發炎。歐洲核准為藥品；美國為膳食補充劑（<strong>40 mg/顆</strong>）。' },
+          {
+            label: 'Ginkgolide A / B / C / M 官能基比較表',
+            full: true,
+            content: `<div class="table-wrap" style="margin-top:6px;">
+              <table class="mini-table">
+                <thead><tr><th>Ginkgolide</th><th>R<sub>1</sub></th><th>R<sub>2</sub></th><th>R<sub>3</sub></th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Ginkgolide A</strong></td><td>OH</td><td>H</td><td>H</td></tr>
+                  <tr><td><strong>Ginkgolide B</strong></td><td>OH</td><td>OH</td><td>H</td></tr>
+                  <tr><td><strong>Ginkgolide C</strong></td><td>OH</td><td>OH</td><td>OH</td></tr>
+                  <tr><td><strong>Ginkgolide M</strong></td><td>H</td><td>OH</td><td>OH</td></tr>
+                </tbody>
+              </table>
+            </div>`
+          }
+        ]
+      },
+      {
+        num: 12, cat: 'di', catName: '雙萜類',
+        name: 'Taxol（Paclitaxel, 紫杉醇）',
+        sub: 'Taxus brevifolia 樹皮 / Taxus baccata 針葉 (Taxaceae)',
+        badge: 'red', badgeText: '國考 115/2 & 115/7',
+        sections: [
+          { label: '化學結構關鍵', content: '6/8/6 環系統 taxane、<span class="hl-red">四元 oxetane 環</span>、<strong>C-13 酯類側鏈為細胞毒活性必需</strong>、<span class="hl-green">2\'-OH 增強活性</span>。' },
+          { label: '作用機轉', content: '<span class="hl-red">促進 tubulin 聚合</span>形成穩定無功能微管，阻斷細胞週期於 <span class="hl-red">late G2 及 M phase</span>。' },
+          { label: '製劑與適應症', content: '疏水性極高，需以 <span class="hl-green">polyoxyethylated castor oil (Cremophor)</span> 助溶並以生理食鹽水或葡萄糖稀釋靜脈輸注；治卵巢癌與乳癌。' },
+          { label: '永續半合成來源', content: '歐洲紫杉 <strong><em>Taxus baccata</em> 針葉</strong>所含 <strong>10-desacetylbaccatin III (10-DAB III)</strong>，比 Taxol 少 2 個乙醯基，可永續採收不破壞樹木。' }
+        ]
+      },
+      {
+        num: 13, cat: 'tri', catName: '三萜類',
+        name: 'Triterpenoids 生態與活性成分',
+        sub: '6 isoprene 單位｜前驅物 Squalene (C30)',
+        badge: 'red', badgeText: '國考考過',
+        sections: [
+          { label: '生合成特徵', content: 'C<sub>30</sub>，由兩分子 FPP（C<sub>15</sub>）以 <span class="hl-red">Tail-to-Tail</span> 縮合形成前驅物 <strong>squalene</strong>。' },
+          { label: '重要生態與藥理成分', full: true, content: '<ul><li><strong>Cucurbitacins / Quassinoids</strong>：苦味，防草食動物啃食。</li><li><strong>Saponins</strong>：界面活性、毒殺軟體動物。</li><li><strong>Limonoids（四降三萜類）</strong>：印度楝 <em>Azadirachta indica</em> 之 <span class="hl-red">azadirachtin</span> 具昆蟲拒食作用（antifeedant）。</li><li><strong>Phytoecdysones</strong>：干擾昆蟲變態。</li></ul>' }
+        ]
+      },
+      {
+        num: 14, cat: 'tetra', catName: '四萜與維生素 A',
+        name: 'Carotenoids &amp; Vitamin A（類胡蘿蔔素與維生素 A）',
+        sub: 'C40 Tetraterpenoids &amp; Retinol (C20)',
+        badge: 'green', badgeText: '講義預測考點',
+        sections: [
+          { label: '生合成與分類', content: 'C<sub>40</sub> 結構由 GGPP 頭對頭二聚化經 prephytoene PP → phytoene。純碳氫為 <strong>lycopene</strong>；含氧為 <strong>xanthophyll</strong>。' },
+          { label: '轉化為 Vit A 結構條件', content: '<span class="hl-green">至少含一個未羥基化的 β-ionone 環</span>：α-carotene, β-carotene, γ-carotene, cryptoxanthin。' },
+          { label: '體內轉化與缺乏症', content: '小腸黏膜 <strong>β-carotene oxygenase</strong> 裂解成 retinal，再由 NADH 還原為 retinol。缺乏症：夜盲症、乾眼症、皮膚角化過度、生長遲緩、免疫力下降。商業安定型式為全反式 retinol 之 <strong>acetate 與 palmitate 酯類</strong>。' }
+        ]
+      },
+      {
+        num: 15, cat: 'tetra', catName: '四萜與維生素 A',
+        name: 'Tretinoin &amp; Isotretinoin（A 酸異構物）',
+        sub: 'all-trans vs 13-cis retinoic acid',
+        badge: 'green', badgeText: '講義預測考點',
+        sections: [
+          { label: 'Tretinoin (外用)', content: '<span class="hl-green">all-<em>trans</em> retinoic acid</span>；外用凝膠/乳霜，促進表皮細胞有絲分裂與更新，治尋常性痤瘡（acne vulgaris）。' },
+          { label: 'Isotretinoin (口服)', content: '<span class="hl-green">13-<em>cis</em> retinoic acid</span>；口服，治頑固囊腫型痤瘡及皮膚角質化病變。<strong>強致畸胎性</strong>，孕婦禁用，<span class="hl-green">停藥後至少避孕 1 個月</span>。' }
+        ]
+      },
+      {
+        num: 16, cat: 'tetra', catName: '四萜與維生素 A',
+        name: 'β-Carotene（β-胡蘿蔔素）',
+        sub: 'Provitamin A (C40H56)',
+        badge: 'green', badgeText: '講義預測考點',
+        sections: [
+          { label: '臨床用途', content: '治療 <span class="hl-green">紅血球生成性原紫質病（EPP）</span> 的光敏感症；<strong>正常人無防曬效果</strong>。' },
+          { label: '副作用', content: '長期服用造成 <strong>carotenemia</strong>（手掌腳底皮膚變黃），但<strong>血液維生素 A 不會超標異常升高</strong>。' }
+        ]
+      }
+    ];
+
+    let curMonoCat = 'all';
+    function renderMonographs() {
+      const q = document.getElementById('monoSearch').value.trim().toLowerCase();
+      const filtered = monographs.filter(m =>
+        (curMonoCat === 'all' || m.cat === curMonoCat) &&
+        (JSON.stringify(m).toLowerCase().includes(q))
+      );
+      document.getElementById('monoCount').textContent = `顯示 ${filtered.length} / ${monographs.length} 筆個論`;
+      const list = document.getElementById('monoList');
+      if (!filtered.length) {
+        list.innerHTML = `<div class="panel-box" style="text-align:center;color:var(--text-subtle);">查無符合關鍵字的生藥個論</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(m => `
+        <article class="drug-card open" data-id="${m.num}">
+          <div class="drug-header">
+            <div class="drug-title-wrap">
+              <span class="drug-num">#${m.num}</span>
+              <span class="drug-cat-badge">${m.catName}</span>
+              <span class="drug-name">${m.name}</span>
+              <span class="drug-subtitle">${m.sub}</span>
+              <span class="${m.badge === 'red' ? 'hl-red' : 'hl-green'}" style="font-size:0.7rem;">${m.badgeText}</span>
+            </div>
+            <svg class="chevron" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="drug-body">
+            <div class="detail-grid">
+              ${m.sections.map(s => `
+                <div class="detail-item ${s.full ? 'full-width' : ''}">
+                  <div class="detail-label">${s.label}</div>
+                  <div>${s.content}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      list.querySelectorAll('.drug-header').forEach(h => {
+        h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+      });
+    }
+
+    document.getElementById('monoSearch').addEventListener('input', renderMonographs);
+    document.querySelectorAll('#monoFilters .chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        document.querySelectorAll('#monoFilters .chip').forEach(c => c.classList.remove('active'));
+        ch.classList.add('active');
+        curMonoCat = ch.dataset.cat;
+        renderMonographs();
+      });
+    });
+    document.getElementById('expandAllBtn').addEventListener('click', () => {
+      document.querySelectorAll('.drug-card').forEach(c => c.classList.add('open'));
+    });
+    document.getElementById('collapseAllBtn').addEventListener('click', () => {
+      document.querySelectorAll('.drug-card').forEach(c => c.classList.remove('open'));
+    });
+    renderMonographs();
+
+    /* 3. 3D FLASHCARDS (36 CARDS) */
+    const fcData = [
+      { cat: 'mono', label: '單萜', type: 'green', en: 'Camphora officinarum', zh: '樟樹新學名', back: '原 <em>Cinnamomum camphora</em> 改隸 <strong>Camphora officinarum</strong> (Lauraceae)。' },
+      { cat: 'mono', label: '單萜', type: 'green', en: 'Natural Camphor [α]D', zh: '天然樟腦旋光度', back: '天然右旋 <strong>+41° ~ +43°</strong>；合成品為消旋體 (±)，無旋光性。' },
+      { cat: 'mono', label: '單萜', type: 'red', en: 'Camphor Taiwan History', zh: '台灣樟腦歷史', back: '1900 年至二戰期間，台灣占全球樟腦產量 <strong>80%</strong>；20–40 lb 木片得 1 lb 粗品。' },
+      { cat: 'mono', label: '單萜', type: 'green', en: 'Camphor Synthesis', zh: '合成樟腦路徑', back: 'α-pinene → Al₂O₃/HCOOH → bornyl esters → isoborneol → <strong>Cr₂O₃ 氧化</strong> → (±)-camphor。' },
+      { cat: 'mono', label: '單萜', type: 'green', en: 'Camphor Concentration', zh: '樟腦濃度與用途', back: '0.1–3% 局部止癢劑；高達 11% 抗刺激劑（關節炎/神經痛）。' },
+      { cat: 'mono', label: '單萜', type: 'green', en: 'Cineole Purification', zh: '桉葉素 3 種製法', back: '1. 分餾冷凍結晶 2. <strong>加磷酸 (H₃PO₄)</strong> 複合物 3. Terpin hydrate 加酸脫水。' },
+      { cat: 'mono', label: '單萜', type: 'green', en: 'Menthol Crystallization', zh: '薄荷腦冷凍溫度', back: '日本薄荷油於 <strong>-22°C</strong> 冷凍結晶，濾紙間壓榨純化。' },
+      { cat: 'mono', label: '單萜', type: 'red', en: 'Menthol Oral Toxicity', zh: '薄荷腦濃度與毒性', back: '0.1–1% 止癢；1–16% 抗刺激；小劑量驅風，<strong>大劑量抑制心臟</strong>。' },
+      { cat: 'mono', label: '單萜', type: 'green', en: 'Terpin Hydrate', zh: '萜二醇製備與用途', back: '松節油 + HNO₃ + 酒精 → <em>cis-p</em>-menthane-1,8-diol hydrate。用途：祛痰劑。' },
+      { cat: 'mono', label: '單萜', type: 'red', en: 'Thymol Separation', zh: '麝香草酚分離', back: '用 <strong>NaOH</strong> 形成鈉鹽轉入水層分離後加酸游離；易微昇華。' },
+      { cat: 'mono', label: '單萜', type: 'red', en: 'Acyclic Monoterpenoids', zh: '無環單萜代表', back: 'Citronellal, Linalool, Geranial。' },
+      { cat: 'sesqui', label: '倍半萜', type: 'red', en: 'Artemisinin Bridge', zh: '青蒿素關鍵結構', back: '<strong>Internal peroxide linkage（內過氧基橋）</strong>為抗瘧必需。' },
+      { cat: 'sesqui', label: '倍半萜', type: 'red', en: 'Artemether vs Artesunate', zh: '青蒿素衍生物', back: 'Artemether：脂溶性；Sodium artesunate：水溶性（可靜脈注射）。' },
+      { cat: 'sesqui', label: '倍半萜', type: 'red', en: 'Chamomile (歐洲人參)', zh: '德國 vs 羅馬洋甘菊', back: '德：<em>Matricaria recutita</em>；羅：<em>Chamaemelum nobile</em>。含 Matricin (guaianolide)。' },
+      { cat: 'sesqui', label: '倍半萜', type: 'green', en: 'Chamomile Infusion', zh: '洋甘菊茶飲注意', back: '泡劑僅含 <strong>10–15% 揮發油</strong>，全植物萃取液抗發炎效果更佳。' },
+      { cat: 'sesqui', label: '倍半萜', type: 'red', en: 'Parthenolide Mechanism', zh: '小白菊機轉', back: 'Germacranolide (10員環)；<strong>Serotonin antagonist</strong>，預防偏頭痛。' },
+      { cat: 'sesqui', label: '倍半萜', type: 'green', en: 'Feverfew Standardization', zh: '小白菊標準規格', back: '至少含 <strong>0.2% parthenolide</strong>，每日劑量 <strong>125 mg</strong>。' },
+      { cat: 'sesqui', label: '倍半萜', type: 'green', en: 'Valepotriates Drying', zh: '纈草乾燥溫度', back: 'Valepotriates 極不穩定，僅存鮮品或 <strong>&lt; 40°C</strong> 乾燥藥材中。' },
+      { cat: 'sesqui', label: '倍半萜', type: 'red', en: 'Lactone Ring Mnemonics', zh: '倍半萜內酯環數', back: 'Germacranolide (10)；Eudesmanolide (6+6)；Guaianolide (5+7)。' },
+      { cat: 'di', label: '雙萜', type: 'red', en: 'Forskolin (Colforsin)', zh: '毛喉素機轉', back: 'Labdane 雙萜，<strong>receptor-independent 活化 adenylate cyclase → ↑cAMP</strong>。' },
+      { cat: 'di', label: '雙萜', type: 'red', en: 'Ginkgolides Mechanism', zh: '銀杏內酯機轉', back: '<strong>抑制 PAF (platelet-activating factor)</strong>。' },
+      { cat: 'di', label: '雙萜', type: 'green', en: 'Ginkgo Standard', zh: '銀杏萃取標準', back: '<strong>24% flavone glycosides + 6% terpenoid lactones</strong>（美國 40 mg/顆）。' },
+      { cat: 'di', label: '雙萜', type: 'red', en: 'Ginkgolide A/B/C/M', zh: 'R1/R2/R3 記憶', back: 'A: OH,H,H；B: OH,OH,H；C: OH,OH,OH；M: H,OH,OH。' },
+      { cat: 'di', label: '雙萜', type: 'red', en: 'Taxol Oxetane Ring', zh: '紫杉醇關鍵結構', back: '6/8/6 taxane + <strong>四元 oxetane 環</strong> + C-13 酯類側鏈必備。' },
+      { cat: 'di', label: '雙萜', type: 'green', en: 'Taxol 2\'-OH & Cremophor', zh: '紫杉醇活性與助溶', back: '2\'-OH 增強活性；疏水性需用 <strong>polyoxyethylated castor oil</strong> 助溶。' },
+      { cat: 'di', label: '雙萜', type: 'red', en: 'Taxol Mechanism', zh: '紫杉醇機轉', back: '促進 tubulin 聚合，阻斷於 <strong>late G2 及 M phase</strong>。' },
+      { cat: 'di', label: '雙萜', type: 'red', en: '10-DAB III Source', zh: '紫杉醇半合成來源', back: '歐洲紫杉 <em>Taxus baccata</em> 針葉，比 Taxol 少 2 個乙醯基。' },
+      { cat: 'di', label: '三萜', type: 'red', en: 'Squalene Precursor', zh: '三萜前驅物', back: '2 × FPP 以 <strong>Tail-to-Tail</strong> 縮合形成 Squalene (C₃₀)。' },
+      { cat: 'di', label: '三萜', type: 'red', en: 'Azadirachtin', zh: '印楝素', back: 'Limonoid（四降三萜類），昆蟲拒食作用（antifeedant）。' },
+      { cat: 'tetra', label: '四萜', type: 'green', en: 'Provitamin A Rule', zh: '轉化 Vit A 條件', back: '至少含一個<strong>未羥基化的 β-ionone 環</strong>。' },
+      { cat: 'tetra', label: '四萜', type: 'green', en: 'Commercial Retinol', zh: '商業安定型式', back: '全反式 retinol 的 <strong>acetate 與 palmitate 酯類</strong>。' },
+      { cat: 'tetra', label: '四萜', type: 'green', en: 'Tretinoin', zh: '外用 A 酸', back: '<strong>all-<em>trans</em> retinoic acid</strong>，治尋常性痤瘡 acne vulgaris。' },
+      { cat: 'tetra', label: '四萜', type: 'green', en: 'Isotretinoin', zh: '口服 A 酸避孕', back: '<strong>13-<em>cis</em> retinoic acid</strong>，停藥後至少避孕 <strong>1 個月</strong>。' },
+      { cat: 'tetra', label: '四萜', type: 'green', en: 'β-Carotene Clinical Use', zh: 'β-胡蘿蔔素適應症', back: '治療 <strong>EPP 光敏感症</strong>；正常人無防曬效果；過量致 carotenemia。' },
+      { cat: 'mono', label: '總論', type: 'red', en: 'MVA Rate-Limiting Enzyme', zh: '限速酵素', back: '<strong>HMG-CoA reductase</strong>（Statin 作用靶點）。' },
+      { cat: 'di', label: '總論', type: 'red', en: 'Meroterpenoids', zh: '雜源萜類代表', back: 'Ergot alkaloids, Cannabinoids (CBG), Quinine, Vit K₁, Vit E。' }
+    ];
+
+    let fcPool = [...fcData], fcIdx = 0;
+    function updateFC() {
+      const c = fcPool[fcIdx];
+      document.getElementById('fcCard').classList.remove('flipped');
+      document.getElementById('fcCat').textContent = c.label;
+      document.getElementById('fcEn').textContent = c.en;
+      document.getElementById('fcZh').textContent = c.zh;
+      document.getElementById('fcBackTitle').textContent = `${c.en}｜${c.zh}`;
+      document.getElementById('fcBackBody').innerHTML = c.back;
+      const cls = c.type === 'red' ? 'hl-red' : 'hl-green';
+      const txt = c.type === 'red' ? '國考考過' : '預測考點';
+      document.getElementById('fcBadge').className = cls;
+      document.getElementById('fcBadge').textContent = txt;
+      document.getElementById('fcBackBadge').className = cls;
+      document.getElementById('fcBackBadge').textContent = txt;
+      document.getElementById('fcCounter').textContent = `第 ${fcIdx + 1} / ${fcPool.length} 張`;
+    }
+    document.getElementById('fcCard').addEventListener('click', () => document.getElementById('fcCard').classList.toggle('flipped'));
+    document.getElementById('fcPrev').addEventListener('click', () => { fcIdx = (fcIdx - 1 + fcPool.length) % fcPool.length; updateFC(); });
+    document.getElementById('fcNext').addEventListener('click', () => { fcIdx = (fcIdx + 1) % fcPool.length; updateFC(); });
+    document.getElementById('fcShuffle').addEventListener('click', () => { fcPool.sort(() => Math.random() - 0.5); fcIdx = 0; updateFC(); });
+    document.querySelectorAll('#fcFilters .chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        document.querySelectorAll('#fcFilters .chip').forEach(c => c.classList.remove('active'));
+        ch.classList.add('active');
+        const f = ch.dataset.fc;
+        fcPool = f === 'all' ? [...fcData] : (f === 'red' || f === 'green' ? fcData.filter(x => x.type === f) : fcData.filter(x => x.cat === f));
+        fcIdx = 0;
+        updateFC();
+      });
+    });
+    window.addEventListener('keydown', e => {
+      if (document.getElementById('tab-flashcards').classList.contains('active') && e.code === 'Space') {
+        e.preventDefault();
+        document.getElementById('fcCard').classList.toggle('flipped');
+      }
+    });
+    updateFC();
+
+    /* 4. QUIZ BANK (30 QUESTIONS) */
+    const quizData = [
+      { type: 'red', tag: '國考 114/2｜總論', q: '所有萜類生合成的共同上游途徑為何？', opts: ['Acetate-mevalonate pathway', 'Acetate-malonate pathway', 'Shikimic acid pathway', 'Pentose phosphate pathway'], ans: 0, exp: '萜類源自 Acetyl-CoA → HMG-CoA → MVA → IPP/DMAPP。' },
+      { type: 'green', tag: '預測｜樟科新學名', q: '樟樹（Camphor tree）的最新學名為？', opts: ['Camphora officinarum', 'Cinnamomum verum', 'Camphora micrantha', 'Laurus camphora'], ans: 0, exp: 'Cinnamomum camphora 已改名為 Camphora officinarum。' },
+      { type: 'green', tag: '預測｜牛樟分類', q: '牛樟（原 C. kanehirae）現為哪一種植物之同種異名？', opts: ['冇樟 Camphora micrantha', '樟樹 Camphora officinarum', '芳樟', '肉桂'], ans: 0, exp: '牛樟現歸併為冇樟 Camphora micrantha 之同種異名。' },
+      { type: 'green', tag: '預測｜旋光度', q: '天然右旋樟腦比旋光度約為？', opts: ['+41° ~ +43°', '-41° ~ -43°', '+15° ~ +20°', '0°'], ans: 0, exp: '天然品右旋 +41° ~ +43°；合成品為消旋體無旋光性。' },
+      { type: 'green', tag: '預測｜Cineole', q: 'Cineole 可加入何種酸形成結晶複合物純化？', opts: ['磷酸 H3PO4', '硝酸 HNO3', '鹽酸 HCl', '甲酸 HCOOH'], ans: 0, exp: '與磷酸形成結晶複合物再加水分解得純品。' },
+      { type: 'green', tag: '預測｜Menthol', q: '薄荷油分離 (-)-Menthol 需冷凍至幾度？', opts: ['-22°C', '0°C', '4°C', '-80°C'], ans: 0, exp: '-22°C 冷凍結晶後於濾紙間純化。' },
+      { type: 'red', tag: '國考｜Menthol 毒性', q: 'Menthol 大劑量口服會造成下列何種毒性？', opts: ['抑制心臟', '致畸胎', '視網膜病變', '低血壓休克'], ans: 0, exp: '小劑量口服驅風，大劑量抑制心臟。' },
+      { type: 'green', tag: '預測｜Terpin hydrate', q: 'Terpin hydrate 臨床上主要作為？', opts: ['祛痰劑 expectorant', '抗瘧藥', '止痛劑', '鎮靜劑'], ans: 0, exp: '刺激黏膜祛痰劑。' },
+      { type: 'red', tag: '國考｜Thymol', q: 'Thymol 分離時可加入何種試劑形成鈉鹽轉入水層？', opts: ['NaOH', 'H3PO4', 'HNO3', 'Cr2O3'], ans: 0, exp: '酚類用 NaOH 形成鈉鹽入水層，再加酸游離。' },
+      { type: 'red', tag: '國考｜青蒿素', q: 'Artemisinin 抗瘧活性必需官能基為何？', opts: ['Internal peroxide linkage 內過氧基橋', 'Oxetane ring', 'Phenol OH', 'β-ionone ring'], ans: 0, exp: '內過氧基橋為活性必需。' },
+      { type: 'red', tag: '國考｜青蒿素衍生物', q: '可靜脈注射的水溶性青蒿素衍生物為？', opts: ['Sodium artesunate', 'Artemether', 'Artelinic', 'Parthenolide'], ans: 0, exp: 'Sodium artesunate 為半琥珀酸酯鈉鹽（水溶性）。' },
+      { type: 'green', tag: '預測｜洋甘菊', q: '洋甘菊茶飲泡劑僅含多少揮發油？', opts: ['10–15%', '50–60%', '70–85%', '0.2%'], ans: 0, exp: '泡劑僅含 10–15% 揮發油，全植物萃取抗發炎較佳。' },
+      { type: 'red', tag: '國考｜洋甘菊骨架', q: '洋甘菊中 Matricin 屬於何種骨架？', opts: ['Guaianolide (5+7)', 'Germacranolide (10)', 'Eudesmanolide (6+6)', 'Labdane'], ans: 0, exp: 'Matricin 為 Guaianolide (5+7 雙環)。' },
+      { type: 'red', tag: '國考｜小白菊', q: 'Parthenolide 屬於何種骨架且為何種受體拮抗劑？', opts: ['Germacranolide / Serotonin antagonist', 'Guaianolide / PAF antagonist', 'Labdane / AC activator', 'Taxane / Tubulin'], ans: 0, exp: '10員環 Germacranolide，抑制血小板釋放 serotonin。' },
+      { type: 'green', tag: '預測｜小白菊劑量', q: 'Feverfew 標準化製劑最低含量與建議日劑量？', opts: ['0.2% / 125 mg', '6% / 40 mg', '24% / 40 mg', '0.7% / 2 g'], ans: 0, exp: '至少含 0.2% parthenolide，建議 125 mg/day。' },
+      { type: 'green', tag: '預測｜纈草', q: '纈草 Valepotriates 須於幾度以下乾燥？', opts: ['40°C', '60°C', '80°C', '100°C'], ans: 0, exp: '極不穩定，僅存鮮品或 < 40°C 乾燥藥材中。' },
+      { type: 'red', tag: '國考 113/7｜Forskolin', q: 'Forskolin 作用機轉為何？', opts: ['活化 adenylate cyclase 提升 cAMP', '抑制 PAF', '促進微管聚合', '抑制 HMG-CoA reductase'], ans: 0, exp: 'Labdane 雙萜，receptor-independent 活化 AC。' },
+      { type: 'red', tag: '國考｜銀杏', q: 'Ginkgolides A/B/C/M 的主要藥理機轉？', opts: ['抑制 PAF', '活化 AC', '抑制 serotonin', '促進微管聚合'], ans: 0, exp: '抑制血小板活化因子 (PAF)。' },
+      { type: 'green', tag: '預測｜銀杏規格', q: '標準化銀杏葉萃取物比例為何？', opts: ['24% flavone glycosides + 6% terpenoid lactones', '6% flavone + 24% terpenoid', '0.2% parthenolide', '70% cineole'], ans: 0, exp: '24% 黃酮苷 ＋ 6% 萜類內酯（美國 40 mg/顆）。' },
+      { type: 'red', tag: '國考｜Ginkgolide R基', q: 'Ginkgolide M 的 R1, R2, R3 分別為？', opts: ['H, OH, OH', 'OH, H, H', 'OH, OH, H', 'OH, OH, OH'], ans: 0, exp: 'A: OH,H,H；B: OH,OH,H；C: OH,OH,OH；M: H,OH,OH。' },
+      { type: 'red', tag: '國考 115/2｜Taxol', q: 'Taxol 活性關鍵的四員環名稱？', opts: ['Oxetane ring', 'Aziridine ring', 'β-lactam ring', 'Epoxide ring'], ans: 0, exp: '6/8/6 taxane + 四元 oxetane 環。' },
+      { type: 'green', tag: '預測｜Taxol 助溶', q: 'Taxol 靜脈輸注需添加何種助溶劑？', opts: ['Polyoxyethylated castor oil (Cremophor)', 'Phosphoric acid', 'NaOH', 'DMSO'], ans: 0, exp: '高疏水性，需以 Cremophor 助溶。' },
+      { type: 'red', tag: '國考 115/7｜Taxol 機轉', q: 'Taxol 阻斷細胞週期於哪一時期？', opts: ['late G2 及 M phase', 'G1 phase', 'S phase', 'G0 phase'], ans: 0, exp: '促進 tubulin 聚合穩定微管，阻斷 late G2/M。' },
+      { type: 'red', tag: '國考｜10-DAB III', q: '半合成前驅物 10-DAB III 取自何處？', opts: ['Taxus baccata 針葉', 'Taxus brevifolia 樹皮', 'Ginkgo 葉', 'Coleus 根'], ans: 0, exp: '歐洲紫杉針葉，可永續採收。' },
+      { type: 'red', tag: '國考｜三萜', q: '三萜類前驅物 squalene 由兩分子 FPP 如何縮合？', opts: ['Tail-to-Tail', 'Head-to-Tail', 'Head-to-Head', '環化'], ans: 0, exp: '2 × FPP Tail-to-Tail → Squalene (C30)。' },
+      { type: 'red', tag: '國考｜印楝素', q: 'Azadirachtin 屬於何種化合物？', opts: ['Limonoid (四降三萜類)', 'Monoterpene', 'Diterpene', 'Carotenoid'], ans: 0, exp: '具昆蟲拒食作用 (antifeedant)。' },
+      { type: 'green', tag: '預測｜Vit A 結構', q: '類胡蘿蔔素轉化為 Vitamin A 的結構條件？', opts: ['至少一個未羥基化的 β-ionone 環', '至少含 2 個 OH 基', '須為純碳氫', '須為 C50'], ans: 0, exp: 'α/β/γ-carotene 及 cryptoxanthin 符合。' },
+      { type: 'green', tag: '預測｜A 酸異構', q: 'Isotretinoin 是哪一種異構物且停藥須避孕多久？', opts: ['13-cis / 1 個月', 'all-trans / 1 個月', '13-cis / 1 週', 'all-trans / 1 年'], ans: 0, exp: 'Isotretinoin = 13-cis（口服），停藥至少避孕 1 個月。' },
+      { type: 'green', tag: '預測｜β-Carotene', q: 'β-Carotene 臨床上治療哪一種光敏感疾病？', opts: ['紅血球生成性原紫質病 (EPP)', '尋常性痤瘡', '偏頭痛', '腦性瘧疾'], ans: 0, exp: 'EPP 光敏感症；正常人無防曬效果。' },
+      { type: 'red', tag: '國考｜限速酵素', q: 'MVA 路徑中的限速酵素為何？', opts: ['HMG-CoA reductase', 'HMG-CoA synthase', 'Thiolase', 'Prenyltransferase'], ans: 0, exp: 'HMG-CoA → (3R)-MVA 之限速酵素。' }
+    ];
+
+    let qCnt = 10, qMode = 'all', qPool = [], qIdx = 0, qScore = 0, qDone = false;
+    document.querySelectorAll('.q-cnt').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.q-cnt').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); qCnt = parseInt(b.dataset.cnt, 10);
+    }));
+    document.querySelectorAll('.q-mode').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.q-mode').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); qMode = b.dataset.mode;
+    }));
+    document.getElementById('startQuizBtn').addEventListener('click', () => {
+      let arr = qMode === 'all' ? [...quizData] : quizData.filter(x => x.type === qMode);
+      arr.sort(() => Math.random() - 0.5);
+      qPool = arr.slice(0, Math.min(qCnt, arr.length));
+      qIdx = 0; qScore = 0;
+      document.getElementById('quizSetup').style.display = 'none';
+      document.getElementById('quizResult').style.display = 'none';
+      document.getElementById('quizActive').style.display = 'block';
+      renderQ();
+    });
+    function renderQ() {
+      qDone = false;
+      const it = qPool[qIdx];
+      document.getElementById('qProgress').textContent = `第 ${qIdx + 1} / ${qPool.length} 題`;
+      document.getElementById('qScore').textContent = qScore;
+      document.getElementById('qBadge').className = it.type === 'red' ? 'hl-red' : 'hl-green';
+      document.getElementById('qBadge').textContent = it.type === 'red' ? '國考考過' : '預測考點';
+      document.getElementById('qTag').textContent = it.tag;
+      document.getElementById('qStem').textContent = it.q;
+      document.getElementById('qExp').className = 'exp-box';
+      document.getElementById('qNextBtn').style.display = 'none';
+      const rightTxt = it.opts[it.ans];
+      const shuf = [...it.opts].sort(() => Math.random() - 0.5);
+      const wrap = document.getElementById('qOpts');
+      wrap.innerHTML = shuf.map((o, i) => `
+        <button class="opt-btn" data-ok="${o === rightTxt}">
+          <span class="opt-letter">${String.fromCharCode(65 + i)}</span>
+          <span>${o}</span>
+        </button>
+      `).join('');
+      wrap.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (qDone) return; qDone = true;
+          const ok = btn.dataset.ok === 'true';
+          if (ok) qScore++;
+          document.getElementById('qScore').textContent = qScore;
+          wrap.querySelectorAll('.opt-btn').forEach(b => {
+            b.disabled = true;
+            if (b.dataset.ok === 'true') b.classList.add('correct');
+            else if (b === btn) b.classList.add('wrong');
+          });
+          const exp = document.getElementById('qExp');
+          exp.className = `exp-box show ${ok ? 'ok' : 'err'}`;
+          exp.innerHTML = `<strong>${ok ? '✓ 答對了！' : '✗ 答錯了！'}</strong> ${it.exp}`;
+          const nb = document.getElementById('qNextBtn');
+          nb.style.display = 'inline-flex';
+          nb.textContent = qIdx + 1 === qPool.length ? '查看成績 →' : '下一題 →';
+        });
+      });
+    }
+    document.getElementById('qNextBtn').addEventListener('click', () => {
+      if (qIdx + 1 < qPool.length) { qIdx++; renderQ(); }
+      else {
+        document.getElementById('quizActive').style.display = 'none';
+        document.getElementById('quizResult').style.display = 'block';
+        document.getElementById('resPct').textContent = Math.round((qScore / qPool.length) * 100) + '%';
+        document.getElementById('resText').textContent = `答對 ${qScore} / ${qPool.length} 題`;
+      }
+    });
+    document.getElementById('quitQuizBtn').addEventListener('click', () => {
+      document.getElementById('quizActive').style.display = 'none';
+      document.getElementById('quizSetup').style.display = 'block';
+    });
+    document.getElementById('retryQuizBtn').addEventListener('click', () => {
+      document.getElementById('quizResult').style.display = 'none';
+      document.getElementById('quizSetup').style.display = 'block';
+    });
+
+    /* 5. MAIN TAB SWITCHING */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
