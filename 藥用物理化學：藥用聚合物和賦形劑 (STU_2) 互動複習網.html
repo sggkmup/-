@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>藥用物理化學：藥用聚合物和賦形劑 (STU_2) 互動複習網</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            tealbrand: {
+              primary: '#0f766e',
+              dark: '#115e59',
+              deep: '#134e4a',
+              light: '#f0fdfa',
+              tint: '#ccfbf1',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    /* 3D 翻牌字卡動畫 */
+    .perspective {
+      perspective: 1200px;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transform-style: preserve-3d;
+    }
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- 頂部標題列與分頁導覽 -->
+  <header class="bg-[#115e59] text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-[#99f6e4] text-xs font-semibold tracking-wider uppercase mb-1">
+            <span class="inline-block w-2 h-2 rounded-full bg-[#2dd4bf]"></span>
+            高醫藥學｜吳育澤教授｜115-1 STU_2 嚴格擷取版
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+            藥用物理化學：藥用聚合物和賦形劑 互動複習網
+          </h1>
+        </div>
+
+        <!-- 三個主分頁切換按鈕 -->
+        <nav class="flex bg-[#0c4541] p-1 rounded-xl border border-white/10 self-start lg:self-auto" role="tablist">
+          <button
+            id="tab-btn-tables"
+            onclick="switchTab('tables')"
+            class="px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 bg-[#0f766e] text-white shadow"
+          >
+            <span>📊</span> 分類對照表
+          </button>
+          <button
+            id="tab-btn-flashcards"
+            onclick="switchTab('flashcards')"
+            class="px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 text-teal-100 hover:text-white hover:bg-white/10"
+          >
+            <span>🃏</span> 翻牌字卡
+          </button>
+          <button
+            id="tab-btn-quiz"
+            onclick="switchTab('quiz')"
+            class="px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 text-teal-100 hover:text-white hover:bg-white/10"
+          >
+            <span>✍️</span> 隨機小測驗
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== 分頁 1：分類對照表 ==================== -->
+    <section id="tab-tables" class="space-y-6 animate-fade-in">
+      <!-- 搜尋與類別篩選列 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+        <div class="relative max-w-xl">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <input
+            id="table-search"
+            type="text"
+            oninput="filterTables()"
+            placeholder="即時搜尋關鍵字（例如：Poloxamer、DEHP、Methocel、Ac-Di-Sol、Eudragit、Doxil、PLGA、Atridox...）"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#0f766e] focus:ring-2 focus:ring-[#0f766e]/20 outline-none text-sm transition"
+          />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setTableFilter('all')" data-cat="all" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0f766e] text-white transition">全部</button>
+          <button onclick="setTableFilter('biomaterial')" data-cat="biomaterial" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">生醫材料分類</button>
+          <button onclick="setTableFilter('structure')" data-cat="structure" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">鍵結與共聚物</button>
+          <button onclick="setTableFilter('tg')" data-cat="tg" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Tg 與塑化劑</button>
+          <button onclick="setTableFilter('cellulose')" data-cat="cellulose" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">纖維素類</button>
+          <button onclick="setTableFilter('excipient')" data-cat="excipient" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">錠劑賦形劑</button>
+          <button onclick="setTableFilter('eudragit')" data-cat="eudragit" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Eudragit 腸溶衣</button>
+          <button onclick="setTableFilter('liposome')" data-cat="liposome" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">微脂粒</button>
+          <button onclick="setTableFilter('biodeg')" data-cat="biodeg" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">天然與可降解聚合物</button>
+        </div>
+      </div>
+
+      <!-- (1) 生醫材料四大分類 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="biomaterial">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(1) 生醫材料四大分類與基本概念</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">生醫材料分類</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-44">類別 / 名詞</th>
+                <th class="px-5 py-3">特性、優缺點與代表例子（簡報 p.4–12）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">1. 金屬 (Metals)<br />2. 陶瓷 (Ceramics)</td>
+                <td class="px-5 py-3">傳統生醫材料；可做成複合材料（如在金屬人工關節表面塗佈陶瓷，增強與硬骨組織的密合度）。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">3. 高分子材料<br /><span class="text-xs font-normal text-slate-500">Polymers</span></td>
+                <td class="px-5 py-3"><strong>質輕、強度高、易加工</strong>，可製成多孔結構複合藥物或結合再生組織。例：「壓克力」骨水泥、隱形眼鏡、人工水晶體、人造血管、人工皮、人工關節，以及<strong>可吸收式縫線及骨釘骨板</strong>（免二次手術）。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">4. 生物來源材料<br /><span class="text-xs font-normal text-slate-500">Biological source</span></td>
+                <td class="px-5 py-3">由細胞外基質萃取純化出的蛋白質與多醣類，如<strong>膠原蛋白 (Collagen)、玻尿酸 (Hyaluronic acid)、甲殼素 (Chitin)、褐藻酸、纖維素 (Cellulose)</strong>。具<strong>生物活性與生物可降解性</strong>；缺點為<strong>缺乏機械強度</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">賦形劑基本要求<br /><span class="text-xs font-normal text-slate-500">Excipients</span></td>
+                <td class="px-5 py-3">藥事法第4條：藥物＝藥品＋醫療器材。賦形劑須具 <strong>Pharmacologically inert（藥理惰性）</strong>、Safety、<strong>Biocompatibility（生物相容性）</strong>、<strong>Biodegradable（生物可降解）</strong>、Legal（政府核准）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (2) 聚合物鍵結、結構與共聚物 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="structure">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(2) 聚合物鍵結、結構與共聚物 (Copolymers)</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">鍵結與共聚物</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-48">分類</th>
+                <th class="px-5 py-3 w-48">骨幹 / 結構</th>
+                <th class="px-5 py-3">代表例子與簡報考點（p.14–30）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">同質鏈 / 異質鏈</td>
+                <td class="px-5 py-3 font-mono text-xs">Homochain / Heterochain</td>
+                <td class="px-5 py-3"><strong>Homochain</strong>：<code>-C-C-</code>、<code>-Si-Si-</code>、<code>-S-S-</code>。<br /><strong>Heterochain</strong>：<code>-C-Si-</code>、<code>-C-S-</code>、<code>-C-O-</code>、<code>-Si-O-</code>、<code>-C-N-</code>、無機聚合物 <strong>polymetaphosphate</strong>（<code>-P-O-</code>）。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">同質聚合物<br /><span class="text-xs font-normal text-slate-500">Homopolymer</span></td>
+                <td class="px-5 py-3">單一單體組成</td>
+                <td class="px-5 py-3"><strong>Polyvinylpyrrolidone (PVP, Povidone USP)</strong>：由 vinylpyrrolidone 聚合而成，可與碘複合形成 <strong>Povidone-iodine（優碘）</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">隨機共聚物<br /><span class="text-xs font-normal text-slate-500">Random copolymer</span></td>
+                <td class="px-5 py-3 font-mono text-xs">-PPEPEEPPP-</td>
+                <td class="px-5 py-3"><strong>Polyolefins（聚烯烴）</strong>：乙烯 (E) 與丙烯 (P) 隨機共聚，用於<strong>注射用溶液容器</strong>。蛋白質為不同胺基酸的共聚物。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">交替共聚物<br /><span class="text-xs font-normal text-slate-500">Alternating copolymer</span></td>
+                <td class="px-5 py-3">兩單體交替排列</td>
+                <td class="px-5 py-3"><strong>PES (polypropylene sulfone)</strong>：丙烯與二氧化硫交替共聚；用於<strong>滅菌過濾膜</strong>、塑膠奶瓶/水壺（<strong>不含雙酚A</strong>）。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">嵌段共聚物<br /><span class="text-xs font-normal text-slate-500">Block copolymer</span></td>
+                <td class="px-5 py-3 font-mono text-xs">POE-POP-POE</td>
+                <td class="px-5 py-3"><strong>Poloxamers</strong>（氧化乙烯/氧化丙烯嵌段共聚物）：<br />• <strong>命名公式</strong>：前兩碼×100＝POP核心分子量，末碼×10＝POE%。例：<strong>P407</strong> ＝ POP <strong>4,000 g/mol</strong>，<strong>70% POE</strong>。<br />• <strong>熱可逆凝膠</strong>：<strong>T &gt; 32°C</strong> 由溶液轉成凝膠。<br />• <strong>常用濃度</strong>：<strong>15–50%</strong> gelling agent、<strong>0.3%</strong> fat emulsifier / flavor solubilizer、2.5% fluorocarbon emulsifier、5–10% tablet excipient、10% tablet coating、4–6% or 90% suppository base。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">接枝共聚物<br /><span class="text-xs font-normal text-slate-500">Graft copolymer</span></td>
+                <td class="px-5 py-3">自由基連鎖反應</td>
+                <td class="px-5 py-3">Vinyl 單體於自由基連鎖聚合時長成分枝，藉由接枝加上不同官能基以改變聚合物特性。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (3) 玻璃轉移溫度與塑化劑 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="tg">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(3) 玻璃轉移溫度 (Tg) 與塑化劑 (Plasticizer)</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">Tg 與塑化劑</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-48">項目</th>
+                <th class="px-5 py-3 w-44">純 PVC (100%)</th>
+                <th class="px-5 py-3 w-48">PVC (70%) + DEHP (30%)</th>
+                <th class="px-5 py-3">考點與意義（p.33–42）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Tg vs. Tm</td>
+                <td class="px-5 py-3" colspan="2">無定形高分子：<strong>只有 Tg</strong>｜結晶性高分子：<strong>有 Tg 與 Tm</strong></td>
+                <td class="px-5 py-3">Tg 為高分子由剛硬<strong>玻璃態</strong>轉為<strong>橡膠態</strong>之溫度，附近折射率、彈性模數、比熱均明顯變化。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Tensile strength (psi)</td>
+                <td class="px-5 py-3 font-mono">8000</td>
+                <td class="px-5 py-3 font-mono font-bold text-[#0f766e]">3600 ↓</td>
+                <td class="px-5 py-3">加入塑化劑 <strong>DEHP (dioctyl phthalate)</strong> 抗張強度下降。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Young's modulus (10⁵ psi)</td>
+                <td class="px-5 py-3 font-mono">4.6</td>
+                <td class="px-5 py-3 font-mono font-bold text-[#0f766e]">0.2 ↓</td>
+                <td class="px-5 py-3">楊氏模數大幅下降，材料由硬變軟。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Elongation to break (%)</td>
+                <td class="px-5 py-3 font-mono">30</td>
+                <td class="px-5 py-3 font-mono font-bold text-[#0f766e]">200 ↑</td>
+                <td class="px-5 py-3">斷裂伸長率大增，變得富彈性、適合作為軟袋容器。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Tg (°C)</td>
+                <td class="px-5 py-3 font-mono">81</td>
+                <td class="px-5 py-3 font-mono font-bold text-[#0f766e]">5 ↓</td>
+                <td class="px-5 py-3"><strong>PVC 容器問題</strong>：① <strong>Leaching</strong>（塑化劑溶出與血漿脂質/蛋白結合）；② <strong>Adsorption</strong>（吸附 <strong>API</strong> 與 <strong>Preservatives</strong>，103-1國考）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (4) 纖維素類聚合物 (Table 20-4) -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="cellulose">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(4) 纖維素類聚合物 (Cellulose-based polymers, Table 20-4)</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">纖維素類</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-48">聚合物 / 商品名</th>
+                <th class="px-5 py-3 w-44">溶解度與特性</th>
+                <th class="px-5 py-3">應用與簡報數據（p.49, 54–61）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Cellulose (R = H)</td>
+                <td class="px-5 py-3">不溶於水</td>
+                <td class="px-5 py-3">因過度形成<strong>氫鍵 (excessive hydrogen bonding)</strong> 而不溶於水。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Methyl cellulose (MC)<br /><span class="text-xs font-normal text-slate-500">Methocel A</span></td>
+                <td class="px-5 py-3"><strong>僅溶於冷水</strong><br />thermogelling</td>
+                <td class="px-5 py-3">27–32% methyl ether，DP 50–1000，MW 10k–220k Da。<strong>眼藥水 0.5–1.0%</strong>、懸液劑 1–2%、<strong>崩散劑 2–10%</strong>、黏合劑 1–5%、膜衣 0.5–5%、<strong>緩釋基質 5–75%</strong>、<strong>膨脹型瀉劑 (bulk laxative) 5–30%</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Ethyl cellulose (EC)<br /><span class="text-xs font-normal text-slate-500">Ethocel / Aquacoat</span></td>
+                <td class="px-5 py-3"><strong>不溶於水</strong></td>
+                <td class="px-5 py-3">緩釋水性包衣 / 不透水阻障層 (impermeable barrier)；塑化劑為 <strong>dibutyl sebacate + oleic acid</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">CMC<br /><span class="text-xs font-normal text-slate-500">Croscarmellose Na (Ac-Di-Sol)</span></td>
+                <td class="px-5 py-3">水溶性（交聯後可膨脹）</td>
+                <td class="px-5 py-3">交聯 CMC 即 <strong>croscarmellose sodium (Ac-Di-Sol)</strong>，為著名錠劑<strong>超級崩散劑 (superdisintegrant)</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">HEC</td>
+                <td class="px-5 py-3">溶於水及乙醇</td>
+                <td class="px-5 py-3">Hydroxyethyl cellulose，常用作增稠劑與水/醇相賦形劑。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">HPC</td>
+                <td class="px-5 py-3">低溫水溶</td>
+                <td class="px-5 py-3"><strong>膜衣 5%</strong>、<strong>黏合劑 2–6%</strong>、<strong>緩釋基質 15–35%</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">HPMC / Hypromellose<br /><span class="text-xs font-normal text-slate-500">Methocel E / F / K</span></td>
+                <td class="px-5 py-3"><strong>&lt; 60°C 水溶</strong><br />thermogelling</td>
+                <td class="px-5 py-3">用於錠劑膜衣（縮短包衣時間、<strong>取代糖衣</strong>）、黏合劑、緩釋基質，並可做為<strong>膠囊殼材料替代動物性明膠 (gelatin)</strong>。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (5) 錠劑賦形劑與濃度 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="excipient">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(5) 錠劑賦形劑濃度與 Povidone (PVP) 等級</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">錠劑賦形劑</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-48">賦形劑</th>
+                <th class="px-5 py-3">簡報濃度與分子量考點（p.51–53, 66–68）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">MCC<br /><span class="text-xs font-normal text-slate-500">Microcrystalline cellulose</span></td>
+                <td class="px-5 py-3"><strong>Binder/diluent（錠劑與膠囊）：20–90%</strong>｜<strong>Adsorption：20–90%</strong>｜<strong>Antiadherent：5–20%</strong>｜<strong>Tablet disintegrant：5–15%</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Copovidone</td>
+                <td class="px-5 py-3"><strong>Tablet binder（直接壓錠與濕法造粒）：2.0–5.0%</strong>｜<strong>Film-forming agent：0.5–5.0%</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Croscarmellose sodium</td>
+                <td class="px-5 py-3"><strong>Tablet disintegrant：0.5–5.0%</strong>｜<strong>Capsule disintegrant：10–25%</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Povidone (PVP)<br /><span class="text-xs font-normal text-slate-500">Kollidon / Plasdone</span></td>
+                <td class="px-5 py-3"><strong>K-12</strong> = 2,500｜<strong>K-15</strong> = 8,000｜<strong>K-17</strong> = 10,000｜<strong>K-25</strong> = 30,000｜<strong>K-30 = 50,000</strong>｜<strong>K-60</strong> = 400,000｜<strong>K-90</strong> = 1,000,000｜<strong>K-120</strong> = 3,000,000。<br />作為保護性膠體與碘複合形成 <strong>Povidone-iodine</strong>（可溶於水或乙醇）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (6) 腸溶包衣 Eudragit 與潰瘍性結腸炎用藥 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="eudragit">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(6) 腸溶包衣 Eudragit 與潰瘍性結腸炎用藥</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">Eudragit 腸溶衣</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-44">Eudragit 型號</th>
+                <th class="px-5 py-3">單體組成與比例</th>
+                <th class="px-5 py-3 w-28">溶解 pH</th>
+                <th class="px-5 py-3">代表藥物與商品名（p.62, 65）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Eudragit L 100-55</td>
+                <td class="px-5 py-3">Poly(methacrylic acid, ethyl acrylate) <strong>1:1</strong></td>
+                <td class="px-5 py-3 font-mono font-bold text-[#0f766e]">pH 5.5</td>
+                <td class="px-5 py-3"><strong>Sulfasalazine</strong>（<strong>Colo-pleon</strong>，Sanofi-Aventis）</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Eudragit L 100</td>
+                <td class="px-5 py-3">Poly(methacrylic acid, methyl methacrylate) <strong>1:1</strong></td>
+                <td class="px-5 py-3 font-mono font-bold text-[#0f766e]">pH &gt; 6.0</td>
+                <td class="px-5 py-3"><strong>Mesalazine</strong>（<strong>Claversal</strong>，GSK）</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Eudragit S 100</td>
+                <td class="px-5 py-3">Poly(methacrylic acid, methyl methacrylate) <strong>1:2</strong></td>
+                <td class="px-5 py-3 font-mono font-bold text-[#0f766e]">pH &gt; 7.0</td>
+                <td class="px-5 py-3"><strong>Mesalazine</strong>（<strong>Mesren MR</strong>, Teva；<strong>Ipocol</strong>, Sandoz）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (7) 微脂粒 (Liposomes) -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="liposome">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(7) 微脂粒 (Liposomes) 構造、分類與標的傳輸</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">微脂粒</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-48">項目</th>
+                <th class="px-5 py-3">簡報重點（p.69–82）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">微脂粒尺寸分類</td>
+                <td class="px-5 py-3">• <strong>SUV</strong> (Small unilamellar vesicles)：<strong>25–100 nm</strong><br />• <strong>LUV</strong> (Large unilamellar vesicles)：<strong>100–400 nm</strong>（單層脂質雙層膜）<br />• <strong>MLV</strong> (Multilamellar vesicles)：<strong>200 nm 至數 µm</strong>（多層）</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">代表上市藥品</td>
+                <td class="px-5 py-3"><strong>Doxil</strong> (doxorubicin)、<strong>Daonoxome</strong> (daunorubicin)、<strong>Ambisome</strong> (amphotericin B)。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">相轉移溫度 (Tm) 與膽固醇</td>
+                <td class="px-5 py-3">碳氫鏈<strong>越長</strong>、雙鍵<strong>越少</strong> → 水溶性越低、<strong>Tm 越高</strong>；極性頭<strong>帶電荷</strong> → 分子排斥、<strong>Tm 越低</strong>。加入<strong>膽固醇 (cholesterol)</strong> 可增加微脂粒表面機械強度與剛性。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">PEG 修飾與標的配體</td>
+                <td class="px-5 py-3">靜脈注射後易被 <strong>RES（網狀內皮系統）</strong> 肝脾 <strong>Kupffer 細胞</strong>吞噬；表面修飾 <strong>PEG</strong> 可抑制 RES 交互作用，<strong>延長血液循環時間</strong>。<br />標的配體：<strong>plasminogen（血纖維蛋白溶酶原）</strong>→ 血塊；<strong>galactose（半乳糖）</strong>→ 肝細胞。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (8) 生物來源與可降解聚合物 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="biodeg">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(8) 生物來源與生物可降解聚合物 (PGA / PLA / PLGA)</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">天然與可降解聚合物</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-48">材料 / 商品名</th>
+                <th class="px-5 py-3">核心考點與臨床應用（p.89–106）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">膠原蛋白 (Collagen)</td>
+                <td class="px-5 py-3">占人體總蛋白約 <strong>30%</strong>，最豐富為<strong>第一型膠原</strong>（三股螺旋長鏈）。加熱變性 → <strong>明膠 (Gelatin，約 1/10 大小)</strong>；再經酵素水解 → <strong>膠原蛋白水解物 (約 1/100 大小)</strong>。市售 <strong>Apligraft</strong> 為活人類纖維母細胞＋可溶性膠原之皮膚代用品。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">透明質酸 / 玻尿酸<br /><span class="text-xs font-normal text-slate-500">Hyaluronic acid (GAGs)</span></td>
+                <td class="px-5 py-3">陰離子性多醣（<strong>N-acetylglucosamine + glucuronic acid</strong>）。<strong>無抗原性</strong>、不引起發炎/免疫反應；用於<strong>膝部退化性關節炎注射</strong>與<strong>預防術後細胞沾黏</strong>。缺點為停留時間與機械強度有限。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">PGA<br /><span class="text-xs font-normal text-slate-500">Poly(glycolic acid)</span></td>
+                <td class="px-5 py-3">最簡單的線狀脂肪族聚酯（高結晶性、高熔點）。可吸收縫線 <strong>Dexon</strong>（植入後約 <strong>2–4 週</strong>分解消失）；骨針 <strong>Biofix</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">PLGA (PLA + PGA)</td>
+                <td class="px-5 py-3">加入 PLA 可<strong>降低骨架水解速率</strong>。體內降解速率：<strong>50:50 共聚物降解最快</strong>，glycolic acid 比例越低則降解越慢。縫線：<strong>Vicryl (Polyglactin 910)</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Eligard</td>
+                <td class="px-5 py-3">API：<strong>leuprolide acetate</strong>（<strong>前列腺癌</strong>）；賦形劑為 <strong>PLGA 50:50 (MW 46,000)</strong> + <strong>NMP (Methyl pyrrolidone)</strong>；皮下注射 7.5 mg/1M、22.5 mg/3M、30 mg/4M、45 mg/6M。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Atridox</td>
+                <td class="px-5 py-3">API：<strong>doxycycline hyclate 8.8%</strong>（<strong>牙周炎</strong>，齦下控釋）；雙針筒混合系統 <strong>ATRIGEL</strong>（Syringe A：<strong>PLGA 50:50 MW 46,000 + NMP</strong>；Syringe B：doxycycline hyclate）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 2：翻牌字卡 ==================== -->
+    <section id="tab-flashcards" class="hidden space-y-6 animate-fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterFc('all')" data-fc="all" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0f766e] text-white transition">全部</button>
+          <button onclick="filterFc('聚合物基礎')" data-fc="聚合物基礎" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">聚合物基礎</button>
+          <button onclick="filterFc('纖維素與賦形劑')" data-fc="纖維素與賦形劑" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">纖維素與賦形劑</button>
+          <button onclick="filterFc('Eudragit與微脂粒')" data-fc="Eudragit與微脂粒" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Eudragit與微脂粒</button>
+          <button onclick="filterFc('天然與PLGA')" data-fc="天然與PLGA" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">天然與PLGA</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-medium">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" id="fc-unlearned-only" onchange="applyFcFilters()" class="w-4 h-4 accent-[#0f766e] rounded" />
+            <span class="text-slate-700">僅看未熟記</span>
+          </label>
+          <span class="text-emerald-700">已熟記：<strong id="fc-known-count">0</strong></span>
+          <span class="text-amber-700">待加強：<strong id="fc-review-count">0</strong></span>
+        </div>
+      </div>
+
+      <!-- 進度條 -->
+      <div class="max-w-2xl mx-auto">
+        <div class="flex justify-between text-xs text-slate-500 mb-1.5 font-medium">
+          <span id="fc-progress-text">第 1 / 24 張</span>
+          <span id="fc-cat-badge" class="text-[#0f766e] font-semibold">聚合物基礎</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+          <div id="fc-progress-bar" class="bg-[#0f766e] h-full transition-all duration-300" style="width: 4%"></div>
+        </div>
+      </div>
+
+      <!-- 3D 翻牌本體 -->
+      <div class="max-w-2xl mx-auto perspective h-72 sm:h-80 cursor-pointer select-none" onclick="flipCard()">
+        <div id="fc-inner" class="card-inner">
+          <div class="card-face bg-white border-2 border-[#0f766e]/25 rounded-3xl shadow-md p-6 sm:p-8 flex flex-col items-center justify-center text-center hover:border-[#0f766e] transition">
+            <span id="fc-status-badge" class="absolute top-4 right-5 text-xs font-bold px-2.5 py-0.5 rounded-full hidden"></span>
+            <span class="text-xs font-bold tracking-widest text-[#0f766e] uppercase mb-3">點擊或按空白鍵翻面</span>
+            <h3 id="fc-front" class="text-2xl sm:text-3xl font-extrabold text-[#115e59] leading-snug"></h3>
+          </div>
+          <div class="card-face card-back bg-gradient-to-br from-[#115e59] to-[#0f766e] text-white rounded-3xl shadow-lg p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+            <span class="text-xs font-bold tracking-widest text-[#99f6e4] uppercase mb-2">簡報核心解答</span>
+            <p id="fc-back" class="text-base sm:text-lg font-medium leading-relaxed text-white"></p>
+            <p id="fc-en" class="mt-4 text-xs sm:text-sm text-[#f0fdfa] font-mono bg-white/15 px-3 py-1 rounded-full"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 操作按鈕 -->
+      <div class="max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-3">
+        <button onclick="prevCard()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 shadow-sm transition">
+          ← 上一張
+        </button>
+        <button onclick="markCard('review')" class="px-4 py-2.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 font-semibold text-sm hover:bg-amber-200 transition">
+          🔖 待加強
+        </button>
+        <button onclick="markCard('known')" class="px-4 py-2.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 font-semibold text-sm hover:bg-emerald-200 transition">
+          ✅ 已熟記
+        </button>
+        <button onclick="nextCard()" class="px-4 py-2.5 rounded-xl bg-[#0f766e] text-white font-semibold text-sm hover:bg-[#115e59] shadow-sm transition">
+          下一張 →
+        </button>
+        <button onclick="shuffleCards()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-white font-semibold text-sm hover:bg-slate-900 shadow-sm transition">
+          🔀 洗牌
+        </button>
+      </div>
+      <p class="text-center text-xs text-slate-400">小技巧：支援鍵盤 ← / → 切換字卡，空白鍵 (Space) 翻牌</p>
+    </section>
+
+    <!-- ==================== 分頁 3：隨機小測驗 ==================== -->
+    <section id="tab-quiz" class="hidden max-w-3xl mx-auto space-y-6 animate-fade-in">
+      <!-- 開始畫面 -->
+      <div id="quiz-start" class="bg-white rounded-3xl border border-slate-200 p-8 text-center shadow-sm">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#f0fdfa] text-[#0f766e] flex items-center justify-center text-3xl border border-teal-100">
+          ✍️
+        </div>
+        <h2 class="text-2xl font-bold text-[#115e59]">藥用聚合物和賦形劑 隨機小測驗</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-md mx-auto">
+          共 16 題嚴格源自吳育澤教授簡報之考題（含平均分子量計算、Tg 計算、103-1 國考 PVC 吸附題、Poloxamer P407、Eudragit、微脂粒與 PLGA 製劑）。
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <button onclick="startQuiz(5)" class="px-6 py-2.5 rounded-xl bg-[#f0fdfa] text-[#115e59] border border-[#0f766e]/30 font-bold text-sm hover:bg-[#ccfbf1] transition">
+            快速抽 5 題
+          </button>
+          <button onclick="startQuiz(10)" class="px-6 py-2.5 rounded-xl bg-[#0f766e] text-white font-bold text-sm hover:bg-[#115e59] shadow transition">
+            標準抽 10 題
+          </button>
+          <button onclick="startQuiz(16)" class="px-6 py-2.5 rounded-xl bg-[#115e59] text-white font-bold text-sm hover:bg-[#134e4a] shadow transition">
+            挑戰全部 16 題
+          </button>
+        </div>
+      </div>
+
+      <!-- 測驗進行中 -->
+      <div id="quiz-active" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 px-5 py-3 flex items-center justify-between shadow-sm">
+          <span id="quiz-progress" class="text-sm font-bold text-[#115e59]">第 1 / 10 題</span>
+          <span id="quiz-score-live" class="text-sm font-semibold text-emerald-700">目前答對：0 題</span>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+          <div class="flex items-start gap-2.5">
+            <span id="quiz-tag" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-[#f0fdfa] text-[#0f766e] border border-teal-100 mt-0.5">考點</span>
+            <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h3>
+          </div>
+
+          <div id="quiz-options" class="grid grid-cols-1 gap-3"></div>
+
+          <div id="quiz-feedback" class="hidden rounded-2xl p-4 text-sm border"></div>
+
+          <div class="flex justify-end pt-2">
+            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-[#0f766e] text-white font-bold text-sm hover:bg-[#115e59] transition">
+              下一題 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 測驗結果 -->
+      <div id="quiz-result" class="hidden bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="text-center">
+          <div class="text-xs font-bold text-[#0f766e] uppercase tracking-wider">測驗結果</div>
+          <div id="quiz-final-score" class="text-5xl font-extrabold text-[#115e59] my-2">100 分</div>
+          <p id="quiz-final-summary" class="text-sm text-slate-600"></p>
+          <div class="mt-5 flex flex-wrap justify-center gap-3">
+            <button id="btn-retry-wrong" onclick="retryWrong()" class="hidden px-6 py-2.5 rounded-xl bg-amber-500 text-white font-bold text-sm hover:bg-amber-600 shadow transition">
+              🔁 重測錯題
+            </button>
+            <button onclick="resetToQuizStart()" class="px-6 py-2.5 rounded-xl bg-[#0f766e] text-white font-bold text-sm hover:bg-[#115e59] shadow transition">
+              🔄 重新測驗
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-wrong-section" class="border-t border-slate-200 pt-5 space-y-3">
+          <h3 class="font-bold text-rose-800 text-base">錯題回顧</h3>
+          <div id="quiz-wrong-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    藥用物理化學：藥用聚合物和賦形劑（115-1 STU_2）｜獨立檔案：excipients_polymers_stu.html
+  </footer>
+
+  <script>
+    // ================= 頁籤切換 =================
+    let currentTab = 'tables';
+    function switchTab(tab) {
+      currentTab = tab;
+      ['tables', 'flashcards', 'quiz'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          btn.className = 'px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 bg-[#0f766e] text-white shadow';
+        } else {
+          btn.className = 'px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 text-teal-100 hover:text-white hover:bg-white/10';
+        }
+      });
+    }
+
+    // ================= 分頁 1：分類對照表篩選與搜尋 =================
+    let activeTableCat = 'all';
+    function setTableFilter(cat) {
+      activeTableCat = cat;
+      document.querySelectorAll('.tbl-chip').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0f766e] text-white transition';
+        } else {
+          btn.className = 'tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        }
+      });
+      filterTables();
+    }
+
+    function filterTables() {
+      const q = document.getElementById('table-search').value.trim().toLowerCase();
+      document.querySelectorAll('.tbl-card').forEach(card => {
+        const cats = card.dataset.cats.split(' ');
+        const catOk = activeTableCat === 'all' || cats.includes(activeTableCat);
+        if (!catOk) {
+          card.classList.add('hidden');
+          return;
+        }
+        if (!q) {
+          card.classList.remove('hidden');
+          card.querySelectorAll('.tbl-row').forEach(r => r.classList.remove('hidden'));
+          return;
+        }
+        let hitAny = false;
+        card.querySelectorAll('.tbl-row').forEach(r => {
+          const hit = r.innerText.toLowerCase().includes(q);
+          r.classList.toggle('hidden', !hit);
+          if (hit) hitAny = true;
+        });
+        card.classList.toggle('hidden', !hitAny);
+      });
+    }
+
+    // ================= 分頁 2：24 張 3D 翻牌字卡 =================
+    const allFlashcards = [
+      { cat: '聚合物基礎', front: '生醫材料四大分類', back: '金屬、陶瓷、高分子材料、生物來源材料（具生物活性與可降解性，但缺機械強度）。', en: '4 classes of biomaterials' },
+      { cat: '聚合物基礎', front: 'Homochain vs. Heterochain', back: 'Homochain：-C-C-、-Si-Si-、-S-S-；Heterochain：-C-Si-、-C-S-、-C-O-、-Si-O-、-C-N-、polymetaphosphate。', en: 'Bonding types' },
+      { cat: '聚合物基礎', front: 'PES (polypropylene sulfone)', back: '由丙烯與二氧化硫組成的「交替共聚物」，用於滅菌過濾膜及無雙酚A奶瓶/水壺。', en: 'Alternating copolymer' },
+      { cat: '聚合物基礎', front: 'Poloxamer 命名規則與 P407', back: '前兩碼×100＝POP 核心分子量；末碼×10＝POE%。P407 ＝ POP 4,000 g/mol、70% POE。', en: 'Block copolymer' },
+      { cat: '聚合物基礎', front: 'Poloxamer 熱可逆凝膠轉變溫度', back: 'T > 32°C 由液態轉為凝膠；15–50% 作 gelling agent，0.3% 作 fat emulsifier / flavor solubilizer。', en: 'Thermoreversible gel' },
+      { cat: '聚合物基礎', front: 'Tg 與 Tm 的出現條件', back: '無定形高分子只有 Tg；結晶性高分子則同時可觀察到 Tg 與 Tm。', en: 'Glass transition temperature' },
+      { cat: '聚合物基礎', front: 'DEHP (30%) 加入 PVC (70%) 的變化', back: 'Tensile 8000→3600 psi、Young\'s modulus 4.6→0.2、Elongation 30%→200%、Tg 81°C→5°C。', en: 'Plasticizer effect' },
+      { cat: '聚合物基礎', front: 'PVC 注射液容器的兩大問題', back: 'Leaching（塑化劑溶出與血漿蛋白/脂質結合）與 Adsorption（吸附 API 與 preservatives）。', en: '103-1 Pharmacy Exam' },
+      { cat: '纖維素與賦形劑', front: 'Methyl cellulose (MC, Methocel A)', back: '僅溶於冷水、具 thermogelling；眼藥水 0.5–1.0%、崩散劑 2–10%、緩釋基質 5–75%、膨脹型瀉劑 5–30%。', en: '27-32% methyl ether' },
+      { cat: '纖維素與賦形劑', front: 'Ethyl cellulose (EC, Ethocel)', back: '不溶於水，作緩釋水性包衣/不透水阻障；塑化劑為 dibutyl sebacate + oleic acid。', en: 'Aquacoat' },
+      { cat: '纖維素與賦形劑', front: 'Ac-Di-Sol 是什麼成分？', back: 'Cross-linked CMC，即 croscarmellose sodium；錠劑崩散劑 0.5–5%、膠囊崩散劑 10–25%。', en: 'Superdisintegrant' },
+      { cat: '纖維素與賦形劑', front: 'HPMC / Hypromellose (Methocel E/F/K)', back: '< 60°C 水溶、thermogelling；作膜衣取代糖衣，並可做膠囊殼替代動物性明膠。', en: 'Hydroxypropyl methylcellulose' },
+      { cat: '纖維素與賦形劑', front: 'MCC (Microcrystalline cellulose) 濃度', back: 'Binder/diluent 20–90%、Adsorption 20–90%、Antiadherent 5–20%、Disintegrant 5–15%。', en: 'Tablet & capsule excipient' },
+      { cat: '纖維素與賦形劑', front: 'Povidone (PVP) K-30 的約略分子量', back: '50,000（K-12=2500、K-25=30k、K-60=400k、K-90=1M、K-120=3M）。', en: 'Kollidon / Plasdone' },
+      { cat: 'Eudragit與微脂粒', front: 'Eudragit L 100-55', back: 'Poly(methacrylic acid, ethyl acrylate) 1:1，pH 5.5 溶解；例：Sulfasalazine (Colo-pleon)。', en: 'Ulcerative colitis' },
+      { cat: 'Eudragit與微脂粒', front: 'Eudragit L 100 vs. S 100', back: 'L 100 (1:1, pH > 6.0, Claversal)；S 100 (1:2, pH > 7.0, Mesren MR / Ipocol)。', en: 'Mesalazine' },
+      { cat: 'Eudragit與微脂粒', front: '微脂粒尺寸分類 SUV / LUV / MLV', back: 'SUV 25–100 nm；LUV 100–400 nm（單層）；MLV 200 nm–數 µm（多層）。', en: 'Liposomes' },
+      { cat: 'Eudragit與微脂粒', front: '微脂粒代表上市藥物', back: 'Doxil (doxorubicin)、Daonoxome (daunorubicin)、Ambisome (amphotericin B)。', en: 'Liposomal drugs' },
+      { cat: 'Eudragit與微脂粒', front: '微脂粒 PEG 修飾與膽固醇的作用', back: '膽固醇增加機械強度與剛性；PEG 抑制 RES (Kupffer 細胞) 吞噬，延長血液循環時間。', en: 'Long-circulating liposome' },
+      { cat: '天然與PLGA', front: 'Collagen 變性與水解產物大小', back: '第一型最豐富（占人體蛋白 30%）；加熱變性→明膠 Gelatin (1/10)；酵素水解→水解物 (1/100)。', en: 'Apligraft' },
+      { cat: '天然與PLGA', front: 'Hyaluronic acid (玻尿酸) 組成與優點', back: 'GAGs，N-acetylglucosamine + glucuronic acid；無抗原性，防術後沾黏與膝關節注射。', en: 'Biocompatible' },
+      { cat: '天然與PLGA', front: 'PGA 商品名與分解時間', back: '可吸收縫線 Dexon（植入後約 2–4 週分解消失）；骨針 Biofix。', en: 'Poly(glycolic acid)' },
+      { cat: '天然與PLGA', front: 'PLGA 降解速率與 Vicryl', back: '50:50 共聚物降解最快（glycolic acid 比例越低越慢）；縫線為 Vicryl (Polyglactin 910)。', en: 'PLA + PGA copolymer' },
+      { cat: '天然與PLGA', front: 'Eligard 與 Atridox 之 API 與載體', back: 'Eligard：leuprolide acetate（前列腺癌）；Atridox：doxycycline hyclate 8.8%（牙周炎）；皆用 PLGA 50:50 (MW 46,000) + NMP。', en: 'ATRIGEL system' }
+    ];
+
+    let fcCat = 'all';
+    let fcDeck = [...allFlashcards];
+    let fcIdx = 0;
+    const fcStatus = {};
+
+    function filterFc(cat) {
+      fcCat = cat;
+      document.querySelectorAll('.fc-chip').forEach(btn => {
+        if (btn.dataset.fc === cat) {
+          btn.className = 'fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0f766e] text-white transition';
+        } else {
+          btn.className = 'fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        }
+      });
+      applyFcFilters();
+    }
+
+    function applyFcFilters() {
+      const unlearnedOnly = document.getElementById('fc-unlearned-only').checked;
+      fcDeck = allFlashcards.filter(c => {
+        const catOk = fcCat === 'all' || c.cat === fcCat;
+        const stOk = !unlearnedOnly || fcStatus[c.front] !== 'known';
+        return catOk && stOk;
+      });
+      fcIdx = 0;
+      renderCard();
+    }
+
+    function renderCard() {
+      document.getElementById('fc-inner').classList.remove('is-flipped');
+      const vals = Object.values(fcStatus);
+      document.getElementById('fc-known-count').textContent = vals.filter(v => v === 'known').length;
+      document.getElementById('fc-review-count').textContent = vals.filter(v => v === 'review').length;
+
+      if (fcDeck.length === 0) {
+        document.getElementById('fc-front').textContent = '目前篩選條件下沒有字卡！';
+        document.getElementById('fc-back').textContent = '太棒了，這個類別的字卡都已熟記。';
+        document.getElementById('fc-en').textContent = 'Done';
+        document.getElementById('fc-progress-text').textContent = '第 0 / 0 張';
+        document.getElementById('fc-progress-bar').style.width = '0%';
+        document.getElementById('fc-status-badge').className = 'hidden';
+        return;
+      }
+
+      const card = fcDeck[fcIdx];
+      setTimeout(() => {
+        document.getElementById('fc-front').textContent = card.front;
+        document.getElementById('fc-back').textContent = card.back;
+        document.getElementById('fc-en').textContent = card.en;
+        document.getElementById('fc-cat-badge').textContent = card.cat;
+        document.getElementById('fc-progress-text').textContent = `第 ${fcIdx + 1} / ${fcDeck.length} 張`;
+        document.getElementById('fc-progress-bar').style.width = `${((fcIdx + 1) / fcDeck.length) * 100}%`;
+
+        const badge = document.getElementById('fc-status-badge');
+        const st = fcStatus[card.front];
+        if (st === 'known') {
+          badge.textContent = '已熟記';
+          badge.className = 'absolute top-4 right-5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        } else if (st === 'review') {
+          badge.textContent = '待加強';
+          badge.className = 'absolute top-4 right-5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        } else {
+          badge.className = 'hidden';
+        }
+      }, 100);
+    }
+
+    function flipCard() {
+      if (fcDeck.length === 0) return;
+      document.getElementById('fc-inner').classList.toggle('is-flipped');
+    }
+
+    function nextCard() {
+      if (fcDeck.length === 0) return;
+      fcIdx = (fcIdx + 1) % fcDeck.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      if (fcDeck.length === 0) return;
+      fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length;
+      renderCard();
+    }
+
+    function markCard(st) {
+      if (fcDeck.length === 0) return;
+      fcStatus[fcDeck[fcIdx].front] = st;
+      if (document.getElementById('fc-unlearned-only').checked && st === 'known') {
+        applyFcFilters();
+      } else {
+        renderCard();
+      }
+    }
+
+    function shuffleCards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIdx = 0;
+      renderCard();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (currentTab !== 'flashcards') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === 'ArrowRight') {
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        prevCard();
+      }
+    });
+
+    renderCard();
+
+    // ================= 分頁 3：16 題隨機小測驗 =================
+    const quizBank = [
+      { tag: '平均分子量', q: '檢品有 1% 重量由分子量 1,000 的分子 A 組成，99% 重量由分子量 100,000 的分子 B 組成，則其平均分子量為何？', opts: ['99,010', '50,500', '90,000', '99,990'], ans: 0, exp: 'M = 0.01 × 1,000 + 0.99 × 100,000 = 10 + 99,000 = 99,010。' },
+      { tag: 'Tg 計算', q: 'PVC 和 PVA 的 Tg 分別為 81°C 和 29°C，計算一個由 80% (w/w) vinyl chloride 和 20% (w/w) vinyl acetate 組成之隨機共聚物的 Tg 為何？', opts: ['344 K (71°C)', '328 K (55°C)', '354 K (81°C)', '302 K (29°C)'], ans: 0, exp: '0.8 × (81+273) + 0.2 × (29+273) = 283.2 + 60.4 = 343.6 K ≈ 344 K (71°C)。' },
+      { tag: '103-1 國考', q: '注射劑之包裝材質 polyvinyl chloride (PVC) 易與藥品產生何種反應？', opts: ['吸附反應 (Adsorption)', '光解反應', '氧化反應', '無任何反應'], ans: 0, exp: '簡報 p.41–42：PVC 容器易發生塑化劑溶出 (Leaching) 及吸附 API 與 Preservatives。' },
+      { tag: 'Poloxamer', q: '依據 Poloxamers 的命名規則，Poloxamer 407 代表下列何種組成？', opts: ['POP 核心分子量 4,000 g/mol，POE 含量 70%', 'POP 核心分子量 400 g/mol，POE 含量 7%', 'POE 核心分子量 4,000 g/mol，POP 含量 70%', 'POP 核心分子量 7,000 g/mol，POE 含量 40%'], ans: 0, exp: '前兩碼 × 100 = POP 核心分子量 (40×100=4,000)；末碼 × 10 = POE 百分比 (7×10=70%)。' },
+      { tag: 'Eudragit', q: '下列哪一種腸溶包衣聚合物的溶解條件為 pH > 7.0（如 Mesren MR、Ipocol）？', opts: ['Eudragit S 100', 'Eudragit L 100', 'Eudragit L 100-55', 'HPMC'], ans: 0, exp: 'Eudragit S 100 (1:2) 溶於 pH > 7；L 100 (1:1) 溶於 pH > 6；L 100-55 (1:1) 溶於 pH 5.5。' },
+      { tag: 'Eudragit', q: '用於治療潰瘍性結腸炎之 Sulfasalazine (Colo-pleon)，其腸溶包衣 Eudragit L 100-55 的溶解 pH 為何？', opts: ['pH 5.5', 'pH > 6.0', 'pH > 7.0', 'pH 2.0'], ans: 0, exp: 'Eudragit L 100-55 為 poly(methacrylic acid, ethyl acrylate) 1:1，在 pH 5.5 開始溶解。' },
+      { tag: '纖維素類', q: '關於 Methyl cellulose (MC, Methocel A) 的溶解度特性，下列何者正確？', opts: ['僅溶於冷水，具熱凝膠性質 (thermogelling)', '僅溶於熱水', '溶於乙醇與飽和鹽水', '完全不溶於水'], ans: 0, exp: 'Table 20-4：MC 僅溶於冷水形成膠體分散液，不溶於乙醇、飽和鹽水與熱水。' },
+      { tag: '纖維素類', q: 'Ethyl cellulose (EC, Ethocel) 最常用於下列哪一類藥品製劑？', opts: ['不溶於水，作緩釋水性包衣 / 不透水阻障', '快速崩散口溶錠', '膨脹型瀉劑', '眼藥水增稠劑'], ans: 0, exp: 'EC 完全不溶於水，常與塑化劑 dibutyl sebacate 及 oleic acid 併用作為緩釋阻障包衣。' },
+      { tag: '纖維素類', q: '下列何者為商品名 Ac-Di-Sol 的化學名稱，常用作為錠劑超級崩散劑？', opts: ['Croscarmellose sodium（交聯 CMC）', 'Hydroxypropyl methylcellulose', 'Poloxamer 407', 'Copovidone'], ans: 0, exp: '交聯 CMC 即 croscarmellose sodium (Ac-Di-Sol)，錠劑用量 0.5–5%、膠囊用量 10–25%。' },
+      { tag: '纖維素類', q: '哪一種纖維素衍生聚合物可用來做為「膠囊殼材料」以替代動物性明膠 (gelatin)？', opts: ['HPMC (Hypromellose)', 'Ethyl cellulose', 'Cellulose', 'Microcrystalline cellulose'], ans: 0, exp: 'HPMC (<60°C 水溶、thermogelling) 可取代糖衣做膜衣，也用於植物性膠囊殼替代動物明膠。' },
+      { tag: 'Povidone', q: 'Povidone (PVP) 等級中，K-30 的約略分子量為何？', opts: ['50,000', '30,000', '10,000', '400,000'], ans: 0, exp: '簡報表格：K-12=2500、K-15=8000、K-17=10k、K-25=30k、K-30=50k、K-60=400k、K-90=1M、K-120=3M。' },
+      { tag: '微脂粒', q: '微脂粒分類中，Large unilamellar vesicles (LUV) 的尺寸範圍為何？', opts: ['100–400 nm', '25–100 nm', '200 nm 至數 µm', '1–5 nm'], ans: 0, exp: 'SUV 為 25–100 nm；LUV 為 100–400 nm（單層脂質雙層膜）；MLV 為 200 nm–數 µm（多層）。' },
+      { tag: '微脂粒', q: '下列微脂粒上市藥物與其主成分 (API) 的配對，何者「錯誤」？', opts: ['Ambisome — daunorubicin', 'Doxil — doxorubicin', 'Daonoxome — daunorubicin', 'Ambisome — amphotericin B'], ans: 0, exp: 'Doxil 為 doxorubicin；Daonoxome 為 daunorubicin；Ambisome 為 amphotericin B。' },
+      { tag: '微脂粒', q: '靜脈注射微脂粒時，於表面修飾聚乙二醇 (PEG) 的主要目的為何？', opts: ['抑制 RES (Kupffer 細胞) 吞噬，延長血液循環時間', '降低微脂粒的相轉移溫度 (Tm)', '增加微脂粒被肝脾吞噬的速度', '將微脂粒轉變為陽離子性複合物'], ans: 0, exp: 'PEG 修飾可抑制網狀內皮系統 (RES) 的交互作用，避免過早被肝脾 Kupffer 細胞清除。' },
+      { tag: 'PLGA', q: '關於肌肉注射 poly(DL-lactide-co-glycolide) (PLGA) 微球的體內降解速率，哪一種莫耳比例降解最快？', opts: ['50:50', '74:26', '87:13', '100:0'], ans: 0, exp: '簡報 p.99 圖表：50:50 共聚物降解最快，隨 glycolic acid 含量減少，降解速率減慢。' },
+      { tag: 'PLGA 應用', q: '治療牙周炎的新型雙針筒齦下控釋注射劑 Atridox，其主成分 (API) 與載體系統為何？', opts: ['doxycycline hyclate 8.8% ＋ PLGA 50:50 / NMP (Atrigel)', 'leuprolide acetate ＋ PLGA 50:50 / NMP', 'amphotericin B ＋ liposome', 'doxorubicin ＋ PEGylated liposome'], ans: 0, exp: 'Atridox 含 doxycycline hyclate 8.8%（牙周炎）；Eligard 則含 leuprolide acetate（前列腺癌），兩者皆用 PLGA 50:50 (MW 46,000) + NMP。' }
+    ];
+
+    let curQuiz = [], qIdx = 0, qScore = 0, qWrong = [];
+
+    function resetToQuizStart() {
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-start').classList.remove('hidden');
+    }
+
+    function startQuiz(count) {
+      curQuiz = [...quizBank].sort(() => Math.random() - 0.5).slice(0, count);
+      qIdx = 0; qScore = 0; qWrong = [];
+      document.getElementById('quiz-start').classList.add('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+      renderQuizQ();
+    }
+
+    function retryWrong() {
+      if (qWrong.length === 0) return;
+      curQuiz = qWrong.map(w => w.item).sort(() => Math.random() - 0.5);
+      qIdx = 0; qScore = 0; qWrong = [];
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+      renderQuizQ();
+    }
+
+    function renderQuizQ() {
+      const item = curQuiz[qIdx];
+      document.getElementById('quiz-progress').textContent = `第 ${qIdx + 1} / ${curQuiz.length} 題`;
+      document.getElementById('quiz-score-live').textContent = `目前答對：${qScore} 題`;
+      document.getElementById('quiz-tag').textContent = item.tag;
+      document.getElementById('quiz-question').textContent = item.q;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const indexedOpts = item.opts.map((text, i) => ({ text, isRight: i === item.ans }));
+      indexedOpts.sort(() => Math.random() - 0.5);
+
+      const box = document.getElementById('quiz-options');
+      box.innerHTML = '';
+      indexedOpts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt w-full text-left px-4 py-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-[#f0fdfa] hover:border-[#0f766e] text-sm sm:text-base font-medium text-slate-800 transition flex items-center gap-3';
+        btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-white border border-slate-300 inline-flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">${String.fromCharCode(65 + i)}</span><span>${opt.text}</span>`;
+        btn.onclick = () => pickOpt(opt, btn, indexedOpts, item);
+        box.appendChild(btn);
+      });
+    }
+
+    function pickOpt(picked, clickedBtn, allIndexed, item) {
+      const btns = document.querySelectorAll('.quiz-opt');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        b.classList.remove('hover:bg-[#f0fdfa]', 'hover:border-[#0f766e]');
+        if (allIndexed[i].isRight) {
+          b.className = 'quiz-opt w-full text-left px-4 py-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm sm:text-base font-bold text-emerald-900 flex items-center gap-3';
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+      const rightText = item.opts[item.ans];
+
+      if (picked.isRight) {
+        qScore++;
+        fb.className = 'rounded-2xl p-4 text-sm border border-emerald-200 bg-emerald-50 text-emerald-900';
+        fb.innerHTML = `<strong>✅ 答對了！</strong> ${item.exp}`;
+      } else {
+        clickedBtn.className = 'quiz-opt w-full text-left px-4 py-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-sm sm:text-base font-bold text-rose-900 flex items-center gap-3';
+        fb.className = 'rounded-2xl p-4 text-sm border border-rose-200 bg-rose-50 text-rose-900';
+        fb.innerHTML = `<strong>❌ 答錯了。</strong> 正確答案：<strong>${rightText}</strong><br />${item.exp}`;
+        qWrong.push({ item, q: item.q, your: picked.text, right: rightText, exp: item.exp });
+      }
+
+      document.getElementById('quiz-score-live').textContent = `目前答對：${qScore} 題`;
+      const nb = document.getElementById('quiz-next-btn');
+      nb.textContent = qIdx === curQuiz.length - 1 ? '查看總分與結果 →' : '下一題 →';
+      nb.classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      if (qIdx < curQuiz.length - 1) {
+        qIdx++;
+        renderQuizQ();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+      const total = curQuiz.length;
+      const pct = Math.round((qScore / total) * 100);
+      document.getElementById('quiz-final-score').textContent = `${pct} 分`;
+      document.getElementById('quiz-final-summary').textContent = `共 ${total} 題，答對 ${qScore} 題（答對率 ${pct}%）。`;
+
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      const sec = document.getElementById('quiz-wrong-section');
+      const list = document.getElementById('quiz-wrong-list');
+      list.innerHTML = '';
+
+      if (qWrong.length === 0) {
+        retryBtn.classList.add('hidden');
+        sec.classList.add('hidden');
+      } else {
+        retryBtn.classList.remove('hidden');
+        sec.classList.remove('hidden');
+        qWrong.forEach((w, i) => {
+          const d = document.createElement('div');
+          d.className = 'p-4 rounded-2xl bg-rose-50/70 border border-rose-200 text-sm space-y-1';
+          d.innerHTML = `
+            <div class="font-bold text-slate-900">${i + 1}. ${w.q}</div>
+            <div class="text-rose-700">你的答案：${w.your}</div>
+            <div class="text-emerald-700 font-semibold">正確答案：${w.right}</div>
+            <div class="text-slate-600 text-xs pt-1">解析：${w.exp}</div>
+          `;
+          list.appendChild(d);
+        });
+      }
+    }
+  </script>
+</body>
+</html>
