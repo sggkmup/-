@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>藥用物理化學：賦形劑與藥用聚合物 互動複習網</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            tealbrand: {
+              primary: '#0f766e',
+              dark: '#115e59',
+              deep: '#134e4a',
+              light: '#f0fdfa',
+              tint: '#ccfbf1',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    /* 3D 翻牌字卡動畫 */
+    .perspective {
+      perspective: 1200px;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transform-style: preserve-3d;
+    }
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- 頂部標題列與分頁導覽 -->
+  <header class="bg-[#115e59] text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-[#99f6e4] text-xs font-semibold tracking-wider uppercase mb-1">
+            <span class="inline-block w-2 h-2 rounded-full bg-[#2dd4bf]"></span>
+            藥用物理化學｜獨立檔案：excipients.html
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+            賦形劑與藥用聚合物 互動複習網
+          </h1>
+        </div>
+
+        <!-- 三個主分頁切換按鈕 -->
+        <nav class="flex bg-[#0c4541] p-1 rounded-xl border border-white/10 self-start lg:self-auto" role="tablist">
+          <button
+            id="tab-btn-tables"
+            onclick="switchTab('tables')"
+            class="px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 bg-[#0f766e] text-white shadow"
+          >
+            <span>📊</span> 分類對照表
+          </button>
+          <button
+            id="tab-btn-flashcards"
+            onclick="switchTab('flashcards')"
+            class="px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 text-teal-100 hover:text-white hover:bg-white/10"
+          >
+            <span>🃏</span> 翻牌字卡
+          </button>
+          <button
+            id="tab-btn-quiz"
+            onclick="switchTab('quiz')"
+            class="px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 text-teal-100 hover:text-white hover:bg-white/10"
+          >
+            <span>✍️</span> 隨機小測驗
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== 分頁 1：分類對照表 ==================== -->
+    <section id="tab-tables" class="space-y-6 animate-fade-in">
+      <!-- 搜尋與類別篩選列 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+        <div class="relative max-w-xl">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <input
+            id="table-search"
+            type="text"
+            oninput="filterTables()"
+            placeholder="即時搜尋關鍵字（例如：MCC、SSG、Magnesium stearate、Eudragit、CAP、Poloxamer...）"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#0f766e] focus:ring-2 focus:ring-[#0f766e]/20 outline-none text-sm transition"
+          />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setTableFilter('all')" data-cat="all" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0f766e] text-white transition">全部</button>
+          <button onclick="setTableFilter('diluent')" data-cat="diluent" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">稀釋劑</button>
+          <button onclick="setTableFilter('binder')" data-cat="binder" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">黏合劑</button>
+          <button onclick="setTableFilter('disintegrant')" data-cat="disintegrant" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">崩散劑</button>
+          <button onclick="setTableFilter('lubricant')" data-cat="lubricant" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">潤滑劑/助流劑</button>
+          <button onclick="setTableFilter('thickener')" data-cat="thickener" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">增稠/懸浮劑</button>
+          <button onclick="setTableFilter('coating')" data-cat="coating" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">膜衣/控釋聚合物</button>
+        </div>
+      </div>
+
+      <!-- (1) 稀釋劑 (Diluents / Fillers) -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="diluent">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(1) 稀釋劑 / 填充劑 (Diluents / Fillers)</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">稀釋劑</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-48">賦形劑名稱 (英文)</th>
+                <th class="px-5 py-3 w-44">主要功能</th>
+                <th class="px-5 py-3">核心考點與機轉</th>
+                <th class="px-5 py-3">配伍禁忌與注意事項</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">乳糖<br /><span class="text-xs font-normal text-slate-500">Lactose (α/β, Spray-dried)</span></td>
+                <td class="px-5 py-3">最常用水溶性稀釋劑</td>
+                <td class="px-5 py-3"><strong>Spray-dried lactose</strong> 流動性與壓縮性極佳，適合<strong>直接壓錠法 (Direct compression)</strong>；α-乳糖含結晶水，無水 β-乳糖易溶且不易褐變。</td>
+                <td class="px-5 py-3">與含<strong>一級/二級胺類</strong>藥物會發生 <strong>Maillard 褐變反應</strong>；乳糖不耐症患者需注意。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">微晶纖維素<br /><span class="text-xs font-normal text-slate-500">Microcrystalline cellulose (MCC, Avicel)</span></td>
+                <td class="px-5 py-3">多功能稀釋劑、乾性黏合劑、崩散劑</td>
+                <td class="px-5 py-3">壓縮時產生<strong>塑性變形 (Plastic deformation)</strong>，錠劑硬度高且易崩散；為直接壓錠法首選。</td>
+                <td class="px-5 py-3">成本較乳糖高；過量硬脂酸鎂 (Mg stearate) 潤滑混合可能略降錠劑強度。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">磷酸氫鈣<br /><span class="text-xs font-normal text-slate-500">Dibasic calcium phosphate (DCP, Emcompress)</span></td>
+                <td class="px-5 py-3">無機非水溶性稀釋劑</td>
+                <td class="px-5 py-3">非吸濕性、流動性佳、壓縮時呈<strong>脆性斷裂 (Brittle fracture)</strong>，不易受潤滑劑混合時間影響。</td>
+                <td class="px-5 py-3">含鈣離子，會與 <strong>Tetracycline（四環素類）</strong>螯合降低吸收；對酸敏感藥物須注意微鹼性表面。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">甘露醇<br /><span class="text-xs font-normal text-slate-500">Mannitol</span></td>
+                <td class="px-5 py-3">咀嚼錠、口溶錠稀釋劑</td>
+                <td class="px-5 py-3">具<strong>負溶解熱（清涼感）</strong>、口感甜美、<strong>非吸濕性</strong>，最適合<strong>咀嚼錠</strong>與對濕度敏感之維他命製劑。</td>
+                <td class="px-5 py-3">流動性較差、壓縮性普通，常需搭配助流劑或足夠潤滑劑使用。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (2) 黏合劑 (Binders) -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="binder">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(2) 黏合劑 (Binders)</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">黏合劑</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-48">賦形劑名稱 (英文)</th>
+                <th class="px-5 py-3 w-44">主要功能</th>
+                <th class="px-5 py-3">核心考點與機轉</th>
+                <th class="px-5 py-3">配伍禁忌與注意事項</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">聚乙烯吡咯烷酮<br /><span class="text-xs font-normal text-slate-500">PVP (Povidone)</span></td>
+                <td class="px-5 py-3">合成水溶性/醇溶性黏合劑</td>
+                <td class="px-5 py-3">同時溶於<strong>水與乙醇</strong>，適合對水敏感之藥物進行非水濕法造粒；常用 K30 等級（常用濃度 0.5–5%）。</td>
+                <td class="px-5 py-3">微具吸濕性；可與磺胺類等藥物形成錯合物影響溶離。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">羥丙基甲基纖維素<br /><span class="text-xs font-normal text-slate-500">HPMC (Hypromellose)</span></td>
+                <td class="px-5 py-3">黏合劑、膜衣劑、親水基質</td>
+                <td class="px-5 py-3">低黏度等級用於黏合劑與速釋膜衣；高黏度等級用於<strong>親水性控釋骨架錠 (Matrix tablet)</strong>。</td>
+                <td class="px-5 py-3">非離子性、化學性質安定；高濃度時需注意溶解時間與氣泡問題。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">明膠<br /><span class="text-xs font-normal text-slate-500">Gelatin</span></td>
+                <td class="px-5 py-3">天然強效黏合劑</td>
+                <td class="px-5 py-3">黏合力極強（常用濃度 10–20% 水溶液），須於溫熱狀態下使用；也是軟/硬膠囊殼主原料。</td>
+                <td class="px-5 py-3">容易滋生微生物，需添加防腐劑；儲存過久可能交聯硬化而延緩崩散。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">阿拉伯膠<br /><span class="text-xs font-normal text-slate-500">Acacia</span></td>
+                <td class="px-5 py-3">天然黏合劑、乳化劑</td>
+                <td class="px-5 py-3">可製備較硬且不易碎的顆粒（常用濃度 10–20%），常用於口含錠與糖衣製程。</td>
+                <td class="px-5 py-3">具<strong>吸濕性</strong>且容易發生細菌污染；錠劑放置後硬度可能增加導致崩散變慢。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">澱粉糊<br /><span class="text-xs font-normal text-slate-500">Starch paste</span></td>
+                <td class="px-5 py-3">傳統濕法造粒黏合劑</td>
+                <td class="px-5 py-3">便宜易得，加熱糊化後使用（常用濃度 5–10%），造粒完成後亦具輔助崩散作用。</td>
+                <td class="px-5 py-3">容易發霉，須新鮮配製使用。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">羥丙基纖維素<br /><span class="text-xs font-normal text-slate-500">HPC (Klucel)</span></td>
+                <td class="px-5 py-3">黏合劑、膜衣劑</td>
+                <td class="px-5 py-3">具良好熱塑性與彈性，溶於水與多種有機溶劑（如乙醇），適合直接壓錠及濕法造粒。</td>
+                <td class="px-5 py-3">不溶於 40–45°C 以上之熱水（具濁點雲點現象）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (3) 崩散劑與超級崩散劑 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="disintegrant">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(3) 崩散劑與超級崩散劑 (Disintegrants &amp; Superdisintegrants)</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">崩散劑</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-52">賦形劑名稱 (英文)</th>
+                <th class="px-5 py-3 w-40">常用濃度</th>
+                <th class="px-5 py-3">核心崩散機轉與考點</th>
+                <th class="px-5 py-3">配伍禁忌與注意事項</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">澱粉<br /><span class="text-xs font-normal text-slate-500">Starch (Corn / Potato)</span></td>
+                <td class="px-5 py-3 font-mono font-semibold text-[#0f766e]">5–15%</td>
+                <td class="px-5 py-3">傳統崩散劑，主要透過<strong>毛細管作用 (Wicking)</strong> 吸水與輕微膨脹促使錠劑崩解。</td>
+                <td class="px-5 py-3">壓縮性較差，高濃度添加會降低錠劑硬度。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">羧甲基澱粉鈉<br /><span class="text-xs font-normal text-slate-500">Sodium starch glycolate (SSG, Explotab)</span></td>
+                <td class="px-5 py-3 font-mono font-semibold text-[#0f766e]">2–8%</td>
+                <td class="px-5 py-3"><strong>超級崩散劑</strong>；主要機轉為快速吸水後產生<strong>劇烈膨脹 (Swelling)</strong>，體積可膨脹數百倍。</td>
+                <td class="px-5 py-3">過量（&gt; 8%）可能形成膠狀層反而阻礙水分滲入、延緩崩散。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">交聯羧甲基纖維素鈉<br /><span class="text-xs font-normal text-slate-500">Croscarmellose sodium (Ac-Di-Sol)</span></td>
+                <td class="px-5 py-3 font-mono font-semibold text-[#0f766e]">0.5–5%</td>
+                <td class="px-5 py-3"><strong>超級崩散劑</strong>；同時具備<strong>膨脹 (Swelling) 與毛細管導水 (Wicking)</strong> 雙重機轉，適合直接壓錠及濕法造粒。</td>
+                <td class="px-5 py-3">與強陽離子藥物或高價電解質可能有輕微靜電交互作用；酸性環境下膨脹度略降。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">交聯聚維酮<br /><span class="text-xs font-normal text-slate-500">Crospovidone (Polyplasdone)</span></td>
+                <td class="px-5 py-3 font-mono font-semibold text-[#0f766e]">2–5%</td>
+                <td class="px-5 py-3"><strong>超級崩散劑</strong>；非離子性交聯聚合物，主要機轉為快速<strong>毛細管作用 (Wicking) 與彈性恢復 (Strain recovery)</strong>，幾乎<strong>不形成凝膠</strong>。</td>
+                <td class="px-5 py-3">因不帶電荷且不形成凝膠，特別適合口溶錠 (ODT) 及離子性藥物。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (4) 潤滑劑 / 助流劑 / 抗黏劑 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="lubricant">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(4) 潤滑劑 / 助流劑 / 抗黏劑 (Lubricants, Glidants, Antiadherents)</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">潤滑劑/助流劑</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-52">賦形劑名稱 (英文)</th>
+                <th class="px-5 py-3 w-36">主要分類</th>
+                <th class="px-5 py-3">核心考點與機轉</th>
+                <th class="px-5 py-3">配伍禁忌與注意事項</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">硬脂酸鎂<br /><span class="text-xs font-normal text-slate-500">Magnesium stearate</span></td>
+                <td class="px-5 py-3">疏水性潤滑劑 (0.25–1%)</td>
+                <td class="px-5 py-3">降低顆粒與沖模壁間之摩擦力，使錠劑易於推出 (Ejection)。最廣泛使用的邊界潤滑劑。</td>
+                <td class="px-5 py-3"><strong>高度疏水性</strong>；過量或<strong>混合時間過久</strong>會在顆粒表面包覆疏水膜，導致<strong>錠劑硬度下降、崩散變慢與溶離度降低</strong>；不可與強酸、強鹼及鐵鹽配伍。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">滑石粉<br /><span class="text-xs font-normal text-slate-500">Talc</span></td>
+                <td class="px-5 py-3">抗黏劑、助流劑</td>
+                <td class="px-5 py-3">主要用於防止顆粒黏附於沖頭表面（抗黏劑，1–5%），亦具助流效果。</td>
+                <td class="px-5 py-3">不溶於水，不可用於高澄清度發泡錠；需使用藥典級（無石綿污染）。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">膠體二氧化矽<br /><span class="text-xs font-normal text-slate-500">Colloidal silicon dioxide (Aerosil)</span></td>
+                <td class="px-5 py-3">高效助流劑 (Glidant, 0.1–0.5%)</td>
+                <td class="px-5 py-3">吸附在顆粒表面，減少顆粒間靜電力與凡得瓦力，大幅<strong>改善粉體流動性、降低安息角</strong>。</td>
+                <td class="px-5 py-3">比表面積非常大，需注意體積蓬鬆與揚塵；過量反而會使流動性變差。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">硬脂酸<br /><span class="text-xs font-normal text-slate-500">Stearic acid</span></td>
+                <td class="px-5 py-3">疏水性潤滑劑</td>
+                <td class="px-5 py-3">性質類似硬脂酸鎂但潤滑效果略弱，對金屬離子敏感的藥物可改用硬脂酸替代。</td>
+                <td class="px-5 py-3">具疏水性，過量同樣會延緩藥物崩散與溶離。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">聚乙二醇 4000 / 6000<br /><span class="text-xs font-normal text-slate-500">PEG 4000 / 6000</span></td>
+                <td class="px-5 py-3"><strong>水溶性潤滑劑</strong></td>
+                <td class="px-5 py-3">最適合用於<strong>發泡錠 (Effervescent tablets)</strong> 與需要完全澄清溶解的水溶性錠劑。</td>
+                <td class="px-5 py-3">潤滑效果不如硬脂酸鎂；遇高溫易軟化沾黏。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (5) 增稠與凝膠聚合物 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="thickener">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(5) 增稠與凝膠聚合物 (Thickening &amp; Gelling Polymers)</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">增稠/懸浮劑</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-48">聚合物名稱 (英文)</th>
+                <th class="px-5 py-3 w-44">主要功能 / 特性</th>
+                <th class="px-5 py-3">核心考點與機轉</th>
+                <th class="px-5 py-3">配伍禁忌與注意事項</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">卡波姆<br /><span class="text-xs font-normal text-slate-500">Carbomer (Carbopol)</span></td>
+                <td class="px-5 py-3">酸性丙烯酸聚合物、凝膠劑</td>
+                <td class="px-5 py-3">未中和前呈酸性低黏度，加入鹼（如 TEA、NaOH）調整至 <strong>pH 6–10</strong> 時分子鏈伸展形成高黏度透明凝膠。</td>
+                <td class="px-5 py-3">對<strong>電解質（尤其是二/三價陽離子）</strong>極度敏感，加鹽會大幅降低黏度。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">羧甲基纖維素鈉<br /><span class="text-xs font-normal text-slate-500">Sodium CMC</span></td>
+                <td class="px-5 py-3">陰離子懸浮劑、增稠劑</td>
+                <td class="px-5 py-3">水溶性極佳，廣泛用於口服懸液劑與眼用人工淚液中增加黏度、延緩顆粒沉降。</td>
+                <td class="px-5 py-3">在強酸（pH &lt; 2）會沉澱；與強陽離子藥物會產生沉澱配伍禁忌。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">黃原膠<br /><span class="text-xs font-normal text-slate-500">Xanthan gum</span></td>
+                <td class="px-5 py-3">天然陰離子雜多醣增稠劑</td>
+                <td class="px-5 py-3">具高度<strong>假塑性流變 (Pseudoplastic / Shear-thinning)</strong>：靜置時黏度高防沉降，振搖倒出時黏度變低易流動。</td>
+                <td class="px-5 py-3">在寬廣的 pH (3–12) 與溫度範圍內均極為安定。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">泊洛沙姆<br /><span class="text-xs font-normal text-slate-500">Poloxamer (Pluronic)</span></td>
+                <td class="px-5 py-3"><strong>溫敏性凝膠 (Thermoreversible)</strong></td>
+                <td class="px-5 py-3">PEO-PPO-PEO 三嵌段共聚物；<strong>低溫（室溫/冷藏）為液態</strong>易給藥，升至<strong>體溫 (37°C) 時轉變為凝膠</strong>，延長眼用/鼻用/局部停留時間。</td>
+                <td class="px-5 py-3">非離子性介面活性劑，同時可做增溶劑與乳化劑。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (6) 膜衣與腸溶/控釋聚合物 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="coating">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(6) 膜衣與腸溶 / 控釋聚合物 (Coating &amp; Enteric Polymers)</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">膜衣/控釋聚合物</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-56">聚合物名稱 (英文)</th>
+                <th class="px-5 py-3 w-40">膜衣類型 / 溶解 pH</th>
+                <th class="px-5 py-3">核心考點與機轉</th>
+                <th class="px-5 py-3">注意事項</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">羥丙基甲基纖維素<br /><span class="text-xs font-normal text-slate-500">HPMC</span></td>
+                <td class="px-5 py-3"><strong>水溶性速釋膜衣</strong></td>
+                <td class="px-5 py-3">最常用於一般保護性膜衣（防潮、遮味、美觀），在胃中迅速溶解不影響釋放。</td>
+                <td class="px-5 py-3">通常搭配塑化劑（如 PEG 400）使用以避免膜衣龜裂。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">鄰苯二甲酸醋酸纖維素<br /><span class="text-xs font-normal text-slate-500">CAP (Cellulose acetate phthalate)</span></td>
+                <td class="px-5 py-3"><strong>腸溶膜衣 (pH &gt; 6)</strong></td>
+                <td class="px-5 py-3">酸性胃液中不解離而不溶；進入小腸（pH &gt; 6）羧基解離而溶解，保護酸不穩定藥物或減少胃刺激。</td>
+                <td class="px-5 py-3">儲存於高溫高濕環境可能水解產生游離乙酸，降低腸溶保護力。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Eudragit L / S<br /><span class="text-xs font-normal text-slate-500">Methacrylic acid copolymers</span></td>
+                <td class="px-5 py-3"><strong>腸溶膜衣</strong><br /><span class="text-xs font-mono text-[#0f766e]">L: pH &gt; 6｜S: pH &gt; 7</span></td>
+                <td class="px-5 py-3">陰離子型丙烯酸樹脂；<strong>Eudragit L</strong> 於小腸溶解（pH &gt; 6），<strong>Eudragit S</strong> 於迴腸末端/結腸溶解（pH &gt; 7），適合結腸標靶釋放。</td>
+                <td class="px-5 py-3">與陽離子聚合物混合時需留意靜電沉澱。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Eudragit RL / RS<br /><span class="text-xs font-normal text-slate-500">Ammonio methacrylate copolymers</span></td>
+                <td class="px-5 py-3"><strong>非 pH 依賴性控釋膜衣</strong></td>
+                <td class="px-5 py-3">不溶於水但可膨脹與通透；<strong>RL 含較多季銨基、通透性高 (Readily permeable)</strong>，<strong>RS 通透性低 (Slightly permeable)</strong>，可依比例混合調整釋放速率。</td>
+                <td class="px-5 py-3">不隨腸胃道 pH 改變溶解度，屬於擴散控釋系統。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">乙基纖維素<br /><span class="text-xs font-normal text-slate-500">Ethylcellulose (EC)</span></td>
+                <td class="px-5 py-3"><strong>非水溶性控釋膜衣</strong></td>
+                <td class="px-5 py-3">完全不溶於水及胃腸液，常與水溶性聚合物（如 HPMC 當成造孔劑 Pore former）併用，形成控釋膜或滲透泵半透膜。</td>
+                <td class="px-5 py-3">質地較脆，常需加入疏水或親水性塑化劑改善成膜彈性。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 2：翻牌字卡 ==================== -->
+    <section id="tab-flashcards" class="hidden space-y-6 animate-fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterFc('all')" data-fc="all" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0f766e] text-white transition">全部</button>
+          <button onclick="filterFc('稀釋與黏合劑')" data-fc="稀釋與黏合劑" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">稀釋與黏合劑</button>
+          <button onclick="filterFc('崩散與潤滑劑')" data-fc="崩散與潤滑劑" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">崩散與潤滑劑</button>
+          <button onclick="filterFc('增稠與凝膠')" data-fc="增稠與凝膠" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">增稠與凝膠</button>
+          <button onclick="filterFc('膜衣與控釋')" data-fc="膜衣與控釋" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">膜衣與控釋</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-medium">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" id="fc-unlearned-only" onchange="applyFcFilters()" class="w-4 h-4 accent-[#0f766e] rounded" />
+            <span class="text-slate-700">僅看未熟記</span>
+          </label>
+          <span class="text-emerald-700">已熟記：<strong id="fc-known-count">0</strong></span>
+          <span class="text-amber-700">待加強：<strong id="fc-review-count">0</strong></span>
+        </div>
+      </div>
+
+      <!-- 進度條 -->
+      <div class="max-w-2xl mx-auto">
+        <div class="flex justify-between text-xs text-slate-500 mb-1.5 font-medium">
+          <span id="fc-progress-text">第 1 / 20 張</span>
+          <span id="fc-cat-badge" class="text-[#0f766e] font-semibold">稀釋與黏合劑</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+          <div id="fc-progress-bar" class="bg-[#0f766e] h-full transition-all duration-300" style="width: 5%"></div>
+        </div>
+      </div>
+
+      <!-- 3D 翻牌本體 -->
+      <div class="max-w-2xl mx-auto perspective h-72 sm:h-80 cursor-pointer select-none" onclick="flipCard()">
+        <div id="fc-inner" class="card-inner">
+          <div class="card-face bg-white border-2 border-[#0f766e]/25 rounded-3xl shadow-md p-6 sm:p-8 flex flex-col items-center justify-center text-center hover:border-[#0f766e] transition">
+            <span id="fc-status-badge" class="absolute top-4 right-5 text-xs font-bold px-2.5 py-0.5 rounded-full hidden"></span>
+            <span class="text-xs font-bold tracking-widest text-[#0f766e] uppercase mb-3">點擊或按空白鍵翻面</span>
+            <h3 id="fc-front" class="text-2xl sm:text-3xl font-extrabold text-[#115e59] leading-snug"></h3>
+          </div>
+          <div class="card-face card-back bg-gradient-to-br from-[#115e59] to-[#0f766e] text-white rounded-3xl shadow-lg p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+            <span class="text-xs font-bold tracking-widest text-[#99f6e4] uppercase mb-2">考點答案與機轉</span>
+            <p id="fc-back" class="text-base sm:text-lg font-medium leading-relaxed text-white"></p>
+            <p id="fc-en" class="mt-4 text-xs sm:text-sm text-[#f0fdfa] font-mono bg-white/15 px-3 py-1 rounded-full"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 操作按鈕 -->
+      <div class="max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-3">
+        <button onclick="prevCard()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 shadow-sm transition">
+          ← 上一張
+        </button>
+        <button onclick="markCard('review')" class="px-4 py-2.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 font-semibold text-sm hover:bg-amber-200 transition">
+          🔖 待加強
+        </button>
+        <button onclick="markCard('known')" class="px-4 py-2.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 font-semibold text-sm hover:bg-emerald-200 transition">
+          ✅ 已熟記
+        </button>
+        <button onclick="nextCard()" class="px-4 py-2.5 rounded-xl bg-[#0f766e] text-white font-semibold text-sm hover:bg-[#115e59] shadow-sm transition">
+          下一張 →
+        </button>
+        <button onclick="shuffleCards()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-white font-semibold text-sm hover:bg-slate-900 shadow-sm transition">
+          🔀 洗牌
+        </button>
+      </div>
+      <p class="text-center text-xs text-slate-400">小技巧：支援鍵盤 ← / → 切換字卡，空白鍵 (Space) 翻牌</p>
+    </section>
+
+    <!-- ==================== 分頁 3：隨機小測驗 ==================== -->
+    <section id="tab-quiz" class="hidden max-w-3xl mx-auto space-y-6 animate-fade-in">
+      <!-- 開始畫面 -->
+      <div id="quiz-start" class="bg-white rounded-3xl border border-slate-200 p-8 text-center shadow-sm">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#f0fdfa] text-[#0f766e] flex items-center justify-center text-3xl border border-teal-100">
+          ✍️
+        </div>
+        <h2 class="text-2xl font-bold text-[#115e59]">賦形劑與藥用聚合物 隨機小測驗</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-md mx-auto">
+          共 12 題藥師國考高頻選擇題（涵蓋超級崩散劑、硬脂酸鎂配伍禁忌、腸溶/控釋膜衣與溫敏性凝膠），支援選項隨機打亂與錯題重測。
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <button onclick="startQuiz(5)" class="px-6 py-2.5 rounded-xl bg-[#f0fdfa] text-[#115e59] border border-[#0f766e]/30 font-bold text-sm hover:bg-[#ccfbf1] transition">
+            快速抽 5 題
+          </button>
+          <button onclick="startQuiz(10)" class="px-6 py-2.5 rounded-xl bg-[#0f766e] text-white font-bold text-sm hover:bg-[#115e59] shadow transition">
+            標準抽 10 題
+          </button>
+          <button onclick="startQuiz(12)" class="px-6 py-2.5 rounded-xl bg-[#115e59] text-white font-bold text-sm hover:bg-[#134e4a] shadow transition">
+            挑戰全部 12 題
+          </button>
+        </div>
+      </div>
+
+      <!-- 測驗進行中 -->
+      <div id="quiz-active" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 px-5 py-3 flex items-center justify-between shadow-sm">
+          <span id="quiz-progress" class="text-sm font-bold text-[#115e59]">第 1 / 10 題</span>
+          <span id="quiz-score-live" class="text-sm font-semibold text-emerald-700">目前答對：0 題</span>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+          <div class="flex items-start gap-2.5">
+            <span id="quiz-tag" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-[#f0fdfa] text-[#0f766e] border border-teal-100 mt-0.5">考點</span>
+            <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h3>
+          </div>
+
+          <div id="quiz-options" class="grid grid-cols-1 gap-3"></div>
+
+          <div id="quiz-feedback" class="hidden rounded-2xl p-4 text-sm border"></div>
+
+          <div class="flex justify-end pt-2">
+            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-[#0f766e] text-white font-bold text-sm hover:bg-[#115e59] transition">
+              下一題 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 測驗結果 -->
+      <div id="quiz-result" class="hidden bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="text-center">
+          <div class="text-xs font-bold text-[#0f766e] uppercase tracking-wider">測驗結果</div>
+          <div id="quiz-final-score" class="text-5xl font-extrabold text-[#115e59] my-2">100 分</div>
+          <p id="quiz-final-summary" class="text-sm text-slate-600"></p>
+          <div class="mt-5 flex flex-wrap justify-center gap-3">
+            <button id="btn-retry-wrong" onclick="retryWrong()" class="hidden px-6 py-2.5 rounded-xl bg-amber-500 text-white font-bold text-sm hover:bg-amber-600 shadow transition">
+              🔁 重測錯題
+            </button>
+            <button onclick="resetToQuizStart()" class="px-6 py-2.5 rounded-xl bg-[#0f766e] text-white font-bold text-sm hover:bg-[#115e59] shadow transition">
+              🔄 重新測驗
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-wrong-section" class="border-t border-slate-200 pt-5 space-y-3">
+          <h3 class="font-bold text-rose-800 text-base">錯題回顧</h3>
+          <div id="quiz-wrong-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    藥用物理化學：賦形劑與藥用聚合物 互動複習網｜獨立檔案：excipients.html
+  </footer>
+
+  <script>
+    // ================= 頁籤切換 =================
+    let currentTab = 'tables';
+    function switchTab(tab) {
+      currentTab = tab;
+      ['tables', 'flashcards', 'quiz'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          btn.className = 'px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 bg-[#0f766e] text-white shadow';
+        } else {
+          btn.className = 'px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 text-teal-100 hover:text-white hover:bg-white/10';
+        }
+      });
+    }
+
+    // ================= 分頁 1：分類對照表篩選與搜尋 =================
+    let activeTableCat = 'all';
+    function setTableFilter(cat) {
+      activeTableCat = cat;
+      document.querySelectorAll('.tbl-chip').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0f766e] text-white transition';
+        } else {
+          btn.className = 'tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        }
+      });
+      filterTables();
+    }
+
+    function filterTables() {
+      const q = document.getElementById('table-search').value.trim().toLowerCase();
+      document.querySelectorAll('.tbl-card').forEach(card => {
+        const cats = card.dataset.cats.split(' ');
+        const catOk = activeTableCat === 'all' || cats.includes(activeTableCat);
+        if (!catOk) {
+          card.classList.add('hidden');
+          return;
+        }
+        if (!q) {
+          card.classList.remove('hidden');
+          card.querySelectorAll('.tbl-row').forEach(r => r.classList.remove('hidden'));
+          return;
+        }
+        let hitAny = false;
+        card.querySelectorAll('.tbl-row').forEach(r => {
+          const hit = r.innerText.toLowerCase().includes(q);
+          r.classList.toggle('hidden', !hit);
+          if (hit) hitAny = true;
+        });
+        card.classList.toggle('hidden', !hitAny);
+      });
+    }
+
+    // ================= 分頁 2：20 張 3D 翻牌字卡 =================
+    const allFlashcards = [
+      { cat: '稀釋與黏合劑', front: '乳糖 (Lactose) 最主要的配伍禁忌', back: '與一級、二級胺類藥物會發生 Maillard 褐變反應（產生黃棕色變色）。', en: 'Maillard reaction' },
+      { cat: '稀釋與黏合劑', front: 'Spray-dried lactose 的最大優點', back: '流動性與壓縮性極佳，最適合用於「直接壓錠法 (Direct compression)」。', en: 'Direct compression' },
+      { cat: '稀釋與黏合劑', front: '微晶纖維素 (MCC / Avicel) 的多重功能', back: '兼具稀釋劑、乾性黏合劑（塑性變形，錠劑硬度高）與崩散劑功能。', en: 'Plastic deformation' },
+      { cat: '稀釋與黏合劑', front: '磷酸氫鈣 (DCP) 禁忌與壓縮特性', back: '壓縮呈脆性斷裂 (Brittle fracture)；含鈣離子會與四環素 (Tetracycline) 螯合降低吸收。', en: 'Dibasic calcium phosphate' },
+      { cat: '稀釋與黏合劑', front: '甘露醇 (Mannitol) 適合的劑型', back: '具負溶解熱（清涼感）、非吸濕性、口感佳，最適合「咀嚼錠 (Chewable tablets)」。', en: 'Negative heat of solution' },
+      { cat: '稀釋與黏合劑', front: 'PVP (Povidone) 作為黏合劑的特色', back: '同時溶於水與乙醇，適合對水敏感的藥物進行非水濕法造粒。', en: 'Soluble in water & ethanol' },
+      { cat: '崩散與潤滑劑', front: '三大超級崩散劑 (Superdisintegrants)', back: '1. SSG (劇烈膨脹)；2. Croscarmellose Na (膨脹＋毛細管)；3. Crospovidone (毛細管＋彈性恢復，不凝膠)。', en: 'SSG / Ac-Di-Sol / Polyplasdone' },
+      { cat: '崩散與潤滑劑', front: 'Crospovidone 最適合口溶錠的原因', back: '屬於非離子性交聯聚合物，靠毛細管作用與彈性恢復崩散，幾乎不形成凝膠層。', en: 'No gelling effect' },
+      { cat: '崩散與潤滑劑', front: '硬脂酸鎂 (Magnesium stearate) 過量混合的後果', back: '高度疏水性會在顆粒表面包覆疏水膜，導致錠劑硬度下降、崩散變慢與溶離率降低。', en: 'Hydrophobic over-mixing' },
+      { cat: '崩散與潤滑劑', front: '發泡錠最適合的水溶性潤滑劑', back: 'PEG 4000 / 6000（可完全溶解於水形成澄清溶液，不浮油膜）。', en: 'Water-soluble lubricant' },
+      { cat: '崩散與潤滑劑', front: '膠體二氧化矽 (Aerosil) 的主要角色', back: '高效助流劑 (Glidant，0.1–0.5%)，吸附在顆粒表面減少靜電與摩擦，大幅降低安息角。', en: 'Colloidal silicon dioxide' },
+      { cat: '崩散與潤滑劑', front: '滑石粉 (Talc) 的主要角色', back: '抗黏劑 (Antiadherent) 與助流劑，防止顆粒黏附於沖頭與模壁上。', en: 'Antiadherent' },
+      { cat: '增稠與凝膠', front: 'Carbomer (Carbopol) 形成凝膠的條件', back: '未中和前呈酸性低黏度；加入鹼調整至 pH 6–10 時形成高黏度透明凝膠。對電解質極敏感。', en: 'pH-sensitive gelling' },
+      { cat: '增稠與凝膠', front: '黃原膠 (Xanthan gum) 的流變特性', back: '高度假塑性 (Shear-thinning)：靜置黏度高防沉降，振搖倒出時黏度變低易流動。', en: 'Pseudoplastic flow' },
+      { cat: '增稠與凝膠', front: 'Poloxamer (Pluronic) 的特殊性質', back: '溫敏性可逆凝膠：低溫（室溫/冷藏）為液態易給藥，升至體溫 (37°C) 變成凝膠延長停留時間。', en: 'Thermoreversible gel' },
+      { cat: '增稠與凝膠', front: 'Sodium CMC 的配伍禁忌', back: '在強酸 (pH < 2) 下容易沉澱；與強陽離子藥物會產生沉澱反應。', en: 'Anionic polymer' },
+      { cat: '膜衣與控釋', front: 'HPMC 作為膜衣的類型', back: '最常用的水溶性速釋膜衣 (Immediate-release coating)，保護錠劑並遮味美觀。', en: 'Water-soluble film coat' },
+      { cat: '膜衣與控釋', front: 'CAP (Cellulose acetate phthalate) 溶解 pH', back: '腸溶膜衣，在酸性胃液不溶，進入小腸（pH > 6）羧基解離後溶解。', en: 'Enteric polymer pH > 6' },
+      { cat: '膜衣與控釋', front: 'Eudragit L 與 Eudragit S 溶解 pH 差異', back: 'Eudragit L 在 pH > 6（小腸）溶解；Eudragit S 在 pH > 7（迴腸末端/結腸）溶解。', en: 'Colon targeting' },
+      { cat: '膜衣與控釋', front: 'Eudragit RL vs. RS 的通透性比較', back: '兩者皆為非 pH 依賴性控釋聚合物；RL (Readily) 通透性高，RS (Slightly) 通透性低。', en: 'Non-pH dependent release' }
+    ];
+
+    let fcCat = 'all';
+    let fcDeck = [...allFlashcards];
+    let fcIdx = 0;
+    const fcStatus = {};
+
+    function filterFc(cat) {
+      fcCat = cat;
+      document.querySelectorAll('.fc-chip').forEach(btn => {
+        if (btn.dataset.fc === cat) {
+          btn.className = 'fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0f766e] text-white transition';
+        } else {
+          btn.className = 'fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        }
+      });
+      applyFcFilters();
+    }
+
+    function applyFcFilters() {
+      const unlearnedOnly = document.getElementById('fc-unlearned-only').checked;
+      fcDeck = allFlashcards.filter(c => {
+        const catOk = fcCat === 'all' || c.cat === fcCat;
+        const stOk = !unlearnedOnly || fcStatus[c.front] !== 'known';
+        return catOk && stOk;
+      });
+      fcIdx = 0;
+      renderCard();
+    }
+
+    function renderCard() {
+      document.getElementById('fc-inner').classList.remove('is-flipped');
+      const vals = Object.values(fcStatus);
+      document.getElementById('fc-known-count').textContent = vals.filter(v => v === 'known').length;
+      document.getElementById('fc-review-count').textContent = vals.filter(v => v === 'review').length;
+
+      if (fcDeck.length === 0) {
+        document.getElementById('fc-front').textContent = '目前篩選條件下沒有字卡！';
+        document.getElementById('fc-back').textContent = '太棒了，這個類別的字卡都已熟記。';
+        document.getElementById('fc-en').textContent = 'Done';
+        document.getElementById('fc-progress-text').textContent = '第 0 / 0 張';
+        document.getElementById('fc-progress-bar').style.width = '0%';
+        document.getElementById('fc-status-badge').className = 'hidden';
+        return;
+      }
+
+      const card = fcDeck[fcIdx];
+      setTimeout(() => {
+        document.getElementById('fc-front').textContent = card.front;
+        document.getElementById('fc-back').textContent = card.back;
+        document.getElementById('fc-en').textContent = card.en;
+        document.getElementById('fc-cat-badge').textContent = card.cat;
+        document.getElementById('fc-progress-text').textContent = `第 ${fcIdx + 1} / ${fcDeck.length} 張`;
+        document.getElementById('fc-progress-bar').style.width = `${((fcIdx + 1) / fcDeck.length) * 100}%`;
+
+        const badge = document.getElementById('fc-status-badge');
+        const st = fcStatus[card.front];
+        if (st === 'known') {
+          badge.textContent = '已熟記';
+          badge.className = 'absolute top-4 right-5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        } else if (st === 'review') {
+          badge.textContent = '待加強';
+          badge.className = 'absolute top-4 right-5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        } else {
+          badge.className = 'hidden';
+        }
+      }, 100);
+    }
+
+    function flipCard() {
+      if (fcDeck.length === 0) return;
+      document.getElementById('fc-inner').classList.toggle('is-flipped');
+    }
+
+    function nextCard() {
+      if (fcDeck.length === 0) return;
+      fcIdx = (fcIdx + 1) % fcDeck.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      if (fcDeck.length === 0) return;
+      fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length;
+      renderCard();
+    }
+
+    function markCard(st) {
+      if (fcDeck.length === 0) return;
+      fcStatus[fcDeck[fcIdx].front] = st;
+      if (document.getElementById('fc-unlearned-only').checked && st === 'known') {
+        applyFcFilters();
+      } else {
+        renderCard();
+      }
+    }
+
+    function shuffleCards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIdx = 0;
+      renderCard();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (currentTab !== 'flashcards') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === 'ArrowRight') {
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        prevCard();
+      }
+    });
+
+    renderCard();
+
+    // ================= 分頁 3：12 題隨機小測驗 =================
+    const quizBank = [
+      { tag: '潤滑劑', q: '錠劑製造時若使用硬脂酸鎂 (Magnesium stearate) 過量或混合時間過久，會造成下列何種影響？', opts: ['錠劑硬度下降、崩散變慢與溶離度降低', '錠劑硬度大幅增加且崩散加速', '完全不影響藥物溶離速率', '使粉體變成透明水溶性凝膠'], ans: 0, exp: '硬脂酸鎂具高度疏水性，過量或過度混合會在顆粒表面形成疏水膜，阻礙粒子結合及水分滲入。' },
+      { tag: '發泡錠', q: '製備「發泡錠 (Effervescent tablets)」時，應選用下列何種水溶性潤滑劑以避免水面浮現油膜？', opts: ['PEG 4000 / 6000', 'Magnesium stearate', 'Stearic acid', 'Talc'], ans: 0, exp: 'PEG 4000/6000 為水溶性潤滑劑，能完全溶解於水中呈現澄清溶液。' },
+      { tag: '超級崩散劑', q: '下列哪一種超級崩散劑 (Superdisintegrant) 主要藉由毛細管作用 (Wicking) 與彈性恢復，且幾乎不形成凝膠層，特別適合口溶錠？', opts: ['Crospovidone', 'Sodium starch glycolate (SSG)', 'Gelatin', 'Carbomer'], ans: 0, exp: 'Crospovidone 為非離子交聯聚合物，吸水後快速毛細導水並彈性恢復，不形成阻礙水分的凝膠層。' },
+      { tag: '稀釋劑', q: '下列哪一種稀釋劑具有「負溶解熱（清涼感）」且為非吸濕性，最適合用於「咀嚼錠」？', opts: ['Mannitol', 'Lactose', 'Dibasic calcium phosphate', 'Acacia'], ans: 0, exp: '甘露醇 (Mannitol) 口感甜美、溶解吸熱產生清涼感且不易吸濕。' },
+      { tag: '配伍禁忌', q: '乳糖 (Lactose) 與含有下列何種官能基的藥物配伍時，容易發生 Maillard 褐變反應？', opts: ['一級或二級胺類', '羧酸類', '酯類', '醚類'], ans: 0, exp: '還原糖（如乳糖）與一級/二級胺類藥物反應會發生 Maillard reaction 導致變色。' },
+      { tag: '配伍禁忌', q: '使用磷酸氫鈣 (Dibasic calcium phosphate) 作為稀釋劑時，應避免與下列哪一類藥物併用？', opts: ['Tetracycline（四環素類抗生素）', 'Acetaminophen', 'Ibuprofen', 'Metformin'], ans: 0, exp: '鈣離子會與四環素類抗生素發生螯合作用，大幅降低口服吸收率。' },
+      { tag: '腸溶膜衣', q: '欲設計於「迴腸末端 / 結腸 (pH > 7)」才開始溶解的口服標靶腸溶錠，應選用下列何種聚合物？', opts: ['Eudragit S', 'Eudragit L', 'CAP (Cellulose acetate phthalate)', 'HPMC'], ans: 0, exp: 'Eudragit S 溶解於 pH > 7；Eudragit L 與 CAP 溶解於 pH > 6（小腸）；HPMC 為速釋水溶性膜衣。' },
+      { tag: '控釋膜衣', q: '關於非 pH 依賴性控釋聚合物 Eudragit RL 與 Eudragit RS 之敘述，下列何者正確？', opts: ['Eudragit RL 的通透性高於 Eudragit RS', 'Eudragit RS 的通透性高於 Eudragit RL', '兩者皆溶於 pH > 6 的小腸液', '兩者皆為水溶性速釋膜衣'], ans: 0, exp: 'RL 代表 Readily permeable（季銨基較多，通透性高）；RS 代表 Slightly permeable（通透性低）。' },
+      { tag: '溫敏性凝膠', q: '下列哪一種藥用聚合物在低溫（冷藏/室溫）呈液態易給藥，升至體溫 (37°C) 時轉變為凝膠？', opts: ['Poloxamer (Pluronic)', 'Carbomer', 'Sodium CMC', 'Ethylcellulose'], ans: 0, exp: 'Poloxamer 為 PEO-PPO-PEO 三嵌段共聚物，具溫敏可逆凝膠 (Thermoreversible gel) 特性。' },
+      { tag: '助流劑', q: '下列何者為最常用且用量極低 (0.1–0.5%) 的高效助流劑 (Glidant)，可明顯降低粉體安息角？', opts: ['Colloidal silicon dioxide (Aerosil)', 'Starch paste', 'Gelatin', 'Mannitol'], ans: 0, exp: '膠體二氧化矽 (Aerosil) 吸附於顆粒表面降低摩擦與靜電，大幅改善流動性。' },
+      { tag: '增稠劑', q: '關於卡波姆 (Carbomer / Carbopol) 的性質，下列敘述何者正確？', opts: ['未中和時呈酸性低黏度，中和至 pH 6–10 形成高黏度透明凝膠', '加入高濃度陽離子電解質會使黏度大幅上升', '為完全非水溶性的腸溶膜衣材料', '主要作為直接壓錠法的乾性黏合劑'], ans: 0, exp: 'Carbomer 需經鹼中和至 pH 6–10 才會伸展形成透明凝膠，且對電解質極敏感（加鹽黏度驟降）。' },
+      { tag: '多功能賦形劑', q: '微晶纖維素 (Microcrystalline cellulose, MCC) 在直接壓錠法中極受歡迎，下列何者「不是」其特性？', opts: ['壓縮時完全呈脆性斷裂 (Brittle fracture)', '同時具有稀釋劑、乾性黏合劑與輔助崩散功能', '壓縮時產生塑性變形 (Plastic deformation)', '製成錠劑具有良好硬度且易崩散'], ans: 0, exp: 'MCC 壓縮時產生「塑性變形」而非脆性斷裂（脆性斷裂的代表是磷酸氫鈣 DCP）。' }
+    ];
+
+    let curQuiz = [], qIdx = 0, qScore = 0, qWrong = [];
+
+    function resetToQuizStart() {
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-start').classList.remove('hidden');
+    }
+
+    function startQuiz(count) {
+      curQuiz = [...quizBank].sort(() => Math.random() - 0.5).slice(0, count);
+      qIdx = 0; qScore = 0; qWrong = [];
+      document.getElementById('quiz-start').classList.add('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+      renderQuizQ();
+    }
+
+    function retryWrong() {
+      if (qWrong.length === 0) return;
+      curQuiz = qWrong.map(w => w.item).sort(() => Math.random() - 0.5);
+      qIdx = 0; qScore = 0; qWrong = [];
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+      renderQuizQ();
+    }
+
+    function renderQuizQ() {
+      const item = curQuiz[qIdx];
+      document.getElementById('quiz-progress').textContent = `第 ${qIdx + 1} / ${curQuiz.length} 題`;
+      document.getElementById('quiz-score-live').textContent = `目前答對：${qScore} 題`;
+      document.getElementById('quiz-tag').textContent = item.tag;
+      document.getElementById('quiz-question').textContent = item.q;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const indexedOpts = item.opts.map((text, i) => ({ text, isRight: i === item.ans }));
+      indexedOpts.sort(() => Math.random() - 0.5);
+
+      const box = document.getElementById('quiz-options');
+      box.innerHTML = '';
+      indexedOpts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt w-full text-left px-4 py-3.5 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-[#f0fdfa] hover:border-[#0f766e] text-sm sm:text-base font-medium text-slate-800 transition flex items-center gap-3';
+        btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-white border border-slate-300 inline-flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">${String.fromCharCode(65 + i)}</span><span>${opt.text}</span>`;
+        btn.onclick = () => pickOpt(opt, btn, indexedOpts, item);
+        box.appendChild(btn);
+      });
+    }
+
+    function pickOpt(picked, clickedBtn, allIndexed, item) {
+      const btns = document.querySelectorAll('.quiz-opt');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        b.classList.remove('hover:bg-[#f0fdfa]', 'hover:border-[#0f766e]');
+        if (allIndexed[i].isRight) {
+          b.className = 'quiz-opt w-full text-left px-4 py-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm sm:text-base font-bold text-emerald-900 flex items-center gap-3';
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+      const rightText = item.opts[item.ans];
+
+      if (picked.isRight) {
+        qScore++;
+        fb.className = 'rounded-2xl p-4 text-sm border border-emerald-200 bg-emerald-50 text-emerald-900';
+        fb.innerHTML = `<strong>✅ 答對了！</strong> ${item.exp}`;
+      } else {
+        clickedBtn.className = 'quiz-opt w-full text-left px-4 py-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-sm sm:text-base font-bold text-rose-900 flex items-center gap-3';
+        fb.className = 'rounded-2xl p-4 text-sm border border-rose-200 bg-rose-50 text-rose-900';
+        fb.innerHTML = `<strong>❌ 答錯了。</strong> 正確答案：<strong>${rightText}</strong><br />${item.exp}`;
+        qWrong.push({ item, q: item.q, your: picked.text, right: rightText, exp: item.exp });
+      }
+
+      document.getElementById('quiz-score-live').textContent = `目前答對：${qScore} 題`;
+      const nb = document.getElementById('quiz-next-btn');
+      nb.textContent = qIdx === curQuiz.length - 1 ? '查看總分與結果 →' : '下一題 →';
+      nb.classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      if (qIdx < curQuiz.length - 1) {
+        qIdx++;
+        renderQuizQ();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+      const total = curQuiz.length;
+      const pct = Math.round((qScore / total) * 100);
+      document.getElementById('quiz-final-score').textContent = `${pct} 分`;
+      document.getElementById('quiz-final-summary').textContent = `共 ${total} 題，答對 ${qScore} 題（答對率 ${pct}%）。`;
+
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      const sec = document.getElementById('quiz-wrong-section');
+      const list = document.getElementById('quiz-wrong-list');
+      list.innerHTML = '';
+
+      if (qWrong.length === 0) {
+        retryBtn.classList.add('hidden');
+        sec.classList.add('hidden');
+      } else {
+        retryBtn.classList.remove('hidden');
+        sec.classList.remove('hidden');
+        qWrong.forEach((w, i) => {
+          const d = document.createElement('div');
+          d.className = 'p-4 rounded-2xl bg-rose-50/70 border border-rose-200 text-sm space-y-1';
+          d.innerHTML = `
+            <div class="font-bold text-slate-900">${i + 1}. ${w.q}</div>
+            <div class="text-rose-700">你的答案：${w.your}</div>
+            <div class="text-emerald-700 font-semibold">正確答案：${w.right}</div>
+            <div class="text-slate-600 text-xs pt-1">解析：${w.exp}</div>
+          `;
+          list.appendChild(d);
+        });
+      }
+    }
+  </script>
+</body>
+</html>
