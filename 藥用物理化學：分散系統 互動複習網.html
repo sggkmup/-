@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>藥用物理化學：分散系統（鄭雍怡老師｜高雄醫學大學藥學系）</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            tealbrand: {
+              primary: '#0f766e',
+              dark: '#115e59',
+              deep: '#134e4a',
+              light: '#f0fdfa',
+              tint: '#ccfbf1',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f4f7f8;
+      color: #1e293b;
+    }
+    /* 3D 翻牌字卡動畫 */
+    .perspective {
+      perspective: 1200px;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transform-style: preserve-3d;
+    }
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+    /* 淡入動畫 */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    /* 捲軸美化 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0f766e;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- 頂部標題列與分頁導覽 -->
+  <header class="bg-[#115e59] text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-[#99f6e4] text-xs font-semibold tracking-wider uppercase mb-1">
+            <span class="inline-block w-2 h-2 rounded-full bg-[#2dd4bf]"></span>
+            高雄醫學大學 藥學系｜藥用物理化學
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+            分散系統（鄭雍怡老師）
+          </h1>
+        </div>
+
+        <!-- 三個主分頁切換按鈕 -->
+        <nav class="flex bg-[#0c4541] p-1 rounded-xl border border-white/10 self-start lg:self-auto" role="tablist">
+          <button
+            id="tab-btn-tables"
+            onclick="switchTab('tables')"
+            class="px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 bg-[#0f766e] text-white shadow"
+          >
+            <span>📊</span> 分類對照表
+          </button>
+          <button
+            id="tab-btn-flashcards"
+            onclick="switchTab('flashcards')"
+            class="px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 text-teal-100 hover:text-white hover:bg-white/10"
+          >
+            <span>🃏</span> 翻牌字卡
+          </button>
+          <button
+            id="tab-btn-quiz"
+            onclick="switchTab('quiz')"
+            class="px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 text-teal-100 hover:text-white hover:bg-white/10"
+          >
+            <span>✍️</span> 隨機小測驗
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== 分頁 1：分類對照表 ==================== -->
+    <section id="tab-tables" class="space-y-6 animate-fade-in">
+      <!-- 搜尋與類別篩選列 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+        <div class="relative max-w-xl">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <input
+            id="table-search"
+            type="text"
+            oninput="filterTables()"
+            placeholder="即時搜尋關鍵字（例如：金數、SLS、Stoke、KH2PO4、HLB、Span 80、Propofol...）"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-[#f4f7f8] focus:bg-white focus:border-[#0f766e] focus:ring-2 focus:ring-[#0f766e]/20 outline-none text-sm transition"
+          />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setTableFilter('all')" data-cat="all" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0f766e] text-white transition">全部</button>
+          <button onclick="setTableFilter('basic')" data-cat="basic" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">分散系統分類</button>
+          <button onclick="setTableFilter('colloid')" data-cat="colloid" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">膠體與金數</button>
+          <button onclick="setTableFilter('surfactant')" data-cat="surfactant" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">表面活性劑與CMC</button>
+          <button onclick="setTableFilter('suspension')" data-cat="suspension" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">懸液劑與凝絮</button>
+          <button onclick="setTableFilter('emulsion')" data-cat="emulsion" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">乳劑與理論</button>
+          <button onclick="setTableFilter('hlb')" data-cat="hlb" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">HLB與計算</button>
+        </div>
+      </div>
+
+      <!-- (a) 分散系統三大類（依粒子大小） -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="basic">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(a) 分散系統三大類（依粒子大小）</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">分散系統分類</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-40">種類</th>
+                <th class="px-5 py-3 w-36">粒子大小 / 相態</th>
+                <th class="px-5 py-3">系統特性</th>
+                <th class="px-5 py-3">代表舉例與臨床藥品</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">分子的分散<br /><span class="text-xs font-normal text-slate-500">Molecular dispersions</span></td>
+                <td class="px-5 py-3"><strong>&lt; 1 nm</strong><br /><span class="text-xs text-emerald-700 font-semibold">均相 (homogenous)</span></td>
+                <td class="px-5 py-3">電子顯微鏡看不到；通過超濾器與半透膜；進行快速擴散。</td>
+                <td class="px-5 py-3">氧分子、一般離子、葡萄糖。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">膠體的分散<br /><span class="text-xs font-normal text-slate-500">Colloidal dispersions</span></td>
+                <td class="px-5 py-3"><strong>1 nm – 0.5 μm</strong><br /><span class="text-xs text-slate-500">(1–500 nm)</span><br /><span class="text-xs text-amber-700 font-semibold">異相 (heterogeneous)</span></td>
+                <td class="px-5 py-3">一般顯微鏡不可解析（超顯微鏡與電顯可見）；通過濾紙但不通過半透膜；擴散非常慢。</td>
+                <td class="px-5 py-3">膠態銀溶膠 (sols)、天然與合成聚合物、奶酪、奶油、果凍、油漆、牛奶、刮鬍膏、<strong>乳漿劑 (magmas)</strong>、<strong>凝膠劑 (gels)</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">粗分散<br /><span class="text-xs font-normal text-slate-500">Coarse dispersions</span></td>
+                <td class="px-5 py-3"><strong>&gt; 0.5 μm</strong><br /><span class="text-xs text-slate-500">(通常 10–50 μm)</span><br /><span class="text-xs text-amber-700 font-semibold">異相 (heterogeneous)</span></td>
+                <td class="px-5 py-3">顯微鏡下可見；不通過正常濾紙與半透膜；不能擴散。</td>
+                <td class="px-5 py-3">砂粒、紅血球、藥用懸液劑與乳劑。<br />
+                  <span class="text-[#0f766e] font-semibold">代表藥品：</span><br />
+                  • Children's Ibuprofen Oral Suspension 100 mg/5 mL<br />
+                  • Propofol Injectable Emulsion 1%<br />
+                  • Intralipid 20% (Total parenteral nutrition, TPN)<br />
+                  • RESTASIS Ophthalmic Emulsion cyclosporine 0.05%
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (b) 膠體分散 8 種型態表 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="basic colloid">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(b) 膠體分散 8 種型態表</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">分散系統分類 / 膠體</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-32">分散媒</th>
+                <th class="px-5 py-3 w-32">分散相</th>
+                <th class="px-5 py-3 w-44">膠體類型</th>
+                <th class="px-5 py-3">舉例</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50"><td class="px-5 py-2.5 font-semibold">固體</td><td class="px-5 py-2.5">固體</td><td class="px-5 py-2.5 font-bold text-[#115e59]">固態溶膠</td><td class="px-5 py-2.5">珍珠、蛋白石</td></tr>
+              <tr class="tbl-row hover:bg-slate-50"><td class="px-5 py-2.5 font-semibold">固體</td><td class="px-5 py-2.5">液體</td><td class="px-5 py-2.5 font-bold text-[#115e59]">固態乳劑</td><td class="px-5 py-2.5">乳酪、奶油</td></tr>
+              <tr class="tbl-row hover:bg-slate-50"><td class="px-5 py-2.5 font-semibold">固體</td><td class="px-5 py-2.5">氣體</td><td class="px-5 py-2.5 font-bold text-[#115e59]">固態泡沫</td><td class="px-5 py-2.5">浮石、果漿軟糖</td></tr>
+              <tr class="tbl-row hover:bg-slate-50"><td class="px-5 py-2.5 font-semibold">液體</td><td class="px-5 py-2.5">固體</td><td class="px-5 py-2.5 font-bold text-[#115e59]">溶膠、凝膠</td><td class="px-5 py-2.5">果凍、油漆</td></tr>
+              <tr class="tbl-row hover:bg-slate-50"><td class="px-5 py-2.5 font-semibold">液體</td><td class="px-5 py-2.5">液體</td><td class="px-5 py-2.5 font-bold text-[#115e59]">乳劑</td><td class="px-5 py-2.5">牛奶、蛋黃醬</td></tr>
+              <tr class="tbl-row hover:bg-slate-50"><td class="px-5 py-2.5 font-semibold">液體</td><td class="px-5 py-2.5">氣體</td><td class="px-5 py-2.5 font-bold text-[#115e59]">泡沫</td><td class="px-5 py-2.5">泡沫狀奶油、刮鬍膏</td></tr>
+              <tr class="tbl-row hover:bg-slate-50"><td class="px-5 py-2.5 font-semibold">氣體</td><td class="px-5 py-2.5">固體</td><td class="px-5 py-2.5 font-bold text-[#115e59]">固態氣霧劑</td><td class="px-5 py-2.5">煙、灰塵</td></tr>
+              <tr class="tbl-row hover:bg-slate-50"><td class="px-5 py-2.5 font-semibold">氣體</td><td class="px-5 py-2.5">液體</td><td class="px-5 py-2.5 font-bold text-[#115e59]">液態氣霧劑</td><td class="px-5 py-2.5">雲、霧、霧氣</td></tr>
+            </tbody>
+          </table>
+          <div class="px-5 py-2.5 bg-teal-50/60 text-xs text-[#115e59] border-t border-teal-100">
+            <strong>備註：</strong>氣體在氣體中因為分子層次均勻混合，<strong>只能形成溶液</strong>（不形成膠體）。
+          </div>
+        </div>
+      </div>
+
+      <!-- (c) 三大膠體性質比較 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="colloid">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(c) 三大膠體性質比較</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">膠體與金數</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3 w-36">比較項目</th>
+                <th class="px-4 py-3">親液膠體 (Lyophilic)</th>
+                <th class="px-4 py-3">結合 / 兩性膠體 (Association)</th>
+                <th class="px-4 py-3">厭液膠體 (Lyophobic)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-4 py-3 font-bold text-[#115e59]">分散相組成</td>
+                <td class="px-4 py-3">大有機分子（膠體大小範圍）。例：acacia、gelatin、insulin、albumin（水）；橡膠、polystyrene（有機溶劑）。</td>
+                <td class="px-4 py-3">小有機分子或離子之凝集物（個別大小低於膠體，凝集後成微胞 micelles）。</td>
+                <td class="px-4 py-3">一般由無機粒子組成，如金、銀、硫、硫化亞砷、碘化銀。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-4 py-3 font-bold text-[#115e59]">媒合 / 形成</td>
+                <td class="px-4 py-3">粒子被溶劑<strong>媒合 (solvation)</strong>／水合 (hydration)，<strong>自發性</strong>分散形成膠體溶液。</td>
+                <td class="px-4 py-3">濃度超過<strong>臨界微膠粒濃度 (CMC)</strong> 時，自發形成膠體凝集物。</td>
+                <td class="px-4 py-3">與分散媒交互作用極小，<strong>不能自發分散</strong>；須用<strong>分散法</strong>（膠體磨 colloid mills）或<strong>凝結法</strong>製備。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-4 py-3 font-bold text-[#115e59]">黏度變化</td>
+                <td class="px-4 py-3">黏度大大增加；濃度夠高時溶膠可能變凝膠 (gel)。</td>
+                <td class="px-4 py-3">微膠粒數目增加且變不對稱時，黏度增加。</td>
+                <td class="px-4 py-3">黏度不會有很大增加（傾向不媒合且對稱）。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-4 py-3 font-bold text-[#115e59]">對電解質反應</td>
+                <td class="px-4 py-3">通常安定；高濃度易溶電解質會因<strong>去媒合 (desolvation)</strong> 發生<strong>鹽析</strong>。</td>
+                <td class="px-4 py-3">添加電解質使 <strong>CMC 降低</strong>；高鹽濃度可能發生鹽析。</td>
+                <td class="px-4 py-3"><strong>少量電解質即不安定</strong>（中和粒子電荷而凝聚）；可加入親液膠體作<strong>保護性膠體</strong>。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (d) 結合膠體四大分類 & (e) 保護性膠體金數 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- (d) -->
+        <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="surfactant colloid">
+          <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+            <h2 class="text-base font-bold text-[#115e59]">(d) 結合膠體四大分類</h2>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">表面活性劑與CMC</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-2.5">類型</th>
+                  <th class="px-4 py-2.5">代表化合物與對離子 (Gegenion)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr class="tbl-row hover:bg-slate-50"><td class="px-4 py-2.5 font-bold text-[#115e59]">Anionic（陰離子）</td><td class="px-4 py-2.5">Sodium lauryl sulfate (SLS)｜<code>Na+</code></td></tr>
+                <tr class="tbl-row hover:bg-slate-50"><td class="px-4 py-2.5 font-bold text-[#115e59]">Cationic（陽離子）</td><td class="px-4 py-2.5">Cetyl trimethylammonium bromide｜<code>Br-</code></td></tr>
+                <tr class="tbl-row hover:bg-slate-50"><td class="px-4 py-2.5 font-bold text-[#115e59]">Nonionic（非離子）</td><td class="px-4 py-2.5">Polyoxyethylene lauryl ether</td></tr>
+                <tr class="tbl-row hover:bg-slate-50"><td class="px-4 py-2.5 font-bold text-[#115e59]">Ampholytic（兩性）</td><td class="px-4 py-2.5">Dimethyldodecylammoniopropane sulfonate</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- (e) -->
+        <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="colloid">
+          <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+            <h2 class="text-base font-bold text-[#115e59]">(e) 保護性膠體金數 (Gold number)</h2>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">膠體與金數</span>
+          </div>
+          <div class="p-4 bg-teal-50/50 border-b border-teal-100 text-xs text-slate-700 leading-relaxed">
+            <strong>定義：</strong>在 <strong>10 mL</strong> 紅色金溶膠中加入 <strong>1 mL 10% NaCl</strong> 溶液，能阻止顏色由紅變為藍/紫色所需保護性膠體（乾燥重量）之最小重量（單位：<strong>mg</strong>）。<span class="text-[#0f766e] font-bold">金數越小，保護效果越好！</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-2.5">保護性膠體</th>
+                  <th class="px-4 py-2.5">金數 (mg)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr class="tbl-row hover:bg-slate-50"><td class="px-4 py-2 font-bold text-[#115e59]">Gelatin</td><td class="px-4 py-2 font-mono font-bold text-emerald-700">0.005–0.01（最強）</td></tr>
+                <tr class="tbl-row hover:bg-slate-50"><td class="px-4 py-2 font-bold text-[#115e59]">Albumin</td><td class="px-4 py-2 font-mono">0.1</td></tr>
+                <tr class="tbl-row hover:bg-slate-50"><td class="px-4 py-2 font-bold text-[#115e59]">Acacia</td><td class="px-4 py-2 font-mono">0.1–0.2</td></tr>
+                <tr class="tbl-row hover:bg-slate-50"><td class="px-4 py-2 font-bold text-[#115e59]">Sodium oleate</td><td class="px-4 py-2 font-mono">1–5</td></tr>
+                <tr class="tbl-row hover:bg-slate-50"><td class="px-4 py-2 font-bold text-[#115e59]">Tragacanth</td><td class="px-4 py-2 font-mono">2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- (f) 懸液劑「凝絮 vs 去凝絮」比較與 Stoke's 方程式 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="suspension">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(f) 懸液劑：凝絮 vs 去凝絮 與 Stoke's 方程式</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">懸液劑與凝絮</span>
+        </div>
+        <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-slate-100">
+          <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+            <h3 class="font-bold text-[#115e59] mb-2">✅ 凝絮 (Flocculated) 懸液劑</h3>
+            <ul class="text-sm space-y-1 text-slate-700 list-disc list-inside">
+              <li>弱鍵結形成疏鬆網格（Floc / Floccule）</li>
+              <li><strong>沈降快速</strong></li>
+              <li><strong>不形成硬塊</strong>（不結餅 caking）</li>
+              <li><strong>容易再懸浮</strong></li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200">
+            <h3 class="font-bold text-rose-900 mb-2">⚠️ 去凝絮 (Deflocculated) 懸液劑</h3>
+            <ul class="text-sm space-y-1 text-slate-700 list-disc list-inside">
+              <li>粒子彼此排斥，單獨沉降</li>
+              <li><strong>沈降較慢</strong></li>
+              <li>最後在底部形成緊密<strong>硬塊（結餅 caking）</strong></li>
+              <li><strong>很難再懸浮</strong></li>
+            </ul>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 w-48 font-bold text-[#115e59]">核心公式</td>
+                <td class="px-5 py-3 space-y-1">
+                  <div>• <strong>Stoke's 方程式：</strong><code>dx/dt = d²(ρi − ρe)g / (18η)</code>（粒子直徑減 10 倍，沉降速率減 100 倍；1 poise = 100 cp）</div>
+                  <div>• <strong>表面自由能：</strong><code>ΔG = γSL × ΔA</code></div>
+                  <div>• <strong>沈降體積：</strong><code>F = Vu / V0</code>（正常小於 1）｜<strong>凝絮度：</strong><code>β = F / F∞ = Vu / V∞</code></div>
+                </td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">常用助懸劑</td>
+                <td class="px-5 py-3"><code>carboxymethylcellulose (CMC)</code>、<code>methylcellulose (MC)</code>、<code>microcrystalline cellulose (MCC)</code>、<code>polyvinylpyrrolidone (PVP)</code>、<code>xanthan gum</code>（黃原膠，陰離子雜多醣）、<code>bentonite</code>（皂土）。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">電解質凝絮經典範例</td>
+                <td class="px-5 py-3">
+                  • <strong>次硝酸鉍 (bismuth subnitrate)</strong>：水中帶正電，加入 <strong>KH₂PO₄</strong>（monobasic potassium phosphate）使正 zeta 電位降至接近零，形成不結塊凝絮區（沉降體積大）；過量則轉為負電再度結塊。<br />
+                  • <strong>Sulfamerazine</strong>：水中帶負電，加入 <strong>AlCl₃</strong>（三價鋁離子）吸附使 zeta 電位降至零後轉正。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (g) 乳劑三大理論與典型乳化劑表 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="emulsion hlb">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(g) 乳劑三大理論與典型乳化劑表</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">乳劑與理論</span>
+        </div>
+        <div class="p-4 bg-slate-50/70 border-b border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="bg-white p-3 rounded-xl border border-slate-200">
+            <strong class="text-[#115e59]">1. 表面張力理論</strong><br />
+            降低油水界面張力，減少液體排斥力與內聚力，利於分裂成小液滴。
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-slate-200">
+            <strong class="text-[#115e59]">2. 定向-楔理論</strong><br />
+            Oriented-wedge theory：肥皂非極性端較小 → <strong>o/w</strong>；極性端較小 → <strong>w/o</strong>。
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-slate-200">
+            <strong class="text-[#115e59]">3. 塑性 / 界面膜理論</strong><br />
+            Interfacial film theory：乳化劑在界面形成薄膜包圍液滴，阻止液滴合併。
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-2.5">典型乳化劑</th>
+                <th class="px-4 py-2.5">分類</th>
+                <th class="px-4 py-2.5">形成乳劑 / HLB</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50"><td class="px-4 py-2 font-bold text-[#115e59]">Triethanolamine oleate</td><td class="px-4 py-2">陰離子界面活性劑</td><td class="px-4 py-2">o/w（HLB = 12）</td></tr>
+              <tr class="tbl-row hover:bg-slate-50"><td class="px-4 py-2 font-bold text-[#115e59]">N-cetyl N-ethyl morpholinium ethosulfate (Atlas G-263)</td><td class="px-4 py-2">陽離子界面活性劑</td><td class="px-4 py-2">o/w（HLB = 25）</td></tr>
+              <tr class="tbl-row hover:bg-slate-50"><td class="px-4 py-2 font-bold text-[#115e59]">Sorbitan monooleate (Span 80)</td><td class="px-4 py-2">非離子界面活性劑</td><td class="px-4 py-2"><strong>w/o（HLB = 4.3）</strong></td></tr>
+              <tr class="tbl-row hover:bg-slate-50"><td class="px-4 py-2 font-bold text-[#115e59]">Polyoxyethylene sorbitan monooleate (Tween 80)</td><td class="px-4 py-2">非離子界面活性劑</td><td class="px-4 py-2"><strong>o/w（HLB = 15）</strong></td></tr>
+              <tr class="tbl-row hover:bg-slate-50"><td class="px-4 py-2 font-bold text-[#115e59]">Acacia / Gelatin</td><td class="px-4 py-2">親水膠體（多分子膜）</td><td class="px-4 py-2">o/w</td></tr>
+              <tr class="tbl-row hover:bg-slate-50"><td class="px-4 py-2 font-bold text-[#115e59]">Bentonite / Veegum</td><td class="px-4 py-2">固體微粒（Pickering）</td><td class="px-4 py-2">o/w（Bentonite 亦可 w/o）</td></tr>
+              <tr class="tbl-row hover:bg-slate-50"><td class="px-4 py-2 font-bold text-[#115e59]">Carbon black</td><td class="px-4 py-2">固體微粒</td><td class="px-4 py-2">w/o</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (h) 界面活性劑 pH 範圍、HLB 活性表與乳劑安定性/防腐 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="hlb surfactant emulsion">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(h) 界面活性劑 pH 範圍、HLB 活性表與乳劑安定性/防腐</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">HLB與計算</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+          <div class="p-5 space-y-3">
+            <h3 class="font-bold text-[#115e59] text-sm">HLB 活性對照表（Hydrophilic-Lipophilic Balance）</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-[#f4f7f8] border border-slate-200 flex justify-between"><span>消泡劑</span><strong class="text-[#115e59]">1–3</strong></div>
+              <div class="p-2.5 rounded-lg bg-[#f4f7f8] border border-slate-200 flex justify-between"><span>w/o 乳化劑</span><strong class="text-[#115e59]">3–6</strong></div>
+              <div class="p-2.5 rounded-lg bg-[#f4f7f8] border border-slate-200 flex justify-between"><span>潤濕劑</span><strong class="text-[#115e59]">7–9</strong></div>
+              <div class="p-2.5 rounded-lg bg-[#f4f7f8] border border-slate-200 flex justify-between"><span>o/w 乳化劑</span><strong class="text-[#115e59]">8–18</strong></div>
+              <div class="p-2.5 rounded-lg bg-[#f4f7f8] border border-slate-200 flex justify-between"><span>清潔劑</span><strong class="text-[#115e59]">13–16</strong></div>
+              <div class="p-2.5 rounded-lg bg-[#f4f7f8] border border-slate-200 flex justify-between"><span>助溶劑</span><strong class="text-[#115e59]">15–20</strong></div>
+            </div>
+            <p class="text-xs text-slate-600 pt-1">
+              <strong>混合比例公式：</strong><code>%高HLB = (RHLB − HLB低) / (HLB高 − HLB低)</code>
+            </p>
+          </div>
+          <div class="p-5 space-y-3 text-sm">
+            <div>
+              <h3 class="font-bold text-[#115e59] text-sm mb-1">界面活性劑 pH 適用範圍</h3>
+              <p class="text-slate-700 text-xs sm:text-sm">• 非離子：<strong>pH 3–10</strong>｜陽離子：<strong>pH 3–7</strong>｜陰離子：<strong>pH &gt; 8</strong></p>
+            </div>
+            <div>
+              <h3 class="font-bold text-[#115e59] text-sm mb-1">眼用防腐劑 Benzalkonium chloride</h3>
+              <p class="text-slate-700 text-xs sm:text-sm">• 常用濃度 <strong>0.01% w/v</strong>（上限 0.02% w/v），超過 1/3 搭配 disodium edetate 0.1% w/v。</p>
+            </div>
+            <div>
+              <h3 class="font-bold text-[#115e59] text-sm mb-1">乳劑防腐、安定性測試與物理不安定</h3>
+              <p class="text-slate-700 text-xs sm:text-sm">
+                • 防腐：<strong>methylparaben + propylparaben</strong>；口服 o/w 加乙醇 <strong>12–15%</strong>。<br />
+                • 安定性測試：<strong>5, 40, 50°C</strong> 測試至少 <strong>3 個月</strong>。<br />
+                • <strong>乳析 (creaming)＝可逆</strong>；<strong>合併 (coalescence) / 分裂 (breaking)＝不可逆</strong>。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 2：翻牌字卡 ==================== -->
+    <section id="tab-flashcards" class="hidden space-y-6 animate-fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterFc('all')" data-fc="all" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0f766e] text-white transition">全部</button>
+          <button onclick="filterFc('分散系統分類')" data-fc="分散系統分類" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">分散系統分類</button>
+          <button onclick="filterFc('膠體與金數')" data-fc="膠體與金數" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">膠體與金數</button>
+          <button onclick="filterFc('表面活性劑與CMC')" data-fc="表面活性劑與CMC" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">表面活性劑與CMC</button>
+          <button onclick="filterFc('懸液劑與凝絮')" data-fc="懸液劑與凝絮" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">懸液劑與凝絮</button>
+          <button onclick="filterFc('乳劑與HLB')" data-fc="乳劑與HLB" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">乳劑與HLB</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-medium">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" id="fc-unlearned-only" onchange="applyFcFilters()" class="w-4 h-4 accent-[#0f766e] rounded" />
+            <span class="text-slate-700">僅看未熟記</span>
+          </label>
+          <span class="text-emerald-700">已熟記：<strong id="fc-known-count">0</strong></span>
+          <span class="text-amber-700">待加強：<strong id="fc-review-count">0</strong></span>
+        </div>
+      </div>
+
+      <!-- 進度條 -->
+      <div class="max-w-2xl mx-auto">
+        <div class="flex justify-between text-xs text-slate-500 mb-1.5 font-medium">
+          <span id="fc-progress-text">第 1 / 24 張</span>
+          <span id="fc-cat-badge" class="text-[#0f766e] font-semibold">分散系統分類</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+          <div id="fc-progress-bar" class="bg-[#0f766e] h-full transition-all duration-300" style="width: 4%"></div>
+        </div>
+      </div>
+
+      <!-- 3D 翻牌本體 -->
+      <div class="max-w-2xl mx-auto perspective h-72 sm:h-80 cursor-pointer select-none" onclick="flipCard()">
+        <div id="fc-inner" class="card-inner">
+          <div class="card-face bg-white border-2 border-[#0f766e]/25 rounded-3xl shadow-md p-6 sm:p-8 flex flex-col items-center justify-center text-center hover:border-[#0f766e] transition">
+            <span id="fc-status-badge" class="absolute top-4 right-5 text-xs font-bold px-2.5 py-0.5 rounded-full hidden"></span>
+            <span class="text-xs font-bold tracking-widest text-[#0f766e] uppercase mb-3">點擊或按空白鍵翻面</span>
+            <h3 id="fc-front" class="text-2xl sm:text-3xl font-extrabold text-[#115e59] leading-snug"></h3>
+          </div>
+          <div class="card-face card-back bg-gradient-to-br from-[#115e59] to-[#0f766e] text-white rounded-3xl shadow-lg p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+            <span class="text-xs font-bold tracking-widest text-[#99f6e4] uppercase mb-2">考點答案與公式</span>
+            <p id="fc-back" class="text-base sm:text-lg font-medium leading-relaxed text-white"></p>
+            <p id="fc-en" class="mt-4 text-xs sm:text-sm text-[#f0fdfa] font-mono bg-white/15 px-3 py-1 rounded-full"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 操作按鈕 -->
+      <div class="max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-3">
+        <button onclick="prevCard()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 shadow-sm transition">
+          ← 上一張
+        </button>
+        <button onclick="markCard('review')" class="px-4 py-2.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 font-semibold text-sm hover:bg-amber-200 transition">
+          🔖 待加強
+        </button>
+        <button onclick="markCard('known')" class="px-4 py-2.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 font-semibold text-sm hover:bg-emerald-200 transition">
+          ✅ 已熟記
+        </button>
+        <button onclick="nextCard()" class="px-4 py-2.5 rounded-xl bg-[#0f766e] text-white font-semibold text-sm hover:bg-[#115e59] shadow-sm transition">
+          下一張 →
+        </button>
+        <button onclick="shuffleCards()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-white font-semibold text-sm hover:bg-slate-900 shadow-sm transition">
+          🔀 洗牌
+        </button>
+      </div>
+      <p class="text-center text-xs text-slate-400">小技巧：支援鍵盤 ← / → 切換字卡，空白鍵 (Space) 翻牌</p>
+    </section>
+
+    <!-- ==================== 分頁 3：隨機小測驗 ==================== -->
+    <section id="tab-quiz" class="hidden max-w-3xl mx-auto space-y-6 animate-fade-in">
+      <!-- 開始畫面 -->
+      <div id="quiz-start" class="bg-white rounded-3xl border border-slate-200 p-8 text-center shadow-sm">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#f0fdfa] text-[#0f766e] flex items-center justify-center text-3xl border border-teal-100">
+          ✍️
+        </div>
+        <h2 class="text-2xl font-bold text-[#115e59]">分散系統 隨機小測驗</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-md mx-auto">
+          完整收錄簡報中 18 題精選測驗題與藥師國考歷屆試題（含計算題），每次皆隨機打亂題目與選項。
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <button onclick="startQuiz(5)" class="px-6 py-2.5 rounded-xl bg-[#f0fdfa] text-[#115e59] border border-[#0f766e]/30 font-bold text-sm hover:bg-[#ccfbf1] transition">
+            快速抽 5 題
+          </button>
+          <button onclick="startQuiz(10)" class="px-6 py-2.5 rounded-xl bg-[#0f766e] text-white font-bold text-sm hover:bg-[#115e59] shadow transition">
+            標準抽 10 題
+          </button>
+          <button onclick="startQuiz(18)" class="px-6 py-2.5 rounded-xl bg-[#115e59] text-white font-bold text-sm hover:bg-[#134e4a] shadow transition">
+            挑戰全部 18 題
+          </button>
+        </div>
+      </div>
+
+      <!-- 測驗進行中 -->
+      <div id="quiz-active" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 px-5 py-3 flex items-center justify-between shadow-sm">
+          <span id="quiz-progress" class="text-sm font-bold text-[#115e59]">第 1 / 10 題</span>
+          <span id="quiz-score-live" class="text-sm font-semibold text-emerald-700">目前答對：0 題</span>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+          <div class="flex items-start gap-2.5">
+            <span id="quiz-tag" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-[#f0fdfa] text-[#0f766e] border border-teal-100 mt-0.5">考點</span>
+            <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h3>
+          </div>
+
+          <div id="quiz-options" class="grid grid-cols-1 gap-3"></div>
+
+          <div id="quiz-feedback" class="hidden rounded-2xl p-4 text-sm border"></div>
+
+          <div class="flex justify-end pt-2">
+            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-[#0f766e] text-white font-bold text-sm hover:bg-[#115e59] transition">
+              下一題 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 測驗結果 -->
+      <div id="quiz-result" class="hidden bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="text-center">
+          <div class="text-xs font-bold text-[#0f766e] uppercase tracking-wider">測驗結果</div>
+          <div id="quiz-final-score" class="text-5xl font-extrabold text-[#115e59] my-2">90 分</div>
+          <p id="quiz-final-summary" class="text-sm text-slate-600"></p>
+          <div class="mt-5 flex flex-wrap justify-center gap-3">
+            <button id="btn-retry-wrong" onclick="retryWrong()" class="hidden px-6 py-2.5 rounded-xl bg-amber-500 text-white font-bold text-sm hover:bg-amber-600 shadow transition">
+              🔁 重測錯題
+            </button>
+            <button onclick="resetToQuizStart()" class="px-6 py-2.5 rounded-xl bg-[#0f766e] text-white font-bold text-sm hover:bg-[#115e59] shadow transition">
+              🔄 重新測驗
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-wrong-section" class="border-t border-slate-200 pt-5 space-y-3">
+          <h3 class="font-bold text-rose-800 text-base">錯題回顧</h3>
+          <div id="quiz-wrong-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    內容嚴格擷取自高雄醫學大學藥學系 鄭雍怡老師《藥用物理化學_分散系統.pdf》
+  </footer>
+
+  <script>
+    // ================= 頁籤切換 =================
+    let currentTab = 'tables';
+    function switchTab(tab) {
+      currentTab = tab;
+      ['tables', 'flashcards', 'quiz'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          btn.className = 'px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 bg-[#0f766e] text-white shadow';
+        } else {
+          btn.className = 'px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 text-teal-100 hover:text-white hover:bg-white/10';
+        }
+      });
+    }
+
+    // ================= 分頁 1：分類對照表篩選與搜尋 =================
+    let activeTableCat = 'all';
+    function setTableFilter(cat) {
+      activeTableCat = cat;
+      document.querySelectorAll('.tbl-chip').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0f766e] text-white transition';
+        } else {
+          btn.className = 'tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        }
+      });
+      filterTables();
+    }
+
+    function filterTables() {
+      const q = document.getElementById('table-search').value.trim().toLowerCase();
+      document.querySelectorAll('.tbl-card').forEach(card => {
+        const cats = card.dataset.cats.split(' ');
+        const catOk = activeTableCat === 'all' || cats.includes(activeTableCat);
+        if (!catOk) {
+          card.classList.add('hidden');
+          return;
+        }
+        if (!q) {
+          card.classList.remove('hidden');
+          card.querySelectorAll('.tbl-row').forEach(r => r.classList.remove('hidden'));
+          return;
+        }
+        let hitAny = false;
+        card.querySelectorAll('.tbl-row').forEach(r => {
+          const hit = r.innerText.toLowerCase().includes(q);
+          r.classList.toggle('hidden', !hit);
+          if (hit) hitAny = true;
+        });
+        card.classList.toggle('hidden', !hitAny);
+      });
+    }
+
+    // ================= 分頁 2：24 張翻牌字卡 =================
+    const allFlashcards = [
+      { cat: '分散系統分類', front: '分子的分散：大小與穿透性', back: '< 1 nm，均相。可通過超濾器與半透膜，擴散快速（例：氧分子、離子、葡萄糖）。', en: 'Molecular dispersions' },
+      { cat: '分散系統分類', front: '膠體分散：大小與穿透性', back: '1 nm–0.5 μm (500 nm)，異相。電顯/超顯微鏡可見；通過濾紙但不通過半透膜；擴散極慢。', en: 'Colloidal dispersions' },
+      { cat: '分散系統分類', front: '粗分散代表臨床藥品', back: 'Ibuprofen Oral Suspension、Propofol Injectable Emulsion 1%、Intralipid 20% (TPN)、RESTASIS (cyclosporine 0.05%)。', en: 'Coarse dispersions > 0.5 μm' },
+      { cat: '分散系統分類', front: '固體分散於液體 vs 液體分散於氣體', back: '固-液：溶膠/凝膠（果凍、油漆）；液-氣：液態氣霧劑（雲、霧、霧氣）。氣體在氣體中僅形成溶液。', en: 'Colloid types' },
+      { cat: '膠體與金數', front: '親液膠體 (Lyophilic)', back: '對分散媒具親和力、能媒合/水合、自發分散，黏度大增。高濃度電解質會因去媒合造成鹽析。', en: 'acacia, gelatin, albumin' },
+      { cat: '膠體與金數', front: '厭液膠體 (Lyophobic)', back: '無機粒子（金、銀、硫），不能自發分散，須用分散法（膠體磨）或凝結法製備；少量電解質即凝聚。', en: 'colloid mills' },
+      { cat: '膠體與金數', front: '金數 (Gold number) 定義', back: '在 10 mL 紅色金溶膠加 1 mL 10% NaCl，防止變藍/紫色所需保護性膠體之最小乾燥重量 (mg)。', en: '數值越小，保護力越強' },
+      { cat: '膠體與金數', front: '金數最小（保護力最強）者', back: 'Gelatin (0.005–0.01 mg) < Albumin (0.1) < Acacia (0.1–0.2) < Sodium oleate (1–5) < Tragacanth (2)。', en: 'Protective colloids' },
+      { cat: '膠體與金數', front: '霧 vs 霾 的差異', back: '霧：細微密集小水滴；霾：極細微塵埃與鹽類粒子（氣膠散射光線所致）。', en: 'Aerosol' },
+      { cat: '表面活性劑與CMC', front: '結合膠體四大分類', back: '陰離子 SLS、陽離子 CTAB、非離子 Polyoxyethylene lauryl ether、兩性離子 sulfonate。', en: 'Association colloids' },
+      { cat: '表面活性劑與CMC', front: '臨界微膠粒濃度 (CMC)', back: '微膠粒 (micelles) 形成時的單體濃度；超過 CMC 後，低溶解度物質之「溶解度」增加最快。', en: 'Critical micelle concentration' },
+      { cat: '表面活性劑與CMC', front: '界面活性劑 pH 適用範圍', back: '非離子：pH 3–10；陽離子：pH 3–7；陰離子：pH > 8。', en: 'pH stability' },
+      { cat: '表面活性劑與CMC', front: '眼用防腐劑 Benzalkonium chloride', back: '常用濃度 0.01% w/v（上限 0.02% w/v）；超過 1/3 搭配 disodium edetate 0.1% w/v。', en: 'BAK preservative' },
+      { cat: '懸液劑與凝絮', front: '凝絮 vs 去凝絮懸液劑', back: '凝絮：沉降快、不結硬塊、易再懸浮。去凝絮：沉降慢、底部結硬塊 (caking)、難再懸浮。', en: 'Flocculated vs Deflocculated' },
+      { cat: '懸液劑與凝絮', front: 'Stoke\'s 方程式', back: 'dx/dt = d²(ρi − ρe)g / (18η)。粒徑減 10 倍，沉降速率減 100 倍。', en: '1 poise = 100 cp' },
+      { cat: '懸液劑與凝絮', front: '沈降體積 (F) 與凝絮度 (β)', back: 'F = Vu / V0（正常小於 1）；β = F / F∞ = Vu / V∞。', en: 'Sedimentation volume & β' },
+      { cat: '懸液劑與凝絮', front: '次硝酸鉍加 KH₂PO₄ 機制', back: '次硝酸鉍帶正電，加 KH₂PO₄ 使正 zeta 電位降至接近零 → 不結塊凝絮區；過量轉負電又結塊。', en: 'bismuth subnitrate + KH2PO4' },
+      { cat: '懸液劑與凝絮', front: '常用助懸劑 (Suspending agents)', back: 'CMC、MC、MCC、PVP、xanthan gum（黃原膠，陰離子雜多醣）、bentonite（皂土）。', en: 'Suspending agents' },
+      { cat: '乳劑與HLB', front: '乳劑三大理論', back: '1. 表面張力理論；2. 定向-楔理論 (Oriented-wedge)；3. 塑性/界面膜理論 (Interfacial film)。', en: 'Emulsion theories' },
+      { cat: '乳劑與HLB', front: '乳析 vs 合併', back: '乳析 (creaming)：液滴凝集上浮/下沉，可逆。合併 (coalescence) / 分裂 (breaking)：液滴融合分層，不可逆。', en: 'Physical instability' },
+      { cat: '乳劑與HLB', front: 'HLB 活性範圍速記', back: '消泡 1–3｜w/o 3–6｜潤濕 7–9｜o/w 8–18｜清潔 13–16｜助溶 15–20。', en: 'HLB scale' },
+      { cat: '乳劑與HLB', front: '代表性 Span 與 Tween 的 HLB', back: 'Span 80 (w/o)：4.3｜Tween 80 (o/w)：15.0｜Tween 20：16.7｜SLS：40.0。', en: 'Emulsifiers' },
+      { cat: '乳劑與HLB', front: '乳劑防腐與安定性測試', back: '防腐：methylparaben + propylparaben；口服 o/w 加乙醇 12–15%。測試溫度：5, 40, 50°C 至少 3 個月。', en: 'Emulsion preservation' },
+      { cat: '乳劑與HLB', front: 'Pickering 固體微粒乳化劑', back: 'Bentonite、Veegum 形成 o/w（Bentonite 亦可 w/o）；Carbon black 形成 w/o。', en: 'Solid particle emulsifiers' }
+    ];
+
+    let fcCat = 'all';
+    let fcDeck = [...allFlashcards];
+    let fcIdx = 0;
+    const fcStatus = {};
+
+    function filterFc(cat) {
+      fcCat = cat;
+      document.querySelectorAll('.fc-chip').forEach(btn => {
+        if (btn.dataset.fc === cat) {
+          btn.className = 'fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0f766e] text-white transition';
+        } else {
+          btn.className = 'fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        }
+      });
+      applyFcFilters();
+    }
+
+    function applyFcFilters() {
+      const unlearnedOnly = document.getElementById('fc-unlearned-only').checked;
+      fcDeck = allFlashcards.filter(c => {
+        const catOk = fcCat === 'all' || c.cat === fcCat;
+        const stOk = !unlearnedOnly || fcStatus[c.front] !== 'known';
+        return catOk && stOk;
+      });
+      fcIdx = 0;
+      renderCard();
+    }
+
+    function renderCard() {
+      document.getElementById('fc-inner').classList.remove('is-flipped');
+      const vals = Object.values(fcStatus);
+      document.getElementById('fc-known-count').textContent = vals.filter(v => v === 'known').length;
+      document.getElementById('fc-review-count').textContent = vals.filter(v => v === 'review').length;
+
+      if (fcDeck.length === 0) {
+        document.getElementById('fc-front').textContent = '目前篩選條件下沒有字卡！';
+        document.getElementById('fc-back').textContent = '太棒了，這個類別的字卡都已熟記。';
+        document.getElementById('fc-en').textContent = 'Done';
+        document.getElementById('fc-progress-text').textContent = '第 0 / 0 張';
+        document.getElementById('fc-progress-bar').style.width = '0%';
+        document.getElementById('fc-status-badge').className = 'hidden';
+        return;
+      }
+
+      const card = fcDeck[fcIdx];
+      setTimeout(() => {
+        document.getElementById('fc-front').textContent = card.front;
+        document.getElementById('fc-back').textContent = card.back;
+        document.getElementById('fc-en').textContent = card.en;
+        document.getElementById('fc-cat-badge').textContent = card.cat;
+        document.getElementById('fc-progress-text').textContent = `第 ${fcIdx + 1} / ${fcDeck.length} 張`;
+        document.getElementById('fc-progress-bar').style.width = `${((fcIdx + 1) / fcDeck.length) * 100}%`;
+
+        const badge = document.getElementById('fc-status-badge');
+        const st = fcStatus[card.front];
+        if (st === 'known') {
+          badge.textContent = '已熟記';
+          badge.className = 'absolute top-4 right-5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        } else if (st === 'review') {
+          badge.textContent = '待加強';
+          badge.className = 'absolute top-4 right-5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        } else {
+          badge.className = 'hidden';
+        }
+      }, 100);
+    }
+
+    function flipCard() {
+      if (fcDeck.length === 0) return;
+      document.getElementById('fc-inner').classList.toggle('is-flipped');
+    }
+
+    function nextCard() {
+      if (fcDeck.length === 0) return;
+      fcIdx = (fcIdx + 1) % fcDeck.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      if (fcDeck.length === 0) return;
+      fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length;
+      renderCard();
+    }
+
+    function markCard(st) {
+      if (fcDeck.length === 0) return;
+      fcStatus[fcDeck[fcIdx].front] = st;
+      if (document.getElementById('fc-unlearned-only').checked && st === 'known') {
+        applyFcFilters();
+      } else {
+        renderCard();
+      }
+    }
+
+    function shuffleCards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIdx = 0;
+      renderCard();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (currentTab !== 'flashcards') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === 'ArrowRight') {
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        prevCard();
+      }
+    });
+
+    renderCard();
+
+    // ================= 分頁 3：18 題隨機小測驗 =================
+    const quizBank = [
+      { tag: '次硝酸鉍', q: 'Bismuth subnitrate 懸液劑加入越多 monobasic potassium phosphate (KH₂PO₄) 時，下列敘述何者錯誤？', opts: ['粒子之 apparent zeta potential 負值愈大者，沉澱較少傾向於不結塊', '若不添加 KH₂PO₄ 時，該懸液劑易沉澱且結塊', '粒子之 apparent zeta potential 正值愈大者，沉澱較少傾向於結塊', '粒子之 apparent zeta potential 為零時，沉澱較多但不結塊'], ans: 0, exp: '負電值過大時粒子再度排斥形成去凝絮狀態，會傾向「結塊」。' },
+      { tag: '108-1 凝絮度', q: '有 80 mL 的懸液劑，凝絮沉降物的沉降體積 F 為 0.625，若凝絮度 β 是 5，則解凝絮沉降物的沉降體積 F∞ 為多少？', opts: ['0.125', '1.25', '5', '50'], ans: 0, exp: '公式 β = F / F∞ → 5 = 0.625 / F∞ → F∞ = 0.125。' },
+      { tag: '105-1 懸液劑', q: '有關製備口服懸液劑之方法，下列何者不正確？', opts: ['增加粒子密度', '適當降低質粒粒徑', '可以添加懸浮劑 (suspending agent)', '可以添加凝絮劑 (flocculating agent)'], ans: 0, exp: '依 Stoke\'s 方程式，增加粒子密度 (ρi) 會使沉降速率變快，不利穩定。' },
+      { tag: '沈降速率', q: '製備懸浮液當顆粒與溶媒密度差增加 3 倍時，沉降速率增加多少倍？', opts: ['3 倍', '9 倍', '1 倍', '0.09 倍'], ans: 0, exp: 'dx/dt = d²(ρi − ρe)g / (18η)，與密度差成一次正比，故增加 3 倍。' },
+      { tag: '金數定義', q: '所謂金數 (gold number) 是指防止加入甲 cm³ 之乙% NaCl 而使丙 cm³ 的紅色金膠變為藍色，所需乾燥聚合物之最小重量單位為丁，則下列何者正確？', opts: ['乙是 10（1 mL 之 10% NaCl 加入 10 mL 金溶膠，單位 mg）', '甲是 10', '丙是 1', '丁是 g'], ans: 0, exp: '金數：10 mL 金溶膠 + 1 mL 10% NaCl，防止由紅變藍/紫所需乾燥聚合物最小重量 (mg)。' },
+      { tag: '金數概念', q: '下列有關金數 (gold number) 之敘述，何者正確？', opts: ['添加一物質防止金膠變成藍色', '添加一物質防止金膠變成紅色', '添加一相反電荷離子防止金膠變成黑色', '添加一相反電荷離子防止金膠變成黃色'], ans: 0, exp: '金溶膠原本為紅色，加鹽凝聚後變藍/紫色。' },
+      { tag: '比表面積', q: '將邊長 1 cm (10⁻² m) 的正立方體切割成邊長 0.1 μm (10⁻⁷ m) 相同大小的正立方體，下列敘述何者正確？', opts: ['切割後的粒徑大小屬於膠體', '比表面積是 6,000 cm⁻¹', '可切割成 10⁹ 個小正立方體', '比表面積變為原來的 10,000 倍'], ans: 0, exp: '0.1 μm = 100 nm，位於膠體範圍 (1–500 nm)；比表面積增為 10⁵ 倍、數量為 10¹⁵ 個。' },
+      { tag: 'CMC', q: '隨著界面活性劑在水中濃度增加，到達臨界微膠粒濃度 (CMC) 以後，下列何者增加最快？', opts: ['在水中低溶解度物質之溶解度', '表面張力', '滲透壓', '界面張力'], ans: 0, exp: '超過 CMC 後微膠粒大量形成，可增溶疏水性物質，故其溶解度大幅上升。' },
+      { tag: '分散外觀', q: '下列分散系統何者在肉眼下較有可能呈現澄清狀？', opts: ['微膠粒水溶液', 'O/W 乳劑', 'W/O 乳劑', '去凝絮化懸液'], ans: 0, exp: '微膠粒粒徑遠小於可見光波長，外觀最可能呈澄清狀。' },
+      { tag: '吸收促進', q: '疏水性藥品使用界面活性劑增加其口服吸收，其作為吸收促進劑之主要機轉為何？', opts: ['增加溶解度', '降低穿透阻力', '產生電位差', '具載體作用'], ans: 0, exp: '藉由微胞增溶作用增加疏水性藥品溶解度，提升口服生體可利用率。' },
+      { tag: 'HLB 混合', q: '兩種界面活性劑甲 (HLB=6) 與乙 (HLB=12) 以重量比 3:1 混合，其混合後之功能為何？', opts: ['濕潤劑 (HLB = 7.5)', 'O/W 乳化劑', 'W/O 乳化劑', '清潔劑'], ans: 0, exp: '6×0.75 + 12×0.25 = 7.5，落於潤濕劑範圍 (HLB 7–9)。' },
+      { tag: 'HLB 比較', q: '有關界面活性劑 HLB 值大小之比較，下列何者正確？', opts: ['Tween 20 > Span 80', 'Span 60 > Span 20', 'Tween 80 > Tween 40', 'Span 20 > Tween 80'], ans: 0, exp: 'Tween 20 (HLB=16.7) > Span 80 (HLB=4.3)。' },
+      { tag: 'HLB 定義', q: '有關 HLB 值之敘述，下列何者正確？', opts: ['HLB = 4–6 適合作為 w/o 乳劑之乳化劑', '其值越大代表親脂性越大', 'HLB = 25 適合作為潤濕劑', 'HLB = 18 適合作為抗發泡劑'], ans: 0, exp: 'HLB 3–6 為 w/o 乳化劑；值越大親水性越高。' },
+      { tag: '乳劑特性', q: '有關乳劑分散系統之敘述，下列何者正確？', opts: ['其分散相須藉由外力分散', '外觀透明', '為單相系統', '分散相有飽和點'], ans: 0, exp: '乳劑為熱力學不安定之兩相系統，須藉由外力分散並以乳化劑安定。' },
+      { tag: 'o/w 乳劑', q: '有關 o/w 型穩定乳劑之敘述，下列何者最適當？', opts: ['水為連續相', '外觀透明', '屬單相系統', '油滴呈橢圓形'], ans: 0, exp: 'o/w (oil-in-water) 中油為內相/分散相，水為外相/連續相。' },
+      { tag: '凝絮方法', q: '以下何種方法無助於懸液劑分散相之 flocculation（凝絮）？', opts: ['降低顆粒大小', '調整製劑 pH 值', '加入電解質', '加入非離子性界面活性劑'], ans: 0, exp: '降低顆粒大小反而容易在沉降後形成緊密硬餅 (caking)，無助於凝絮。' },
+      { tag: '乳劑不安定', q: '關於乳劑之物理不安定性「乳析 (creaming)」與「合併 (coalescence)」，下列敘述何者正確？', opts: ['乳析為可逆，合併為不可逆', '兩者皆為可逆', '乳析為不可逆，合併為可逆', '兩者皆為不可逆'], ans: 0, exp: '乳析振搖即可再分散（可逆）；合併/分裂破壞保護膜，無法靠攪拌復原（不可逆）。' },
+      { tag: '眼用防腐劑', q: '常用眼用防腐劑 Benzalkonium chloride 之一般使用濃度與上限分別為何？', opts: ['0.01% w/v，上限 0.02% w/v', '0.1% w/v，上限 0.2% w/v', '1% w/v，上限 2% w/v', '0.001% w/v，上限 0.005% w/v'], ans: 0, exp: 'Benzalkonium chloride 常用於眼藥水之濃度為 0.01% w/v，上限為 0.02% w/v。' }
+    ];
+
+    let curQuiz = [], qIdx = 0, qScore = 0, qWrong = [];
+
+    function resetToQuizStart() {
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-start').classList.remove('hidden');
+    }
+
+    function startQuiz(count) {
+      curQuiz = [...quizBank].sort(() => Math.random() - 0.5).slice(0, count);
+      qIdx = 0; qScore = 0; qWrong = [];
+      document.getElementById('quiz-start').classList.add('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+      renderQuizQ();
+    }
+
+    function retryWrong() {
+      if (qWrong.length === 0) return;
+      curQuiz = qWrong.map(w => w.item).sort(() => Math.random() - 0.5);
+      qIdx = 0; qScore = 0; qWrong = [];
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+      renderQuizQ();
+    }
+
+    function renderQuizQ() {
+      const item = curQuiz[qIdx];
+      document.getElementById('quiz-progress').textContent = `第 ${qIdx + 1} / ${curQuiz.length} 題`;
+      document.getElementById('quiz-score-live').textContent = `目前答對：${qScore} 題`;
+      document.getElementById('quiz-tag').textContent = item.tag;
+      document.getElementById('quiz-question').textContent = item.q;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const indexedOpts = item.opts.map((text, i) => ({ text, isRight: i === item.ans }));
+      indexedOpts.sort(() => Math.random() - 0.5);
+
+      const box = document.getElementById('quiz-options');
+      box.innerHTML = '';
+      indexedOpts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt w-full text-left px-4 py-3.5 rounded-xl border-2 border-slate-200 bg-[#f4f7f8] hover:bg-[#f0fdfa] hover:border-[#0f766e] text-sm sm:text-base font-medium text-slate-800 transition flex items-center gap-3';
+        btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-white border border-slate-300 inline-flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">${String.fromCharCode(65 + i)}</span><span>${opt.text}</span>`;
+        btn.onclick = () => pickOpt(opt, btn, indexedOpts, item);
+        box.appendChild(btn);
+      });
+    }
+
+    function pickOpt(picked, clickedBtn, allIndexed, item) {
+      const btns = document.querySelectorAll('.quiz-opt');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        b.classList.remove('hover:bg-[#f0fdfa]', 'hover:border-[#0f766e]');
+        if (allIndexed[i].isRight) {
+          b.className = 'quiz-opt w-full text-left px-4 py-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm sm:text-base font-bold text-emerald-900 flex items-center gap-3';
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+      const rightText = item.opts[item.ans];
+
+      if (picked.isRight) {
+        qScore++;
+        fb.className = 'rounded-2xl p-4 text-sm border border-emerald-200 bg-emerald-50 text-emerald-900';
+        fb.innerHTML = `<strong>✅ 答對了！</strong> ${item.exp}`;
+      } else {
+        clickedBtn.className = 'quiz-opt w-full text-left px-4 py-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-sm sm:text-base font-bold text-rose-900 flex items-center gap-3';
+        fb.className = 'rounded-2xl p-4 text-sm border border-rose-200 bg-rose-50 text-rose-900';
+        fb.innerHTML = `<strong>❌ 答錯了。</strong> 正確答案：<strong>${rightText}</strong><br />${item.exp}`;
+        qWrong.push({ item, q: item.q, your: picked.text, right: rightText, exp: item.exp });
+      }
+
+      document.getElementById('quiz-score-live').textContent = `目前答對：${qScore} 題`;
+      const nb = document.getElementById('quiz-next-btn');
+      nb.textContent = qIdx === curQuiz.length - 1 ? '查看總分與結果 →' : '下一題 →';
+      nb.classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      if (qIdx < curQuiz.length - 1) {
+        qIdx++;
+        renderQuizQ();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+      const total = curQuiz.length;
+      const pct = Math.round((qScore / total) * 100);
+      document.getElementById('quiz-final-score').textContent = `${pct} 分`;
+      document.getElementById('quiz-final-summary').textContent = `共 ${total} 題，答對 ${qScore} 題（答對率 ${pct}%）。`;
+
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      const sec = document.getElementById('quiz-wrong-section');
+      const list = document.getElementById('quiz-wrong-list');
+      list.innerHTML = '';
+
+      if (qWrong.length === 0) {
+        retryBtn.classList.add('hidden');
+        sec.classList.add('hidden');
+      } else {
+        retryBtn.classList.remove('hidden');
+        sec.classList.remove('hidden');
+        qWrong.forEach((w, i) => {
+          const d = document.createElement('div');
+          d.className = 'p-4 rounded-2xl bg-rose-50/70 border border-rose-200 text-sm space-y-1';
+          d.innerHTML = `
+            <div class="font-bold text-slate-900">${i + 1}. ${w.q}</div>
+            <div class="text-rose-700">你的答案：${w.your}</div>
+            <div class="text-emerald-700 font-semibold">正確答案：${w.right}</div>
+            <div class="text-slate-600 text-xs pt-1">解析：${w.exp}</div>
+          `;
+          list.appendChild(d);
+        });
+      }
+    }
+  </script>
+</body>
+</html>
