@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>藥用物理化學：測微學 (Micromeritics) 互動複習網</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            tealbrand: {
+              primary: '#0f766e',
+              dark: '#115e59',
+              deep: '#134e4a',
+              light: '#f0fdfa',
+              tint: '#ccfbf1',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f4f7f8;
+      color: #1e293b;
+    }
+    /* 3D 翻牌字卡動畫 */
+    .perspective {
+      perspective: 1200px;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transform-style: preserve-3d;
+    }
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- 頂部標題列與分頁導覽 -->
+  <header class="bg-[#115e59] text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-[#99f6e4] text-xs font-semibold tracking-wider uppercase mb-1">
+            <span class="inline-block w-2 h-2 rounded-full bg-[#2dd4bf]"></span>
+            藥用物理化學｜獨立檔案：micromeritics.html
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+            測微學 (Micromeritics) 互動複習網
+          </h1>
+        </div>
+
+        <!-- 三個主分頁切換按鈕 -->
+        <nav class="flex bg-[#0c4541] p-1 rounded-xl border border-white/10 self-start lg:self-auto" role="tablist">
+          <button
+            id="tab-btn-tables"
+            onclick="switchTab('tables')"
+            class="px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 bg-[#0f766e] text-white shadow"
+          >
+            <span>📊</span> 分類對照表
+          </button>
+          <button
+            id="tab-btn-flashcards"
+            onclick="switchTab('flashcards')"
+            class="px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 text-teal-100 hover:text-white hover:bg-white/10"
+          >
+            <span>🃏</span> 翻牌字卡
+          </button>
+          <button
+            id="tab-btn-quiz"
+            onclick="switchTab('quiz')"
+            class="px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 text-teal-100 hover:text-white hover:bg-white/10"
+          >
+            <span>✍️</span> 隨機小測驗
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== 分頁 1：分類對照表 ==================== -->
+    <section id="tab-tables" class="space-y-6 animate-fade-in">
+      <!-- 搜尋與類別篩選列 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+        <div class="relative max-w-xl">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <input
+            id="table-search"
+            type="text"
+            oninput="filterTables()"
+            placeholder="即時搜尋關鍵字（例如：Coulter、BET、氦氣比重計、Carr、安息角、Hatch-Choate...）"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-[#f4f7f8] focus:bg-white focus:border-[#0f766e] focus:ring-2 focus:ring-[#0f766e]/20 outline-none text-sm transition"
+          />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setTableFilter('all')" data-cat="all" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0f766e] text-white transition">全部</button>
+          <button onclick="setTableFilter('diameter')" data-cat="diameter" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">粒徑與平均粒徑定義</button>
+          <button onclick="setTableFilter('method')" data-cat="method" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">粒徑測定方法比較</button>
+          <button onclick="setTableFilter('surface')" data-cat="surface" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">表面積、密度與孔隙率</button>
+          <button onclick="setTableFilter('flow')" data-cat="flow" class="tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">粉體流動性指標</button>
+        </div>
+      </div>
+
+      <!-- (1) 粒徑與平均粒徑定義 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="diameter">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(1) 粒徑與平均粒徑定義</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">粒徑與平均粒徑定義</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-48">名詞 / 代號</th>
+                <th class="px-5 py-3 w-52">公式 / 核心概念</th>
+                <th class="px-5 py-3">說明與國考考點</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">投影直徑<br /><span class="text-xs font-normal text-slate-500">Projected diameter (<code>dp</code>)</span></td>
+                <td class="px-5 py-3 font-mono text-xs">與粒子投影面積相同之圓直徑</td>
+                <td class="px-5 py-3">常用於<strong>光學顯微鏡法</strong>觀察不規則粒子之二維投影。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Stokes 直徑<br /><span class="text-xs font-normal text-slate-500">Stokes diameter (<code>dst</code>)</span></td>
+                <td class="px-5 py-3 font-mono text-xs">d = √[18ηh / ((ρs − ρ0)gt)]</td>
+                <td class="px-5 py-3">與粒子在相同流體中具有相同<strong>沉降速率</strong>的球體直徑，常用於<strong>沉降法 (Andreasen pipette)</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">篩分直徑<br /><span class="text-xs font-normal text-slate-500">Sieve diameter (<code>ds</code>)</span></td>
+                <td class="px-5 py-3 font-mono text-xs">可通過最小方形篩網孔徑</td>
+                <td class="px-5 py-3">由<strong>篩析法 (Sieving)</strong> 測得，代表粒子能順利通過的最小方孔邊長。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">體積表面積徑<br /><span class="text-xs font-normal text-slate-500"><code>dvs</code></span></td>
+                <td class="px-5 py-3 font-mono text-xs">dvs = Σ(nd³) / Σ(nd²)</td>
+                <td class="px-5 py-3">與<strong>比表面積 (Sw)</strong> 直接相關：<code>Sw = 6 / (ρ × dvs)</code>，是製劑溶離與吸附的關鍵粒徑。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">數量平均徑<br /><span class="text-xs font-normal text-slate-500">Length-number mean (<code>dln</code>)</span></td>
+                <td class="px-5 py-3 font-mono text-xs">dln = Σ(nd) / Σn</td>
+                <td class="px-5 py-3">最基本的算術平均粒徑（依粒子數量加權）。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">重量平均徑<br /><span class="text-xs font-normal text-slate-500">Weight-moment mean (<code>dwn</code>)</span></td>
+                <td class="px-5 py-3 font-mono text-xs">dwn = Σ(nd⁴) / Σ(nd³)</td>
+                <td class="px-5 py-3">受大粒子影響最大（d 的四次方），常用於篩析法所得的重量分佈數據。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">常態分佈 vs.<br />對數常態分佈</td>
+                <td class="px-5 py-3 font-mono text-xs">對數常態分佈 (Log-normal)</td>
+                <td class="px-5 py-3">天然粉體粒徑多呈右偏（不對稱），將橫軸取對數 (<code>log d</code>) 後會呈現對稱鐘形的<strong>對數常態分佈</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">幾何標準差 (<code>σg</code>) 與<br />Hatch-Choate 方程式</td>
+                <td class="px-5 py-3 font-mono text-xs">σg = d(84.13%) / d(50%)<br />ln dvs = ln dg + 2.5 ln²σg</td>
+                <td class="px-5 py-3"><strong>Hatch-Choate 方程式</strong>可將<strong>對數常態分佈</strong>的幾何平均徑 (<code>dg</code>) 與幾何標準差 (<code>σg</code>) 直接換算為各種平均粒徑（如 <code>dln</code>、<code>dvs</code>、<code>dwm</code>），無須重新測量。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (2) 粒徑測定方法比較 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="method">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(2) 粒徑測定方法比較</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">粒徑測定方法比較</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-48">測定方法</th>
+                <th class="px-5 py-3 w-36">適用粒徑範圍</th>
+                <th class="px-5 py-3">測定原理與優缺點</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">光學顯微鏡法<br /><span class="text-xs font-normal text-slate-500">Optical microscopy</span></td>
+                <td class="px-5 py-3 font-mono font-semibold text-[#0f766e]">0.2 – 100 μm</td>
+                <td class="px-5 py-3">直接觀察粒子形狀與聚集狀態，測得<strong>投影直徑 (dp)</strong>。缺點：<strong>只能測量二維平面（無法得知厚度）</strong>、耗時且取樣數少。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">篩析法<br /><span class="text-xs font-normal text-slate-500">Sieving</span></td>
+                <td class="px-5 py-3 font-mono font-semibold text-[#0f766e]">45 μm – 1 cm</td>
+                <td class="px-5 py-3">操作簡便快速，<strong>常用於粗粉與顆粒劑</strong>，測得<strong>篩分直徑 (ds)</strong> 與重量分佈。缺點：易受靜電或機械磨損影響。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">沉降法<br /><span class="text-xs font-normal text-slate-500">Sedimentation<br />(Andreasen pipette)</span></td>
+                <td class="px-5 py-3 font-mono font-semibold text-[#0f766e]">1 – 200 μm</td>
+                <td class="px-5 py-3">基於 <strong>Stokes' law</strong>，定時定深取樣秤重，測得 <strong>Stokes 直徑 (dst)</strong> 與重量分佈。須避免粒子過度凝聚。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">電區感應法<br /><span class="text-xs font-normal text-slate-500">Coulter counter</span></td>
+                <td class="px-5 py-3 font-mono font-semibold text-[#0f766e]">0.5 – 1000 μm</td>
+                <td class="px-5 py-3">粒子通過微孔時造成<strong>電阻變化</strong>，與粒子<strong>體積</strong>成正比，再轉換為等效球徑。缺點：須分散於導電電解液中。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">光散射 / 雷射繞射法<br /><span class="text-xs font-normal text-slate-500">Laser diffraction</span></td>
+                <td class="px-5 py-3 font-mono font-semibold text-[#0f766e]">0.1 – 2000 μm</td>
+                <td class="px-5 py-3">依粒子對雷射光產生的繞射/散射角度與強度反推粒徑分佈；速度快、再現性高，廣泛用於現代藥廠品管。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (3) 粉體表面積、密度與孔隙率 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="surface">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(3) 粉體表面積、密度與孔隙率</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">表面積、密度與孔隙率</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-48">項目 / 指標</th>
+                <th class="px-5 py-3 w-52">測定方法 / 儀器 / 公式</th>
+                <th class="px-5 py-3">重點解析</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">比表面積 (<code>Sw</code>)<br /><span class="text-xs font-normal text-slate-500">BET 氣體吸附法</span></td>
+                <td class="px-5 py-3 font-mono text-xs">Gas adsorption (N₂ / Kr)</td>
+                <td class="px-5 py-3">利用低溫氮氣單分子層吸附量計算<strong>總比表面積（含外部與內部微孔）</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">空氣滲透法<br /><span class="text-xs font-normal text-slate-500">Air permeability</span></td>
+                <td class="px-5 py-3 font-mono text-xs">Kozeny-Carman 方程式</td>
+                <td class="px-5 py-3">依氣體通過粉體床的阻力與流速計算表面積，主要測得<strong>外部幾何表面積</strong>（不含深層微孔）。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">真密度 (<code>ρt</code>)<br /><span class="text-xs font-normal text-slate-500">True density</span></td>
+                <td class="px-5 py-3 font-mono text-xs"><strong>氦氣比重計</strong><br />Helium pycnometer</td>
+                <td class="px-5 py-3">氦氣分子極小可進入顆粒內部微孔，測得<strong>扣除所有孔隙（內孔＋間隙）</strong>後之純固體密度；<strong>數值最大</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">顆粒密度 (<code>ρg</code>)<br /><span class="text-xs font-normal text-slate-500">Granule density</span></td>
+                <td class="px-5 py-3 font-mono text-xs"><strong>汞置換法</strong><br />Mercury displacement</td>
+                <td class="px-5 py-3">汞表面張力大，不會滲入細小內孔，測得<strong>包含顆粒內孔、扣除顆粒間隙</strong>的密度。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">鬆密度 / 體密度 (<code>ρb</code>)<br /><span class="text-xs font-normal text-slate-500">Bulk density</span></td>
+                <td class="px-5 py-3 font-mono text-xs">ρb = W / Vb（量筒法）</td>
+                <td class="px-5 py-3">自然傾倒時粉體質量除以<strong>總體積（含顆粒體積＋內孔＋顆粒間隙）</strong>；<strong>數值最小</strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">振實密度 (<code>ρtap</code>)<br /><span class="text-xs font-normal text-slate-500">Tapped density</span></td>
+                <td class="px-5 py-3 font-mono text-xs">ρtap = W / Vtap</td>
+                <td class="px-5 py-3">敲擊/震盪量筒至體積不再減小時之密度。大小排序恆為：<strong><code>ρt &gt; ρg &gt; ρtap &gt; ρb</code></strong>。</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">孔隙率 (<code>ε</code>)<br /><span class="text-xs font-normal text-slate-500">Porosity</span></td>
+                <td class="px-5 py-3 font-mono text-xs font-bold text-[#0f766e]">ε = 1 − (Vp / Vb)<br />ε = 1 − (ρb / ρt)</td>
+                <td class="px-5 py-3">代表空隙體積佔總體積的比例（常以 % 表示），數值越接近 1 代表越蓬鬆。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- (4) 粉體流動性指標 -->
+      <div class="tbl-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" data-cats="flow">
+        <div class="px-5 py-3.5 bg-[#f0fdfa] border-b border-teal-100 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold text-[#115e59]">(4) 粉體流動性指標 (Flow Properties)</h2>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#0f766e] border border-[#0f766e]/20">粉體流動性指標</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 w-48">流動性指標</th>
+                <th class="px-5 py-3 w-56">計算公式</th>
+                <th class="px-5 py-3">流動性優良 / 差 判斷標準</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">安息角 (<code>θ</code>)<br /><span class="text-xs font-normal text-slate-500">Angle of repose</span></td>
+                <td class="px-5 py-3 font-mono text-xs font-bold text-[#0f766e]">tan θ = h / r</td>
+                <td class="px-5 py-3">• <strong>&lt; 25°</strong>：流動性極佳 (Excellent)<br />• <strong>&gt; 40°</strong>：流動性極差 (Very poor，常需加入助流劑如 colloidal silica)</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Carr 壓縮度指數<br /><span class="text-xs font-normal text-slate-500">Compressibility Index (<code>CI</code>)</span></td>
+                <td class="px-5 py-3 font-mono text-xs font-bold text-[#0f766e]">CI = (ρtap − ρb) / ρtap × 100%</td>
+                <td class="px-5 py-3">• <strong>&lt; 15%</strong>：流動性佳 (Good)<br />• <strong>&gt; 25%–30%</strong>：流動性差（顆粒間摩擦力大，易架橋）</td>
+              </tr>
+              <tr class="tbl-row hover:bg-slate-50">
+                <td class="px-5 py-3 font-bold text-[#115e59]">Hausner 比值<br /><span class="text-xs font-normal text-slate-500">Hausner ratio (<code>HR</code>)</span></td>
+                <td class="px-5 py-3 font-mono text-xs font-bold text-[#0f766e]">HR = ρtap / ρb</td>
+                <td class="px-5 py-3">• <strong>&lt; 1.25</strong>：流動性佳 (Good)<br />• <strong>&gt; 1.5</strong>：流動性差 (Poor / Cohesive)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 2：翻牌字卡 ==================== -->
+    <section id="tab-flashcards" class="hidden space-y-6 animate-fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterFc('all')" data-fc="all" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0f766e] text-white transition">全部</button>
+          <button onclick="filterFc('粒徑與平均粒徑')" data-fc="粒徑與平均粒徑" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">粒徑與平均粒徑</button>
+          <button onclick="filterFc('測定方法')" data-fc="測定方法" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">測定方法</button>
+          <button onclick="filterFc('表面積與孔隙率')" data-fc="表面積與孔隙率" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">表面積與孔隙率</button>
+          <button onclick="filterFc('粉體流動性')" data-fc="粉體流動性" class="fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">粉體流動性</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-medium">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" id="fc-unlearned-only" onchange="applyFcFilters()" class="w-4 h-4 accent-[#0f766e] rounded" />
+            <span class="text-slate-700">僅看未熟記</span>
+          </label>
+          <span class="text-emerald-700">已熟記：<strong id="fc-known-count">0</strong></span>
+          <span class="text-amber-700">待加強：<strong id="fc-review-count">0</strong></span>
+        </div>
+      </div>
+
+      <!-- 進度條 -->
+      <div class="max-w-2xl mx-auto">
+        <div class="flex justify-between text-xs text-slate-500 mb-1.5 font-medium">
+          <span id="fc-progress-text">第 1 / 20 張</span>
+          <span id="fc-cat-badge" class="text-[#0f766e] font-semibold">粒徑與平均粒徑</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+          <div id="fc-progress-bar" class="bg-[#0f766e] h-full transition-all duration-300" style="width: 5%"></div>
+        </div>
+      </div>
+
+      <!-- 3D 翻牌本體 -->
+      <div class="max-w-2xl mx-auto perspective h-72 sm:h-80 cursor-pointer select-none" onclick="flipCard()">
+        <div id="fc-inner" class="card-inner">
+          <div class="card-face bg-white border-2 border-[#0f766e]/25 rounded-3xl shadow-md p-6 sm:p-8 flex flex-col items-center justify-center text-center hover:border-[#0f766e] transition">
+            <span id="fc-status-badge" class="absolute top-4 right-5 text-xs font-bold px-2.5 py-0.5 rounded-full hidden"></span>
+            <span class="text-xs font-bold tracking-widest text-[#0f766e] uppercase mb-3">點擊或按空白鍵翻面</span>
+            <h3 id="fc-front" class="text-2xl sm:text-3xl font-extrabold text-[#115e59] leading-snug"></h3>
+          </div>
+          <div class="card-face card-back bg-gradient-to-br from-[#115e59] to-[#0f766e] text-white rounded-3xl shadow-lg p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+            <span class="text-xs font-bold tracking-widest text-[#99f6e4] uppercase mb-2">考點答案與公式</span>
+            <p id="fc-back" class="text-base sm:text-lg font-medium leading-relaxed text-white"></p>
+            <p id="fc-en" class="mt-4 text-xs sm:text-sm text-[#f0fdfa] font-mono bg-white/15 px-3 py-1 rounded-full"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 操作按鈕 -->
+      <div class="max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-3">
+        <button onclick="prevCard()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 shadow-sm transition">
+          ← 上一張
+        </button>
+        <button onclick="markCard('review')" class="px-4 py-2.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 font-semibold text-sm hover:bg-amber-200 transition">
+          🔖 待加強
+        </button>
+        <button onclick="markCard('known')" class="px-4 py-2.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 font-semibold text-sm hover:bg-emerald-200 transition">
+          ✅ 已熟記
+        </button>
+        <button onclick="nextCard()" class="px-4 py-2.5 rounded-xl bg-[#0f766e] text-white font-semibold text-sm hover:bg-[#115e59] shadow-sm transition">
+          下一張 →
+        </button>
+        <button onclick="shuffleCards()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-white font-semibold text-sm hover:bg-slate-900 shadow-sm transition">
+          🔀 洗牌
+        </button>
+      </div>
+      <p class="text-center text-xs text-slate-400">小技巧：支援鍵盤 ← / → 切換字卡，空白鍵 (Space) 翻牌</p>
+    </section>
+
+    <!-- ==================== 分頁 3：隨機小測驗 ==================== -->
+    <section id="tab-quiz" class="hidden max-w-3xl mx-auto space-y-6 animate-fade-in">
+      <!-- 開始畫面 -->
+      <div id="quiz-start" class="bg-white rounded-3xl border border-slate-200 p-8 text-center shadow-sm">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#f0fdfa] text-[#0f766e] flex items-center justify-center text-3xl border border-teal-100">
+          ✍️
+        </div>
+        <h2 class="text-2xl font-bold text-[#115e59]">測微學 隨機小測驗</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-md mx-auto">
+          共 12 題核心觀念與計算題（含真密度/鬆密度、孔隙率、Carr 指數、Hausner 比值、BET 法等），支援選項隨機打亂與錯題重測。
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <button onclick="startQuiz(5)" class="px-6 py-2.5 rounded-xl bg-[#f0fdfa] text-[#115e59] border border-[#0f766e]/30 font-bold text-sm hover:bg-[#ccfbf1] transition">
+            快速抽 5 題
+          </button>
+          <button onclick="startQuiz(10)" class="px-6 py-2.5 rounded-xl bg-[#0f766e] text-white font-bold text-sm hover:bg-[#115e59] shadow transition">
+            標準抽 10 題
+          </button>
+          <button onclick="startQuiz(12)" class="px-6 py-2.5 rounded-xl bg-[#115e59] text-white font-bold text-sm hover:bg-[#134e4a] shadow transition">
+            挑戰全部 12 題
+          </button>
+        </div>
+      </div>
+
+      <!-- 測驗進行中 -->
+      <div id="quiz-active" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 px-5 py-3 flex items-center justify-between shadow-sm">
+          <span id="quiz-progress" class="text-sm font-bold text-[#115e59]">第 1 / 10 題</span>
+          <span id="quiz-score-live" class="text-sm font-semibold text-emerald-700">目前答對：0 題</span>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+          <div class="flex items-start gap-2.5">
+            <span id="quiz-tag" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-[#f0fdfa] text-[#0f766e] border border-teal-100 mt-0.5">考點</span>
+            <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h3>
+          </div>
+
+          <div id="quiz-options" class="grid grid-cols-1 gap-3"></div>
+
+          <div id="quiz-feedback" class="hidden rounded-2xl p-4 text-sm border"></div>
+
+          <div class="flex justify-end pt-2">
+            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-[#0f766e] text-white font-bold text-sm hover:bg-[#115e59] transition">
+              下一題 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 測驗結果 -->
+      <div id="quiz-result" class="hidden bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="text-center">
+          <div class="text-xs font-bold text-[#0f766e] uppercase tracking-wider">測驗結果</div>
+          <div id="quiz-final-score" class="text-5xl font-extrabold text-[#115e59] my-2">100 分</div>
+          <p id="quiz-final-summary" class="text-sm text-slate-600"></p>
+          <div class="mt-5 flex flex-wrap justify-center gap-3">
+            <button id="btn-retry-wrong" onclick="retryWrong()" class="hidden px-6 py-2.5 rounded-xl bg-amber-500 text-white font-bold text-sm hover:bg-amber-600 shadow transition">
+              🔁 重測錯題
+            </button>
+            <button onclick="resetToQuizStart()" class="px-6 py-2.5 rounded-xl bg-[#0f766e] text-white font-bold text-sm hover:bg-[#115e59] shadow transition">
+              🔄 重新測驗
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-wrong-section" class="border-t border-slate-200 pt-5 space-y-3">
+          <h3 class="font-bold text-rose-800 text-base">錯題回顧</h3>
+          <div id="quiz-wrong-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    藥用物理化學：測微學 (Micromeritics) 互動複習網｜獨立檔案：micromeritics.html
+  </footer>
+
+  <script>
+    // ================= 頁籤切換 =================
+    let currentTab = 'tables';
+    function switchTab(tab) {
+      currentTab = tab;
+      ['tables', 'flashcards', 'quiz'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          btn.className = 'px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 bg-[#0f766e] text-white shadow';
+        } else {
+          btn.className = 'px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 text-teal-100 hover:text-white hover:bg-white/10';
+        }
+      });
+    }
+
+    // ================= 分頁 1：分類對照表篩選與搜尋 =================
+    let activeTableCat = 'all';
+    function setTableFilter(cat) {
+      activeTableCat = cat;
+      document.querySelectorAll('.tbl-chip').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0f766e] text-white transition';
+        } else {
+          btn.className = 'tbl-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        }
+      });
+      filterTables();
+    }
+
+    function filterTables() {
+      const q = document.getElementById('table-search').value.trim().toLowerCase();
+      document.querySelectorAll('.tbl-card').forEach(card => {
+        const cats = card.dataset.cats.split(' ');
+        const catOk = activeTableCat === 'all' || cats.includes(activeTableCat);
+        if (!catOk) {
+          card.classList.add('hidden');
+          return;
+        }
+        if (!q) {
+          card.classList.remove('hidden');
+          card.querySelectorAll('.tbl-row').forEach(r => r.classList.remove('hidden'));
+          return;
+        }
+        let hitAny = false;
+        card.querySelectorAll('.tbl-row').forEach(r => {
+          const hit = r.innerText.toLowerCase().includes(q);
+          r.classList.toggle('hidden', !hit);
+          if (hit) hitAny = true;
+        });
+        card.classList.toggle('hidden', !hitAny);
+      });
+    }
+
+    // ================= 分頁 2：20 張 3D 翻牌字卡 =================
+    const allFlashcards = [
+      { cat: '粒徑與平均粒徑', front: '投影直徑 (dp)', back: '與不規則粒子「投影面積」相同的圓直徑，常用於光學顯微鏡法。', en: 'Projected diameter' },
+      { cat: '粒徑與平均粒徑', front: 'Stokes 直徑 (dst)', back: '與粒子在相同流體中具有相同「沉降速率」的球體直徑，用於沉降法。', en: 'Stokes diameter' },
+      { cat: '粒徑與平均粒徑', front: '體積表面積徑 (dvs)', back: '公式 Σ(nd³)/Σ(nd²)，與比表面積直接相關：Sw = 6 / (ρ × dvs)。', en: 'Volume-surface diameter' },
+      { cat: '粒徑與平均粒徑', front: '數量平均徑 (dln) vs. 重量平均徑 (dwn)', back: 'dln = Σ(nd)/Σn（依數量）；dwn = Σ(nd⁴)/Σ(nd³)（受大粒子影響最大）。', en: 'Mean diameters' },
+      { cat: '粒徑與平均粒徑', front: 'Hatch-Choate 方程式的用途', back: '可將對數常態分佈之幾何平均徑 (dg) 與幾何標準差 (σg) 直接換算為其他各種平均粒徑。', en: 'Log-normal distribution' },
+      { cat: '測定方法', front: '光學顯微鏡法：範圍與缺點', back: '適用 0.2–100 μm。缺點：只能測二維平面（缺厚度資訊）、耗時、取樣數少。', en: 'Optical microscopy' },
+      { cat: '測定方法', front: '篩析法 (Sieving) 適用範圍', back: '適用 45 μm–1 cm，常用於粗粉與顆粒劑，測得篩分直徑 (ds) 與重量分佈。', en: 'Sieving method' },
+      { cat: '測定方法', front: 'Andreasen pipette 原理', back: '基於 Stokes\' law 的沉降法，定時定深取樣秤重，測得 Stokes 直徑 (dst)。', en: 'Sedimentation method' },
+      { cat: '測定方法', front: '電區感應法 (Coulter counter)', back: '適用 0.5–1000 μm。測量粒子通過微孔的「電阻變化」來推算體積與等效球徑。', en: 'Coulter counter' },
+      { cat: '測定方法', front: '雷射繞射法 (Laser diffraction)', back: '利用光散射/繞射角度與強度反推粒徑分佈；速度快、再現性高，廣用於藥廠品管。', en: 'Light scattering' },
+      { cat: '表面積與孔隙率', front: 'BET 氣體吸附法測定目的', back: '利用低溫氣體（N₂/Kr）單分子層吸附，測定總比表面積 Sw（含外部與內部微孔）。', en: 'Gas adsorption' },
+      { cat: '表面積與孔隙率', front: '空氣滲透法與方程式', back: '使用 Kozeny-Carman 方程式，依氣體通過粉體床之阻力計算「外部幾何表面積」。', en: 'Air permeability' },
+      { cat: '表面積與孔隙率', front: '真密度 (ρt) 測定儀器', back: '使用「氦氣比重計 (Helium pycnometer)」，扣除所有內孔與顆粒間隙，數值最大。', en: 'True density' },
+      { cat: '表面積與孔隙率', front: '顆粒密度 (ρg) 測定方法', back: '使用「汞置換法 (Mercury displacement)」，含顆粒內孔、扣除外間隙。', en: 'Granule density' },
+      { cat: '表面積與孔隙率', front: '四種密度大小排序', back: '真密度 (ρt) > 顆粒密度 (ρg) > 振實密度 (ρtap) > 鬆密度 (ρb)。', en: 'Density order' },
+      { cat: '表面積與孔隙率', front: '孔隙率 (ε) 公式', back: 'ε = 1 − (Vp / Vb) = 1 − (ρb / ρt)，數值越接近 1 代表粉體越蓬鬆。', en: 'Porosity' },
+      { cat: '粉體流動性', front: '安息角 (Angle of repose) 公式', back: 'tan θ = h / r（h 為圓錐高度，r 為底圓半徑）。', en: 'tan θ = h / r' },
+      { cat: '粉體流動性', front: '安息角流動性判斷標準', back: '< 25° 流動性極佳 (Excellent)；> 40° 流動性極差 (Very poor)。', en: 'Angle of repose' },
+      { cat: '粉體流動性', front: 'Carr 壓縮度指數 (CI)', back: 'CI = (ρtap − ρb) / ρtap × 100%。< 15% 代表流動性佳。', en: 'Compressibility Index' },
+      { cat: '粉體流動性', front: 'Hausner ratio (HR)', back: 'HR = ρtap / ρb。< 1.25 流動性佳；> 1.5 流動性差（黏聚力高）。', en: 'Hausner ratio' }
+    ];
+
+    let fcCat = 'all';
+    let fcDeck = [...allFlashcards];
+    let fcIdx = 0;
+    const fcStatus = {};
+
+    function filterFc(cat) {
+      fcCat = cat;
+      document.querySelectorAll('.fc-chip').forEach(btn => {
+        if (btn.dataset.fc === cat) {
+          btn.className = 'fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0f766e] text-white transition';
+        } else {
+          btn.className = 'fc-chip px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        }
+      });
+      applyFcFilters();
+    }
+
+    function applyFcFilters() {
+      const unlearnedOnly = document.getElementById('fc-unlearned-only').checked;
+      fcDeck = allFlashcards.filter(c => {
+        const catOk = fcCat === 'all' || c.cat === fcCat;
+        const stOk = !unlearnedOnly || fcStatus[c.front] !== 'known';
+        return catOk && stOk;
+      });
+      fcIdx = 0;
+      renderCard();
+    }
+
+    function renderCard() {
+      document.getElementById('fc-inner').classList.remove('is-flipped');
+      const vals = Object.values(fcStatus);
+      document.getElementById('fc-known-count').textContent = vals.filter(v => v === 'known').length;
+      document.getElementById('fc-review-count').textContent = vals.filter(v => v === 'review').length;
+
+      if (fcDeck.length === 0) {
+        document.getElementById('fc-front').textContent = '目前篩選條件下沒有字卡！';
+        document.getElementById('fc-back').textContent = '這個類別的字卡都已熟記。';
+        document.getElementById('fc-en').textContent = 'Done';
+        document.getElementById('fc-progress-text').textContent = '第 0 / 0 張';
+        document.getElementById('fc-progress-bar').style.width = '0%';
+        document.getElementById('fc-status-badge').className = 'hidden';
+        return;
+      }
+
+      const card = fcDeck[fcIdx];
+      setTimeout(() => {
+        document.getElementById('fc-front').textContent = card.front;
+        document.getElementById('fc-back').textContent = card.back;
+        document.getElementById('fc-en').textContent = card.en;
+        document.getElementById('fc-cat-badge').textContent = card.cat;
+        document.getElementById('fc-progress-text').textContent = `第 ${fcIdx + 1} / ${fcDeck.length} 張`;
+        document.getElementById('fc-progress-bar').style.width = `${((fcIdx + 1) / fcDeck.length) * 100}%`;
+
+        const badge = document.getElementById('fc-status-badge');
+        const st = fcStatus[card.front];
+        if (st === 'known') {
+          badge.textContent = '已熟記';
+          badge.className = 'absolute top-4 right-5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        } else if (st === 'review') {
+          badge.textContent = '待加強';
+          badge.className = 'absolute top-4 right-5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        } else {
+          badge.className = 'hidden';
+        }
+      }, 100);
+    }
+
+    function flipCard() {
+      if (fcDeck.length === 0) return;
+      document.getElementById('fc-inner').classList.toggle('is-flipped');
+    }
+
+    function nextCard() {
+      if (fcDeck.length === 0) return;
+      fcIdx = (fcIdx + 1) % fcDeck.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      if (fcDeck.length === 0) return;
+      fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length;
+      renderCard();
+    }
+
+    function markCard(st) {
+      if (fcDeck.length === 0) return;
+      fcStatus[fcDeck[fcIdx].front] = st;
+      if (document.getElementById('fc-unlearned-only').checked && st === 'known') {
+        applyFcFilters();
+      } else {
+        renderCard();
+      }
+    }
+
+    function shuffleCards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIdx = 0;
+      renderCard();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (currentTab !== 'flashcards') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === 'ArrowRight') {
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        prevCard();
+      }
+    });
+
+    renderCard();
+
+    // ================= 分頁 3：12 題隨機小測驗 =================
+    const quizBank = [
+      { tag: '密度測定', q: '測定粉體「真密度 (True density, ρt)」時，最適合使用下列哪一種儀器或方法？', opts: ['氦氣比重計 (Helium pycnometer)', '汞置換法 (Mercury displacement)', 'Andreasen pipette', '量筒敲擊法'], ans: 0, exp: '氦氣分子極小可進入顆粒內部微孔，測得扣除所有孔隙後的真密度 ρt。' },
+      { tag: '密度測定', q: '利用「汞置換法 (Mercury displacement)」所測得的粉體密度為何？', opts: ['顆粒密度 (Granule density, ρg)', '真密度 (True density, ρt)', '鬆密度 (Bulk density, ρb)', '振實密度 (Tapped density, ρtap)'], ans: 0, exp: '汞的表面張力大不會滲入微孔，故測得包含內孔但扣除顆粒間隙的顆粒密度 ρg。' },
+      { tag: '孔隙率計算', q: '某粉體的真密度 ρt 為 2.0 g/cm³，鬆密度 ρb 為 0.8 g/cm³，則其孔隙率 (ε) 為多少？', opts: ['60%', '40%', '25%', '80%'], ans: 0, exp: 'ε = 1 − (ρb / ρt) = 1 − (0.8 / 2.0) = 1 − 0.4 = 0.6 = 60%。' },
+      { tag: 'Carr 指數', q: '某粉體鬆密度 ρb = 0.40 g/cm³，振實密度 ρtap = 0.50 g/cm³，其 Carr 壓縮度指數 (CI) 為多少？', opts: ['20%', '25%', '10%', '80%'], ans: 0, exp: 'CI = (ρtap − ρb) / ρtap × 100% = (0.50 − 0.40) / 0.50 × 100% = 20%。' },
+      { tag: 'Hausner 比值', q: '承上題，若某粉體的鬆密度 ρb = 0.40 g/cm³、振實密度 ρtap = 0.50 g/cm³，則其 Hausner ratio (HR) 為何？流動性如何？', opts: ['HR = 1.25，屬於流動性佳的臨界值', 'HR = 0.80，流動性極差', 'HR = 1.60，流動性極差', 'HR = 2.00，流動性佳'], ans: 0, exp: 'HR = ρtap / ρb = 0.50 / 0.40 = 1.25；HR < 1.25 表示流動性佳，> 1.5 表示流動性差。' },
+      { tag: '安息角', q: '關於粉體「安息角 (Angle of repose, θ)」與流動性的關係，下列敘述何者正確？', opts: ['θ < 25° 代表流動性極佳', 'θ > 40° 代表流動性極佳', 'tan θ = r / h', '加入助流劑會使安息角大幅增加'], ans: 0, exp: '公式為 tan θ = h / r；θ 越小代表摩擦力越小、流動性越好（< 25° 極佳，> 40° 極差）。' },
+      { tag: '沉降法', q: 'Andreasen pipette 測定粒徑分布係基於下列何種原理？', opts: ['Stokes\' law（沉降速率）', '電阻變化（體積）', '氣體吸附量（比表面積）', '空氣滲透阻力'], ans: 0, exp: 'Andreasen pipette 為經典沉降法裝置，依據 Stokes\' law 測定 Stokes 直徑 (dst)。' },
+      { tag: 'BET 法', q: 'BET 氣體吸附法 (Gas adsorption) 在測微學中主要用於測定下列何者？', opts: ['粉體總比表面積 (Sw)', '安息角 (θ)', '真密度 (ρt)', '投影直徑 (dp)'], ans: 0, exp: 'BET 法利用低溫氮氣等單分子層吸附量，計算包含微孔在內的總比表面積 Sw。' },
+      { tag: '顯微鏡法', q: '關於「光學顯微鏡法 (Optical microscopy)」測定粒徑的敘述，下列何者為其主要缺點？', opts: ['只能測得二維平面（缺乏厚度資訊）', '無法觀察粒子形狀', '不適用於 10 μm 左右的粒子', '必須將粉體溶於高濃度電解液中'], ans: 0, exp: '光學顯微鏡法適用 0.2–100 μm，可直觀觀察形狀與聚集，但僅能測得二維投影直徑 (dp)。' },
+      { tag: '電區感應法', q: 'Coulter counter（電區感應法）主要是直接測量粒子通過微孔時的何種訊號來換算粒徑？', opts: ['電阻變化（正比於粒子體積）', '光的繞射角度', '沉降時間', '篩網停留重量'], ans: 0, exp: 'Coulter counter 藉由電阻脈衝變化推算粒子體積，並轉換成等效球徑（適用 0.5–1000 μm）。' },
+      { tag: '密度排序', q: '同一多孔性藥品顆粒，其四種密度由大到小的正確排列順序為何？', opts: ['真密度 > 顆粒密度 > 振實密度 > 鬆密度', '鬆密度 > 振實密度 > 顆粒密度 > 真密度', '顆粒密度 > 真密度 > 鬆密度 > 振實密度', '真密度 > 振實密度 > 顆粒密度 > 鬆密度'], ans: 0, exp: '扣除孔隙越多體積越小、密度越大：ρt > ρg > ρtap > ρb。' },
+      { tag: '對數常態分佈', q: 'Hatch-Choate 方程式主要用來解決測微學中的哪一項問題？', opts: ['將對數常態分佈的 dg 與 σg 換算為其他平均粒徑', '計算粉體的安息角', '測定氦氣比重計的體積', '計算懸液劑的 zeta 電位'], ans: 0, exp: '透過 Hatch-Choate 方程式，即可從幾何平均徑 (dg) 與幾何標準差 (σg) 直接換算 dln、dvs、dwm 等。' }
+    ];
+
+    let curQuiz = [], qIdx = 0, qScore = 0, qWrong = [];
+
+    function resetToQuizStart() {
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-start').classList.remove('hidden');
+    }
+
+    function startQuiz(count) {
+      curQuiz = [...quizBank].sort(() => Math.random() - 0.5).slice(0, count);
+      qIdx = 0; qScore = 0; qWrong = [];
+      document.getElementById('quiz-start').classList.add('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+      renderQuizQ();
+    }
+
+    function retryWrong() {
+      if (qWrong.length === 0) return;
+      curQuiz = qWrong.map(w => w.item).sort(() => Math.random() - 0.5);
+      qIdx = 0; qScore = 0; qWrong = [];
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+      renderQuizQ();
+    }
+
+    function renderQuizQ() {
+      const item = curQuiz[qIdx];
+      document.getElementById('quiz-progress').textContent = `第 ${qIdx + 1} / ${curQuiz.length} 題`;
+      document.getElementById('quiz-score-live').textContent = `目前答對：${qScore} 題`;
+      document.getElementById('quiz-tag').textContent = item.tag;
+      document.getElementById('quiz-question').textContent = item.q;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const indexedOpts = item.opts.map((text, i) => ({ text, isRight: i === item.ans }));
+      indexedOpts.sort(() => Math.random() - 0.5);
+
+      const box = document.getElementById('quiz-options');
+      box.innerHTML = '';
+      indexedOpts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt w-full text-left px-4 py-3.5 rounded-xl border-2 border-slate-200 bg-[#f4f7f8] hover:bg-[#f0fdfa] hover:border-[#0f766e] text-sm sm:text-base font-medium text-slate-800 transition flex items-center gap-3';
+        btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-white border border-slate-300 inline-flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">${String.fromCharCode(65 + i)}</span><span>${opt.text}</span>`;
+        btn.onclick = () => pickOpt(opt, btn, indexedOpts, item);
+        box.appendChild(btn);
+      });
+    }
+
+    function pickOpt(picked, clickedBtn, allIndexed, item) {
+      const btns = document.querySelectorAll('.quiz-opt');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        b.classList.remove('hover:bg-[#f0fdfa]', 'hover:border-[#0f766e]');
+        if (allIndexed[i].isRight) {
+          b.className = 'quiz-opt w-full text-left px-4 py-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm sm:text-base font-bold text-emerald-900 flex items-center gap-3';
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+      const rightText = item.opts[item.ans];
+
+      if (picked.isRight) {
+        qScore++;
+        fb.className = 'rounded-2xl p-4 text-sm border border-emerald-200 bg-emerald-50 text-emerald-900';
+        fb.innerHTML = `<strong>✅ 答對了！</strong> ${item.exp}`;
+      } else {
+        clickedBtn.className = 'quiz-opt w-full text-left px-4 py-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-sm sm:text-base font-bold text-rose-900 flex items-center gap-3';
+        fb.className = 'rounded-2xl p-4 text-sm border border-rose-200 bg-rose-50 text-rose-900';
+        fb.innerHTML = `<strong>❌ 答錯了。</strong> 正確答案：<strong>${rightText}</strong><br />${item.exp}`;
+        qWrong.push({ item, q: item.q, your: picked.text, right: rightText, exp: item.exp });
+      }
+
+      document.getElementById('quiz-score-live').textContent = `目前答對：${qScore} 題`;
+      const nb = document.getElementById('quiz-next-btn');
+      nb.textContent = qIdx === curQuiz.length - 1 ? '查看總分與結果 →' : '下一題 →';
+      nb.classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      if (qIdx < curQuiz.length - 1) {
+        qIdx++;
+        renderQuizQ();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+      const total = curQuiz.length;
+      const pct = Math.round((qScore / total) * 100);
+      document.getElementById('quiz-final-score').textContent = `${pct} 分`;
+      document.getElementById('quiz-final-summary').textContent = `共 ${total} 題，答對 ${qScore} 題（答對率 ${pct}%）。`;
+
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      const sec = document.getElementById('quiz-wrong-section');
+      const list = document.getElementById('quiz-wrong-list');
+      list.innerHTML = '';
+
+      if (qWrong.length === 0) {
+        retryBtn.classList.add('hidden');
+        sec.classList.add('hidden');
+      } else {
+        retryBtn.classList.remove('hidden');
+        sec.classList.remove('hidden');
+        qWrong.forEach((w, i) => {
+          const d = document.createElement('div');
+          d.className = 'p-4 rounded-2xl bg-rose-50/70 border border-rose-200 text-sm space-y-1';
+          d.innerHTML = `
+            <div class="font-bold text-slate-900">${i + 1}. ${w.q}</div>
+            <div class="text-rose-700">你的答案：${w.your}</div>
+            <div class="text-emerald-700 font-semibold">正確答案：${w.right}</div>
+            <div class="text-slate-600 text-xs pt-1">解析：${w.exp}</div>
+          `;
+          list.appendChild(d);
+        });
+      }
+    }
+  </script>
+</body>
+</html>
