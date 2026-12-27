@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生藥學：Steroids 與 Cardiac Glycosides 互動複習系統</title>
+<style>
+  :root {
+    --primary: #134e4a;      /* 深墨綠 */
+    --primary-mid: #0f766e;  /* 藥學松綠 */
+    --primary-light: #e6f4f1;
+    --gold: #b45309;         /* 暖金褐 */
+    --gold-bright: #d97706;
+    --gold-soft: #fef3c7;
+    --bg: #f4f7f5;
+    --card: #ffffff;
+    --text: #1c2b29;
+    --muted: #526663;
+    --border: #cddad7;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0d3b38 0%, var(--primary) 60%, #115e59 100%);
+    color: #fff;
+    padding: 1.35rem 1.2rem;
+    text-align: center;
+    border-bottom: 4px solid var(--gold-bright);
+    box-shadow: 0 2px 10px rgba(13, 59, 56, 0.22);
+  }
+  header h1 {
+    font-size: clamp(1.2rem, 2.8vw, 1.6rem);
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.4px;
+  }
+  header h1 span { color: #fcd34d; }
+  header p { font-size: 0.87rem; opacity: 0.92; }
+
+  /* Tabs */
+  .tabs-bar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .tabs-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem 0;
+    scrollbar-width: none;
+  }
+  .tabs-inner::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 0.65rem 1.05rem;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.15s;
+    touch-action: manipulation;
+  }
+  .tab-btn:hover { color: var(--primary); }
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--gold-bright);
+  }
+
+  /* Main Container */
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 1180px;
+    margin: 1.1rem auto 3rem;
+    padding: 0 1rem;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Controls & Pills */
+  .controls-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.95rem 1.1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: #f8faf9;
+    color: var(--text);
+    padding: 0.42rem 0.88rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.83rem;
+    font-weight: 600;
+    transition: all 0.15s;
+    touch-action: manipulation;
+  }
+  .btn:hover { background: #e6efed; }
+  .btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn-gold {
+    background: var(--gold-bright);
+    color: #fff;
+    border-color: var(--gold-bright);
+  }
+  .btn-gold:hover { background: var(--gold); }
+  .btn-danger {
+    background: #fff;
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+  .btn-danger:hover { background: var(--danger-bg); }
+  .btn-danger-solid {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.62rem 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    margin-top: 0.7rem;
+    outline: none;
+    background: #fbfcfc;
+  }
+  .search-input:focus {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    background: #fff;
+  }
+
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.7rem;
+    padding-top: 0.7rem;
+    border-top: 1px dashed var(--border);
+  }
+  .stats-pill {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 0.32rem 0.85rem;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Tables */
+  .section-block {
+    margin-bottom: 1.4rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(19, 78, 74, 0.05);
+  }
+  .section-title {
+    background: linear-gradient(90deg, var(--primary) 0%, #115e59 100%);
+    color: #fff;
+    padding: 0.72rem 1.05rem;
+    font-size: 0.98rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .section-title span.tag {
+    font-size: 0.75rem;
+    background: rgba(252, 211, 77, 0.22);
+    color: #fde68a;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid rgba(252, 211, 77, 0.45);
+  }
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    min-width: 620px;
+  }
+  th, td {
+    padding: 0.68rem 0.85rem;
+    text-align: left;
+    border-bottom: 1px solid #e2ebe9;
+    vertical-align: top;
+  }
+  th {
+    background: #f1f6f5;
+    color: var(--primary);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fbfa; }
+  .hl {
+    display: inline-block;
+    background: var(--gold-soft);
+    color: #92400e;
+    font-weight: 700;
+    padding: 0.08rem 0.42rem;
+    border-radius: 5px;
+    font-size: 0.8rem;
+  }
+  .sub-note { font-size: 0.8rem; color: var(--muted); display: block; margin-top: 0.15rem; }
+
+  /* Flashcards */
+  .fc-stage {
+    perspective: 1100px;
+    max-width: 680px;
+    margin: 1.2rem auto;
+  }
+  .fc-card {
+    position: relative;
+    width: 100%;
+    min-height: 290px;
+    transform-style: preserve-3d;
+    transition: transform 0.52s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(19, 78, 74, 0.09);
+  }
+  .fc-front {
+    border-top: 6px solid var(--primary);
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    background: #fcfaf4;
+    border-color: #e5c98a;
+    border-top: 6px solid var(--gold-bright);
+  }
+  .fc-cat {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.9rem;
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  .fc-back .fc-cat { background: var(--gold-soft); color: #92400e; }
+  .fc-main {
+    font-size: clamp(1.05rem, 2.5vw, 1.32rem);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .fc-hint {
+    margin-top: 1.1rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .fc-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  /* Quiz & Exam Cards */
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem 1.35rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 6px rgba(19, 78, 74, 0.05);
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.8rem;
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.18rem 0.6rem;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .badge-green { background: var(--primary-light); color: var(--primary); }
+  .badge-gold { background: var(--gold-soft); color: #92400e; }
+  .status-text { font-weight: 700; color: var(--muted); }
+  .status-ok { color: var(--success); }
+  .status-no { color: var(--danger); }
+
+  .q-prompt {
+    font-size: 1.01rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    line-height: 1.5;
+  }
+  .opt-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.68rem 0.92rem;
+    margin-bottom: 0.48rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #f8fbfa;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 0.91rem;
+    transition: all 0.15s;
+    touch-action: manipulation;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: var(--primary-light);
+    border-color: var(--primary-mid);
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+    font-weight: 700;
+  }
+  .opt-btn.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+    font-weight: 700;
+  }
+
+  .explain-box {
+    margin-top: 0.8rem;
+    padding: 0.82rem 0.98rem;
+    border-radius: 10px;
+    background: #f5f9f8;
+    border-left: 4px solid var(--gold-bright);
+    font-size: 0.87rem;
+    color: #1f3330;
+    display: none;
+  }
+  .explain-box.show { display: block; }
+  .ans-tag {
+    display: inline-block;
+    background: var(--success);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.12rem 0.48rem;
+    border-radius: 4px;
+    margin-right: 0.42rem;
+  }
+
+  .reset-banner {
+    display: none;
+    margin-bottom: 0.9rem;
+    padding: 0.75rem 1rem;
+    background: var(--gold-soft);
+    border: 1px solid #f59e0b;
+    border-radius: 10px;
+    color: #92400e;
+    font-size: 0.88rem;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .reset-banner.show { display: flex; }
+
+  .result-box {
+    text-align: center;
+    padding: 2.2rem 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .result-score {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 0.4rem 0;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 2.2rem 1rem;
+    color: var(--muted);
+    background: #fff;
+    border-radius: 12px;
+    border: 1px dashed var(--border);
+  }
+
+  footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 1rem;
+    background: #fff;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>生藥學：<span>Steroids</span> 與 <span>Cardiac Glycosides</span></h1>
+  <p>高醫大藥學系 · 張訓碩老師講義專用 · 分類對照表 ＋ 翻牌字卡 ＋ 隨機小測驗 ＋ 歷屆國考 32 題</p>
+</header>
+
+<nav class="tabs-bar">
+  <div class="tabs-inner">
+    <button class="tab-btn active" id="tab-table-btn" onclick="switchTab('table')">1. 分類對照表</button>
+    <button class="tab-btn" id="tab-flash-btn" onclick="switchTab('flash')">2. 翻牌字卡 (30)</button>
+    <button class="tab-btn" id="tab-quiz-btn" onclick="switchTab('quiz')">3. 隨機小測驗 (18)</button>
+    <button class="tab-btn" id="tab-exam-btn" onclick="switchTab('exam')">4. 歷屆國考題庫 (32)</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ========== TAB 1: 分類對照表 ========== -->
+  <section class="panel active" id="panel-table">
+    <div class="controls-card">
+      <div class="btn-group" id="tableFilterGroup">
+        <button class="btn active" data-cat="all" onclick="setTableFilter('all')">全部主題</button>
+        <button class="btn" data-cat="skeleton" onclick="setTableFilter('skeleton')">骨架與立體組態</button>
+        <button class="btn" data-cat="statin" onclick="setTableFilter('statin')">膽固醇生合成與抑制劑</button>
+        <button class="btn" data-cat="sterol" onclick="setTableFilter('sterol')">Sterols 與 Vitamin D</button>
+        <button class="btn" data-cat="bile" onclick="setTableFilter('bile')">膽酸 Bile acids</button>
+        <button class="btn" data-cat="cardiac" onclick="setTableFilter('cardiac')">強心苷個論完整表</button>
+      </div>
+      <input type="text" class="search-input" id="tableSearch" placeholder="即時篩選表格：輸入關鍵字（如 Ergosterol、Apocynaceae、ouabain、digitoxose、6α-methyl）..." oninput="renderTables()">
+    </div>
+    <div id="tableContainer"></div>
+  </section>
+
+  <!-- ========== TAB 2: 翻牌字卡 ========== -->
+  <section class="panel" id="panel-flash">
+    <div class="controls-card">
+      <div class="btn-group" id="fcFilterGroup">
+        <button class="btn active" data-cat="all" onclick="setFcFilter('all')">全部 (30)</button>
+        <button class="btn" data-cat="骨架與立體" onclick="setFcFilter('骨架與立體')">骨架與立體</button>
+        <button class="btn" data-cat="生合成與抑制劑" onclick="setFcFilter('生合成與抑制劑')">生合成與抑制劑</button>
+        <button class="btn" data-cat="維生素D與膽酸" onclick="setFcFilter('維生素D與膽酸')">維生素D與膽酸</button>
+        <button class="btn" data-cat="強心苷SAR與動力學" onclick="setFcFilter('強心苷SAR與動力學')">強心苷SAR與動力學</button>
+        <button class="btn" data-cat="強心苷生藥" onclick="setFcFilter('強心苷生藥')">強心苷生藥</button>
+      </div>
+      <div class="stats-row">
+        <span class="stats-pill" id="fcCounter">第 1 / 30 張</span>
+        <button class="btn btn-gold" onclick="shuffleFc()">隨機洗牌</button>
+      </div>
+    </div>
+
+    <div class="fc-stage">
+      <div class="fc-card" id="fcCard" onclick="flipFc()">
+        <div class="fc-face fc-front">
+          <div class="fc-cat" id="fcFrontCat"></div>
+          <div class="fc-main" id="fcFrontText"></div>
+          <div class="fc-hint">點擊卡片翻面看解答</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-cat" id="fcBackCat">解答與重點</div>
+          <div class="fc-main" id="fcBackText" style="font-size:1.05rem;font-weight:600;"></div>
+          <div class="fc-hint">再次點擊翻回題面</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-nav">
+      <button class="btn" onclick="prevFc()">← 上一張</button>
+      <button class="btn btn-gold" onclick="flipFc()">翻牌</button>
+      <button class="btn" onclick="nextFc()">下一張 →</button>
+    </div>
+  </section>
+
+  <!-- ========== TAB 3: 隨機小測驗 ========== -->
+  <section class="panel" id="panel-quiz">
+    <div class="controls-card">
+      <div class="btn-group">
+        <button class="btn active" id="qlen-10" onclick="setQuizLen(10)">隨機 10 題</button>
+        <button class="btn" id="qlen-all" onclick="setQuizLen(0)">全部 18 題</button>
+        <button class="btn btn-gold" onclick="startQuiz()">重新出題</button>
+      </div>
+      <div class="stats-row">
+        <span class="stats-pill" id="quizStats">進度：1 / 10 | 答對：0</span>
+      </div>
+    </div>
+    <div id="quizArea"></div>
+  </section>
+
+  <!-- ========== TAB 4: 歷屆國考題庫 (32 題) ========== -->
+  <section class="panel" id="panel-exam">
+    <div class="controls-card">
+      <div class="btn-group">
+        <button class="btn active" id="ef-all" onclick="setExamFilter('all')">全部 (32)</button>
+        <button class="btn" id="ef-wrong" onclick="setExamFilter('wrong')">錯題本 (<span id="examWrongCount">0</span>)</button>
+        <button class="btn btn-gold" onclick="toggleExamExplain()">顯示/隱藏全部詳解</button>
+        <button class="btn" onclick="shuffleExams()">隨機洗牌</button>
+        <button class="btn btn-danger" onclick="askExamReset()">重置作答</button>
+      </div>
+      <div class="stats-row">
+        <span class="stats-pill" id="examStats">已作答：0 / 32 | 答對：0 | 正確率：0%</span>
+      </div>
+    </div>
+
+    <div class="reset-banner" id="examResetBanner">
+      <span><strong>確定要清空國考題庫的所有作答紀錄與錯題本嗎？</strong></span>
+      <div class="btn-group">
+        <button class="btn btn-danger-solid" onclick="confirmExamReset()">確定清空</button>
+        <button class="btn" onclick="cancelExamReset()">取消</button>
+      </div>
+    </div>
+
+    <input type="text" class="search-input" id="examSearch" placeholder="搜尋國考題目、年份（如 115/7）或詳解關鍵字（如 ouabagenin、cis-trans-cis、digoxin）..." oninput="renderExams()">
+    <div id="examList" style="margin-top:0.9rem;"></div>
+  </section>
+</main>
+
+<footer>
+  資料來源：高雄醫學大學藥學系張訓碩老師《生藥學：Steroids (類固醇)》原簡報（64 頁完整內容與歷屆國考 32 題）· 純離線互動版
+</footer>
+
+<script>
+/* =========================================================
+   Tab 1 資料：分類對照表
+   ========================================================= */
+const tableSections = [
+  {
+    cat: "skeleton",
+    title: "一、類固醇母核骨架與立體組態（Nomenclature & Stereochemistry）",
+    tag: "簡報 P.5–12",
+    headers: ["項目 / 母核", "碳數", "核心特徵與立體組態", "代表物 / 國考考點"],
+    rows: [
+      ["Cyclopentanoperhydrophenanthrene nucleus", "基礎四環", "由 A/B/C 三個六碳環與 D 一個五碳環組成；若缺少部分碳原子，其餘編號維持不變。", "Cholesterol 編號 1–27；環連接取代基一律標示 α 或 β"],
+      ["取代基方向標示", "—", "α（broken lines 虛線）：朝紙面下；β（solid lines 實線）：朝紙面上；ξ (xi, wavy line 波浪線)：立體組態未知。", "環連接位（如 8β, 9α, 10β, 13β, 14α）置於母核名前"],
+      ["Estrane / Androstane / Pregnane", "C18 / C19 / C21", "雌烷（Estrane, C18）、雄烷（Androstane, C19）、孕烷（Pregnane, C21）。", "性激素與皮質類固醇之基礎母核"],
+      ["Cholane / Cholestane", "C24 / C27", "膽烷（Cholane, C24）、膽固醇烷（Cholestane, C27）。", "膽酸類（C24）；Cholesterol（C27）"],
+      ["Ergostane / Stigmastane", "C28 / C29", "麥角烷（Ergostane, C28）、豆固醇烷（Stigmastane, C29）。", "Ergosterol（C28）；β-Sitosterol / Stigmasterol（C29）"],
+      ["Cardenolide / Bufanolide (Bufadienolide)", "C23 / C24", "強心苷例外母核：<span class='hl'>A/B cis, B/C trans, C/D cis</span>；含 14β-OH 與 17β-lactone（20R）。", "Cardenolide：五員不飽和 γ-lactone；Bufadienolide：雙不飽和六員 lactone"],
+      ["一般類固醇環連接", "—", "B/C trans, C/D trans；A/B 可為 cis（5β，如 Cholic acid）或 trans（5α，如 Androsterone）。", "強心苷之 C/D cis 為必考例外"]
+    ]
+  },
+  {
+    cat: "statin",
+    title: "二、膽固醇生合成與 HMG-CoA 還原酶抑制劑（Statins）",
+    tag: "簡報 P.13–19",
+    headers: ["化合物", "來源 / 製備", "關鍵結構差異", "藥理重點與活性"],
+    rows: [
+      ["Acetate–Mevalonic acid pathway", "內源性膽固醇路徑", "Acetyl-CoA → HMG-CoA → Mevalonic acid → IPP/DMAPP → FPP → Squalene → Oxidosqualene → Lanosterol (動物/真菌) / Cycloartenol (植物/藻類) → Cholesterol。", "<span class='hl'>速率限制酶：HMG-CoA reductase</span>"],
+      ["Mevastatin (Compactin)", "Penicillium citrinum, P. brevicompactum（真菌）", "含 β-hydroxy-δ-lactone、ethylene bridge 與 hexahydronaphthalene ring。", "競爭性抑制 HMG-CoA reductase，降低 LDL"],
+      ["Lovastatin (Mevinolin)", "Aspergillus terreus (Aspergillaceae)", "新增 <span class='hl'>6α-methyl</span> 基團（增強體外抑制力）。", "前驅藥，體內水解成活性態 mevinolinic acid (3',5'-dihydroxyheptanoic acid)"],
+      ["Pravastatin", "Streptomyces carbophilus 微生物轉化", "具 <span class='hl'>6β-OH</span>，較 lovastatin 親水（hydrophilic）；直接為開環活性態。", "直接具 3',5'-dihydroxyheptanoic acid 活性結構"],
+      ["Simvastatin", "半合成衍生物", "側鏈新增 <span class='hl'>2''-methyl</span> 基團。", "抑制效力約為 lovastatin 的 <strong>2.5 倍</strong>"]
+    ]
+  },
+  {
+    cat: "sterol",
+    title: "三、固醇類（Sterols）與維生素 D（Vitamin D）",
+    tag: "簡報 P.20–29",
+    headers: ["成分", "碳數 / 來源", "轉換 / 代謝關鍵", "臨床與缺乏症"],
+    rows: [
+      ["Cholesterol", "C27 / 動物細胞膜、羊毛脂", "最早分離自人類膽結石（gallstones）。", "Sterol 字源希臘文 stereos（固體）"],
+      ["Ergosterol (Provitamin D2)", "C28 / 真菌主要固醇", "經 SAM 轉甲基生成；<span class='hl'>UV 照光開 B 環</span>成 Vitamin D2 (Ergocalciferol)。", "強化牛奶、麵包、穀類；照光過度產生 lumisterol、tachysterol、toxisterol 等副產物"],
+      ["7-Dehydrocholesterol (Provitamin D3)", "C27 / 動物皮膚", "UV 照光開 B 環成 Vitamin D3 (Cholecalciferol)。", "魚肝油富含；小腸吸收效率 D3 > D2（D2 需膽鹽）"],
+      ["β-Sitosterol", "C29 / 小麥胚芽油、玉米油等", "經第二次 methionine 轉甲基形成 C-29。", "植物固醇代表"],
+      ["Stigmasterol", "C29 / Calabar beans、大豆油", "具 <span class='hl'>Δ22 雙鍵</span>。", "比 β-sitosterol 更易轉化為 pregnane 類固醇激素"],
+      ["Vitamin D 活化代謝", "肝臟 → 腎臟", "肝臟 25-OH 羥化 → <strong>calcifediol</strong>；腎臟 1α-OH 羥化 → <strong>calcitriol</strong>。", "缺 D：兒童 <span class='hl'>rickets（佝僂病）</span>、成人 <span class='hl'>osteomalacia（軟骨症）</span>；過量致高血鈣、軟組織與血管鈣化"],
+      ["Dihydrotachysterol", "半合成還原 tachysterol", "<span class='hl'>僅需肝臟 25-OH 羥化</span>即可活化，<strong>不需腎臟代謝</strong>。", "適用於副甲狀腺功能低下與腎功能不全患者"]
+    ]
+  },
+  {
+    cat: "bile",
+    title: "四、膽酸類（Bile Acids, C24, 5β）",
+    tag: "簡報 P.30–33",
+    headers: ["名稱", "羥基位置 / 類型", "來源與代謝", "臨床用途與毒性"],
+    rows: [
+      ["Cholic acid", "3α,7α,12α-triOH (5β)", "初級膽酸（肝臟生成），常與 glycine / taurine 結合。", "腸道乳化脂肪、促進吸收"],
+      ["Chenodeoxycholic acid (Chenodiol)", "3α,7α-diOH (5β)", "初級膽酸（肝臟生成）。", "溶解未鈣化膽固醇結石（對鈣化/膽色素結石無效）；劑量相關<strong>肝毒性</strong>"],
+      ["Deoxycholic acid", "3α,12α-diOH (5β)", "次級膽酸（非肝臟形成），由 Cholic acid 經腸道菌 <span class='hl'>7α-deoxygenation</span>。", "參與腸肝循環（enterohepatic circulation）"],
+      ["Lithocholic acid", "3α-OH (5β)", "次級膽酸，由 Chenodeoxycholic acid 經腸道菌 7α-deoxygenation。", "與陳去氧膽酸之肝毒性相關"],
+      ["Ursodiol (Ursodeoxycholic acid)", "<span class='hl'>7β-OH</span> (3α,7β-diOH)", "少量存於人膽汁、大量存於熊膽（bear bile），為 chenodiol 之 C-7 差向異構物。", "腸道菌 7-dehydroxylation 具 α 特異性 → 較少生成 lithocholic acid，<strong>肝毒性較低</strong>"]
+    ]
+  },
+  {
+    cat: "cardiac",
+    title: "五、強心苷（Cardiac Glycosides）個論完整對照表",
+    tag: "簡報 P.34–55",
+    headers: ["生藥 / 成分名", "基原學名 (科名) / 使用部位", "主要成分與糖基結構", "重點考點 / 藥理動力學"],
+    rows: [
+      ["Digitalis (Foxglove) 毛地黃", "<em>Digitalis purpurea</em> (Scrophulariaceae)<br>部位：dried leaf（乾燥葉）", "digitoxin, gitoxin, gitaloxin, purpurea glycoside A & B", "<span class='hl'>不含 digoxin</span>；用 RIA 檢測血清 ng 濃度"],
+      ["Digitalis lanata (Grecian Foxglove) 長葉毛地黃", "<em>Digitalis lanata</em> (Scrophulariaceae)<br>部位：dried leaves（乾燥葉）", "lanatosides A–E（digilanids）；aglycones: digitoxigenin, gitoxigenin, gitaloxigenin, <strong>digoxigenin (C), diginatigenin (D)</strong>", "<span class='hl'>藥用 digoxin 來源</span>；僅 D. lanata 含 C 與 D 系列；Lanatoside A + alkali + glucosidase → digitoxin"],
+      ["Digitoxin", "來自 <em>D. purpurea / D. lanata</em>", "Digitoxigenin + 3× <strong>digitoxose</strong> (2,6-dideoxy-β-D-ribo-hexopyranose)", "t½ <strong>168–192 h</strong>，停藥 <strong>3–5 週</strong>清除；治療濃度 <strong>14–26 ng/mL</strong>，>35 ng/mL 毒性；肝代謝 50–70%"],
+      ["Digoxin (Lanoxin)", "來自 <em>D. lanata</em>", "Digoxigenin + 3× digitoxose", "t½ <strong>30–40 h</strong>，停藥 <strong>6–8 天</strong>清除；治療濃度 <strong>0.5–2 ng/mL</strong>，>2.5 ng/mL 毒性；10–40% 腸道菌還原成無活性 <strong>dihydrodigoxin</strong>；溶液膠囊吸收 90–100%"],
+      ["Convallaria (lily-of-the-valley root)", "<em>Convallaria majalis</em> (Liliaceae 百合科)<br>部位：dried rhizome and roots", "convallatoxin (strophanthidin + rhamnose), convallatoxol, convalloside", "非夾竹桃科！"],
+      ["Apocynum (black Indian hemp, dog bane)", "<em>Apocynum cannabinum</em> (Apocynaceae 夾竹桃科)<br>部位：dried rhizome and roots", "cymarin (主要), apocannoside, cyanocanoside", "夾竹桃科強心生藥"],
+      ["Adonis (pheasant's eye)", "<em>Adonis vernalis</em> (Ranunculaceae 毛茛科)<br>部位：dried overground portion", "adonitoxin, cymarin, K-strophanthin", "毛茛科強心生藥"],
+      ["Black hellebore (Christmas rose)", "<em>Helleborus niger</em> (Ranunculaceae 毛茛科)<br>部位：dried rhizome and roots", "hellebrin", "具心臟興奮作用；<span class='hl'>對比：green hellebore / white hellebore 為心臟抑制劑</span>"],
+      ["Oleander (夾竹桃)", "<em>Nerium oleander</em> (Apocynaceae 夾竹桃科)<br>部位：leaves", "oleandrin (gitoxigenin 之 3-glycosido-16-acetyl 衍生物)", "夾竹桃科強心生藥"],
+      ["Strophanthus (毒毛旋花子)", "<em>Strophanthus kombe, S. hispidus</em> (Apocynaceae)<br>部位：dried ripe seed（去芒）", "K-strophanthoside →(α-glucosidase)→ K-strophanthin-β + α-glucose →(strophanthobiase)→ cymarin + β-glucose → strophanthidin + cymarose", "含 <strong>cymarosyl</strong> 糖基；非洲箭毒來源"],
+      ["Ouabain (G-strophanthin)", "<em>Strophanthus gratus</em> seed 或 <em>Acokanthera ouabaio</em> wood (Apocynaceae)", "<strong>ouabagenin</strong>（含 <span class='hl'>6 個 -OH，最多</span>）+ <strong>rhamnose</strong>", "無葡萄糖！可注射給藥"],
+      ["Squill (White squill 白海蔥)", "<em>Urginea maritima, U. indica</em> (Liliaceae 百合科)<br>部位：fleshy inner scales of bulb", "scillaren A (<strong>bufadienolide</strong>: scillarenin + rhamnose + glucose)；proscillaridin A (缺一 glucose)", "祛痰、催吐、強心、利尿；非夾竹桃科"],
+      ["Red squill (紅海蔥)", "red variety of <em>U. maritima</em> (Liliaceae)<br>部位：bulb / bulb scales", "含強心苷（不得混入藥用白海蔥）", "<span class='hl'>殺鼠劑</span>（鼠類缺乏催吐反射，誤食致死）"]
+    ]
+  }
+];
+
+let tableFilter = 'all';
+function setTableFilter(cat) {
+  tableFilter = cat;
+  document.querySelectorAll('#tableFilterGroup .btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  renderTables();
+}
+function renderTables() {
+  const kw = document.getElementById('tableSearch').value.trim().toLowerCase();
+  const container = document.getElementById('tableContainer');
+  let html = '';
+  tableSections.forEach(sec => {
+    if (tableFilter !== 'all' && sec.cat !== tableFilter) return;
+    const rows = sec.rows.filter(r => !kw || r.join(' ').toLowerCase().includes(kw) || sec.title.toLowerCase().includes(kw));
+    if (rows.length === 0) return;
+    html += `
+      <div class="section-block">
+        <div class="section-title">${sec.title} <span class="tag">${sec.tag}</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>${sec.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+            <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table>
+        </div>
+      </div>`;
+  });
+  container.innerHTML = html || `<div class="empty-state">找不到符合關鍵字的表格項目，請嘗試其他字詞。</div>`;
+}
+
+/* =========================================================
+   Tab 2 資料：30 張高頻考點翻牌字卡
+   ========================================================= */
+const flashData = [
+  { cat: "骨架與立體", q: "類固醇基本四環母核的英文名稱？", a: "Cyclopentanoperhydrophenanthrene nucleus（環戊烷多氫菲）" },
+  { cat: "骨架與立體", q: "α、β、ξ (xi) 在類固醇立體命名上代表什麼？", a: "α（虛線 broken line）：朝紙面下\nβ（實線 solid line）：朝紙面上\nξ（波浪線 wavy line）：立體組態未知" },
+  { cat: "骨架與立體", q: "Estrane / Androstane / Pregnane / Cholane / Cholestane 各有幾個碳？", a: "Estrane：C18\nAndrostane：C19\nPregnane：C21\nCholane：C24\nCholestane：C27" },
+  { cat: "骨架與立體", q: "一般類固醇 vs 強心苷之 A/B/C/D 四環連接方式差異？", a: "一般類固醇：5α (trans-trans-trans) 或 5β (cis-trans-trans)\n強心苷（例外）：A/B cis, B/C trans, C/D cis" },
+  { cat: "骨架與立體", q: "Cardenolide 與 Bufadienolide 碳數及 C-17 內酯環差異？", a: "Cardenolide：C23，五員 α,β-不飽和 γ-lactone\nBufadienolide：C24，六員雙不飽和 δ-lactone（原型 bufalin 分離自蟾蜍皮膚）" },
+  { cat: "生合成與抑制劑", q: "膽固醇生合成（Acetate–Mevalonic acid pathway）的速率限制酶？", a: "HMG-CoA reductase" },
+  { cat: "生合成與抑制劑", q: "Mevastatin (Compactin) 的真菌來源？", a: "Penicillium citrinum 與 Penicillium brevicompactum" },
+  { cat: "生合成與抑制劑", q: "Lovastatin (Mevinolin) 的來源、關鍵基團與體內活性態？", a: "來源：Aspergillus terreus\n基團：6α-methyl（增強體外抑制力）\n體內水解為 mevinolinic acid" },
+  { cat: "生合成與抑制劑", q: "Pravastatin 的製備菌種與結構特點？", a: "以 Streptomyces carbophilus 微生物轉化製備；具 6β-OH 較親水，本身即為 3',5'-dihydroxyheptanoic acid 活性態" },
+  { cat: "生合成與抑制劑", q: "Simvastatin 與 Lovastatin 的效力與結構差異？", a: "Simvastatin 多一個 2''-methyl 基團，抑制 HMG-CoA reductase 的效力為 lovastatin 的 2.5 倍" },
+  { cat: "維生素D與膽酸", q: "Ergosterol（C28）照 UV 開哪個環生成什麼維生素？", a: "開 B 環生成 Vitamin D2 (Ergocalciferol)；來源為真菌主要固醇" },
+  { cat: "維生素D與膽酸", q: "7-Dehydrocholesterol（Provitamin D3）照 UV 生成什麼？", a: "Vitamin D3 (Cholecalciferol)；存於動物皮膚，吸收效率 D3 > D2（D2 需膽鹽）" },
+  { cat: "維生素D與膽酸", q: "Stigmasterol 為何比 β-Sitosterol 更易轉化為 pregnane 激素？", a: "因為 Stigmasterol 在 C-22 位置具有雙鍵（Δ22 double bond）" },
+  { cat: "維生素D與膽酸", q: "Vitamin D 體內活化步驟與 Dihydrotachysterol 的特殊處？", a: "一般 Vit D：肝 25-OH (calcifediol) → 腎 1α-OH (calcitriol)\nDihydrotachysterol：僅需肝臟 25-OH 羥化，不需腎臟代謝" },
+  { cat: "維生素D與膽酸", q: "Vitamin D 缺乏會導致兒童與成人什麼疾病？", a: "兒童：rickets（佝僂病）\n成人：osteomalacia（軟骨症）" },
+  { cat: "維生素D與膽酸", q: "初級膽酸與次級膽酸的轉換關鍵與代表物？", a: "腸道菌 7α-deoxygenation：\nCholic acid (3α,7α,12α) → Deoxycholic acid (3α,12α)\nChenodeoxycholic acid (3α,7α) → Lithocholic acid (3α)" },
+  { cat: "維生素D與膽酸", q: "為何 Ursodiol（熊膽酸）比 Chenodiol 肝毒性較低？", a: "Ursodiol 為 7β-OH，而腸道菌 7-dehydroxylation 具 α-特異性，故較少生成具肝毒性的 lithocholic acid" },
+  { cat: "強心苷SAR與動力學", q: "強心苷（Cardiac glycosides）的作用機轉？", a: "抑制心肌細胞膜 Na+, K+-ATPase → 細胞內 Na+↑、K+↓ → 經 Na+/Ca++ 交換使細胞內 Ca++↑ → 正性肌力作用" },
+  { cat: "強心苷SAR與動力學", q: "何種電解質異常會顯著增加強心苷毒性？", a: "低血鉀（hypokalemia / K+ 減少，如併用 thiazide 或皮質類固醇）與高血鈣（hypercalcemia）" },
+  { cat: "強心苷SAR與動力學", q: "強心苷具最佳活性的必要結構條件（SAR）？", a: "1. A/B cis, B/C trans, C/D cis\n2. C-3 β-OH（接糖基）、C-14 β-OH\n3. C-17 β-不飽和內酯環" },
+  { cat: "強心苷SAR與動力學", q: "強心苷的糖基（glycone）有什麼作用？OH 越多有何影響？", a: "糖基影響溶解度、吸收分布與受體結合親和力（失去糖基之 digitoxigenin 仍有活性）；-OH 越多作用越快、排除越快" },
+  { cat: "強心苷SAR與動力學", q: "Digitoxin 與 Digoxin 的半衰期、停藥清除期與治療濃度比較？", a: "Digitoxin：t½ 168–192 h，停藥 3–5 週清除，14–26 ng/mL（>35 毒性）\nDigoxin：t½ 30–40 h，停藥 6–8 天清除，0.5–2 ng/mL（>2.5 毒性）" },
+  { cat: "強心苷SAR與動力學", q: "Digoxin 在腸道菌會代謝成什麼無活性產物？如何減少？", a: "10–40% 被腸道菌還原為無活性的 dihydrodigoxin；改用溶液膠囊（吸收 90–100%）可降低細菌去活化" },
+  { cat: "強心苷SAR與動力學", q: "臨床上用什麼分析法檢測血清中 ng 層次的 digoxin / digitoxin？", a: "Radioimmune assay (RIA，放射免疫分析法)" },
+  { cat: "強心苷生藥", q: "Digitalis purpurea 與 D. lanata 最重要的成分差異？", a: "D. purpurea（毛地黃）不含 digoxin；D. lanata（長葉毛地黃，Grecian foxglove）才含 C、D 系列（lanatoside C/D）與 digoxin" },
+  { cat: "強心苷生藥", q: "Lanatoside A 經 alkali + glucosidase 處理後得到什麼？", a: "Digitoxin（脫去 acetyl 與 terminal glucose）" },
+  { cat: "強心苷生藥", q: "Digitoxin 水解後產生的三個特殊醣類是什麼？", a: "3 個 digitoxose（2,6-dideoxy-β-D-ribo-hexopyranose）" },
+  { cat: "強心苷生藥", q: "K-strophanthoside 逐步水解的酵素與產物順序？", a: "K-strophanthoside →(α-glucosidase)→ K-strophanthin-β + α-glucose →(strophanthobiase)→ cymarin + β-glucose → strophanthidin + cymarose" },
+  { cat: "強心苷生藥", q: "Ouabain (G-strophanthin) 的來源科別、苷元特色與糖基？", a: "來源：Strophanthus gratus / Acokanthera ouabaio (Apocynaceae)\n苷元：ouabagenin（含 6 個 -OH，最多）\n糖基：rhamnose（非 glucose）" },
+  { cat: "強心苷生藥", q: "White squill 與 Red squill 的基原科別、成分與用途？", a: "Urginea maritima (Liliaceae 百合科)\nWhite squill：含 scillaren A (bufadienolide)，祛痰/催吐/強心/利尿\nRed squill：殺鼠劑（鼠類無催吐反射）" }
+];
+
+let fcFilter = 'all';
+let fcPool = [...flashData];
+let fcIdx = 0;
+
+function setFcFilter(cat) {
+  fcFilter = cat;
+  document.querySelectorAll('#fcFilterGroup .btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  fcPool = cat === 'all' ? [...flashData] : flashData.filter(f => f.cat === cat);
+  fcIdx = 0;
+  renderFc();
+}
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function shuffleFc() {
+  fcPool = shuffleArr(fcPool);
+  fcIdx = 0;
+  renderFc();
+}
+function renderFc() {
+  const card = document.getElementById('fcCard');
+  card.classList.remove('flipped');
+  const item = fcPool[fcIdx];
+  document.getElementById('fcCounter').textContent = `第 ${fcIdx + 1} / ${fcPool.length} 張`;
+  document.getElementById('fcFrontCat').textContent = item.cat;
+  document.getElementById('fcFrontText').innerHTML = item.q.replace(/\n/g, '<br>');
+  document.getElementById('fcBackText').innerHTML = item.a.replace(/\n/g, '<br>');
+}
+function flipFc() { document.getElementById('fcCard').classList.toggle('flipped'); }
+function nextFc() { fcIdx = (fcIdx + 1) % fcPool.length; renderFc(); }
+function prevFc() { fcIdx = (fcIdx - 1 + fcPool.length) % fcPool.length; renderFc(); }
+
+/* =========================================================
+   Tab 3 資料：隨機小測驗 (18 題)
+   ========================================================= */
+const quizBank = [
+  { q: "類固醇結構中，取代基位於紙面「下方」（虛線）與「未知」（波浪線）分別標示為？", opts: ["α、ξ", "β、ξ", "α、β", "β、α"], ans: 0, exp: "α 為 broken lines（虛線朝下）；β 為 solid lines（實線朝上）；ξ (xi) 為 wavy lines（組態未知）。" },
+  { q: "膽固醇生合成（Acetate–Mevalonic acid pathway）的速率限制酶為何？", opts: ["Squalene epoxidase", "HMG-CoA reductase", "Lanosterol cyclase", "Cycloartenol cyclase"], ans: 1, exp: "HMG-CoA reductase 為內源性膽固醇生合成之速率限制酶，亦是 statin 類藥物的標的。" },
+  { q: "下列哪一個 statin 結構上具有 6β-OH、較 lovastatin 親水，且由 Streptomyces carbophilus 轉化製得？", opts: ["Mevastatin", "Lovastatin", "Pravastatin", "Simvastatin"], ans: 2, exp: "Pravastatin 具 6β-OH，親水性高，本身即為 3',5'-dihydroxyheptanoic acid 活性態。" },
+  { q: "Simvastatin 與 Lovastatin 相比，多出哪一個基團使其抑制力提升約 2.5 倍？", opts: ["6α-methyl", "6β-hydroxy", "2''-methyl", "δ-lactone"], ans: 2, exp: "Simvastatin 在側鏈新增 2''-methyl 基團，效力約為 lovastatin 的 2.5 倍。" },
+  { q: "Ergosterol（真菌主要固醇，C28）經 UV 照射開哪個環會生成 Vitamin D2？", opts: ["A 環", "B 環", "C 環", "D 環"], ans: 1, exp: "Ergosterol 與 7-dehydrocholesterol 皆在 UV 照光後開 B 環形成維生素 D2 與 D3。" },
+  { q: "下列何種植物固醇因具 Δ22 雙鍵，較易轉化為 pregnane 類固醇激素？", opts: ["Cholesterol", "β-Sitosterol", "Stigmasterol", "Ergosterol"], ans: 2, exp: "Stigmasterol 在 C-22 具雙鍵，利於半合成轉換成 pregnane-type 類固醇激素。" },
+  { q: "何種 Vitamin D 相關藥物「僅需肝臟 25-OH 羥化」，不需腎臟代謝即可完全活化？", opts: ["Ergocalciferol", "Cholecalciferol", "Calcifediol", "Dihydrotachysterol"], ans: 3, exp: "Dihydrotachysterol 由 tachysterol 還原製得，僅需肝臟 25-OH 羥化即可具完全活性。" },
+  { q: "下列何者屬於「次級膽酸」（非肝臟生成，經腸道菌 7α-deoxygenation 形成）？", opts: ["Cholic acid", "Chenodeoxycholic acid", "Deoxycholic acid", "Ursodeoxycholic acid"], ans: 2, exp: "Cholic acid 經 7α-deoxygenation 形成 Deoxycholic acid；Chenodeoxycholic acid 形成 Lithocholic acid。" },
+  { q: "Ursodiol（熊膽酸）比 Chenodiol 肝毒性較低的關鍵原因為何？", opts: ["不含羧基", "具 7β-OH，較少被腸道菌脫氧成 lithocholic acid", "不進入腸肝循環", "為 C27 結構"], ans: 1, exp: "腸道菌 7-dehydroxylation 具 α-特異性，故 7β-OH 之 Ursodiol 較少生成具肝毒性的 lithocholic acid。" },
+  { q: "Digitoxin 與 Digoxin 在血中半衰期（t1/2）分別約為多少？", opts: ["30–40 h / 168–192 h", "168–192 h / 30–40 h", "12–24 h / 48–72 h", "48–72 h / 12–24 h"], ans: 1, exp: "Digitoxin t1/2 為 168–192 h（停藥 3–5 週清除）；Digoxin t1/2 為 30–40 h（停藥 6–8 天清除）。" },
+  { q: "Digoxin 在 10–40% 病患口服後會被腸道菌還原成何種無活性代謝物？", opts: ["Digitoxigenin", "Dihydrodigoxin", "Gitoxigenin", "Lanatoside C"], ans: 1, exp: "腸道菌會將 digoxin 還原成無活性 dihydrodigoxin，改用溶液膠囊（90–100% 吸收）可降低此代謝。" },
+  { q: "下列強心生藥與科別的配對，何者「錯誤」？", opts: ["Convallaria — Liliaceae", "Apocynum — Apocynaceae", "Adonis — Ranunculaceae", "Squill — Apocynaceae"], ans: 3, exp: "Squill（白海蔥 Urginea maritima）屬於百合科（Liliaceae），並非夾竹桃科。" },
+  { q: "下列何種強心生藥被用作「殺鼠劑」（因鼠類缺乏催吐反射）？", opts: ["White squill", "Red squill", "Black hellebore", "Oleander"], ans: 1, exp: "Red squill（紅海蔥）不得混入藥用白海蔥，專用於殺鼠劑。" },
+  { q: "Black hellebore (Helleborus niger) 的強心成分為何？", opts: ["Hellebrin", "Oleandrin", "Convallatoxin", "Cymarin"], ans: 0, exp: "Black hellebore 含 hellebrin，具心臟興奮作用；相較之下 green hellebore 為心臟抑制劑。" },
+  { q: "Oleander (Nerium oleander) 的主成分 oleandrin 是何種苷元之衍生物？", opts: ["Digitoxigenin", "Gitoxigenin", "Digoxigenin", "Scillarenin"], ans: 1, exp: "Oleandrin 為 gitoxigenin 之 3-glycosido-16-acetyl 衍生物。" },
+  { q: "Mevastatin 最早自哪種真菌分離出來？", opts: ["Aspergillus terreus", "Penicillium citrinum", "Streptomyces carbophilus", "Urginea maritima"], ans: 1, exp: "Mevastatin (Compactin) 分離自 Penicillium citrinum 與 P. brevicompactum。" },
+  { q: "Vitamin D 缺乏會導致兒童與成人分別發生什麼疾病？", opts: ["骨質疏鬆 / 壞血病", "rickets / osteomalacia", "osteomalacia / rickets", "腳氣病 / 佝僂病"], ans: 1, exp: "缺乏 Vitamin D 在兒童造成 rickets（佝僂病），在成人造成 osteomalacia（軟骨症）。" },
+  { q: "下列哪一個糖基是 Ouabain (G-strophanthin) 所連接的糖？", opts: ["Glucose", "Digitoxose", "Rhamnose", "Cymarose"], ans: 2, exp: "Ouabain 由 ouabagenin 與 rhamnose 組成，不含 glucose。" }
+];
+
+let quizLen = 10;
+let quizPool = [];
+let quizIdx = 0;
+let quizCorrect = 0;
+let quizAnswered = false;
+
+function setQuizLen(len) {
+  quizLen = len;
+  document.getElementById('qlen-10').classList.toggle('active', len === 10);
+  document.getElementById('qlen-all').classList.toggle('active', len === 0);
+  startQuiz();
+}
+function startQuiz() {
+  const s = shuffleArr(quizBank);
+  quizPool = quizLen === 0 ? s : s.slice(0, quizLen);
+  quizIdx = 0;
+  quizCorrect = 0;
+  quizAnswered = false;
+  renderQuiz();
+}
+function renderQuiz() {
+  document.getElementById('quizStats').textContent = `進度：${Math.min(quizIdx + 1, quizPool.length)} / ${quizPool.length} | 答對：${quizCorrect}`;
+  const area = document.getElementById('quizArea');
+  if (quizIdx >= quizPool.length) {
+    const pct = Math.round((quizCorrect / quizPool.length) * 100);
+    area.innerHTML = `
+      <div class="result-box">
+        <div style="color:var(--muted);">本回合小測驗完成！</div>
+        <div class="result-score">${quizCorrect} / ${quizPool.length}（${pct}%）</div>
+        <button class="btn btn-gold" onclick="startQuiz()">再測一次</button>
+      </div>`;
+    return;
+  }
+  const item = quizPool[quizIdx];
+  area.innerHTML = `
+    <div class="quiz-card">
+      <div class="q-meta">
+        <span class="badge badge-green">隨機小測驗 · 第 ${quizIdx + 1} 題</span>
+        <span class="status-text" id="qStatus">未作答</span>
+      </div>
+      <div class="q-prompt">${item.q}</div>
+      ${item.opts.map((o, i) => `<button class="opt-btn" id="qopt-${i}" onclick="chooseQuiz(${i})">${String.fromCharCode(65 + i)}. ${o}</button>`).join('')}
+      <div class="explain-box" id="qExplain">
+        <span class="ans-tag">正確答案：${String.fromCharCode(65 + item.ans)}</span>${item.exp}
+      </div>
+      <div style="text-align:right;margin-top:0.85rem;">
+        <button class="btn btn-gold" id="qNextBtn" style="display:none;" onclick="nextQuiz()">${quizIdx === quizPool.length - 1 ? '查看成績' : '下一題 →'}</button>
+      </div>
+    </div>`;
+}
+function chooseQuiz(i) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const item = quizPool[quizIdx];
+  if (i === item.ans) {
+    quizCorrect++;
+    document.getElementById('qStatus').innerHTML = '<span class="status-ok">✅ 答對</span>';
+  } else {
+    document.getElementById('qStatus').innerHTML = '<span class="status-no">❌ 答錯</span>';
+  }
+  item.opts.forEach((_, idx) => {
+    const b = document.getElementById('qopt-' + idx);
+    b.disabled = true;
+    if (idx === item.ans) b.classList.add('correct');
+    else if (idx === i && i !== item.ans) b.classList.add('wrong');
+  });
+  document.getElementById('qExplain').classList.add('show');
+  document.getElementById('qNextBtn').style.display = 'inline-block';
+  document.getElementById('quizStats').textContent = `進度：${quizIdx + 1} / ${quizPool.length} | 答對：${quizCorrect}`;
+}
+function nextQuiz() { quizIdx++; quizAnswered = false; renderQuiz(); }
+
+/* =========================================================
+   Tab 4 資料：歷屆國考題庫 32 題（104/2～115/7）
+   ========================================================= */
+const examQuestions = [
+  { id: 1, year: "104/2", q: "下列強心苷的苷元，何者所含羥基(-OH)最多？", opts: ["Digitoxigenin", "Digoxigenin", "Strophanthidin", "Ouabagenin"], ans: 3, exp: "Ouabagenin 具 6 個 -OH（1β, 3β, 5, 11α, 14, 19-hexahydroxy），為講義第 40 頁所列苷元中羥基最多者；Digitoxigenin 為 2 個、Digoxigenin 為 3 個。" },
+  { id: 2, year: "104/2", q: "Digitoxigenin 四環骨架之 C-17 接有何種環狀基團？", opts: ["Unsaturated gamma-lactone", "Unsaturated delta-lactone", "Saturated delta-lactone", "Saturated gamma-lactone"], ans: 0, exp: "Digitoxigenin 屬於 cardenolide (C23)，C-17 接五員 α,β-不飽和 γ-內酯環（unsaturated γ-lactone）。" },
+  { id: 3, year: "105/2", q: "下列何種生藥之主成分為 digoxin？", opts: ["Digitalis purpurea", "Digitalis lanata", "Digitalis thapsi", "Digitalis ferruginea"], ans: 1, exp: "藥用 digoxin 專一來自長葉毛地黃 Digitalis lanata（Grecian foxglove）；毛地黃 D. purpurea 不含 digoxin。" },
+  { id: 4, year: "105/7", q: "Lanatoside A 經過鹼、葡萄糖水解酶處理後得到的是：", opts: ["digitoxin", "digitoxigenin", "digoxin", "digoxigenin"], ans: 0, exp: "Lanatoside A 經 alkali 與 glucosidase 處理會脫去 acetyl 基與末端 glucose，得到 digitoxin（講義第 47 頁）。" },
+  { id: 5, year: "106/2", q: "下列生藥成分何者非半合成類固醇藥物之原料？", opts: ["diosgenin", "sitosterol", "gitogenin", "platycodigenin"], ans: 3, exp: "Platycodigenin 為桔梗之三萜皂苷元（triterpenoid sapogenin），非類固醇半合成原料。" },
+  { id: 6, year: "107/2", q: "主含哇巴因（ouabain）的生藥屬於何科？", opts: ["Rosaceae", "Scrophulariaceae", "Apocynaceae", "Liliaceae"], ans: 2, exp: "Ouabain (G-strophanthin) 來自 Strophanthus gratus 或 Acokanthera ouabaio，皆屬夾竹桃科（Apocynaceae）。" },
+  { id: 7, year: "107/7", q: "毛地黃和長葉毛地黃的比較，何者錯誤？", opts: ["兩者皆具有強心苷成分", "共有的苷元（aglycone）為 digitoxigenin", "前者為藥用 digoxin 的來源", "後者又稱作 grecian foxglove"], ans: 2, exp: "藥用 digoxin 的來源是「後者」長葉毛地黃（Digitalis lanata），而非毛地黃（D. purpurea）。" },
+  { id: 8, year: "107/7", q: "下列何種生藥含 bufadienolide 類強心苷？", opts: ["digitalis", "white squill", "convallaria", "strophanthus"], ans: 1, exp: "White squill（白海蔥）主成分 scillaren A 之苷元 scillarenin 屬於 C24 bufadienolide；其餘皆為 cardenolide。" },
+  { id: 9, year: "108/2", q: "下列有關 bufadienolides 的敘述，何者錯誤？", opts: ["分離自蟾蜍（toads）的內臟", "六員內酯環位在 C-17 上", "屬於 24 個碳之強心配醣體", "具固醇類架構"], ans: 0, exp: "講義第 36 頁明載：原型化合物 bufalin 係分離自蟾蜍的「皮膚（skin）」，而非內臟。" },
+  { id: 10, year: "108/2", q: "下列何種天然物成分可來自動物性生藥？", opts: ["bufadienolides", "citric acid", "digitoxin", "ergotamine"], ans: 0, exp: "Bufadienolides 可來自動物性生藥（蟾酥／蟾蜍皮膚分泌物）。" },
+  { id: 11, year: "108/2", q: "Cardiac glycosides 常見於下列何科別植物？", opts: ["菊科", "錦葵科", "夾竹桃科", "繖形科"], ans: 2, exp: "夾竹桃科（Apocynaceae，如 Strophanthus、Apocynum、Oleander）為強心苷最常見科別之一。" },
+  { id: 12, year: "108/7", q: "毛地黃（Digitalis purpurea）不含下列何種強心苷？", opts: ["digitoxin", "gitoxin", "gitaloxin", "digoxin"], ans: 3, exp: "D. purpurea 含 digitoxin、gitoxin、gitaloxin，但不含 digoxin。" },
+  { id: 13, year: "109/2", q: "強心配醣體（cardiac glycosides）之不飽和內酯環（lactone ring）係接在那一位置之碳上？", opts: ["15", "16", "17", "18"], ans: 2, exp: "所有強心苷（cardenolide / bufadienolide）之不飽和內酯環皆位於 C-17（β-組態）。" },
+  { id: 14, year: "109/7", q: "K-strophanthin-β 經 strophanthobiase 水解後，其產物為何？", opts: ["cymarin + glucose", "cymarin + cymarose", "strophanthidin + cymarose", "strophanthidin + glucose"], ans: 0, exp: "講義第 53 頁：K-strophanthin-β 經 strophanthobiase 水解會切去 β-glucose，產生 cymarin + β-glucose。" },
+  { id: 15, year: "109/7", q: "Digoxin 在血液中之含量，用下列何種方式檢測之靈敏度可達毫微克（ng）層次？", opts: ["radioimmune assay", "NMR technique", "IR technique", "fluorescence assay"], ans: 0, exp: "臨床監測血清中 ng 層次之 digoxin 與 digitoxin 使用 radioimmune assay (RIA，放射免疫分析法)。" },
+  { id: 16, year: "110/2", q: "下列有關強心配醣體（cardiac glycoside）基本骨架之敘述，何者錯誤？", opts: ["C-3 位上 OH 為 β-型式", "lactone ring 取代在 C-17 上", "C-14 位上之 OH 為 α-型式", "A/B/C/D 四個環連接方式為 cis-trans-cis"], ans: 2, exp: "強心苷 C-14 位上之 -OH 必須為「β-型式（14β-OH）」，才能使 C/D 環呈現 cis 連接。" },
+  { id: 17, year: "110/7", q: "下列生藥之活性成分，何者不屬強心苷（cardiac glycoside）？", opts: ["strophanthus", "centella", "squill", "convallaria"], ans: 1, exp: "Centella（雷公根）含三萜皂苷（asiaticoside），非強心苷。" },
+  { id: 18, year: "111/2", q: "下列強心苷之苷元（aglycon），何者屬於 bufadienolide 架構？", opts: ["ouabain", "scillaren A", "K-strophanthoside", "digitoxin"], ans: 1, exp: "Scillaren A 之苷元 scillarenin 具雙不飽和六員內酯環，屬 bufadienolide (C24)。" },
+  { id: 19, year: "111/7", q: "Digitoxin 經過水解後可產生之醣類為下列何者？", opts: ["6-deoxy-D-glucopyranose", "2,6-dideoxy-β-D-ribo-hexopyranose", "2,6-dideoxy-3-O-methyl-ribo-hexose", "6-deoxy-L-mannopyranose"], ans: 1, exp: "Digitoxin 水解產生 3 分子 digitoxose，其化學名為 2,6-dideoxy-β-D-ribo-hexopyranose。" },
+  { id: 20, year: "112/2", q: "下列何者非強心配醣體之作用機制？", opts: ["抑制心肌細胞之 Na+, K+-ATPase", "增加心肌細胞內 Na+ 濃度", "減少心肌細胞內 K+ 濃度", "減少心肌細胞內 Ca++ 濃度"], ans: 3, exp: "抑制 Na+,K+-ATPase 會使細胞內 Na+ 增加、K+ 減少，進而透過 Na+/Ca++ 交換「增加」細胞內 Ca++ 濃度。" },
+  { id: 21, year: "112/7", q: "有關 K-strophanthoside 與 ouabain 之敘述，下列何者錯誤？", opts: ["兩者水解後均會釋放葡萄糖", "兩者的非醣基部分皆屬於 cardenolide", "後者可注射使用", "後者的基原植物為 Strophanthus gratus"], ans: 0, exp: "K-strophanthoside 含葡萄糖與 cymarose，但 ouabain 係由 ouabagenin 接「rhamnose（鼠李糖）」，不含葡萄糖。" },
+  { id: 22, year: "113/2", q: "固醇類藥物會增加強心苷（cardiac glycoside）之毒性，主要是與細胞內何種離子濃度變化有關？", opts: ["鈉離子濃度增加", "鉀離子濃度減少", "鈣離子濃度增加", "鈉離子濃度減少"], ans: 1, exp: "具鹽皮質激素活性之皮質類固醇會造成排鉀，低血鉀（K+ 減少）會提高對強心苷毒性的敏感度。" },
+  { id: 23, year: "113/2", q: "下列強心苷（cardiac glycoside）何者在臨床上具有較高之安全性？", opts: ["digitoxin", "convallatoxin", "digoxin", "cymarin"], ans: 2, exp: "Digoxin 半衰期較短（30–40 h）、較易調整劑量與監測，臨床上安全性優於半衰期極長的 digitoxin（168–192 h）。" },
+  { id: 24, year: "113/2", q: "下列有關生藥及其功用與使用部位的配對，何者錯誤？", opts: ["大黃(rheum)-瀉劑-根莖和根", "苦杏仁(apricot pits)-鎮咳-種仁", "毛地黃(digitalis)-強心-根部", "熊果(uva ursi)-收斂-葉部"], ans: 2, exp: "毛地黃（Digitalis）的使用部位是「乾燥葉（dried leaf）」，而非根部。" },
+  { id: 25, year: "113/7", q: "下列何種生藥之基原植物不屬於夾竹桃科（Apocynaceae）？", opts: ["dog bane", "oleander", "squill", "strophanthus"], ans: 2, exp: "Squill（白海蔥 Urginea maritima）屬於百合科（Liliaceae），其餘三者皆為夾竹桃科。" },
+  { id: 26, year: "113/7", q: "下列何種生藥不具強心作用？", opts: ["white hellebore", "oleander", "apocynum", "convallaria"], ans: 0, exp: "White hellebore（白藜蘆）與 green hellebore 含生物鹼具降壓／心臟抑制作用；black hellebore 才具強心作用。" },
+  { id: 27, year: "114/7", q: "關於 cardenolide 與 bufadienolide 之敘述，下列何者正確？", opts: ["主骨架皆為 23 個碳", "第 17 位皆有 α,β-unsaturated 5-membered lactone ring 取代基", "第 17 位取代基皆為 α-form", "兩者之 C/D 環連接處皆為 cis-configuration"], ans: 3, exp: "兩者之 A/B/C/D 環連接皆為 cis-trans-cis（C/D 皆為 cis），C-17 皆為 β-form；cardenolide 為 C23 五員環，bufadienolide 為 C24 六員環。" },
+  { id: 28, year: "115/2", q: "下列何者不具強心作用？", opts: ["pheasant's eye", "squill bulb", "oleander", "green hellebore"], ans: 3, exp: "講義第 51 頁明載：black hellebore 具心臟興奮（強心）作用，對比 green hellebore 為心臟抑制劑（cardiac depressant）。" },
+  { id: 29, year: "115/2", q: "Digitoxin 之四環結構（A/B/C/D）相連接關係，依序為何？", opts: ["trans-trans-trans", "cis-trans-trans", "cis-trans-cis", "trans-cis-trans"], ans: 2, exp: "強心苷（如 digitoxin）之四環連接依序為 A/B cis, B/C trans, C/D cis。" },
+  { id: 30, year: "115/7", q: "下列何者為 digitoxin 結構上具強心活性的必要條件？", opts: ["具飽和五員環內酯（saturated 5-membered lactone ring）基團", "具 14α-OH 基團", "第 17 位上之取代基團需為 α-form", "A/B 與 C/D 員環皆為 cis-configuration"], ans: 3, exp: "最佳強心活性需：不飽和內酯環（17β-form）、14β-OH、以及 A/B 與 C/D 皆為 cis-configuration。" },
+  { id: 31, year: "115/7", q: "K-Strophanthoside 含有下列何種醣基？", opts: ["rhamnosyl", "digitoxosyl", "galactosyl", "cymarosyl"], ans: 3, exp: "K-strophanthoside 結構為 strophanthidin + cymarose (cymarosyl) + β-glucose + α-glucose。" },
+  { id: 32, year: "115/7", q: "關於強心配醣體（cardiac glycosides）之敘述，下列何者錯誤？", opts: ["glycone 與體內吸收分布有關", "失去 glycone 則會失去強心活性", "hydroxy group 越多，產生作用的速度越快", "醣基團（sugar moiety）之立體化學會影響與受體之結合親和力（binding affinity）"], ans: 1, exp: "講義第 39 頁指出：失去 glycone 之苷元（如 digitoxigenin）仍為 active（具強心活性）；glycone 主要影響溶解度、吸收分布與受體親和力。" }
+];
+
+let examFilter = 'all';
+let examOrder = [...examQuestions];
+let examAnswers = {};
+let examShowAll = false;
+
+function setExamFilter(f) {
+  examFilter = f;
+  document.getElementById('ef-all').classList.toggle('active', f === 'all');
+  document.getElementById('ef-wrong').classList.toggle('active', f === 'wrong');
+  renderExams();
+}
+function toggleExamExplain() { examShowAll = !examShowAll; renderExams(); }
+function shuffleExams() { examOrder = shuffleArr(examOrder); renderExams(); }
+function askExamReset() { document.getElementById('examResetBanner').classList.add('show'); }
+function cancelExamReset() { document.getElementById('examResetBanner').classList.remove('show'); }
+function confirmExamReset() {
+  examAnswers = {};
+  examShowAll = false;
+  cancelExamReset();
+  updateExamStats();
+  renderExams();
+}
+function updateExamStats() {
+  const ids = Object.keys(examAnswers);
+  let correct = 0, wrong = 0;
+  ids.forEach(id => {
+    const q = examQuestions.find(x => x.id === Number(id));
+    if (q && examAnswers[id] === q.ans) correct++; else wrong++;
+  });
+  const pct = ids.length ? Math.round((correct / ids.length) * 100) : 0;
+  document.getElementById('examStats').textContent = `已作答：${ids.length} / ${examQuestions.length} | 答對：${correct} | 正確率：${pct}%`;
+  document.getElementById('examWrongCount').textContent = wrong;
+}
+function chooseExamOpt(id, optIdx) {
+  if (examAnswers[id] !== undefined) return;
+  examAnswers[id] = optIdx;
+  updateExamStats();
+  renderExams();
+}
+function renderExams() {
+  const kw = document.getElementById('examSearch').value.trim().toLowerCase();
+  const filtered = examOrder.filter(q => {
+    if (examFilter === 'wrong') {
+      if (!(q.id in examAnswers) || examAnswers[q.id] === q.ans) return false;
+    }
+    if (kw) {
+      const hay = (q.year + ' ' + q.q + ' ' + q.opts.join(' ') + ' ' + q.exp).toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+  const container = document.getElementById('examList');
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="empty-state">目前篩選條件下沒有題目（例如錯題本為空或無符合關鍵字）。</div>`;
+    return;
+  }
+  container.innerHTML = filtered.map(q => {
+    const chosen = examAnswers[q.id];
+    const hasAns = chosen !== undefined;
+    const showExp = hasAns || examShowAll;
+    const statusHtml = hasAns
+      ? (chosen === q.ans ? '<span class="status-ok">✅ 答對</span>' : '<span class="status-no">❌ 答錯</span>')
+      : '未作答';
+    const optsHtml = q.opts.map((opt, i) => {
+      let cls = 'opt-btn';
+      if (hasAns) {
+        if (i === q.ans) cls += ' correct';
+        else if (i === chosen && chosen !== q.ans) cls += ' wrong';
+      } else if (examShowAll && i === q.ans) {
+        cls += ' correct';
+      }
+      return `<button class="${cls}" ${hasAns ? 'disabled' : ''} onclick="chooseExamOpt(${q.id}, ${i})">${String.fromCharCode(65 + i)}. ${opt}</button>`;
+    }).join('');
+    return `
+      <div class="quiz-card">
+        <div class="q-meta">
+          <span class="badge badge-gold">國考第 ${q.id} 題 · ${q.year}</span>
+          <span class="status-text">${statusHtml}</span>
+        </div>
+        <div class="q-prompt">${q.q}</div>
+        ${optsHtml}
+        <div class="explain-box ${showExp ? 'show' : ''}">
+          <span class="ans-tag">標準答案：${String.fromCharCode(65 + q.ans)}</span><strong>核心解析：</strong>${q.exp}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+/* =========================================================
+   Tab 切換與初始化
+   ========================================================= */
+function switchTab(tab) {
+  ['table', 'flash', 'quiz', 'exam'].forEach(t => {
+    document.getElementById(`tab-${t}-btn`).classList.toggle('active', t === tab);
+    document.getElementById(`panel-${t}`).classList.toggle('active', t === tab);
+  });
+}
+
+renderTables();
+renderFc();
+startQuiz();
+updateExamStats();
+renderExams();
+</script>
+</body>
+</html>
